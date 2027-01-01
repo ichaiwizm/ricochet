@@ -21,7 +21,7 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 ## Un message à donner à ton agent
 
 ```text
-Télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier et décompresse-le. Utilise Node.js 20+ (installe la LTS officielle si besoin). Lis programmes/agent.md et programmes/README.md. Crée un jeu original selon mon idée (par défaut, une course 3D avec dérapages), vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML local. Ne publie rien.
+Crée un jeu original jouable avec un but, des commandes, une victoire et un bouton pour rejouer. Mon idée est une course 3D avec dérapages. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le, utilise Node.js 20+ (installe la LTS officielle si besoin), lis programmes/agent.md et programmes/README.md, crée le jeu, vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML. En simple discussion, sans accéder au dépôt, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe. Ne publie rien.
 ```
 
 <details>

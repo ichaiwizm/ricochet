@@ -1,3 +1,4 @@
+import { retour } from "./retour.mjs";
 import { interpreter, lecteur } from "../programmes/lire.mjs";
 // Ne servir que les inventaires relus. Les lecteurs vérifient les lots des versions.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -26,10 +27,11 @@ for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais
   const {fichiers} = JSON.parse(lire(chemin+'/fichiers.json'));
   for (const nom of fichiers) {
     if (nom === 'sortie.html') continue;
-    copier(jeu+'/'+nom, lot.get(nom) ?? lire(chemin+'/'+nom));
+    const original=lot.get(nom) ?? lire(chemin+'/'+nom);
+    copier(jeu+'/'+nom, nom==='commandes.js'?retour(original.toString(),jeu):original);
   }
 }
-copier('index.html', lire('vitrine/index.html'));
+for(const page of ['index.html','atelier.mjs','message.mjs'])copier(page,lire('vitrine/'+page));
 for (const image of ['accueil.png','relais.jpg','soin.png','jardins.png','estuaire.jpg','postier.jpg','rouages.jpg']) copier(image,lire('images/'+image));
 copier('licence.txt', lire('LICENSE'));
 for (const licence of ["Emscripten","libcxx","libcxxabi","compiler-rt","libunwind","musl"]) {
@@ -40,8 +42,8 @@ copier("promenades/prises.json",lire("jeux/promenades/scene/sources/escales/estu
 copier('sons.txt', lire('catastrophes/CREDITS-SONS.md'));
 for(const nom of ['col-de-braise','averse','perles-jumelles']){
   const jeu = interpreter(lire('programmes/exemples/'+nom+'-3.ricochet'));
-  copier('exemples/'+nom+'.html', lecteur(jeu));
+  copier('exemples/'+nom+'.html', retour(lecteur(jeu),nom,true));
   copier(nom+'.png',lire('images/'+nom+'.png'));
 }
-if (inventaire.digest('hex') !== 'cd8408060149f7afa68969c51359d7ecdcdaac7f845c1ec8d05e16c0e936809f')
+if (inventaire.digest('hex') !== 'ee3568d6f55a3d91ad6a63109910904016503515b89ff97d103361244fa1b990')
   throw Error('Le site diffère de la version relue.');

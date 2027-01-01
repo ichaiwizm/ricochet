@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
 <title>Jouer à Ricochet</title>
 <style>
@@ -25,35 +26,86 @@ a+a b{background:#146256}
 a:focus-visible{outline:4px solid #286bb7;outline-offset:6px}
 a:is(:hover,:focus-visible) b{filter:brightness(1.2)}
 footer{font-size:15px}
+nav{display:flex;align-items:center;gap:18px;font-size:16px}
+nav a{font-weight:650}
+#creation{margin:24px 0 34px;border-radius:22px;background:#ffe8b5;padding:clamp(16px,2.4vw,27px);box-shadow:0 6px 0 #f1d29a}
+#creation h2{margin:0;line-height:1.15}
+#creation p{margin:5px 0 16px;font-size:16px}
+#creation label{display:block}
+#creation .champ{display:flex;gap:10px;align-items:stretch}
+#creation button,#creation textarea{font:inherit;color:inherit}
+#creation textarea{width:100%;resize:vertical;border:1px solid #977244;background:#fffdf6;padding:12px 16px;border-radius:14px;line-height:1.35}
+#creation #idee{min-height:54px;height:54px;flex:1}
+#creation button{cursor:pointer;font-weight:650;line-height:1.2}
+#creation #copier{background:#a83021;color:white;min-height:52px;padding:12px 26px;border-radius:50px;border:none}
+#creation .idees{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#creation .idees button{background:#fff5da;border:1px solid #bd944d;padding:7px 14px;border-radius:40px;font-size:15px}
+#creation .idees button[aria-pressed=true]{color:white;background:#146256;border-color:#146256}
+#creation button:hover{filter:brightness(.93)}
+#creation :focus-visible{outline:3px solid #145487;outline-offset:3px}
+#creation details{margin-top:12px;font-size:15px}
+#creation summary{cursor:pointer;text-underline-offset:.2em;width:fit-content}
+#message{margin-top:12px}
+#resultat:not(:empty){display:block;font-weight:650;color:#144d46;margin-top:12px}
+a[data-jeu]{scroll-margin:20px}
+a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
+@media(max-width:700px){
+ #creation .champ{flex-direction:column}
+ #creation #idee{min-height:78px}
+ #creation .idees button{padding:7px 10px;font-size:14px}
+ #creation{margin-top:16px}
+ nav{gap:12px;font-size:14px}
+}
 </style>
 <main>
-<header><h1>Ricochet</h1><a href="https://github.com/ichaiwizm/ricochet">Créer mon jeu ↗</a></header>
-<section aria-label="Choisir un jeu">
-<a href="catastrophes/catastrophes.html">
+<header>
+<h1>Ricochet</h1>
+<nav><a href="https://github.com/ichaiwizm/ricochet" data-en="Source code ↗">Code source ↗</a><a href="?lang=en" id="langue" lang="en">English</a></nav>
+</header>
+<div id="creation">
+<h2><label for="idee" data-en="Your game idea">Ton idée de jeu</label></h2>
+<p id="explication" data-en="An agent that can write files and run commands builds your game, while a regular chat gives you an HTML file to open in your browser.">Un agent qui peut écrire des fichiers et lancer des commandes fait tout, une simple discussion te donne un fichier HTML à ouvrir dans ton navigateur.</p>
+<div class="champ">
+<textarea id="idee" maxlength="850" rows="2" placeholder="Une course 3D avec dérapages" aria-describedby="explication"></textarea>
+<button type="button" id="copier" data-en="Copy the prompt">Copier le message</button>
+</div>
+<div class="idees" role="group" aria-label="Idées à essayer" data-label-en="Ideas to try">
+<button type="button" data-idee="une luciole qui doit allumer cinq lanternes avant l’aube" data-idea="a firefly who has to light five lanterns before dawn" data-en="Firefly at dawn">Luciole à l’aube</button>
+<button type="button" data-idee="une enquête dans un train de nuit où trois voyageurs ont échangé leurs valises" data-idea="a mystery on a night train where three passengers have swapped suitcases" data-en="Night train mystery">Enquête dans le train</button>
+<button type="button" data-idee="une course de voiliers à deux sur le même clavier, entre les bouées" data-idea="a two-player sailing race around buoys on one keyboard" data-en="Sailing for two">Régate à deux</button>
+</div>
+<output id="resultat" aria-live="polite"></output>
+<details><summary data-en="Read the full prompt">Lire le message complet</summary>
+<textarea id="message" rows="6" readonly aria-label="Message complet" data-label-en="Full prompt"></textarea></details>
+</div>
+<script type="module" src="atelier.mjs"></script>
+<h2 data-en="Play now">Jouer maintenant</h2>
+<section aria-label="Choisir un jeu" data-label-en="Pick a game">
+<a data-jeu id="catastrophes" href="catastrophes/catastrophes.html">
 <img src="accueil.png" alt="">
-<h2>Catastrophes</h2><p>Vise la tour rouge. Charge le météore en maintenant le clic et fais plier la ville en carton.</p><b>Jouer à Catastrophes →</b></a>
-<a href="relais/relais.html">
+<h2>Catastrophes</h2><p data-en="Aim for the red tower. Hold to charge a meteor, then let go and watch the cardboard city fold.">Vise la tour rouge. Charge le météore en maintenant le clic et fais plier la ville en carton.</p><b data-en="Play Catastrophes →">Jouer à Catastrophes →</b></a>
+<a data-jeu id="relais" href="relais/relais.html">
 <img src="relais.jpg" alt="">
-<h2>Le relais des toits</h2><p>Suis Alma de toit en toit. Ramasse les timbres et rallume les lanternes du phare.</p><b>Partir en tournée →</b></a>
-<a href="soin/soin.html">
+<h2>Le relais des toits</h2><p data-en="Follow Alma over the rooftops. Collect stamps and light the lanterns leading to the lighthouse.">Suis Alma de toit en toit. Ramasse les timbres et rallume les lanternes du phare.</p><b data-en="Start your route →">Partir en tournée →</b></a>
+<a data-jeu id="soin" href="soin/soin.html">
 <img src="soin.png" alt="">
-<h2>Le salon de soin</h2><p>Choisis la mousse, glisse sur une joue et passe l’éponge. Essaie les sept outils du comptoir.</p><b>Ouvrir le salon →</b></a>
-<a href="cube/cube.html">
+<h2>Le salon de soin</h2><p data-en="Pick a foam, spread it on a cheek and wipe it away. Try all seven tools on the counter.">Choisis la mousse, glisse sur une joue et passe l’éponge. Essaie les sept outils du comptoir.</p><b data-en="Open the salon →">Ouvrir le salon →</b></a>
+<a data-jeu id="cube" href="cube/cube.html">
 <img src="jardins.png" alt="">
-<h2>L’île-cube</h2><p>Tourne la maquette et suis le cours de l’eau, jusque sous les jardins.</p><b>Explorer la maquette →</b></a>
+<h2>L’île-cube</h2><p data-en="Turn the model and follow the stream under the gardens.">Tourne la maquette et suis le cours de l’eau, jusque sous les jardins.</p><b data-en="Explore the model →">Explorer la maquette →</b></a>
 </section>
-<p><a href="cube/cube.html?rendu=trait">Explorer aussi l’île-cube au trait →</a></p>
-<h2>Trois mondes à explorer</h2>
-<section class="exemples" aria-label="Promenades">
-<a href="promenades/promenade.html?lieu=estuaire"><img loading="lazy" src="estuaire.jpg" alt=""><h2>Les îles de verre</h2><p>Remets le voilier à flot, passe sous le pont et défie les six bouées de la régate.</p><b>Prendre la barre →</b></a>
-<a href="promenades/promenade.html?lieu=postier"><img loading="lazy" src="postier.jpg" alt=""><h2>La poste de poche</h2><p>Une lettre sans adresse est tombée. Retourne la maquette pour aider Milo à la livrer.</p><b>Suivre les indices →</b></a>
-<a href="promenades/promenade.html?lieu=rouages"><img loading="lazy" src="rouages.jpg" alt=""><h2>Le mouvement</h2><p>Les étoiles s’allument une à une. Retiens leur ordre et remonte l’horloge.</p><b>Jouer de mémoire →</b></a>
+<p><a data-jeu href="cube/cube.html?rendu=trait" data-en="See the island in pen and ink →">Explorer aussi l’île-cube au trait →</a></p>
+<h2 data-en="Three worlds to explore">Trois mondes à explorer</h2>
+<section class="exemples" aria-label="Promenades" data-label-en="Three worlds">
+<a data-jeu id="estuaire" href="promenades/promenade.html?lieu=estuaire"><img loading="lazy" src="estuaire.jpg" alt=""><h2>Les îles de verre</h2><p data-en="Refloat the sailboat, pass under the bridge and round six buoys in the regatta.">Remets le voilier à flot, passe sous le pont et défie les six bouées de la régate.</p><b data-en="Take the helm →">Prendre la barre →</b></a>
+<a data-jeu id="postier" href="promenades/promenade.html?lieu=postier"><img loading="lazy" src="postier.jpg" alt=""><h2>La poste de poche</h2><p data-en="Someone dropped a letter with no address. Turn the model around to help Milo deliver it.">Une lettre sans adresse est tombée. Retourne la maquette pour aider Milo à la livrer.</p><b data-en="Follow the clues →">Suivre les indices →</b></a>
+<a data-jeu id="rouages" href="promenades/promenade.html?lieu=rouages"><img loading="lazy" src="rouages.jpg" alt=""><h2>Le mouvement</h2><p data-en="Stars light up one by one. Remember the sequence and wind up the clock.">Les étoiles s’allument une à une. Retiens leur ordre et remonte l’horloge.</p><b data-en="Test your memory →">Jouer de mémoire →</b></a>
 </section>
-<h2>Trois jeux à modifier avec ton agent</h2>
-<section class="exemples" aria-label="Jeux et exemples">
-<a href="exemples/col-de-braise.html"><img src="col-de-braise.png" alt=""><h2>Col de braise</h2><p>Dérape sur les bandes dorées pour battre la voiture bleue.</p><b>Faire la course →</b></a>
-<a href="exemples/averse.html"><img src="averse.png" alt=""><h2>L’averse des bains</h2><p>Interroge trois témoins et rends à chacun son parapluie.</p><b>Mener l’enquête →</b></a>
-<a href="exemples/perles-jumelles.html"><img src="perles-jumelles.png" alt=""><h2>Perles jumelles</h2><p>Un clavier pour deux poissons. Espace et Entrée pour changer de ligne.</p><b>Jouer à deux →</b></a>
+<h2 data-en="Three games to remix with your agent">Trois jeux à modifier avec ton agent</h2>
+<section class="exemples" aria-label="Jeux et exemples" data-label-en="Games and examples">
+<a data-jeu id="col-de-braise" href="exemples/col-de-braise.html"><img src="col-de-braise.png" alt=""><h2>Col de braise</h2><p data-en="Drift on the gold strips to beat the blue car.">Dérape sur les bandes dorées pour battre la voiture bleue.</p><b data-en="Start the race →">Faire la course →</b></a>
+<a data-jeu id="averse" href="exemples/averse.html"><img src="averse.png" alt=""><h2>L’averse des bains</h2><p data-en="Question three witnesses and return their umbrellas.">Interroge trois témoins et rends à chacun son parapluie.</p><b data-en="Solve the mystery →">Mener l’enquête →</b></a>
+<a data-jeu id="perles-jumelles" href="exemples/perles-jumelles.html"><img src="perles-jumelles.png" alt=""><h2>Perles jumelles</h2><p data-en="Two fish share one keyboard. Press Space or Enter to switch lanes.">Un clavier pour deux poissons. Espace et Entrée pour changer de ligne.</p><b data-en="Play together →">Jouer à deux →</b></a>
 </section>
-<footer><span>Échap pour les commandes et la pause. Pour revenir ici, utilise la flèche de retour du navigateur.</span><span><a href="https://github.com/ichaiwizm/ricochet/blob/main/ORIGINES.md">Crédits de la ville</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/relais/ORIGINES.md">Crédits du relais</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/soin/ORIGINES.md">Crédits du salon</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/cube/README.md">Crédits des jardins</a> · <a href="https://github.com/ichaiwizm/ricochet/tree/main/jeux/promenades">Crédits des trois mondes</a> · <a href="licence.txt">Licence</a></span></footer>
+<footer><span data-en="Press Esc for controls, pause or a way back here. In-game text is in French.">Échap pour les commandes, la pause et le retour à la galerie.</span><span><a href="https://github.com/ichaiwizm/ricochet/blob/main/ORIGINES.md" data-en="City credits">Crédits de la ville</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/relais/ORIGINES.md" data-en="Rooftop credits">Crédits du relais</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/soin/ORIGINES.md" data-en="Salon credits">Crédits du salon</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/cube/README.md" data-en="Garden credits">Crédits des jardins</a> · <a href="https://github.com/ichaiwizm/ricochet/tree/main/jeux/promenades" data-en="World credits">Crédits des trois mondes</a> · <a href="licence.txt" data-en="License">Licence</a></span></footer>
 </main></html>

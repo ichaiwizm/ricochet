@@ -21,7 +21,7 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 ## Paste this into your coding agent
 
 ```text
-Download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a fresh folder and unzip it. Use Node.js 20+ (install the official LTS if necessary). Read programmes/agent.md and programmes/README.md. Make an original game based on my idea (default to a 3D drifting race), check it with programmes/lire.mjs and show it to me. If you're working without a display, give me the local HTML file. Keep everything local.
+Make an original, playable game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it, use Node.js 20+ (install the official LTS if needed), read programmes/agent.md and programmes/README.md, create the game, check it with programmes/lire.mjs and show it to me. Without a display, give me the HTML file. In a plain chat, skip the repository and return one self-contained index.html that runs offline in a browser, with no external dependencies. Do not publish anything.
 ```
 
 <details>
