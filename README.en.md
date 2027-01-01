@@ -1,5 +1,7 @@
 # Ricochet  ·  [Français](README.md)
 
+**Test build, Windows verification in progress.**
+
 Knock down a cardboard city in Catastrophes, race across the rooftops with Alma, or give your coding agent an idea for a new 2D or 3D game.
 
 [![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/)
