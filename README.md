@@ -1,18 +1,24 @@
 # Ricochet
 
+[![Jouer maintenant](images/jouer.svg)](https://ichaiwizm.github.io/ricochet/)
+
 [English](README.en.md)
 
 Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou donne une idée à ton agent pour créer ton propre jeu en 2D ou en 3D.
 
 ![Un météore traverse la tour de carton](images/tour.gif)
 
-## Jouer sur Mac ou Windows
+<details>
+<summary>Jouer depuis les sources sur Mac ou Windows</summary>
+
 
 1. [Télécharge le ZIP](https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip) et décompresse-le. Installe [Node.js LTS](https://nodejs.org/fr/download) si nécessaire.
 2. Sur Windows, ouvre le dossier qui contient `jouer.mjs`, tape `cmd` dans la barre d’adresse et appuie sur Entrée. Sur Mac, fais un clic droit sur ce dossier dans le Finder, puis choisis **Services → Nouveau terminal au dossier**.
 3. Lance `node jouer.mjs`. Si le navigateur ne s’ouvre pas, ouvre l’adresse affichée. Les ressources se téléchargent au premier lancement.
 
 Dans **Défis → Premier caillou**, vise la tour rouge. Maintiens le clic jusqu’à ce que la barre rouge soit pleine, puis relâche. Échap affiche les commandes. Après la partie, arrête le serveur avec Ctrl+C dans le terminal.
+
+</details>
 
 ## Le relais des toits
 
