@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "genre": "traversee",
+  "points": {
+    "greve": {"centre":[-4.1,-5.24,0.24], "rayon":2.09},
+    "chenal": {"centre":[0.10,-3.66,0.08], "rayon":1.58},
+    "quai": {"centre":[1.32,-5.16,0.08], "rayon":1.39},
+    "passe": {"centre":[0.06,-1.64,0.08], "rayon":1.09},
+    "large": {"centre":[-0.64,-5.92,0.08], "rayon":1.07},
+    "digue": {"centre":[1.04,-3.47,0.08], "rayon":0.93},
+    "crique": {"centre":[-0.73,-3.73,0.08], "rayon":0.96}
+  },
+  "partie": {
+    "minimum": [-6.6,-7.3,0.05],
+    "maximum": [2.91,0.35,0.05],
+    "voyages": [
+      [
+        {"point":"greve","type":"plage","titre":"Le banc de sable","conseil":"Glisse le voilier sur la plage, au pied des marches."},
+        {"point":"chenal","type":"passe","titre":"À flot","conseil":"Tire le voilier dans le chenal, jusqu’au cercle."},
+        {"point":"quai","type":"amarre","titre":"Le ponton","conseil":"Lâche doucement le voilier dans le cercle près du ponton."}
+      ],
+      [
+        {"point":"passe","type":"passe","titre":"Le petit pont","derive":[0.52,0.23,0],"conseil":"La bouée dérive. Vise un peu devant elle, près du pont."},
+        {"point":"large","type":"passe","titre":"Au large","derive":[0.78,0.09,0],"conseil":"Vire devant la plage, sans toucher le sable."},
+        {"point":"digue","type":"passe","titre":"Vent de travers","derive":[0.05,0.92,0],"conseil":"La bouée longe le ponton. Prends-la en travers."},
+        {"point":"crique","type":"passe","titre":"La crique","derive":[0.37,-0.74,0],"conseil":"Mets le cap sur le marchand de glaces."},
+        {"point":"passe","type":"passe","titre":"Sous la passerelle","derive":[-0.57,0.2,0],"conseil":"Franchis la dernière bouée au pied du pont."},
+        {"point":"quai","type":"amarre","titre":"Retour au port","conseil":"Arrête le voilier dans le cercle, près du ponton."}
+      ]
+    ]
+  }
+}

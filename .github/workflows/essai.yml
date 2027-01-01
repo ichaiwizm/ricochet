@@ -1,10 +1,10 @@
-name: Essai des trois exemples
+name: Essai des trois mondes
 on:
   push:
-    tags: ["controle-exemples-[0-9]*"]
+    tags: ["controle-promenades-[0-9]*"]
 permissions:
   contents: read
-concurrency: controle-exemples
+concurrency: controle-promenades
 jobs:
   jouer:
     if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm'
@@ -35,8 +35,9 @@ jobs:
           cd jeu
           node --version
           npm ci --prefix controle/partie --ignore-scripts --no-audit --no-fund
+          node --test jeux/promenades/verification.mjs
           node vitrine/preparer.mjs > inventaire.txt
-      - name: Terminer les trois jeux dans des profils hors ligne
+      - name: Terminer les six parcours dans Chrome, accès local uniquement
         shell: bash
         working-directory: jeu
-        run: node controle/partie/exemples.mjs
+        run: node controle/partie/decouvertes.mjs

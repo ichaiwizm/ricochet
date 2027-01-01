@@ -1,0 +1,37 @@
+{
+  "nom": "La poste de poche",
+  "dit": "Aide Milo à retrouver le destinataire du pli secret.",
+  "entree": "promenade",
+  "rendu": "pate",
+  "format": "maquette",
+  "offre": [
+    "sol",
+    "obstacles",
+    "decouverte"
+  ],
+  "mecanique": "explorer",
+  "ordre": 120,
+  "ambiance": 1,
+  "soleil": [
+    -0.66,
+    -1.16
+  ],
+  "accueil": {
+    "centre": [
+      0,
+      0.2,
+      0.941
+    ],
+    "recul": 9.2,
+    "azimut": -82,
+    "hauteur": 16,
+    "plafond": 24,
+    "position": [
+      0.2,
+      -2.27,
+      0
+    ],
+    "cap": 96,
+    "site": -16
+  }
+}

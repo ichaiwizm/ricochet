@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "genre": "constellations",
+  "points": {
+    "soleil": {"objet":"rouages/roue-52", "centre":[-0.57,-0.39,2.46], "rayon":1.055, "face":1},
+    "lune": {"objet":"rouages/roue-34", "centre":[1.036,-0.375,1.844], "rayon":0.705, "face":1},
+    "aurore": {"objet":"rouages/roue-24", "centre":[1.526,-0.375,2.895], "rayon":0.51, "face":1},
+    "ecume": {"objet":"rouages/roue-20", "centre":[-1.375,-0.375,1.266], "rayon":0.46, "face":1},
+    "polaire": {"objet":"rouages/roue-18", "centre":[0.13,-0.375,3.672], "rayon":0.414, "face":1},
+    "balancier": {"objet":"rouages/balancier", "centre":[0,1,0.78], "rayon":0.52, "face":-1, "exact":true}
+  },
+  "partie": {
+    "depart": "soleil",
+    "revers": "balancier",
+    "figures": [
+      {"nom":"Les jumelles", "ordre":["soleil","lune"]},
+      {"nom":"La voile", "ordre":["lune","polaire","soleil"]},
+      {"nom":"L’éclair", "ordre":["ecume","soleil","lune","aurore"]},
+      {"nom":"La couronne", "ordre":["aurore","polaire","soleil","ecume","lune"]}
+    ]
+  }
+}

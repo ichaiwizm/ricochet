@@ -1,0 +1,31 @@
+{
+  "nom": "Pâte modelée",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette",
+    "page"
+  ],
+  "palette": {
+    "encre": "533934",
+    "papier": "FBF0DD",
+    "ombre": "AE9793",
+    "lumiere": "FFF2E5",
+    "horizon": "FCE6CC",
+    "zenith": "E3D0C2",
+    "dessin": [
+      0.035,
+      1,
+      0
+    ],
+    "matiere": [
+      0.48,
+      0.39,
+      0
+    ],
+    "air": [
+      0.32,
+      0,
+      0
+    ]
+  }
+}

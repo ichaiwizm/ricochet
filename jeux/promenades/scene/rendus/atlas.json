@@ -1,0 +1,35 @@
+{
+  "nom": "Atlas en coupe",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette"
+  ],
+  "palette": {
+    "encre": "352040",
+    "papier": "FBF0DD",
+    "ombre": "948EC8",
+    "lumiere": "FFF1D8",
+    "horizon": "FCD7BB",
+    "zenith": "6FBAD6",
+    "dessin": [
+      0.89,
+      0.16,
+      0.79
+    ],
+    "matiere": [
+      0.35,
+      0.27,
+      0.54
+    ],
+    "air": [
+      0.39,
+      0,
+      72
+    ],
+    "lointain": [
+      1,
+      0,
+      0
+    ]
+  }
+}

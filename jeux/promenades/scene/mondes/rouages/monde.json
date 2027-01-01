@@ -1,0 +1,37 @@
+{
+  "nom": "Le mouvement",
+  "dit": "Retiens les étoiles et relie-les sur les roues de l’horloge.",
+  "entree": "promenade",
+  "rendu": "orfevrerie",
+  "format": "maquette",
+  "offre": [
+    "sol",
+    "obstacles",
+    "decouverte"
+  ],
+  "mecanique": "explorer",
+  "ordre": 110,
+  "ambiance": 1,
+  "soleil": [
+    -0.77,
+    -0.81
+  ],
+  "accueil": {
+    "centre": [
+      0,
+      0,
+      2.27
+    ],
+    "recul": 16.8,
+    "azimut": -71,
+    "hauteur": 21,
+    "plafond": 24,
+    "position": [
+      0,
+      -3.93,
+      0
+    ],
+    "cap": 90,
+    "site": 7
+  }
+}

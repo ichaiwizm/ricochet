@@ -1,0 +1,10 @@
+/scene/mondes/*/vignette.jpg
+/scene/mondes/*/monde.bin
+/scene/mondes/commun/sons/*.wav
+/scene/lecteur.wasm
+/scene/lecteur.mjs
+/moteur-web/**/*.d
+/moteur-web/**/*.o
+/moteur-web/lecteur.wasm
+/moteur-web/lecteur.mjs
+/promenades-*.gz
