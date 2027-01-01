@@ -32,7 +32,7 @@ Suis Alma sur les toits et rallume les lanternes du phare.
 
 ## Le salon de soin
 
-Pose un masque, passe l’éponge et essaie les huit outils du comptoir.
+Pose un masque, passe l’éponge et essaie les sept outils du comptoir.
 
 [![Le salon de soin](images/soin.png)](jeux/soin/README.md)
 
