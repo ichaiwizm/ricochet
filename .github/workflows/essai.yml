@@ -1,13 +1,13 @@
 name: Vérifier les boutons et les consignes d’ouverture
 on:
   push:
-    tags: ["controle-boutons-1"]
+    tags: ["controle-boutons-2"]
 permissions:
   contents: read
 concurrency: controle-boutons
 jobs:
   jouer:
-    if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' && github.triggering_actor == 'ichaiwizm' && github.event.deleted == false && github.event.forced == false && github.ref == 'refs/tags/controle-boutons-1' && github.run_attempt == 1
+    if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' && github.triggering_actor == 'ichaiwizm' && github.event.deleted == false && github.event.forced == false && github.ref == 'refs/tags/controle-boutons-2' && github.run_attempt == 1
     strategy:
       fail-fast: false
       matrix:

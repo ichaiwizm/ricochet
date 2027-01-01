@@ -14,7 +14,14 @@ const mime = {
   mp3:"audio/mpeg", glb:"model/gltf-binary", txt:"text/plain",
 };
 const fichiers = new Map();
-for (const ligne of readFileSync("inventaire.txt","utf8").trim().split(/\r?\n/)){
+// Le premier assemblage indique aussi quand chaque téléchargement commence.
+const inventaire=readFileSync("inventaire.txt","utf8").trim().split(/\r?\n/)
+  .filter(ligne=>!ligne.startsWith("Téléchargement des ressources "));
+assert.equal(inventaire.length,342);
+assert.equal(createHash("sha256").update(inventaire.join("\n")+"\n").digest("hex"),
+  "f3886fb82d76908b0b3295b6f4da3e040765004c93f5104cb8a7933f45d2e1b5");
+for(const ligne of inventaire){
+  assert.match(ligne,/^[a-f0-9]{64} [a-zA-Z0-9._/-]+$/);
   const [empreinte,nom] = ligne.split(" ");
   assert.match(nom,/^[A-Za-z0-9._/-]+$/);
   assert(!nom.split("/").some(partie=>["",".",".."].includes(partie)));
