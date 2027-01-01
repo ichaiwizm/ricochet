@@ -1,4 +1,4 @@
-name: Mettre les deux jeux sur GitHub Pages
+name: Mettre les jeux sur GitHub Pages
 on: workflow_dispatch
 permissions: {}
 concurrency: pages

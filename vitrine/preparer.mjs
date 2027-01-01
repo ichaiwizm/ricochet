@@ -1,7 +1,8 @@
-// Ne servir que les deux inventaires relus. Les lecteurs vérifient les lots des versions.
+// Ne servir que les inventaires relus. Les lecteurs vérifient les lots des versions.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { ressources as ville } from '../ressources.mjs';
 import { ressources as toits } from '../jeux/relais/ressources.mjs';
+import { ressources as soin } from '../jeux/soin/ressources.mjs';
 import { createHash } from 'node:crypto';
 const racine = new URL('../', import.meta.url);
 const sortie = new URL('site/', racine);
@@ -18,7 +19,7 @@ function copier(nom, contenu) {
   console.log(ligne);
 }
 const lire = nom => readFileSync(new URL(nom, racine));
-for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais','jeux/relais/relais',toits]]) {
+for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais','jeux/relais/relais',toits],['soin','jeux/soin/soin',soin]]) {
   const {fichiers} = JSON.parse(lire(chemin+'/fichiers.json'));
   for (const nom of fichiers) {
     if (nom === 'sortie.html') continue;
@@ -26,8 +27,8 @@ for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais
   }
 }
 copier('index.html', lire('vitrine/index.html'));
-for (const image of ['accueil.png','relais.jpg']) copier(image,lire('images/'+image));
+for (const image of ['accueil.png','relais.jpg','soin.png']) copier(image,lire('images/'+image));
 copier('licence.txt', lire('LICENSE'));
 copier('sons.txt', lire('catastrophes/CREDITS-SONS.md'));
-if (inventaire.digest('hex') !== 'ebfdb233ac54190d889d53f97cc62faf3b97612f3c109db33bbd495a00496f0f')
+if (inventaire.digest('hex') !== 'f41e2270496917139d9fcd884b99d9362f7bae583f6b4454447a0b51cb4ad2b8')
   throw Error('Le site diffère de la version relue.');
