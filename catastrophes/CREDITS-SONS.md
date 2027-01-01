@@ -85,3 +85,9 @@ Chaque prise a été coupée, gardée sur une voie, filtrée dans le grave et mi
 ## Calculés ici
 
 Synthèse originale, sans aucune prise : `grave` (le souffle grave d’un choc), `tole` (une tôle de théâtre secouée), `roule` (le sol qui gronde), `souffle` (de l’air qui passe).
+
+## Archive des licences
+
+Les licences des 55 prises Freesound sont celles des enregistrements distribués en 2020. Les deux tables de [FSD50K](https://doi.org/10.5281/zenodo.4060432) indiquent CC0 pour chacune. Les liens ci-dessus permettent de retrouver les auteurs. Certaines fiches ont changé de nom depuis cette édition, notamment edsward (edschaefer) et tberger2168 (tbsounddesigns).
+
+La sélection et les annotations de FSD50K sont sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Les lignes du tableau reprennent une partie des titres, auteurs et licences, avec les usages ajoutés par Ricochet. Référence : Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font et Xavier Serra, [FSD50K: an Open Dataset of Human-Labeled Sound Events](https://arxiv.org/abs/2010.00475), 2020.
