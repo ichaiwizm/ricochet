@@ -148,3 +148,7 @@ for(const nom of ["col-de-braise-3","perles-jumelles-3","averse-3"]){
     assert.doesNotMatch(html,/eval\(|new Function|innerHTML|fetch\(|XMLHttpRequest|localStorage|document\.cookie/);
   });
 }
+test("Un jeu de format 2 conserve son titre avec emoji composé",()=>{
+  const j={...exemple("cible"),titre:"Le vol 👩‍✈️"};
+  assert.equal(interpreter(Buffer.from(JSON.stringify(j))).titre,j.titre);
+});

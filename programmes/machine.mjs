@@ -103,7 +103,8 @@ export function construire(jeu, suivi = null) {
       typeof s !== "string" ||
       !s.trim() ||
       s.length > 100 ||
-      /[<>\p{Cf}\p{Cs}\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(s)
+      (avance && /[\p{Cf}\p{Cs}]/u.test(s)) ||
+      /[<>\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(s)
     )
       throw Error("Texte invalide.");
   }
