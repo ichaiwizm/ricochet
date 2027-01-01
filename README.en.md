@@ -4,19 +4,19 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 
 [![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/)
 
-**Test version · Catastrophes, Le relais des toits and all three walks**
+**Test version · 9 games and 1 world**
 The app does not have an official signature yet.
 
-[![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-Windows-x64.zip) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-macOS.dmg)
+[![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg)
 
 <details>
-<summary>Open on Windows · ZIP · 44 MB</summary>
+<summary>Open on Windows · EXE · 59 MB</summary>
 
-1. Right-click the ZIP, choose Extract All, then open the extracted .exe file.
+1. Open the downloaded .exe. Your browser may warn you that the installer is unsigned.
 2. If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.
-3. Click Installer, then open Ricochet Public from Start. Setup offers WebView2 if the two games need it.
+3. Click Install, then open Ricochet Public from Start. Setup offers WebView2 if needed.
 
-[If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
+[If Windows blocks the file or an option is missing, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
 
 <details>
 <summary>File details</summary>
@@ -26,14 +26,14 @@ The walks require Direct3D 11, feature level 11.0.
 SHA-256
 
 ```
-c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
+52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037
 ```
 
 </details>
 </details>
 
 <details>
-<summary>Open on Mac · DMG · 46 MB</summary>
+<summary>Open on Mac · DMG · 61 MB</summary>
 
 1. On macOS 15 or later, open the .dmg, drag Ricochet Public into Applications, then open the copy.
 2. If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy & Security. Next to Ricochet Public, click Open or Open Anyway and confirm.
@@ -47,7 +47,7 @@ c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
 SHA-256
 
 ```
-c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
+b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 ```
 
 </details>

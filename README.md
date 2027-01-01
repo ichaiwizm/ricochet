@@ -4,19 +4,19 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 
 [![Jouer maintenant](images/jouer.svg)](https://ichaiwizm.github.io/ricochet/)
 
-**Version d’essai · Catastrophes, Le relais des toits et les trois promenades**
+**Version d’essai · 9 jeux et 1 monde**
 L’app n’a pas encore de signature officielle.
 
-[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-Windows-x64.zip) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-macOS.dmg)
+[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg)
 
 <details>
-<summary>Ouvrir sur Windows · ZIP · 44 Mo</summary>
+<summary>Ouvrir sur Windows · EXE · 59 Mo</summary>
 
-1. Fais un clic droit sur le ZIP, choisis « Extraire tout », puis ouvre le fichier .exe extrait.
+1. Ouvre le fichier .exe téléchargé. Ton navigateur peut te prévenir que l’installateur n’est pas signé.
 2. Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».
-3. Clique sur « Installer », puis ouvre Ricochet Public dans le menu Démarrer. Les deux jeux utilisent WebView2, proposé par l’installateur si nécessaire.
+3. Clique sur « Installer », puis ouvre Ricochet Public dans le menu Démarrer. L’installateur propose WebView2 si nécessaire.
 
-[Si une option manque ou si le système détecte un danger, garde ses protections et joue en ligne.](https://ichaiwizm.github.io/ricochet/#jouer)
+[Si Windows bloque le fichier ou si une option manque, garde les protections activées et joue en ligne.](https://ichaiwizm.github.io/ricochet/#jouer)
 
 <details>
 <summary>Détails du fichier</summary>
@@ -26,14 +26,14 @@ Les promenades demandent Direct3D 11, niveau 11.0.
 SHA-256
 
 ```
-c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
+52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037
 ```
 
 </details>
 </details>
 
 <details>
-<summary>Ouvrir sur Mac · DMG · 46 Mo</summary>
+<summary>Ouvrir sur Mac · DMG · 61 Mo</summary>
 
 1. Sur macOS 15 ou ultérieur, ouvre le .dmg, fais glisser Ricochet Public dans Applications et ouvre la copie.
 2. Si Apple indique ne pas pouvoir vérifier l’app, ferme l’alerte et vérifie la provenance du fichier. Si tu lui fais confiance, va dans Réglages Système → Confidentialité et sécurité. À côté de Ricochet Public, clique sur « Ouvrir » ou « Ouvrir quand même », puis confirme.
@@ -47,7 +47,7 @@ c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
 SHA-256
 
 ```
-c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
+b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 ```
 
 </details>

@@ -49,8 +49,8 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
   assert.equal(cibles.length,2);
   assert.notEqual(cibles[0][2],cibles[1][2]);
   for(const [i,[,url,somme]] of cibles.entries()){
-    const fin=["Windows-x64.zip","macOS.dmg"][i];
-    assert.equal(url,"https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-"+fin);
+    const fin=["Windows-x64.exe","macOS.dmg"][i];
+    assert.equal(url,"https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-"+fin);
     for(const doc of modeEmploi){
       assert.ok(doc.indexOf(url)>0 && doc.indexOf(url)<doc.indexOf("images/tour.gif"));
       assert.ok(doc.includes(somme));
@@ -66,16 +66,16 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
   }
 });
 
-test("Chacune des dix cartes distingue le contenu de l’application et le jeu en ligne", () => {
+test("Les dix cartes indiquent les activités incluses dans l’application", () => {
   const cartes = [...lire("vitrine/index.html").matchAll(/<a data-jeu id="([a-z-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
-  const dansApp = new Set(["catastrophes", "relais", "estuaire", "postier", "rouages"]);
+  const dansApp = new Set();
   assert.equal(cartes.length,10);
   for (const [,id,html] of cartes) {
     assert.equal((html.match(/class="disponible/g) || []).length,1);
-    assert.ok(html.includes(dansApp.has(id) ? 'data-en="In the app">Dans l’app' : 'data-en="Online only">En ligne uniquement'),id);
-    dansApp.delete(id);
+    assert.ok(html.includes('data-en="In the app">Dans l’app'),id);
+    dansApp.add(id);
   }
-  assert.equal(dansApp.size,0);
+  assert.equal(dansApp.size,10);
 });
 test("Les deux entrées pour les agents mènent au même guide", () => {
   for (const fichier of ["AGENTS.md", "llms.txt"]) {
