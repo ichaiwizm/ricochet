@@ -29,7 +29,7 @@ a+a b{background:#146256}
 a:focus-visible{outline:4px solid #286bb7;outline-offset:6px}
 a:is(:hover,:focus-visible) b{filter:brightness(1.2)}
 footer{font-size:15px}
-nav{display:flex;align-items:center;gap:18px;font-size:16px}
+nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:16px}
 nav a{font-weight:650}
 #creation{margin:24px 0 34px;border-radius:22px;background:#ffe8b5;padding:clamp(16px,2.4vw,27px);box-shadow:0 6px 0 #f1d29a}
 #creation h2{margin:0;line-height:1.15}
@@ -49,6 +49,11 @@ nav a{font-weight:650}
 #creation details{margin-top:12px;font-size:15px}
 #creation summary{cursor:pointer;text-underline-offset:.2em;width:fit-content}
 #message{margin-top:12px}
+#partager{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;margin-top:18px;padding-top:16px;border-top:1px solid #d5b679}
+#partager span{font-size:16px}
+#partager a{display:inline-flex;justify-content:center;align-items:center;padding:10px 20px;min-height:44px;background:#146256;color:white;border-radius:32px;text-decoration:none;font-weight:650}
+#partager a:hover{background:#0b4d43}
+nav a[data-communaute]{color:#145c52}
 #resultat:not(:empty){display:block;font-weight:650;color:#144d46;margin-top:12px}
 a[data-jeu]{scroll-margin:20px}
 a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
@@ -87,7 +92,7 @@ a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
 <main>
 <header>
 <h1>Ricochet</h1>
-<nav><a href="https://github.com/ichaiwizm/ricochet" data-en="Source code ↗">Code source ↗</a><a href="?lang=en" id="langue" lang="en">English</a></nav>
+<nav><a href="https://ricochet-jeux.pages.dev/?lang=fr" data-communaute data-en="Discover">Découvrir</a><a href="https://github.com/ichaiwizm/ricochet" data-en="Source code ↗">Code source ↗</a><a href="?lang=en" id="langue" lang="en">English</a></nav>
 </header>
 <div id="app">
 <div class="mention"><strong data-en="Test version">Version d’essai</strong> <span data-en="In the app · 9 games and 1 world">Dans l’app · 9 jeux et 1 monde</span><small data-en="The app does not have an official signature yet.">L’app n’a pas encore de signature officielle.</small></div>
@@ -121,6 +126,8 @@ a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
 <output id="resultat" aria-live="polite"></output>
 <details><summary data-en="Read the full prompt">Lire le message complet</summary>
 <textarea id="message" rows="6" readonly aria-label="Message complet" data-label-en="Full prompt"></textarea></details>
+<div id="partager"><span data-en="Have a format 2 .ricochet file?">Tu as un fichier .ricochet au format 2 ?</span>
+<a href="https://ricochet-jeux.pages.dev/?lang=fr#publier" data-communaute data-en="Publish my game →">Publier mon jeu →</a></div>
 </div>
 <script type="module" src="atelier.mjs"></script>
 <h2 id="jouer" data-en="Play now">Jouer maintenant</h2>

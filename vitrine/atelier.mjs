@@ -4,7 +4,7 @@ const prendre=selecteur=>document.querySelector(selecteur);
 const idee=prendre("#idee"), copier=prendre("#copier"), apercu=prendre("#message");
 const choix=prendre("#langue"), resultat=prendre("#resultat");
 const exemples=[...document.querySelectorAll("button[data-idee]")];
-const liens=document.querySelectorAll("a[data-jeu]");
+const liens=document.querySelectorAll("a[data-jeu],a[data-communaute]");
 const navigateur=navigator.languages?.[0] || navigator.language || "fr";
 const adresse=new URL(location.href);
 const demande=adresse.searchParams.get("lang");

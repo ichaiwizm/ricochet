@@ -9,4 +9,8 @@ Depuis la racine, prépare une page neuve avec
 Ouvre-la, joue jusqu’au bout, vérifie le clavier et le pavé tactile, puis montre-la.
 Garde les fichiers en local tant que l’auteur ne demande pas de les publier.
 
+Pour une création à publier, vise le format 2 et suis le [guide d’envoi](programmes/publier.md).
+Demande l’accord de l’auteur sur la diffusion du fichier, son nom public et les droits des ressources.
+Ne dis que le jeu est en ligne qu’après avoir obtenu le lien et vérifié la fiche.
+
 Pour changer Ricochet lui-même, suis [le guide de contribution](CONTRIBUTING.md).

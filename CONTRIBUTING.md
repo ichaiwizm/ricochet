@@ -15,4 +15,4 @@ Il faut Node.js 20 ou plus, Bubblewrap et les espaces de noms Linux. Les tests
 ne reçoivent ni jeton ni accès réseau. Ils écrivent dans un espace temporaire
 en mémoire. Le code de la proposition reste en lecture seule.
 
-La publication de créations est encore en essai privé. Garde tes projets en local.
+Pour proposer un jeu, utilise [Découvrir](programmes/publier.md). Les demandes de fusion sont réservées aux modifications de Ricochet.

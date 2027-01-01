@@ -4,6 +4,8 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 
 [![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/)
 
+[Discover community games](https://ricochet-jeux.pages.dev/?lang=en) · [Publish your game](https://ricochet-jeux.pages.dev/?lang=en#publier) · [Agent guide](programmes/publier.en.md)
+
 **Test version · 9 games and 1 world**
 The app does not have an official signature yet.
 

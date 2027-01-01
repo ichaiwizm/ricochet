@@ -5,6 +5,9 @@ programme numérique et son état initial. Choisis un exemple qui ressemble à t
 Dans `piste.ricochet`, la position de la voiture commande la caméra en perspective.
 Dans `cible.ricochet`, la position d’un disque et l’instant du clic donnent le score.
 
+Si tu veux [publier ton jeu](publier.md), pars du format 2 comme ces deux exemples.
+Le format 3, les pages HTML et les jeux à deux restent jouables en local.
+
 Avec Node.js 20 ou plus, dans ce dossier, lance ces commandes.
 
 ```sh

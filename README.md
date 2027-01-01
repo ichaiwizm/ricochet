@@ -4,6 +4,8 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 
 [![Jouer maintenant](images/jouer.svg)](https://ichaiwizm.github.io/ricochet/)
 
+[Découvrir les jeux de la communauté](https://ricochet-jeux.pages.dev/?lang=fr) · [Publier ton jeu](https://ricochet-jeux.pages.dev/?lang=fr#publier) · [Guide pour ton agent](programmes/publier.md)
+
 **Version d’essai · 9 jeux et 1 monde**
 L’app n’a pas encore de signature officielle.
 

@@ -5,4 +5,5 @@
 - [Premier jeu](programmes/agent.md)
 - [Commandes et format du fichier .ricochet](programmes/README.md)
 - [Exemples complets](programmes/exemples/)
+- [Publier, mettre à jour ou retirer un jeu](programmes/publier.md)
 - [Modifier le système](CONTRIBUTING.md)
