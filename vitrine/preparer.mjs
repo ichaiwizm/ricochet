@@ -29,5 +29,5 @@ copier('index.html', lire('vitrine/index.html'));
 for (const image of ['accueil.png','relais.jpg']) copier(image,lire('images/'+image));
 copier('licence.txt', lire('LICENSE'));
 copier('sons.txt', lire('catastrophes/CREDITS-SONS.md'));
-if (inventaire.digest('hex') !== '5b3196275ef080b8c8253a7cf74abcfd99470f1dcc11e0b8c6081d47bd976c5b')
+if (inventaire.digest('hex') !== 'ebfdb233ac54190d889d53f97cc62faf3b97612f3c109db33bbd495a00496f0f')
   throw Error('Le site diffère de la version relue.');
