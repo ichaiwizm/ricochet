@@ -23,7 +23,7 @@ function Confirmer-JobGitHub {
     }
     if ($env:GITHUB_REPOSITORY -cne 'ichaiwizm/ricochet' -or
         $env:GITHUB_ACTOR -cne 'ichaiwizm' -or $env:GITHUB_TRIGGERING_ACTOR -cne 'ichaiwizm' -or
-        $env:GITHUB_REF_TYPE -cne 'tag' -or $env:GITHUB_REF -cne 'refs/tags/controle-app-3-1') {
+        $env:GITHUB_REF_TYPE -cne 'tag' -or $env:GITHUB_REF -cne 'refs/tags/controle-app-3-2') {
         throw 'Dépôt, acteur ou référence non retenus.'
     }
     $evenement = Get-Content -LiteralPath $env:GITHUB_EVENT_PATH -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -177,6 +177,25 @@ function Confirmer-Inscription {
     if ($raccourci.TargetPath -ne $exe -or $raccourci.Arguments) { throw 'Raccourci du menu Démarrer incorrect.' }
 }
 
+function Confirmer-JournalInstallation([string[]]$lignes, [int]$version) {
+    # L’installateur lance lui-même --verifier avant d’activer la copie.
+    # Chaque étape est obligatoire. Ne jamais publier le texte libre d’un journal.
+    $attendues = @("INSTALLATION $version", 'WEBVIEW2', 'EXTRACTION_TERMINEE',
+                   'CONTENU_VERIFIE', "VERSION_ACTIVE $version", 'INSTALLE')
+    for ($i = 0; $i -lt [Math]::Max($attendues.Count, $lignes.Count); $i++) {
+        $lu = if ($i -lt $lignes.Count) { $lignes[$i] } else { '' }
+        $attendue = if ($i -lt $attendues.Count) { $attendues[$i] } else { 'fin' }
+        if ($i -eq 1 -and $lu -cin @('WEBVIEW2_PRET', 'WEBVIEW2_ABSENT_OU_ANCIEN')) { continue }
+        if ($i -ne 1 -and $i -lt $attendues.Count -and $lu -ceq $attendue) { continue }
+        $etape = if ($i -ge $lignes.Count) { 'absente' }
+                 elseif ($lu -cin $attendues -or $lu -cin @('WEBVIEW2_PRET', 'WEBVIEW2_ABSENT_OU_ANCIEN',
+                         'WEBVIEW2_PREPARATION', 'CONTENU_INVALIDE', 'INSCRIPTION_INCOMPLETE')) { $lu }
+                 else { 'inconnue' }
+        throw "Installation silencieuse non confirmée par le journal. Ligne $($i+1) attendue $attendue, lue $etape."
+    }
+    return $lignes[1]
+}
+
 function Confirmer-Retrait {
     # Le premier processus NSIS se termine avant la copie temporaire de désinstallation.
     $temps = [Diagnostics.Stopwatch]::StartNew()
@@ -241,10 +260,9 @@ $installer = Join-Path $travail 'Installer.exe'
 try {
     Extraire-Installateur $recu $installer
     Executer-Controle $installer '/S'
-    $installation = [IO.File]::ReadAllLines($journal) -join '|'
-    if ($installation -cmatch "^INSTALLATION $numero\|(WEBVIEW2_PRET|WEBVIEW2_ABSENT_OU_ANCIEN)\|EXTRACTION_TERMINEE\|VERSION_ACTIVE $numero\|INSTALLE$") {
-        $webview = $Matches[1]
-    } else { throw 'Installation silencieuse non confirmée par le journal.' }
+    $lignes = [IO.File]::ReadAllLines($journal)
+    $webview = Confirmer-JournalInstallation $lignes $numero
+    $installation = $lignes -join '|'
     Confirmer-Fichiers $attendus
     Confirmer-Inscription
     Executer-Controle $exe '--verifier'
@@ -266,6 +284,7 @@ try {
     application = $recu.application
     fichiers = $attendus.Count
     webview2 = $webview
+    contenuVerifieAvantActivation = $true
     raccourci = $true
     verification = 0
     desinstallation = $true

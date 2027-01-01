@@ -1,41 +1,15 @@
-name: Vérifier les deux paquets de Ricochet
+name: Contrôler la même archive Windows de Ricochet
 on:
   push:
-    tags: ["controle-app-3-1"]
+    tags: ["controle-app-3-2"]
 permissions:
   contents: read
-concurrency: controle-app-3-1
+concurrency: controle-app-3-2
 jobs:
-  mac:
-    if: >-
-      github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' &&
-      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-app-3-1' &&
-      github.event.created == true && github.event.deleted == false && github.event.forced == false
-    runs-on: macos-latest
-    timeout-minutes: 8
-    steps:
-      - name: Lire le disque en profil temporaire après contrôle des trois empreintes
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir "$RUNNER_TEMP/ricochet"
-          cd "$RUNNER_TEMP/ricochet"
-          sources="https://raw.githubusercontent.com/ichaiwizm/ricochet/$GITHUB_SHA/Mac"
-          disque=Ricochet-Public-3-macOS.dmg
-          verifier_fichier() {
-            curl --fail --silent --show-error --location --proto '=https' --retry 2 --max-time 100 --output "$2" "$1"
-            printf '%s  %s\n' "$3" "$2" | shasum -a 256 -c -
-          }
-          verifier_fichier "$sources/verifier_disque.py" verifier_disque.py 5c9f1f9d2c9db227cc9bc6751bf1ee41c5167d8028bbc3929c30e96da2f3f55a
-          verifier_fichier "$sources/recu.json" recu.json 4896217dc2bc4320c30c2056af082eac11d130b97bcc5def6fad454bab278304
-          verifier_fichier "https://github.com/ichaiwizm/ricochet/releases/download/essai-distribution-3/$disque" "$disque" 2632910abb34fe645135586721c0c7e828f8702a4ce6e39969ee2fb35bb17fe0
-          python3 -B verifier_disque.py --disque Ricochet-Public-3-macOS.dmg \
-            --sha256 2632910abb34fe645135586721c0c7e828f8702a4ce6e39969ee2fb35bb17fe0 \
-            --recu recu.json --sha256-recu 4896217dc2bc4320c30c2056af082eac11d130b97bcc5def6fad454bab278304
   windows:
     if: >-
       github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' &&
-      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-app-3-1' &&
+      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-app-3-2' &&
       github.event.created == true && github.event.deleted == false && github.event.forced == false
     runs-on: windows-latest
     timeout-minutes: 8
@@ -56,7 +30,7 @@ jobs:
             if ($somme -ne $Empreinte) { throw "Empreinte incorrecte pour $Nom" }
             Write-Output "SHA-256 vérifié pour $Nom"
           }
-          Recevoir-FichierRicochet "$sources/verifier.ps1" verifier.ps1 ab52dbc192c5b487d0dbd0eb09645571e8209961f1f7ee2a7d2857fb687e9543
+          Recevoir-FichierRicochet "$sources/verifier.ps1" verifier.ps1 62e90472836c3eb4239304523562b02a25a91f6070ae1f29393f5faf4fb5d56e
           Recevoir-FichierRicochet "$sources/recu.json" recu.json bea2da46a7aea5208021499a633df48362501b7f58b6ab73c9453319062da727
           Recevoir-FichierRicochet "$sources/fichiers.json" fichiers.json 4981a948f494fece2de9fe0beba0bfb03ab15b44bd425a5de7631ca8e79a8753
           Recevoir-FichierRicochet "https://github.com/ichaiwizm/ricochet/releases/download/essai-distribution-3/$archive" $archive 1ee875832093b15e92fae197252f0006c812630ec23f9280c005ce780380d6fe
