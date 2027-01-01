@@ -14,6 +14,7 @@ h1,h2,p{margin:0}
 h1{font-size:clamp(36px,6vw,72px);line-height:1;letter-spacing:-.07em;font-weight:900}
 h1:after{content:"";display:inline-block;background:#df4834;width:.22em;height:.22em;border-radius:50%;margin-left:.06em}
 section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:26px;margin:32px 0}
+.exemples{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.exemples h2{font-size:26px}
 a{color:inherit;text-underline-offset:.2em}
 section a{display:flex;flex-direction:column;background:white;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 6px 0 #e7dcc9}
 img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#cbe1e6}
@@ -42,5 +43,11 @@ footer{font-size:15px}
 <h2>L’île-cube</h2><p>Tourne la maquette et suis le cours de l’eau, jusque sous les jardins.</p><b>Explorer la maquette →</b></a>
 </section>
 <p><a href="cube/cube.html?rendu=trait">Explorer aussi l’île-cube au trait →</a></p>
-<footer><span>Échap pour les commandes, la pause ou le retour ici.</span><span><a href="https://github.com/ichaiwizm/ricochet/blob/main/ORIGINES.md">Crédits de la ville</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/relais/ORIGINES.md">Crédits du relais</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/soin/ORIGINES.md">Crédits du salon</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/cube/README.md">Crédits des jardins</a> · <a href="licence.txt">Licence</a></span></footer>
+<h2>Trois jeux à modifier avec ton agent</h2>
+<section class="exemples" aria-label="Jeux et exemples">
+<a href="exemples/col-de-braise.html"><img src="col-de-braise.png" alt=""><h2>Col de braise</h2><p>Dérape sur les bandes dorées pour battre la voiture bleue.</p><b>Faire la course →</b></a>
+<a href="exemples/averse.html"><img src="averse.png" alt=""><h2>L’averse des bains</h2><p>Interroge trois témoins et rends à chacun son parapluie.</p><b>Mener l’enquête →</b></a>
+<a href="exemples/perles-jumelles.html"><img src="perles-jumelles.png" alt=""><h2>Perles jumelles</h2><p>Un clavier pour deux poissons. Espace et Entrée pour changer de ligne.</p><b>Jouer à deux →</b></a>
+</section>
+<footer><span>Échap pour les commandes et la pause. Pour revenir ici, utilise la flèche de retour du navigateur.</span><span><a href="https://github.com/ichaiwizm/ricochet/blob/main/ORIGINES.md">Crédits de la ville</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/relais/ORIGINES.md">Crédits du relais</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/soin/ORIGINES.md">Crédits du salon</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/cube/README.md">Crédits des jardins</a> · <a href="licence.txt">Licence</a></span></footer>
 </main></html>

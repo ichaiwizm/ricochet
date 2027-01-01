@@ -8,6 +8,18 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 
 ![Un météore traverse la tour de carton](images/tour.gif)
 
+| Catastrophes | Le relais des toits | Le salon de soin | L’île-cube |
+|---|---|---|---|
+| [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) |
+
+[Déraper en montagne](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html) · [Retrouver les parapluies](https://ichaiwizm.github.io/ricochet/exemples/averse.html) · [Jouer à deux](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html)
+
+## Un message à donner à ton agent
+
+```text
+Télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier et décompresse-le. Utilise Node.js 20+ (installe la LTS officielle si besoin). Lis programmes/agent.md et programmes/README.md. Crée un jeu original selon mon idée (par défaut, une course 3D avec dérapages), vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML local. Ne publie rien.
+```
+
 <details>
 <summary>Jouer depuis les sources sur Mac ou Windows</summary>
 
@@ -22,30 +34,8 @@ Pour **Le relais des toits**, lance `node jeux/relais/jouer.mjs` depuis le même
 
 Le salon se lance avec `node jeux/soin/jouer.mjs`.
 
+Pour explorer les jardins, lance `node jeux/cube/jouer.mjs`.
+
 </details>
-
-## Le relais des toits
-
-Suis Alma sur les toits et rallume les lanternes du phare.
-
-[![Départ de la tournée sur Mac](images/relais.jpg)](jeux/relais/README.md)
-
-## Le salon de soin
-
-Pose un masque, passe l’éponge et essaie les sept outils du comptoir.
-
-[![Le salon de soin](images/soin.png)](jeux/soin/README.md)
-
-## L’île-cube
-
-Suis l’eau jusque sous les jardins suspendus. Avec `node jeux/cube/jouer.mjs --trait`, la maquette se dessine à l’encre.
-
-[![L’île-cube](images/jardins.png)](jeux/cube/README.md)
-
-## Un message à donner à ton agent
-
-```text
-Télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier et décompresse-le. Utilise Node.js 20+ (installe la LTS officielle si besoin). Lis programmes/agent.md et programmes/README.md. Crée un jeu original selon mon idée (par défaut, une course 3D avec dérapages), vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML local. Ne publie rien.
-```
 
 [Voir le menu et ses deux modes](images/accueil.png) · [Inventer un défi](DEFIS.md) · [Créer un jeu](programmes/README.md) · [Contribuer au système](CONTRIBUTING.md) · [Crédits](ORIGINES.md)
