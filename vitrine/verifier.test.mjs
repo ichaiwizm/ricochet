@@ -41,3 +41,27 @@ test("Les onze accès de la galerie ont chacun un menu",()=>{
     assert.equal(retour(lecteur(jeu),nom,true).match(/Retour à la galerie/g)?.length,1);
   }
 });
+
+test("Les téléchargements et leurs empreintes sont identiques dans les deux langues",()=>{
+  const page=lire("vitrine/index.html");
+  const modeEmploi=["README.md","README.en.md"].map(lire);
+  const cibles=Array.from(page.matchAll(/<a class="obtenir" href="([^"]+)">[\s\S]*?<code>([0-9a-f]{64})<\/code>/g));
+  assert.equal(cibles.length,2);
+  assert.notEqual(cibles[0][2],cibles[1][2]);
+  for(const [i,[,url,somme]] of cibles.entries()){
+    const fin=["Windows-x64.zip","macOS.dmg"][i];
+    assert.equal(url,"https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-"+fin);
+    for(const doc of modeEmploi){
+      assert.ok(doc.indexOf(url)>0 && doc.indexOf(url)<doc.indexOf("images/tour.gif"));
+      assert.ok(doc.includes(somme));
+      assert.ok(doc.includes("WebView2") && doc.includes("macOS 15"));
+    }
+  }
+  for(const nom of ["mac","windows"]){
+    for(const langue of ["",".en"]){
+      const fichier="images/"+nom+langue+".svg";
+      assert.ok(modeEmploi[langue?1:0].includes(fichier));
+      assert.doesNotMatch(lire(fichier),/<script|href=|onload=/i);
+    }
+  }
+});

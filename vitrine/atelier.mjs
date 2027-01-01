@@ -66,7 +66,7 @@ copier.addEventListener("click",async()=>{
     await navigator.clipboard.writeText(texte);
     if(texte===apercu.value)resultat.textContent=langue==="en"?"Copied. Paste it into your chat or coding agent.":"Copié. Colle le message dans ta discussion ou ton agent.";
   }catch{
-    prendre("details").open=true;
+    apercu.closest("details").open=true;
     apercu.focus();
     apercu.select();
     const raccourci=/Mac/.test(navigator.platform)?"⌘ C":"Ctrl + C";

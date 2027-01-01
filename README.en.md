@@ -1,10 +1,47 @@
-# Ricochet
+# Ricochet  ·  [Français](README.md)
+
+Knock down a cardboard city in Catastrophes, race across the rooftops with Alma, or give your coding agent an idea for a new 2D or 3D game.
 
 [![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/)
 
-[Français](README.md)
+**Test version · two games and three walks**
+The app does not have an official signature yet.
 
-Knock down a cardboard city in Catastrophes, race across the rooftops with Alma, or give your coding agent an idea for a new 2D or 3D game.
+[![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-Windows-x64.zip) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-macOS.dmg)
+
+<details>
+<summary>Open on Windows · ZIP · 44 MB · SHA-256</summary>
+
+1. Right-click the ZIP, choose Extract All, then open the extracted .exe file.
+2. If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.
+3. Click Installer, then open Ricochet Public from Start. Setup offers WebView2 if the two games need it. The walks require Direct3D 11, feature level 11.0.
+
+[If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
+
+SHA-256
+
+```
+c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
+```
+
+</details>
+
+<details>
+<summary>Open on Mac · DMG · 46 MB · SHA-256</summary>
+
+1. On macOS 15 or later, open the .dmg, drag Ricochet Public into Applications, then open the copy.
+2. If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy & Security. Next to Ricochet Public, click Open or Open Anyway and confirm.
+3. The disk includes both Apple Silicon and Intel builds. Only Apple Silicon has been tested. The walks require Metal.
+
+[If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
+
+SHA-256
+
+```
+c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
+```
+
+</details>
 
 ![A meteor hits the cardboard tower](images/tour.gif)
 

@@ -56,15 +56,56 @@ a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
  #creation{margin-top:16px}
  nav{gap:12px;font-size:14px}
 }
+#app{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;gap:12px 18px;margin:24px 0}
+.mention{display:grid;gap:2px;align-self:start;font-size:16px}
+.mention strong{font-size:20px;letter-spacing:-.03em}
+.mention small{font-size:14px;color:#62584a}
+.systeme{min-width:0}
+.obtenir{display:flex;align-items:center;justify-content:center;gap:10px;background:#262e39;color:#fff9ed;font-weight:650;text-decoration:none;padding:10px 12px;border-radius:48px;line-height:1.2;min-height:48px;font-size:16px}
+.obtenir:hover,.obtenir:focus-visible{background:#146256}
+.obtenir span:first-child{color:#ffe8b5;font-size:21px;line-height:1}
+.systeme summary{font-size:14px;text-align:center;cursor:pointer;padding:7px 0;text-underline-offset:.2em}
+.systeme summary:hover{text-decoration:underline}
+.systeme details[open]{background:white;padding:8px 14px 14px;border-radius:18px;margin-top:8px;font-size:15px}
+.systeme details[open] summary{text-align:left;font-weight:650}
+.systeme ol{padding-inline-start:20px;margin-top:8px}
+.systeme li+li{margin-top:8px}
+.somme{margin-top:12px;font-size:13px;font-weight:700}
+.somme code{display:block;overflow-wrap:anywhere;font-weight:400}
+@media(max-width:980px){
+ #app{grid-template-columns:1fr 1fr}
+ .mention{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+}
+@media(max-width:640px){
+ #app{grid-template-columns:1fr;gap:8px}
+ .mention{margin-bottom:4px}
+}
 </style>
 <main>
 <header>
 <h1>Ricochet</h1>
 <nav><a href="https://github.com/ichaiwizm/ricochet" data-en="Source code ↗">Code source ↗</a><a href="?lang=en" id="langue" lang="en">English</a></nav>
 </header>
+<div id="app">
+<div class="mention"><strong data-en="Test version">Version d’essai</strong> <span data-en="Two games and three walks">Deux jeux et trois promenades</span><small data-en="The app does not have an official signature yet.">L’app n’a pas encore de signature officielle.</small></div>
+<div class="systeme">
+<a class="obtenir" href="https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-Windows-x64.zip"><span aria-hidden="true">↓</span><span data-en="Download for Windows x64">Télécharger pour Windows x64</span></a>
+<details><summary><span data-en="Open on Windows">Ouvrir sur Windows</span> · <span data-en="ZIP · 44 MB">ZIP · 44 Mo</span></summary>
+<ol><li data-en="Right-click the ZIP, choose Extract All, then open the extracted .exe file.">Fais un clic droit sur le ZIP, choisis « Extraire tout », puis ouvre le fichier .exe extrait.</li><li data-en="If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.">Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».</li><li data-en="Click Installer, then open Ricochet Public from Start. Setup offers WebView2 if the two games need it. The walks require Direct3D 11, feature level 11.0.">Clique sur « Installer », puis ouvre Ricochet Public dans le menu Démarrer. Les deux jeux utilisent WebView2, proposé par l’installateur si nécessaire. Les promenades demandent Direct3D 11, niveau 11.0.</li></ol>
+<a href="#jouer"><span data-en="If an option is missing or your system detects a threat, keep your protections on and play online.">Si une option manque ou si le système détecte un danger, garde ses protections et joue en ligne.</span></a>
+<div class="somme">SHA-256 <code>c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d</code></div></details>
+</div>
+<div class="systeme">
+<a class="obtenir" href="https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-macOS.dmg"><span aria-hidden="true">↓</span><span data-en="Download for Mac">Télécharger pour Mac</span></a>
+<details><summary><span data-en="Open on Mac">Ouvrir sur Mac</span> · <span data-en="DMG · 46 MB">DMG · 46 Mo</span></summary>
+<ol><li data-en="On macOS 15 or later, open the .dmg, drag Ricochet Public into Applications, then open the copy.">Sur macOS 15 ou ultérieur, ouvre le .dmg, fais glisser Ricochet Public dans Applications et ouvre la copie.</li><li data-en="If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy &amp; Security. Next to Ricochet Public, click Open or Open Anyway and confirm.">Si Apple indique ne pas pouvoir vérifier l’app, ferme l’alerte et vérifie la provenance du fichier. Si tu lui fais confiance, va dans Réglages Système → Confidentialité et sécurité. À côté de Ricochet Public, clique sur « Ouvrir » ou « Ouvrir quand même », puis confirme.</li><li data-en="The disk includes both Apple Silicon and Intel builds. Only Apple Silicon has been tested. The walks require Metal.">Le disque contient les versions Apple Silicon et Intel. Seule la version Apple Silicon a été essayée. Les promenades demandent Metal.</li></ol>
+<a href="#jouer"><span data-en="If an option is missing or your system detects a threat, keep your protections on and play online.">Si une option manque ou si le système détecte un danger, garde ses protections et joue en ligne.</span></a>
+<div class="somme">SHA-256 <code>c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb</code></div></details>
+</div>
+</div>
 <div id="creation">
 <h2><label for="idee" data-en="Your game idea">Ton idée de jeu</label></h2>
-<p id="explication" data-en="An agent that can write files and run commands builds your game, while a regular chat gives you an HTML file to open in your browser.">Un agent qui peut écrire des fichiers et lancer des commandes fait tout, une simple discussion te donne un fichier HTML à ouvrir dans ton navigateur.</p>
+<p id="explication" data-en="Paste the prompt into ChatGPT, Claude or your agent. An agent that can write files and run commands builds the game for you. A regular chat gives you an HTML file to open.">Colle le message dans ChatGPT, Claude ou ton agent. Un agent qui peut écrire des fichiers et lancer des commandes fait tout. Une simple discussion te rend un fichier HTML à ouvrir.</p>
 <div class="champ">
 <textarea id="idee" maxlength="850" rows="2" placeholder="Une course 3D avec dérapages" aria-describedby="explication"></textarea>
 <button type="button" id="copier" data-en="Copy the prompt">Copier le message</button>
@@ -79,7 +120,7 @@ a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
 <textarea id="message" rows="6" readonly aria-label="Message complet" data-label-en="Full prompt"></textarea></details>
 </div>
 <script type="module" src="atelier.mjs"></script>
-<h2 data-en="Play now">Jouer maintenant</h2>
+<h2 id="jouer" data-en="Play now">Jouer maintenant</h2>
 <section aria-label="Choisir un jeu" data-label-en="Pick a game">
 <a data-jeu id="catastrophes" href="catastrophes/catastrophes.html">
 <img src="accueil.png" alt="">
