@@ -25,9 +25,15 @@ try {
     if (m.type() === "log") console.log(m.text().slice(0, 140));
   });
   p.setDefaultTimeout(75000);
-  await p.goto(origine);
+  await p.goto(origine + "/?images-espacees");
   await p.locator("#avis[hidden]").waitFor({ state: "attached" });
   await p.screenshot({ path: "depart.jpg" });
+  await p.keyboard.press("Escape");
+  const pause = p.locator("dialog[open]");
+  await pause.getByText("Sauter ou franchir", {exact:true}).waitFor();
+  await pause.getByText("Glisser ou attraper", {exact:true}).waitFor();
+  await pause.getByRole("button", {name:"Reprendre", exact:true}).click();
+  console.log("Commandes et reprise vérifiées");
   for (let etape = 1; etape <= 4; etape++) {
     if (etape > 1) {
       await p.keyboard.press("KeyE");
