@@ -45,12 +45,12 @@ jobs:
         run: |
           set -eu
           if [[ "$RUNNER_OS" == Windows ]]; then
-            python -m http.server 8765 --bind 127.0.0.1 -d public > serveur.log 2>&1 &
+            python controle/partie/servir.py > serveur.log 2>&1 &
             serveur=$!
             trap 'kill "$serveur"' EXIT
             node controle/partie/galerie.mjs
           else
-            python3 -m http.server 8765 --bind 127.0.0.1 -d public > serveur.log 2>&1 &
+            python3 controle/partie/servir.py > serveur.log 2>&1 &
             serveur=$!
             trap 'kill "$serveur"' EXIT
             sudo safaridriver --enable

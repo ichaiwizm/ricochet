@@ -8,11 +8,15 @@ for (const channel of ['chrome','msedge']) {
       const p = await b.newPage({viewport:{width:960,height:600}});
       const erreurs = [];
       p.setDefaultTimeout(105000);
+      p.on("console", m=>{if(m.type()==="error") console.log(m.text().slice(0,200))});
+      p.on("requestfailed", r=>console.log("Requête interrompue",r.url().slice(0,120)));
       p.on('pageerror', e=>erreurs.push(e.message));
       p.on('response', r=>{if(!r.ok()) erreurs.push(r.url())});
       await p.goto(accueil);
       await p.locator('section a').nth(i).click();
-      await p.waitForFunction(i ? 'window.__scene && document.querySelector("#avis").hidden' : 'window.__pret');
+      await p.waitForFunction(i ? 'window.__scene && document.querySelector("#avis").hidden' : 'window.__pret || window.__erreur');
+      const panne = await p.evaluate(()=>window.__erreur);
+      if(panne) throw Error(panne);
       console.log(await p.title(), 'première image');
       await p.keyboard.press('Escape');
       await p.locator('dialog[open]').getByRole('button',{name:'Quitter',exact:true}).click();
