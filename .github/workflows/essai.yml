@@ -7,7 +7,7 @@ permissions:
 concurrency: controle-catastrophes
 jobs:
   jouer:
-    if: github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm'
+    if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm'
     strategy:
       fail-fast: false
       matrix:
