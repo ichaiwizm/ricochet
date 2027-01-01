@@ -36,6 +36,12 @@ Apply a face mask, rinse with the sponge and try all seven tools on the counter.
 
 [![Le salon de soin](images/soin.png)](jeux/soin/README.md)
 
+## L’île-cube
+
+Follow the water under the hanging gardens. Run `node jeux/cube/jouer.mjs --trait` to see the ink drawing.
+
+[![L’île-cube](images/jardins.png)](jeux/cube/README.md)
+
 ## Paste this into your coding agent
 
 ```text
