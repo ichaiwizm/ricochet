@@ -83,16 +83,22 @@ try {
     joues++;
     await p.getByRole("button", { name: "Défis", exact: true }).first().click();
     if(i===0){
+      await p.mouse.move(1,1);
       await p.setViewportSize({width:640,height:400});
       const cartes = p.locator("button.carte");
       await cartes.first().waitFor();
       await p.locator(".planche").evaluate(e=>Promise.all(e.getAnimations().map(a=>a.finished)));
       if(await cartes.count()!==10) throw Error("Liste incomplète");
       for(const carte of await cartes.all()){
-        await carte.scrollIntoViewIfNeeded();
+        await carte.evaluate(e=>e.scrollIntoView({block:"center",inline:"nearest"}));
         const b=await carte.boundingBox();
+        console.log("Carte",await carte.getAttribute("aria-label"),JSON.stringify(b));
         if(!b || b.x<0 || b.x+b.width>640 || b.y<0 || b.y+b.height>400)
           throw Error("Carte coupée");
+        if(!await carte.evaluate(e=>{
+          const b=e.getBoundingClientRect();
+          return e.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+        }))throw Error("Carte inaccessible");
       }
       console.log("Dix cartes accessibles à 640 × 400");
       await p.setViewportSize({width:960,height:600});
