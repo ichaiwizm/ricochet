@@ -332,5 +332,5 @@
 })
 
 ({page:"gestes-humains",nom:"Le relais des toits"}, signal=>{
-  if(signal==="quitter")location.replace("/sortie.html");
+  if(signal==="quitter")location.replace(location.pathname.startsWith("/ricochet/") ? "../" : "./sortie.html");
 },false);
