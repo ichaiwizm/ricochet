@@ -21,6 +21,12 @@ const operations = new Map(
     choix: (c, a, b) => (c ? a : b),
   }),
 );
+const nouvellesOperations = new Map([
+  ["angle", (y, x) => Math.atan2(y, x)],
+  ["borne", (n, bas, haut) => Math.max(bas, Math.min(n, haut))],
+  ["distance", (dx, dy) => Math.hypot(dx, dy)],
+]);
+const nouveauxDessins = new Map([["triangle", 7], ["trait", 6]]);
 const sorties = new Map(
   Object.entries({
     fond: 1,
@@ -65,8 +71,15 @@ function verifierObjet(v, cles) {
   )
     throw Error("Champs de programme incorrects.");
 }
-export function construire(jeu) {
+export function construire(jeu, suivi = null) {
+  const avance = jeu?.format === 3;
+  const duo = avance && jeu.joueurs === 2;
+  const entreesActives = duo
+    ? [...entrees, "gauche2", "droite2", "haut2", "bas2", "action2"]
+    : entrees;
   verifierObjet(jeu, [
+    ...(avance ? ["joueurs"] : []),
+    ...(duo ? ["action2"] : []),
     "format",
     "titre",
     "id",
@@ -78,23 +91,25 @@ export function construire(jeu) {
     "programme",
   ]);
   if (
-    jeu.format !== 2 ||
+    (avance ? ![1, 2].includes(jeu.joueurs) : jeu.format !== 2) ||
     typeof jeu.id !== "string" ||
     !/^[a-z][a-z0-9-]{0,47}$/.test(jeu.id) ||
     typeof jeu.version !== "string" ||
     !/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(jeu.version)
   )
-    throw Error("Format 2, identifiant et version requis.");
-  for (const s of [jeu.titre, jeu.auteur, jeu.but, jeu.action]) {
+    throw Error("Format 2 ou 3, identifiant et version requis.");
+  function verifierTexte(s) {
     if (
       typeof s !== "string" ||
       !s.trim() ||
       s.length > 100 ||
-      /[<>\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(s)
+      /[<>\p{Cf}\p{Cs}\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(s)
     )
       throw Error("Texte invalide.");
   }
-  const valeurs = new Map(entrees.map((k) => [k, 0]));
+  for (const s of [jeu.titre, jeu.auteur, jeu.but, jeu.action, ...(duo ? [jeu.action2] : [])])
+    verifierTexte(s);
+  const valeurs = new Map(entreesActives.map((k) => [k, 0]));
   const noms = Object.keys(jeu.variables ?? {});
   verifierObjet(jeu.variables, noms);
   if (noms.length > 256) throw Error("Trop de variables.");
@@ -103,9 +118,11 @@ export function construire(jeu) {
       throw Error("Nom de variable interdit ou réservé.");
     valeurs.set(nom, nombre(jeu.variables[nom]));
   }
+  let formes = 0;
   let taille = 0,
     reste,
     dessin,
+    lignes,
     effets;
   function verifierTaille(profondeur) {
     if (++taille > 8192 || profondeur > 32)
@@ -122,7 +139,7 @@ export function construire(jeu) {
     }
     if (valeurs.has(v)) return () => valeurs.get(v);
     const [nom, ...args] = liste(v, 4);
-    const f = operations.get(nom);
+    const f = operations.get(nom) ?? (avance ? nouvellesOperations.get(nom) : undefined);
     if (!f || args.length !== f.length)
       throw Error("Expression inconnue ou incomplète.");
     const lire = args.map((a) => expression(a, p + 1));
@@ -162,15 +179,30 @@ export function construire(jeu) {
           }
         };
       }
-      if (sorties.get(nom) !== args.length)
+      if (avance && nom === "texte" && args.length === 5) {
+        // Le libellé est figé au chargement, sans interpolation ni accès au DOM.
+        verifierTexte(a);
+        const lire = args.slice(1).map((v) => expression(v, p + 1));
+        const indice = formes++;
+        return () => {
+          if (++lignes > 24 || dessin.length >= 512) throw Error("Trop de textes ou de formes.");
+          suivi?.image.add(indice);
+          dessin.push(["texte", a, ...lire.map((g) => g())]);
+        };
+      }
+      const arite = sorties.get(nom) ?? (avance ? nouveauxDessins.get(nom) : undefined);
+      if (arite !== args.length)
         throw Error("Instruction inconnue ou nombre de paramètres incorrect.");
+      const effet = ["son", "score", "resultat"].includes(nom);
+      const indice = effet ? -1 : formes++;
       const lire = args.map((v) => expression(v, p + 1));
       return () => {
         const valeurs = lire.map((g) => g());
-        if (["son", "score", "resultat"].includes(nom)) {
+        if (effet) {
           effets[nom] = valeurs;
         } else {
           if (dessin.length >= 512) throw Error("Trop de formes par image.");
+          suivi?.image.add(indice);
           dessin.push([nom, ...valeurs]);
         }
       };
@@ -183,11 +215,17 @@ export function construire(jeu) {
     };
   }
   const avancer = bloc(jeu.programme, 0);
+  if (suivi) {
+    suivi.total = formes;
+    suivi.image = new Set();
+  }
   return (donnees = {}) => {
+    suivi?.image.clear();
     reste = 30000;
+    lignes = 0;
     dessin = [];
     effets = {};
-    for (const nom of entrees) valeurs.set(nom, nombre(donnees[nom] ?? 0));
+    for (const nom of entreesActives) valeurs.set(nom, nombre(donnees[nom] ?? 0));
     avancer();
     if (!dessin.some(([type]) => type !== "fond" && type !== "camera"))
       throw Error("Aucun dessin.");

@@ -31,7 +31,7 @@ Follow Alma across the rooftops and relight the lighthouse lanterns.
 ## Paste this into your coding agent
 
 ```text
-Download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a fresh folder and unzip it. Use Node.js 20+ (install the official LTS if necessary). Read programmes/agent.md and programmes/README.md. Make an original 3D obstacle dodging game, check it with programmes/lire.mjs and show it to me. If you're working without a display, give me the local HTML file. Keep everything local.
+Download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a fresh folder and unzip it. Use Node.js 20+ (install the official LTS if necessary). Read programmes/agent.md and programmes/README.md. Make an original game based on my idea (default to a 3D drifting race), check it with programmes/lire.mjs and show it to me. If you're working without a display, give me the local HTML file. Keep everything local.
 ```
 
 [See both game modes](images/accueil.png) · [Design a challenge](DEFIS.md) · [Game format](programmes/README.md) · [Contributing](CONTRIBUTING.md) · [Credits](ORIGINES.md)

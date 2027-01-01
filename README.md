@@ -31,7 +31,7 @@ Suis Alma sur les toits et rallume les lanternes du phare.
 ## Un message à donner à ton agent
 
 ```text
-Télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier et décompresse-le. Utilise Node.js 20+ (installe la LTS officielle si besoin). Lis programmes/agent.md et programmes/README.md. Crée un jeu 3D original où je dois éviter des obstacles, vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML local. Ne publie rien.
+Télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier et décompresse-le. Utilise Node.js 20+ (installe la LTS officielle si besoin). Lis programmes/agent.md et programmes/README.md. Crée un jeu original selon mon idée (par défaut, une course 3D avec dérapages), vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML local. Ne publie rien.
 ```
 
 [Voir le menu et ses deux modes](images/accueil.png) · [Inventer un défi](DEFIS.md) · [Créer un jeu](programmes/README.md) · [Contribuer au système](CONTRIBUTING.md) · [Crédits](ORIGINES.md)

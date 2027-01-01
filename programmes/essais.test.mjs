@@ -110,3 +110,41 @@ test("Le lecteur autonome conserve sa notice MIT complète", () => {
   const licence = readFileSync(new URL("LICENSE", import.meta.url), "utf8");
   assert.ok(lecteur(exemple("cible")).includes(licence));
 });
+const moderne = (...programme) => ({...exemple("cible"), format:3, joueurs:1, programme});
+test("Deux groupes de commandes distincts, sans modifier les anciennes parties",()=>{
+  const j = moderne(["disque","gauche","gauche2",4,0],["score",["+",["*","action",10],"action2"]]);
+  assert.throws(()=>construire(j));
+  const pas = construire({...j,joueurs:2,action2:"servir"});
+  const r = pas({gauche2:1,action:1});
+  assert.deepEqual(r.dessin,[["disque",0,1,4,0]]);
+  assert.deepEqual(r.score,[10]);
+  assert.deepEqual(pas({action2:1}).score,[1]);
+  assert.deepEqual(pas({action:1,action2:1}).score,[11]);
+  assert.throws(()=>construire({...j,joueurs:3}));
+  assert.throws(()=>construire({...j,joueurs:2}));
+});
+test("Un dialogue est une ligne fixe, même dans une branche inactive",()=>{
+  const texte = s=>["texte",s,80,40,22,0];
+  const j=moderne(texte("À l'aube & au port"));
+  assert.match(lecteur(j),/À l'aube \\u0026 au port/);
+  assert.deepEqual(construire(j)().dessin,j.programme);
+  for(const s of ["", "a".repeat(101), "abc\u202e", "<b>", ["+",1,2], 123])
+    assert.throws(()=>construire(moderne(["si",0,[texte(s)]])),/Texte/);
+  assert.throws(()=>construire(moderne(["repeter",25,[texte("Oui")]]))(),/textes/);
+  assert.throws(()=>construire({...exemple("cible"),programme:j.programme}),/Instruction/);
+});
+test("Dérapage, vecteurs et tracés restent numériques et bornés",()=>{
+  const j=moderne(["triangle",0,1,2,3,4,5,0],["trait",0,0,["distance",3,4],["angle",1,0],["borne",95,1,24],0]);
+  assert.deepEqual(construire(j)().dessin[1],["trait",0,0,5,Math.PI/2,24,0]);
+  assert.throws(()=>construire(moderne(["trait",0,0,0,0,0,"inconnu"])));
+  assert.throws(()=>construire(moderne(["si",0,[["reseau"]]])),/Instruction/);
+});
+for(const nom of ["col-de-braise-3","perles-jumelles-3","averse-3"]){
+  test("Démarrage et autonomie de "+nom,()=>{
+    const jeu=exemple(nom);
+    assert.equal(jeu.format,3);
+    const html=lecteur(jeu);
+    assert.match(html,/connect-src 'none'/);
+    assert.doesNotMatch(html,/eval\(|new Function|innerHTML|fetch\(|XMLHttpRequest|localStorage|document\.cookie/);
+  });
+}

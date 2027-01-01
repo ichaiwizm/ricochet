@@ -1,7 +1,7 @@
 # Écrire un jeu de Ricochet
 
 Dans ce dossier, le jeu et le lecteur sont séparés. Le fichier du jeu contient un
-programme numérique et son état initial. Commence par lire les deux exemples.
+programme numérique et son état initial. Choisis un exemple qui ressemble à ton idée.
 Dans `piste.ricochet`, la position de la voiture commande la caméra en perspective.
 Dans `cible.ricochet`, la position d’un disque et l’instant du clic donnent le score.
 
@@ -47,6 +47,35 @@ Les entrées en lecture seule sont `temps` et `dt` en secondes, `gauche`, `droit
 une surface de 960 par 540). L’axe Y monte en 3D et descend en 2D.
 Garde la caméra hors des volumes. Le dessin par faces peut se tromper pour
 les intersections complexes.
+
+## Jeux à deux, dialogues et virages
+
+Le format 3 conserve les mêmes budgets. Pars du format 2, remplace le numéro
+par 3 et ajoute `"joueurs": 1` ou `"joueurs": 2`. Pour deux joueurs, ajoute
+aussi `"action2": "servir"` en adaptant le verbe au jeu.
+
+- En solo, flèches et ZQSD ou WASD pilotent toujours le même personnage.
+- En duo, ZQSD ou WASD, Espace et le clic restent au premier joueur. Les flèches
+  commandent `gauche2`, `droite2`, `haut2` et `bas2`. Entrée donne `action2`.
+  Les touches sont indépendantes. Pour jouer au pavé tactile, utilise aussi
+  `clic` et la position `px` pour séparer les deux moitiés de l’écran.
+
+| Exemple | À modifier |
+|---|---|
+| `exemples/averse-3.ricochet` | Les répliques des trois témoins, puis l’identité des propriétaires des parapluies. |
+| `exemples/perles-jumelles-3.ricochet` | Le rythme des perles. Espace et Entrée changent la ligne des poissons. |
+| `exemples/col-de-braise-3.ricochet` | La largeur des bandes dorées et la durée du dérapage. Un clic au milieu d’une bande donne le meilleur élan. |
+
+Ajoute une ligne avec `["texte","Qui a vu le bus ?",60,264,24,1208168]`.
+Les paramètres sont le texte fixe, le bord gauche, le centre vertical,
+la taille de 12 à 64 et la couleur. Au plus 100 caractères par ligne et
+24 lignes par image. Pour changer de dialogue, choisis une ligne avec `si`.
+Le lecteur dessine le texte dans le canevas avec la police du système.
+
+`["trait",x1,y1,x2,y2,épaisseur,couleur]` trace un segment arrondi et
+`["triangle",x1,y1,x2,y2,x3,y3,couleur]` remplit un triangle.
+Les expressions `["angle",dy,dx]` en radians, `["distance",dx,dy]` et
+`["borne",vitesse,0,120]` aident à piloter une trajectoire.
 
 ## Limites du lecteur expérimental
 
