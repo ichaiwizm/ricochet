@@ -1,5 +1,7 @@
 # Ricochet
 
+**Version d’essai, Windows en cours de vérification.**
+
 [![Jouer maintenant](images/jouer.svg)](https://ichaiwizm.github.io/ricochet/)
 
 [English](README.en.md)
@@ -21,14 +23,14 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 ## Un message à donner à ton agent
 
 ```text
-Crée un jeu original jouable avec un but, des commandes, une victoire et un bouton pour rejouer. Mon idée est une course 3D avec dérapages. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le, utilise Node.js 20+ (installe la LTS officielle si besoin), lis programmes/agent.md et programmes/README.md, crée le jeu, vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML. En simple discussion, sans accéder au dépôt, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe. Ne publie rien.
+Crée un jeu original jouable avec un but, des commandes, une victoire et un bouton pour rejouer. Mon idée est une course 3D avec dérapages. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/essai-galerie.zip dans un nouveau dossier, décompresse-le, utilise Node.js 20+ (installe la LTS officielle si besoin), lis programmes/agent.md et programmes/README.md, crée le jeu, vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML. En simple discussion, sans accéder au dépôt, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe. Ne publie rien.
 ```
 
 <details>
 <summary>Jouer depuis les sources sur Mac ou Windows</summary>
 
 
-1. [Télécharge le ZIP](https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip) et décompresse-le. Installe [Node.js LTS](https://nodejs.org/fr/download) si nécessaire.
+1. [Télécharge le ZIP](https://github.com/ichaiwizm/ricochet/archive/refs/heads/essai-galerie.zip) et décompresse-le. Installe [Node.js LTS](https://nodejs.org/fr/download) si nécessaire.
 2. Sur Windows, ouvre le dossier qui contient `jouer.mjs`, tape `cmd` dans la barre d’adresse et appuie sur Entrée. Sur Mac, fais un clic droit sur ce dossier dans le Finder, puis choisis **Services → Nouveau terminal au dossier**.
 3. Lance `node jouer.mjs`. Si le navigateur ne s’ouvre pas, ouvre l’adresse affichée. Les ressources se téléchargent au premier lancement.
 

@@ -1,5 +1,7 @@
 # Ricochet
 
+**Test version, Windows verification in progress.**
+
 [![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/)
 
 [Français](README.md)
@@ -21,14 +23,14 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 ## Paste this into your coding agent
 
 ```text
-Make an original, playable game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it, use Node.js 20+ (install the official LTS if needed), read programmes/agent.md and programmes/README.md, create the game, check it with programmes/lire.mjs and show it to me. Without a display, give me the HTML file. In a plain chat, skip the repository and return one self-contained index.html that runs offline in a browser, with no external dependencies. Do not publish anything.
+Make an original, playable game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/essai-galerie.zip into a new folder, unzip it, use Node.js 20+ (install the official LTS if needed), read programmes/agent.md and programmes/README.md, create the game, check it with programmes/lire.mjs and show it to me. Without a display, give me the HTML file. In a plain chat, skip the repository and return one self-contained index.html that runs offline in a browser, with no external dependencies. Do not publish anything.
 ```
 
 <details>
 <summary>Run locally on Mac or Windows</summary>
 
 
-1. [Download the ZIP](https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip) and unzip it. Install [Node.js LTS](https://nodejs.org/en/download) if needed.
+1. [Download the ZIP](https://github.com/ichaiwizm/ricochet/archive/refs/heads/essai-galerie.zip) and unzip it. Install [Node.js LTS](https://nodejs.org/en/download) if needed.
 2. On Windows, open the folder containing `jouer.mjs`, type `cmd` in the address bar and press Enter. On Mac, right-click that folder in Finder and choose **Services → New Terminal at Folder**.
 3. Run `node jouer.mjs`. If your browser stays closed, open the address shown in the terminal. Game assets download on first launch.
 
