@@ -1,0 +1,68 @@
+name: Ouvrir les deux éditions de Ricochet
+on:
+  push:
+    tags: ["controle-app-4-1"]
+permissions:
+  contents: read
+concurrency: controle-app-4-1
+jobs:
+  mac:
+    if: >-
+      github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' &&
+      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-app-4-1' &&
+      github.event.created == true && github.event.deleted == false && github.event.forced == false &&
+      github.run_attempt == 1
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - name: Télécharger le disque et ouvrir la galerie
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/ricochet"
+          cd "$RUNNER_TEMP/ricochet"
+          mkdir Mac disque
+          sources="https://raw.githubusercontent.com/ichaiwizm/ricochet/$GITHUB_SHA/Mac"
+          disque=Ricochet-Public-4-macOS.dmg
+          verifier_fichier() {
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 100 --output "$2" "$1"
+            printf '%s  %s\n' "$3" "$2" | shasum -a 256 -c -
+          }
+          verifier_fichier "$sources/verifier_disque.py" Mac/verifier_disque.py 5c9f1f9d2c9db227cc9bc6751bf1ee41c5167d8028bbc3929c30e96da2f3f55a
+          verifier_fichier "$sources/ouvrir.py" Mac/ouvrir.py 0c57e6b8faea6ae1108a1846b7e05d1e2117ca4c74f2651ac69aa9fd16c345be
+          verifier_fichier "$sources/recu.json" disque/recu.json df6f914388ea100d91ade5cecc682bb78a503d6dcb719b3399dbd159ae9ca0a7
+          verifier_fichier "https://github.com/ichaiwizm/ricochet/releases/download/essai-distribution-4/$disque" "disque/$disque" c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
+          python3 -B Mac/ouvrir.py "$RUNNER_TEMP/ricochet/disque"
+  windows:
+    if: >-
+      github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' &&
+      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-app-4-1' &&
+      github.event.created == true && github.event.deleted == false && github.event.forced == false &&
+      github.run_attempt == 1
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - name: Télécharger et installer avec un compte standard puis ouvrir la galerie
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $racine = Join-Path $env:RUNNER_TEMP 'ricochet'
+          $dossier = Join-Path $racine 'paquet'
+          New-Item -ItemType Directory -Path $racine,$dossier,(Join-Path $racine 'Windows') | Out-Null
+          Set-Location -LiteralPath $racine
+          $sources = "https://raw.githubusercontent.com/ichaiwizm/ricochet/$env:GITHUB_SHA/Windows"
+          $archive = 'Ricochet-Public-4-Windows-x64.zip'
+          function Recevoir-FichierRicochet([string]$Adresse,[string]$Nom,[string]$Empreinte) {
+            curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 100 --output $Nom $Adresse
+            if ($LASTEXITCODE -ne 0) { throw "Échec du téléchargement de $Nom" }
+            $somme = (Get-FileHash -LiteralPath $Nom -Algorithm SHA256).Hash
+            if ($somme -ne $Empreinte) { throw "Empreinte incorrecte pour $Nom" }
+            Write-Output "SHA-256 vérifié pour $Nom"
+          }
+          Recevoir-FichierRicochet "$sources/compte.ps1" 'Windows/compte.ps1' ebb1256f0344baba1aa71ac21ff0ddbd726822c9c55f587a7b2000232913ca54
+          Recevoir-FichierRicochet "$sources/verifier.ps1" 'Windows/verifier.ps1' c7ab6589287c2136563993ab6a098c833dd5912a3937a5b8efed9b9593065ced
+          Recevoir-FichierRicochet "$sources/recu.json" 'paquet/recu.json' 3646b20db520cb7edabc16fcc1f16a361469d3168bd930a7714b5cc86b3f4191
+          Recevoir-FichierRicochet "$sources/fichiers.json" 'paquet/fichiers.json' 4022fb5760bcc462b1b80cbf8548e96a044c9c56d0264c9e0dd35310909342c6
+          Recevoir-FichierRicochet "https://github.com/ichaiwizm/ricochet/releases/download/essai-distribution-4/$archive" "paquet/$archive" c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
+          pwsh -NoProfile -File Windows/compte.ps1 -Dossier $dossier
+          if ($LASTEXITCODE -ne 0) { throw 'Le contrôle du compte ordinaire a échoué.' }

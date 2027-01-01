@@ -1,0 +1,16 @@
+{
+  "amorce": true,
+  "application": "76aa0873ac77cfd07000d75a534a1de8d65ebb3b491537bf14068206f8545f20",
+  "architecture": "x86_64",
+  "archive": "Ricochet-Public-4-Windows-x64.zip",
+  "contenus": "627646cf73d9061cce4f205f95e3ae81640247f6a1490b0b88c550cf423927c9",
+  "fichiers": 293,
+  "numero": 4,
+  "octets": 44223003,
+  "ok": true,
+  "paquet": "Ricochet-Public-4-Windows-x64.exe",
+  "ressourcesCommunes": 280,
+  "sha256": "c19184f14910b9f8db75172e818e227069664134a7c866a820b2f0ea41e344e0",
+  "sha256Archive": "c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d",
+  "signature": "aucune"
+}
