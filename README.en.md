@@ -4,19 +4,24 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 
 [![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/)
 
-**Test version · two games and three walks**
+**Test version · Catastrophes, Le relais des toits and all three walks**
 The app does not have an official signature yet.
 
 [![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-Windows-x64.zip) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-macOS.dmg)
 
 <details>
-<summary>Open on Windows · ZIP · 44 MB · SHA-256</summary>
+<summary>Open on Windows · ZIP · 44 MB</summary>
 
 1. Right-click the ZIP, choose Extract All, then open the extracted .exe file.
 2. If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.
-3. Click Installer, then open Ricochet Public from Start. Setup offers WebView2 if the two games need it. The walks require Direct3D 11, feature level 11.0.
+3. Click Installer, then open Ricochet Public from Start. Setup offers WebView2 if the two games need it.
 
 [If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
+
+<details>
+<summary>File details</summary>
+
+The walks require Direct3D 11, feature level 11.0.
 
 SHA-256
 
@@ -25,9 +30,10 @@ c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
 ```
 
 </details>
+</details>
 
 <details>
-<summary>Open on Mac · DMG · 46 MB · SHA-256</summary>
+<summary>Open on Mac · DMG · 46 MB</summary>
 
 1. On macOS 15 or later, open the .dmg, drag Ricochet Public into Applications, then open the copy.
 2. If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy & Security. Next to Ricochet Public, click Open or Open Anyway and confirm.
@@ -35,12 +41,16 @@ c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
 
 [If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
 
+<details>
+<summary>File details</summary>
+
 SHA-256
 
 ```
 c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
 ```
 
+</details>
 </details>
 
 ![A meteor hits the cardboard tower](images/tour.gif)
@@ -58,7 +68,7 @@ c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
 ## Paste this into your coding agent
 
 ```text
-Make an original, playable game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it, use Node.js 20+ (install the official LTS if needed), read programmes/agent.md and programmes/README.md, create the game, check it with programmes/lire.mjs and show it to me. Without a display, give me the HTML file. In a plain chat, skip the repository and return one self-contained index.html that runs offline in a browser, with no external dependencies. Do not publish anything.
+Make an original, playable game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it, follow programmes/agent.md and programmes/README.md to set up the tools, create the game, check it with programmes/lire.mjs and show it to me. Without a display, give me the HTML file. In a plain chat, skip the repository and return one self-contained index.html that runs offline in a browser, with no external dependencies. Do not publish anything.
 ```
 
 <details>

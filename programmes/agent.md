@@ -1,5 +1,9 @@
 # Créer à partir d’une idée
 
+Vérifie `node --version`. Il faut Node.js 20 ou plus. Installe la
+[version LTS officielle](https://nodejs.org/fr/download) si nécessaire.
+Le lecteur fonctionne sans paquet supplémentaire.
+
 Demande la règle qui change le résultat du jeu si elle manque. Ouvre
 README.md et l’exemple 2D ou 3D le plus proche. Crée un nouveau fichier
 .ricochet, avec un titre distinct, une condition de victoire et un geste

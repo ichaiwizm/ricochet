@@ -16,34 +16,53 @@ const entreesJeu = { px: 480, py: 270 },
   pressees = new Set();
 const duo = jeu.format === 3 && jeu.joueurs === 2;
 const axes = duo ? [
-  ["gauche", "KeyA"], ["droite", "KeyD"], ["haut", "KeyW"], ["bas", "KeyS"],
+  ["gauche", "KeyA", "KeyQ"], ["droite", "KeyD"], ["haut", "KeyW", "KeyZ"], ["bas", "KeyS"],
   ["action", "Space"], ["gauche2", "ArrowLeft"], ["droite2", "ArrowRight"],
   ["haut2", "ArrowUp"], ["bas2", "ArrowDown"], ["action2", "Enter", "NumpadEnter"],
 ] : [
-  ["gauche", "KeyA", "ArrowLeft"],
+  ["gauche", "KeyA", "KeyQ", "ArrowLeft"],
   ["droite", "KeyD", "ArrowRight"],
-  ["haut", "KeyW", "ArrowUp"],
+  ["haut", "KeyW", "KeyZ", "ArrowUp"],
   ["bas", "KeyS", "ArrowDown"],
   ["action", "Space"],
 ];
-function aide(touches = "ZQSD / WASD") {
-  el("#aide").textContent = duo
-    ? "J1 · " + touches + " · Espace ou clic pour " + jeu.action +
-      " · J2 · flèches · Entrée pour " + jeu.action2
-    : touches + " ou flèches · Espace ou clic pour " + jeu.action;
-  el("dialog p").textContent =
-    el("#aide").textContent + " · R pour recommencer";
+const commandes = new Set();
+const directions = ["haut", "gauche", "bas", "droite"];
+const fleches = ["↑", "←", "↓", "→"];
+let dispositionActive = "";
+function aide(touches = dispositionActive) {
+  dispositionActive = touches;
+  const indications = [];
+  for (const second of duo ? [false, true] : [false]) {
+    const suffixe = second ? "2" : "";
+    const indices = [0, 1, 2, 3].filter(i => commandes.has(directions[i] + suffixe));
+    const actions = [];
+    if (indices.length) {
+      const lettres = clavier => indices.map(i => clavier[i]).join("");
+      const groupe = touches ? lettres(touches) : lettres("ZQSD") + " / " + lettres("WASD");
+      const signes = indices.length === 4 ? "flèches" : lettres(fleches);
+      actions.push(duo ? (second ? signes : groupe) : groupe + " ou " + signes);
+    }
+    const touche = commandes.has("action" + suffixe);
+    const clic = commandes.has("clic");
+    if (touche || (clic && !second)) {
+      const geste = second ? "Entrée" : touche ? "Espace ou clic" : "Clic";
+      actions.push(geste + " pour " + jeu["action" + suffixe]);
+    }
+    if (actions.length) {
+      indications.push((duo ? (second ? "J2 · " : "J1 · ") : "") + actions.join(" · "));
+    }
+  }
+  el("#aide").textContent = indications.join("   /   ");
+  el("dialog p").textContent = [...indications, "R pour recommencer"].join(" · ");
 }
-aide();
+let lecture = 0;
 async function disposition() {
+  const numero = ++lecture;
   try {
     const table = await navigator.keyboard.getLayoutMap();
-    aide(
-      ["KeyW", "KeyA", "KeyS", "KeyD"]
-        .map((k) => table.get(k))
-        .join("")
-        .toUpperCase() || undefined,
-    );
+    const lettres = ["KeyW", "KeyA", "KeyS", "KeyD"].map(k => table.get(k)).join("").toUpperCase();
+    if (numero === lecture && lettres.length === 4) aide(lettres);
   } catch {}
 }
 disposition();
@@ -113,7 +132,9 @@ function debut() {
   el("#pause").textContent = "Échap · Menu";
   el("output").textContent = "";
   try {
-    automate = construire(jeu, globalThis.suiviDesFormes);
+    commandes.clear();
+    automate = construire(jeu, globalThis.suiviDesFormes, commandes);
+    aide();
     id = requestAnimationFrame(imageJeu);
   } catch (e) {
     pauseJeu(e.message, true);
@@ -154,7 +175,13 @@ addEventListener("keydown", (e) => {
   if (axes.some(([, ...codes]) => codes.includes(e.code))) {
     e.preventDefault();
     pressees.add(e.code);
-    if (e.code === "KeyW") aide(e.key.toLowerCase() === "z" ? "ZQSD" : "WASD");
+    if (!e.repeat && (e.code === "KeyW" || e.code === "KeyA")) {
+      const nom = e.key.toLowerCase();
+      if ("zqwa".includes(nom) && nom.length === 1) {
+        ++lecture;
+        aide(nom === "z" || nom === "q" ? "ZQSD" : "WASD");
+      }
+    }
   }
 });
 addEventListener("keyup", (e) => pressees.delete(e.code));

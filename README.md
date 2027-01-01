@@ -4,19 +4,24 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 
 [![Jouer maintenant](images/jouer.svg)](https://ichaiwizm.github.io/ricochet/)
 
-**Version d’essai · deux jeux et trois promenades**
+**Version d’essai · Catastrophes, Le relais des toits et les trois promenades**
 L’app n’a pas encore de signature officielle.
 
 [![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-Windows-x64.zip) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-4/Ricochet-Public-4-macOS.dmg)
 
 <details>
-<summary>Ouvrir sur Windows · ZIP · 44 Mo · SHA-256</summary>
+<summary>Ouvrir sur Windows · ZIP · 44 Mo</summary>
 
 1. Fais un clic droit sur le ZIP, choisis « Extraire tout », puis ouvre le fichier .exe extrait.
 2. Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».
-3. Clique sur « Installer », puis ouvre Ricochet Public dans le menu Démarrer. Les deux jeux utilisent WebView2, proposé par l’installateur si nécessaire. Les promenades demandent Direct3D 11, niveau 11.0.
+3. Clique sur « Installer », puis ouvre Ricochet Public dans le menu Démarrer. Les deux jeux utilisent WebView2, proposé par l’installateur si nécessaire.
 
 [Si une option manque ou si le système détecte un danger, garde ses protections et joue en ligne.](https://ichaiwizm.github.io/ricochet/#jouer)
+
+<details>
+<summary>Détails du fichier</summary>
+
+Les promenades demandent Direct3D 11, niveau 11.0.
 
 SHA-256
 
@@ -25,9 +30,10 @@ c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
 ```
 
 </details>
+</details>
 
 <details>
-<summary>Ouvrir sur Mac · DMG · 46 Mo · SHA-256</summary>
+<summary>Ouvrir sur Mac · DMG · 46 Mo</summary>
 
 1. Sur macOS 15 ou ultérieur, ouvre le .dmg, fais glisser Ricochet Public dans Applications et ouvre la copie.
 2. Si Apple indique ne pas pouvoir vérifier l’app, ferme l’alerte et vérifie la provenance du fichier. Si tu lui fais confiance, va dans Réglages Système → Confidentialité et sécurité. À côté de Ricochet Public, clique sur « Ouvrir » ou « Ouvrir quand même », puis confirme.
@@ -35,12 +41,16 @@ c629164bd80ff6cfea9e091ac5650474e1f0ef8b00a33c7035cb37b53e9a2a2d
 
 [Si une option manque ou si le système détecte un danger, garde ses protections et joue en ligne.](https://ichaiwizm.github.io/ricochet/#jouer)
 
+<details>
+<summary>Détails du fichier</summary>
+
 SHA-256
 
 ```
 c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
 ```
 
+</details>
 </details>
 
 ![Un météore traverse la tour de carton](images/tour.gif)
@@ -58,7 +68,7 @@ c5811aa00fdee96171808a994f14a7a579a0a6ee8ad12b671278b8f70b993bdb
 ## Un message à donner à ton agent
 
 ```text
-Crée un jeu original jouable avec un but, des commandes, une victoire et un bouton pour rejouer. Mon idée est une course 3D avec dérapages. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le, utilise Node.js 20+ (installe la LTS officielle si besoin), lis programmes/agent.md et programmes/README.md, crée le jeu, vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML. En simple discussion, sans accéder au dépôt, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe. Ne publie rien.
+Crée un jeu original jouable avec un but, des commandes, une victoire et un bouton pour rejouer. Mon idée est une course 3D avec dérapages. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le, suis programmes/agent.md et programmes/README.md pour installer les outils, crée le jeu, vérifie-le avec programmes/lire.mjs et montre-le-moi. Sans écran, donne le HTML. En simple discussion, sans accéder au dépôt, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe. Ne publie rien.
 ```
 
 <details>

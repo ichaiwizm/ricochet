@@ -152,3 +152,56 @@ test("Un jeu de format 2 conserve son titre avec emoji composé",()=>{
   const j={...exemple("cible"),titre:"Le vol 👩‍✈️"};
   assert.equal(interpreter(Buffer.from(JSON.stringify(j))).titre,j.titre);
 });
+
+test("Les aides ne proposent que les commandes lues par les cinq exemples", () => {
+  const attendues = {
+    cible: ["action"],
+    piste: ["action", "droite", "gauche"],
+    "col-de-braise-3": ["action", "bas", "droite", "gauche", "haut"],
+    "perles-jumelles-3": ["action", "action2", "clic"],
+    "averse-3": ["action", "bas", "clic", "droite", "gauche", "haut"],
+  };
+  for (const [nom, liste] of Object.entries(attendues)) {
+    const touches = new Set();
+    construire(exemple(nom), null, touches);
+    assert.deepEqual([...touches].filter(x => !["temps", "dt", "px", "py"].includes(x)).sort(), liste, nom);
+  }
+  const touches = new Set();
+  construire(moderne(["texte", "droite", 100, 100, 16, 0]), null, touches);
+  assert.equal(touches.size, 0);
+});
+
+test("Au col, le volant déplace la voiture et sa caméra, les pédales changent la vitesse", () => {
+  const jeu = exemple("col-de-braise-3");
+  function mesurer(donnees) {
+    const pas = construire(jeu);
+    let r = pas({ action: 1 });
+    for (let i=1; i<=12; i++) r = pas({dt: 1/60, temps: i/60, ...donnees});
+    const camera = r.dessin.find(t => t[0] === "camera");
+    const voiture = r.dessin.find(t => t[0] === "bloc" && t[3] === 0 && t[2] > 0);
+    return { position:camera[1], vitesse:r.score[0], voiture };
+  }
+  const toutDroit = mesurer({});
+  const gauche = mesurer({ gauche:1 });
+  const droite = mesurer({ droite:1 });
+  assert.ok(gauche.position < toutDroit.position && toutDroit.position < droite.position);
+  assert.ok(gauche.voiture && droite.voiture && gauche.voiture[1] < droite.voiture[1]);
+  assert.ok(mesurer({haut:1}).vitesse > toutDroit.vitesse);
+  assert.ok(mesurer({bas:1}).vitesse < toutDroit.vitesse);
+  assert.deepEqual(mesurer({gauche:1,droite:1}), toutDroit);
+});
+
+test("Le col reste gagnable au seul clic, une course sans dérapage se perd", () => {
+  const jeu = exemple("col-de-braise-3");
+  for (const aide of [true,false]) {
+    const pas = construire(jeu);
+    let or=50,metres=0,r=pas({action:1});
+    for (let i=1;i<=660 && !r.resultat;i++) {
+      const clic=+(aide && metres>=or);
+      if (clic) or+=100;
+      r=pas({ dt:0.05,temps:0.05*i,action:clic,clic });
+      metres+=r.score[0]/3.6 * 0.05;
+    }
+    assert.equal(r.resultat?.[0],aide ? 1 : -1);
+  }
+});

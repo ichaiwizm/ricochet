@@ -1,0 +1,8 @@
+# Ricochet
+
+> Jeux 2D et 3D pour le navigateur, Windows et Mac. Pour en créer un, commence par le guide de l’agent.
+
+- [Premier jeu](programmes/agent.md)
+- [Commandes et format du fichier .ricochet](programmes/README.md)
+- [Exemples complets](programmes/exemples/)
+- [Modifier le système](CONTRIBUTING.md)

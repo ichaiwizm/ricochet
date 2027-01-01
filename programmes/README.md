@@ -54,7 +54,8 @@ Le format 3 conserve les mêmes budgets. Pars du format 2, remplace le numéro
 par 3 et ajoute `"joueurs": 1` ou `"joueurs": 2`. Pour deux joueurs, ajoute
 aussi `"action2": "servir"` en adaptant le verbe au jeu.
 
-- En solo, flèches et ZQSD ou WASD pilotent toujours le même personnage.
+- Le lecteur indique les directions lues par le programme. En solo, les
+  flèches doublent les positions ZQSD sur AZERTY et WASD sur QWERTY.
 - En duo, ZQSD ou WASD, Espace et le clic restent au premier joueur. Les flèches
   commandent `gauche2`, `droite2`, `haut2` et `bas2`. Entrée donne `action2`.
   Les touches sont indépendantes. Pour jouer au pavé tactile, utilise aussi
@@ -64,7 +65,7 @@ aussi `"action2": "servir"` en adaptant le verbe au jeu.
 |---|---|
 | `exemples/averse-3.ricochet` | Les répliques des trois témoins, puis l’identité des propriétaires des parapluies. |
 | `exemples/perles-jumelles-3.ricochet` | Le rythme des perles. Espace et Entrée changent la ligne des poissons. |
-| `exemples/col-de-braise-3.ricochet` | La largeur des bandes dorées et la durée du dérapage. Un clic au milieu d’une bande donne le meilleur élan. |
+| `exemples/col-de-braise-3.ricochet` | Braque à gauche ou à droite pour prendre la corde. Haut accélère, bas freine. Un clic au milieu d’une bande dorée donne le meilleur élan. Au pavé tactile, tu peux aussi laisser la voiture suivre la route et cliquer pour déraper. |
 
 Ajoute une ligne avec `["texte","Qui a vu le bus ?",60,264,24,1208168]`.
 Les paramètres sont le texte fixe, le bord gauche, le centre vertical,

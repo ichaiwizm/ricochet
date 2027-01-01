@@ -2,6 +2,7 @@
 import * as T from 'three';
 import { Couches, pate, appui } from './matiere.js';
 import { COMMUNES } from './passes.js';
+import { installerProgression } from './progression.js';
 import { geoVisage, surface, normaleFace, tetePlus, peau } from './visage.js';
 import { cheveux } from './cheveux.js';
 import { bandeau, pull } from './habits.js';
@@ -20,6 +21,7 @@ const dire = etat => app?.postMessage({ etat }), COMPTOIR = -1.8, ZC = 1.62;
 function demarrer() {
   const rendu = new T.WebGLRenderer({ canvas: toile, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: fige });
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(20, 1, .5, 40), lumiere = eclairer(rendu, scene, cam), couches = new Couches(rendu, Object.assign({}, COMMUNES, ...GESTES.map(g => g.passes)), fige ? 512 : 1024);
+  const progression = installerProgression(couches);
   const h = { tete: new T.Group(), buste: pull(), cheveux: cheveux(), bandeau: bandeau() }, corps = new T.Group(), groupe = x => x.isObject3D ? x : x.g; corps.add(groupe(h.buste), h.tete); h.tete.add(tetePlus(), groupe(h.cheveux), groupe(h.bandeau)); scene.add(corps);
   const visage = new T.Mesh(geoVisage(false), peau(couches)); visage.customDepthMaterial = gRouleau.ombrePeau(appui); visage.castShadow = visage.receiveShadow = true; h.tete.add(visage);
   const devant = geoVisage(true), ajouter = g => { if (!g.couche) return; const o = new T.Mesh(devant, g.couche(couches)); o.customDepthMaterial = g.couche(couches, true); o.castShadow = o.receiveShadow = true; o.frustumCulled = false; h.tete.add(o); return o; };
@@ -50,12 +52,19 @@ function demarrer() {
     let choix = null, d = Infinity; for (const z of zones) { const o = z.userData.o, t = o.g.parent && o !== main ? ray.intersectObject(o.g, true)[0] : null; if (t && t.distance < d) { d = t.distance; choix = o; } }
     return choix ?? zones.sort((a, b) => ray.ray.distanceSqToPoint(a.position) - ray.ray.distanceSqToPoint(b.position))[0].userData.o;
   };
-  const prendre = o => { if (main === o) o = null; main = o ?? null; ctx.enMain = main?.id ?? null; son.jouer('pose', { x: souris.x }); };
+  const prendre = o => { if (main === o) o = null; main = o ?? null; ctx.enMain = main?.id ?? null; progression.indiquer(ctx.enMain); son.jouer('pose', { x: souris.x }); };
   const viserSouris = ev => { const r = toile.getBoundingClientRect(); souris.set((ev.clientX - r.left) / r.width * 2 - 1, 1 - (ev.clientY - r.top) / r.height * 2); };
   const utile = () => main ?? ctx.outils.main;
   toile.addEventListener('pointerdown', ev => { viserSouris(ev); son.reveiller(); dire('geste'); toile.setPointerCapture(ev.pointerId); const o = survol(); cibles.forEach(c => c.visible = false); viser(); if (o && !e.sur) { if (o === main && o.tremper?.()) return; return prendre(o); } if (h.bandeau.vise?.(e.p)) { h.bandeau.toucher(e.p.x); son.jouer('pate', { x: souris.x, force: .5 }); return; } if (!main && (ctx.chaton?.toucher?.(ray) || ctx.outils.concombre?.retirer?.(e.p))) return; bas = true; e.avant.copy(e.p); if (e.sur) { e.contact = true; utile().appuyer?.(e); ctx.regard.reagir(utile().id, e); } });
   toile.addEventListener('pointermove', viserSouris);
-  const lacher = () => { if (bas) utile().lacher?.(e); bas = false; e.contact = false; }; toile.addEventListener('pointerup', lacher); toile.addEventListener('pointercancel', lacher);
+  const lacher = () => {
+    if (bas) {
+      utile().lacher?.(e);
+      if (!main || ['mousse', 'eponge', 'masque'].includes(main.id)) progression.mesurer();
+    }
+    bas = false;
+    e.contact = false;
+  }; toile.addEventListener('pointerup', lacher); toile.addEventListener('pointercancel', lacher);
   const cadrer = () => { const w = innerWidth, hh = innerHeight; rendu.setPixelRatio(Math.min(devicePixelRatio, 2)); rendu.setSize(w, hh, false); cam.aspect = w / hh; const besoin = 4.0, larg = 4.3; cam.position.set(0, -.12, Math.max(besoin, larg / cam.aspect) / 2 / Math.tan(cam.fov * Math.PI / 360) + 1); cam.lookAt(0, -.27, 0); cam.updateProjectionMatrix(); }; addEventListener('resize', cadrer); cadrer();
 
   // La vue s'approche quand on va vers le visage, recule quand on retourne au comptoir, et ne bouge jamais sous un geste en cours.
@@ -81,9 +90,9 @@ function demarrer() {
   const image = () => lumiere.rendre ? lumiere.rendre(rendu, scene, cam) : rendu.render(scene, cam);
   const boucle = t => { requestAnimationFrame(boucle); if (pause) { dernier = t; return; } avancer(Math.min(.05, (t - dernier) / 1000 || .016)); dernier = t; image(); };
   const cacher = () => Object.values(ctx.nappes).forEach(n => { if (n) n.visible = false; });
-  window.__scene = { nuit: b => { lumiere.nuit(b); ctx.ambiance.nuit(b); d.nuit?.(b); son.nuit?.(b); }, recentrer: () => { couches.passer('debut', { x: 9, y: 9 }, { x: 9, y: 9 }, .1, 1); outils.forEach(o => o.vider?.()); cacher(); }, pause: b => { pause = b; son.pause(b); },
+  window.__scene = { nuit: b => { lumiere.nuit(b); ctx.ambiance.nuit(b); d.nuit?.(b); son.nuit?.(b); }, recentrer: () => { progression.reinitialiser(); couches.passer('debut', { x: 9, y: 9 }, { x: 9, y: 9 }, .1, 1); outils.forEach(o => o.vider?.()); cacher(); }, pause: b => { pause = b; son.pause(b); },
     // Photos d'établi : jouer('masque', [[x,y],...], lever) dans le repère du visage, puis image().
-    jouer(id, pts, lever = true) { main = id === 'main' ? null : ctx.outils[id]; ctx.enMain = main?.id ?? null; const P = new T.Vector3(), va = p => { P.set(p[0], p[1], surface(p[0], p[1]) || .75); h.tete.localToWorld(P).project(cam); souris.set(P.x, P.y); }; va(pts[0]); viser(); e.avant.copy(e.p); bas = true; e.contact = e.sur; utile().appuyer?.(e); for (let i = 1; i < pts.length; i++) for (let k = 1; k <= 8; k++) { va([0, 1].map(j => pts[i - 1][j] + (pts[i][j] - pts[i - 1][j]) * k / 8)); avancer(.03); } if (lever) lacher(); }, passer(s) { for (let i = 0; i < s * 20; i++) avancer(.05); }, image, pres(k) { pres = k; approcher(); }, ranger() { main = null; souris.set(9, 9); }, ctx };
+    jouer(id, pts, lever = true) { main = id === 'main' ? null : ctx.outils[id]; ctx.enMain = main?.id ?? null; progression.indiquer(ctx.enMain); const P = new T.Vector3(), va = p => { P.set(p[0], p[1], surface(p[0], p[1]) || .75); h.tete.localToWorld(P).project(cam); souris.set(P.x, P.y); }; va(pts[0]); viser(); e.avant.copy(e.p); bas = true; e.contact = e.sur; utile().appuyer?.(e); for (let i = 1; i < pts.length; i++) for (let k = 1; k <= 8; k++) { va([0, 1].map(j => pts[i - 1][j] + (pts[i][j] - pts[i - 1][j]) * k / 8)); avancer(.03); } if (lever) lacher(); }, passer(s) { for (let i = 0; i < s * 20; i++) avancer(.05); }, image, pres(k) { pres = k; approcher(); }, ranger() { main = null; souris.set(9, 9); }, ctx };
   avancer(.016); image(); cacher(); if (!fige) requestAnimationFrame(boucle); dire('pret'); window.__pret = true;
 }
 try { demarrer(); } catch (x) { console.error(x); window.__pret = 'erreur ' + x.stack; dire('erreur'); }

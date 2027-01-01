@@ -65,3 +65,24 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
     }
   }
 });
+
+test("Chacune des dix cartes distingue le contenu de l’application et le jeu en ligne", () => {
+  const cartes = [...lire("vitrine/index.html").matchAll(/<a data-jeu id="([a-z-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
+  const dansApp = new Set(["catastrophes", "relais", "estuaire", "postier", "rouages"]);
+  assert.equal(cartes.length,10);
+  for (const [,id,html] of cartes) {
+    assert.equal((html.match(/class="disponible/g) || []).length,1);
+    assert.ok(html.includes(dansApp.has(id) ? 'data-en="In the app">Dans l’app' : 'data-en="Online only">En ligne uniquement'),id);
+    dansApp.delete(id);
+  }
+  assert.equal(dansApp.size,0);
+});
+test("Les deux entrées pour les agents mènent au même guide", () => {
+  for (const fichier of ["AGENTS.md", "llms.txt"]) {
+    const texte = lire(fichier);
+    assert.ok(texte.length < 1100);
+    for (const nom of ["programmes/agent.md", "programmes/README.md", "CONTRIBUTING.md"]) {
+      assert.ok(texte.includes(nom) && lire(nom).length);
+    }
+  }
+});

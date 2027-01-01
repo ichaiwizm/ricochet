@@ -41,7 +41,7 @@ export function lecteur(jeu) {
 }
 
 if (
-  process.argv[1] &&
+  process.argv[1] && process.argv[1] !== "-" &&
   realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   try {

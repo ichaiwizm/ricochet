@@ -71,7 +71,7 @@ function verifierObjet(v, cles) {
   )
     throw Error("Champs de programme incorrects.");
 }
-export function construire(jeu, suivi = null) {
+export function construire(jeu, suivi = null, commandes = null) {
   const avance = jeu?.format === 3;
   const duo = avance && jeu.joueurs === 2;
   const entreesActives = duo
@@ -138,7 +138,12 @@ export function construire(jeu, suivi = null) {
       nombre(v);
       return () => v;
     }
-    if (valeurs.has(v)) return () => valeurs.get(v);
+    if (valeurs.has(v)) {
+      // Seules les références effectivement lues dans une expression comptent.
+      // Un mot dans un dialogue ou le nom d’une couleur ne déclare pas de touche.
+      if (commandes && entreesActives.includes(v)) commandes.add(v);
+      return () => valeurs.get(v);
+    }
     const [nom, ...args] = liste(v, 4);
     const f = operations.get(nom) ?? (avance ? nouvellesOperations.get(nom) : undefined);
     if (!f || args.length !== f.length)
