@@ -1,0 +1,46 @@
+name: Essai de Catastrophes
+on:
+  push:
+    tags: ["controle-catastrophes-[0-9]*"]
+permissions:
+  contents: read
+concurrency: controle-catastrophes
+jobs:
+  jouer:
+    if: github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm'
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 18
+    steps:
+      - name: Installer Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          token: ''
+      - name: Installer la révision exacte depuis le ZIP public
+        shell: bash
+        run: |
+          set -eu
+          curl --fail --silent --show-error --location --retry 2 -o jeu.zip "https://github.com/ichaiwizm/ricochet/archive/$GITHUB_SHA.zip"
+          unzip -q jeu.zip
+          mv "ricochet-$GITHUB_SHA" jeu
+          cd jeu
+          node --version
+          npm ci --prefix controle/partie --ignore-scripts --no-audit --no-fund
+          node --test verification.mjs programmes/essais.test.mjs
+      - name: Jouer les dix défis à pas fixes et vérifier la sortie
+        shell: bash
+        working-directory: jeu
+        run: |
+          set -eu
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            navigateur="C:/Program Files/Google/Chrome/Application/chrome.exe"
+            if [[ ! -f "$navigateur" ]]; then navigateur="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"; fi
+          else
+            navigateur="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+          fi
+          test -f "$navigateur"
+          node controle/partie/campagne.mjs "$navigateur"
