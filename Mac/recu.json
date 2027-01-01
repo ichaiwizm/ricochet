@@ -1,0 +1,21 @@
+{
+  "numero": 3,
+  "paquet": "Ricochet-Public-3-macOS.dmg",
+  "octets": 46506644,
+  "sha256": "2632910abb34fe645135586721c0c7e828f8702a4ce6e39969ee2fb35bb17fe0",
+  "contenus": "b80684525663fe8ab4de82584b10924d97bd62b9358ca2c6ac74d930f53034da",
+  "fichiers": 279,
+  "macOS": "15.0",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "application": "1fe449584cfa1add0e5ca77e1215325b150eee4e1c3796b1675eaf81b0286838",
+  "signature": "ad hoc",
+  "notarisation": false,
+  "dessin": {
+    "nom": "Encre.metallib",
+    "octets": 381128,
+    "sha256": "898476a808b65b4b62d398ca3de375d4a182e9ee5ed71623e99036702dbe0c5a"
+  }
+}
