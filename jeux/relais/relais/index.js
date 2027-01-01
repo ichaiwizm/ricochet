@@ -68,6 +68,8 @@ async function lancer() {
   let dernier = 0, t = 0, anime = 0, image = 0, interrompu = false;
   let cache = false, menu = Boolean(window.ricochetEntrees?.ouvert);
   let pret = false, ferme = false, premierGeste = false;
+  const controle = new URLSearchParams(location.search).has('images-espacees');
+  let prochainDessin = 0;
   function dessiner(dt) {
     t += dt;
     ajuster();
@@ -122,7 +124,12 @@ async function lancer() {
       balisage.preparer(false);
       for(const o of masques)o.visible=false;
     }
-    rendu.render(scene,camera);
+    // En controle logiciel, seules les images sont espacees. Les gestes,
+    // les collisions et le chronometre gardent toutes leurs mises a jour.
+    if (!controle || t >= prochainDessin) {
+      rendu.render(scene,camera);
+      prochainDessin = t + 0.6;
+    }
   }
   function frame(ms) {
     if (interrompu || ferme) return;
