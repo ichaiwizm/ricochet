@@ -25,6 +25,14 @@ def js(source):
     return commande("/execute/sync", {"script":source, "args":[]})
 
 
+def galerie():
+    for _ in range(60):
+        if commande("/url") == accueil and js("return document.readyState==='complete' && document.querySelectorAll('section a').length===2"):
+            return
+        time.sleep(0.5)
+    raise RuntimeError([commande("/url"), js("return document.body.innerText.slice(0,200)")])
+
+
 try:
     for tentative in range(30):
         try:
@@ -35,8 +43,9 @@ try:
     info = commande("/session", {"capabilities":{"alwaysMatch":{"browserName":"Safari"}}})
     session = "/session/" + info["sessionId"]
     print("Safari", info["capabilities"]["browserVersion"], flush=True)
+    commande("/url", {"url":accueil})
+    galerie()
     for i, pret in enumerate(("window.__pret", "window.__scene && document.querySelector('#avis').hidden")):
-        commande("/url", {"url":accueil})
         js(f"document.querySelectorAll('section a')[{i}].click()")
         for _ in range(120):
             if js("return !!(" + pret + ")"):
@@ -47,12 +56,7 @@ try:
         print(commande("/title"), "première image", flush=True)
         actions = [{"type":t,"value":k} for k in ("\ue00c","\ue014","\ue007") for t in ("keyDown","keyUp")]
         commande("/actions", {"actions":[{"type":"key","id":"clavier","actions":actions}]})
-        for _ in range(20):
-            if commande("/url") == accueil:
-                break
-            time.sleep(1)
-        else:
-            raise RuntimeError("Retour à la galerie absent")
+        galerie()
         print("Retour au choix des jeux", flush=True)
 finally:
     try:
