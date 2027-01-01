@@ -16,16 +16,17 @@ jobs:
     timeout-minutes: 18
     steps:
       - name: Installer Node.js
-        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
           node-version: '22'
           token: ''
+          package-manager-cache: false
       - name: Installer la révision exacte depuis le ZIP public
         shell: bash
         run: |
           set -eu
           curl --fail --silent --show-error --location --retry 2 -o jeu.zip "https://github.com/ichaiwizm/ricochet/archive/$GITHUB_SHA.zip"
-          unzip -q jeu.zip
+          if [[ "$RUNNER_OS" == Windows ]]; then tar.exe -xf jeu.zip; else unzip -q jeu.zip; fi
           mv "ricochet-$GITHUB_SHA" jeu
           cd jeu
           node --version
