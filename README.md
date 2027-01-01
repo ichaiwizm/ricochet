@@ -20,6 +20,8 @@ Dans **Défis → Premier caillou**, vise la tour rouge. Maintiens le clic jusqu
 
 Pour **Le relais des toits**, lance `node jeux/relais/jouer.mjs` depuis le même dossier.
 
+Le salon se lance avec `node jeux/soin/jouer.mjs`.
+
 </details>
 
 ## Le relais des toits
@@ -27,6 +29,12 @@ Pour **Le relais des toits**, lance `node jeux/relais/jouer.mjs` depuis le même
 Suis Alma sur les toits et rallume les lanternes du phare.
 
 [![Départ de la tournée sur Mac](images/relais.jpg)](jeux/relais/README.md)
+
+## Le salon de soin
+
+Pose un masque, passe l’éponge et essaie les huit outils du comptoir.
+
+[![Le salon de soin](images/soin.png)](jeux/soin/README.md)
 
 ## Un message à donner à ton agent
 

@@ -20,6 +20,8 @@ Choose **Défis → Premier caillou**. Aim at the red tower and hold until the r
 
 For **Le relais des toits**, run `node jeux/relais/jouer.mjs` from the same folder.
 
+To open the salon, run `node jeux/soin/jouer.mjs`.
+
 </details>
 
 ## Le relais des toits
@@ -27,6 +29,12 @@ For **Le relais des toits**, run `node jeux/relais/jouer.mjs` from the same fold
 Follow Alma across the rooftops and relight the lighthouse lanterns.
 
 [![The start of the rooftop route on Mac](images/relais.jpg)](jeux/relais/README.md)
+
+## Le salon de soin
+
+Apply a face mask, rinse with the sponge and try all eight tools on the counter.
+
+[![Le salon de soin](images/soin.png)](jeux/soin/README.md)
 
 ## Paste this into your coding agent
 
