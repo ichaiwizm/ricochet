@@ -32,7 +32,7 @@ Follow Alma across the rooftops and relight the lighthouse lanterns.
 
 ## Le salon de soin
 
-Apply a face mask, rinse with the sponge and try all eight tools on the counter.
+Apply a face mask, rinse with the sponge and try all seven tools on the counter.
 
 [![Le salon de soin](images/soin.png)](jeux/soin/README.md)
 
