@@ -1,0 +1,196 @@
+// Exécution déterministe. Seuls des nombres traversent la frontière avec les entrées.
+const operations = new Map(
+  Object.entries({
+    "+": (a, b) => a + b,
+    "-": (a, b) => a - b,
+    "*": (a, b) => a * b,
+    "/": (a, b) => (b === 0 ? 0 : a / b),
+    "%": (a, b) => (b === 0 ? 0 : a % b),
+    min: (a, b) => Math.min(a, b),
+    max: (a, b) => Math.max(a, b),
+    "<": (a, b) => +(a < b),
+    ">": (a, b) => +(a > b),
+    "=": (a, b) => +(a === b),
+    et: (a, b) => +!!(a && b),
+    ou: (a, b) => +!!(a || b),
+    sin: (a) => Math.sin(a),
+    cos: (a) => Math.cos(a),
+    abs: (a) => Math.abs(a),
+    entier: (a) => Math.floor(a),
+    racine: (a) => Math.sqrt(Math.max(a, 0)),
+    choix: (c, a, b) => (c ? a : b),
+  }),
+);
+const sorties = new Map(
+  Object.entries({
+    fond: 1,
+    camera: 7,
+    bloc: 8,
+    balle: 5,
+    disque: 4,
+    rectangle: 5,
+    resultat: 1,
+    son: 2,
+    score: 1,
+  }),
+);
+const entrees = [
+  "gauche",
+  "droite",
+  "haut",
+  "bas",
+  "action",
+  "clic",
+  "px",
+  "py",
+  "temps",
+  "dt",
+];
+const nombre = (n) => {
+  if (!Number.isFinite(n) || Math.abs(n) > 1e8)
+    throw Error("Nombre hors limites.");
+  return n;
+};
+const liste = (v, max = 2048) => {
+  if (!Array.isArray(v) || v.length > max)
+    throw Error("Liste invalide ou trop longue.");
+  return v;
+};
+function verifierObjet(v, cles) {
+  if (
+    !v ||
+    Object.getPrototypeOf(v) !== Object.prototype ||
+    Object.keys(v).sort().join("|") !== cles.slice().sort().join("|") ||
+    !cles.every((k) => Object.hasOwn(v, k))
+  )
+    throw Error("Champs de programme incorrects.");
+}
+export function construire(jeu) {
+  verifierObjet(jeu, [
+    "format",
+    "titre",
+    "id",
+    "auteur",
+    "version",
+    "but",
+    "action",
+    "variables",
+    "programme",
+  ]);
+  if (
+    jeu.format !== 2 ||
+    typeof jeu.id !== "string" ||
+    !/^[a-z][a-z0-9-]{0,47}$/.test(jeu.id) ||
+    typeof jeu.version !== "string" ||
+    !/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(jeu.version)
+  )
+    throw Error("Format 2, identifiant et version requis.");
+  for (const s of [jeu.titre, jeu.auteur, jeu.but, jeu.action]) {
+    if (
+      typeof s !== "string" ||
+      !s.trim() ||
+      s.length > 100 ||
+      /[<>\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(s)
+    )
+      throw Error("Texte invalide.");
+  }
+  const valeurs = new Map(entrees.map((k) => [k, 0]));
+  const noms = Object.keys(jeu.variables ?? {});
+  verifierObjet(jeu.variables, noms);
+  if (noms.length > 256) throw Error("Trop de variables.");
+  for (const nom of noms) {
+    if (!/^[a-z][a-z0-9_]{0,23}$/.test(nom) || valeurs.has(nom))
+      throw Error("Nom de variable interdit ou réservé.");
+    valeurs.set(nom, nombre(jeu.variables[nom]));
+  }
+  let taille = 0,
+    reste,
+    dessin,
+    effets;
+  function verifierTaille(profondeur) {
+    if (++taille > 8192 || profondeur > 32)
+      throw Error("Programme trop complexe.");
+  }
+  function compter() {
+    if (--reste < 0) throw Error("Budget de calcul dépassé.");
+  }
+  function expression(v, p) {
+    verifierTaille(p);
+    if (typeof v === "number") {
+      nombre(v);
+      return () => v;
+    }
+    if (valeurs.has(v)) return () => valeurs.get(v);
+    const [nom, ...args] = liste(v, 4);
+    const f = operations.get(nom);
+    if (!f || args.length !== f.length)
+      throw Error("Expression inconnue ou incomplète.");
+    const lire = args.map((a) => expression(a, p + 1));
+    return () => {
+      compter();
+      return nombre(f(...lire.map((g) => g())));
+    };
+  }
+  function bloc(instructions, p) {
+    verifierTaille(p);
+    const code = liste(instructions).map((instruction) => {
+      verifierTaille(p);
+      const [nom, ...args] = liste(instruction, 9);
+      const [a, b, c] = args;
+      if (nom === "poser" && args.length === 2 && noms.includes(a)) {
+        const lire = expression(b, p + 1);
+        return () => valeurs.set(a, lire());
+      }
+      if (nom === "si" && (args.length === 2 || args.length === 3)) {
+        const test = expression(a, p + 1),
+          oui = bloc(b, p + 1),
+          non = bloc(c === undefined ? [] : c, p + 1);
+        return () => (test() ? oui() : non());
+      }
+      if (
+        nom === "repeter" &&
+        args.length === 2 &&
+        Number.isInteger(a) &&
+        a >= 1 &&
+        a <= 128
+      ) {
+        const suite = bloc(b, p + 1);
+        return () => {
+          for (let i = 0; i < a; i++) {
+            compter();
+            suite();
+          }
+        };
+      }
+      if (sorties.get(nom) !== args.length)
+        throw Error("Instruction inconnue ou nombre de paramètres incorrect.");
+      const lire = args.map((v) => expression(v, p + 1));
+      return () => {
+        const valeurs = lire.map((g) => g());
+        if (["son", "score", "resultat"].includes(nom)) {
+          effets[nom] = valeurs;
+        } else {
+          if (dessin.length >= 512) throw Error("Trop de formes par image.");
+          dessin.push([nom, ...valeurs]);
+        }
+      };
+    });
+    return () => {
+      for (const instruction of code) {
+        compter();
+        instruction();
+      }
+    };
+  }
+  const avancer = bloc(jeu.programme, 0);
+  return (donnees = {}) => {
+    reste = 30000;
+    dessin = [];
+    effets = {};
+    for (const nom of entrees) valeurs.set(nom, nombre(donnees[nom] ?? 0));
+    avancer();
+    if (!dessin.some(([type]) => type !== "fond" && type !== "camera"))
+      throw Error("Aucun dessin.");
+    return { dessin, ...effets };
+  };
+}

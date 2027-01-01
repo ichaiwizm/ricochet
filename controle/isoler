@@ -1,0 +1,19 @@
+#!/bin/bash
+# Lancer ce fichier depuis la branche de confiance. La copie candidate reste en lecture seule.
+set -euo pipefail
+candidat=$(realpath "${1:?Indiquer la copie à contrôler}")
+node=$(realpath "$(command -v node)")
+test -d "$candidat" && test -f "$candidat/programmes/essais.test.mjs"
+if find "$candidat" ! -type f ! -type d -print -quit | grep -q .; then exit 1; fi
+# Ni dépôt Git, ni services hôtes, ni réseau. Seul /tmp accepte les fichiers des tests.
+test ! -e "$candidat/.git"
+args=(--unshare-all --new-session --die-with-parent --clearenv --cap-drop ALL
+      --ro-bind /usr /usr --symlink usr/lib /lib --symlink usr/lib64 /lib64 --symlink usr/bin /bin
+      --ro-bind "$node" /runtime/node --proc /proc --dev /dev --size 134217728 --tmpfs /tmp
+      --ro-bind "$candidat" /src --chdir /src --setenv HOME /tmp --setenv PATH /runtime:/usr/bin
+      --setenv LANG C.UTF-8 --remount-ro /)
+if [[ $(id -u) == 0 ]]; then args+=(--uid 65534 --gid 65534); fi
+# Les journaux du candidat ne sont ni interprétés ni transmis au service de CI.
+timeout -k 3 60 prlimit --nproc=128 --nofile=256 --fsize=16777216 --cpu=35 -- \
+  bwrap "${args[@]}" /runtime/node --test programmes/essais.test.mjs </dev/null >/dev/null 2>&1
+echo 'Tests terminés dans la copie isolée.'

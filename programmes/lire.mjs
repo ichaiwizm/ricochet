@@ -1,0 +1,70 @@
+import { readFileSync, writeFileSync, lstatSync, realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { construire } from "./machine.mjs";
+
+const lire = (nom) => readFileSync(new URL(nom, import.meta.url), "utf8");
+
+export function interpreter(octets) {
+  if (octets.length > 262144) throw Error("Jeu limité à 256 Kio.");
+  const source = new TextDecoder("utf-8", { fatal: true }).decode(octets);
+  const jeu = JSON.parse(source);
+  const compter = (s) =>
+    Array.from(
+      s.matchAll(/"(?:\\.|[^"\\])*"|:/g),
+      (v) => +(v[0] === ":"),
+    ).reduce((a, b) => a + b, 0);
+  if (compter(source) !== compter(JSON.stringify(jeu)))
+    throw Error("Champ en double.");
+  const pas = construire(jeu);
+  for (let i = 0; i < 60; i++)
+    pas({ dt: 1 / 60, temps: i / 60, px: 480, py: 270 });
+  return jeu;
+}
+
+export function lecteur(jeu) {
+  construire(jeu);
+  const donnees = JSON.stringify(jeu)
+    .replaceAll("<", "\\u003c")
+    .replaceAll(">", "\\u003e")
+    .replaceAll("&", "\\u0026");
+  const textes = {
+    LICENCE: lire("LICENSE"),
+    MACHINE: lire("machine.mjs"),
+    DESSIN: lire("dessin.js"),
+    GESTES: lire("gestes.js"),
+    JEU: donnees,
+  };
+  return lire("lecteur.html").replace(
+    /__(LICENCE|MACHINE|DESSIN|GESTES|JEU)__/g,
+    (_, nom) => textes[nom],
+  );
+}
+
+if (
+  process.argv[1] &&
+  realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
+  try {
+    const [, , entree, sortie] = process.argv;
+    if (!entree)
+      throw Error(
+        "Indique le jeu .ricochet puis un nouveau fichier HTML facultatif.",
+      );
+    if (entree !== "-") {
+      const st = lstatSync(entree);
+      if (!st.isFile() || st.size > 262144)
+        throw Error("Fichier ordinaire requis, limité à 256 Kio.");
+    }
+    const jeu = interpreter(readFileSync(entree === "-" ? 0 : entree));
+    if (entree === "-") process.stdout.write(lecteur(jeu));
+    else if (sortie) {
+      if (!sortie.endsWith(".html"))
+        throw Error("Choisis un nouveau fichier .html.");
+      writeFileSync(sortie, lecteur(jeu), { flag: "wx" });
+      console.log(sortie);
+    } else console.log(jeu.titre + " · premier démarrage vérifié");
+  } catch (e) {
+    console.error(e.message);
+    process.exitCode = 2;
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "format":2,"id":"cible","titre":"Dans le cercle","version":"1.0.0","auteur":"Ambre",
+  "but":"Arrête le disque dans la bande jaune trois fois.","action":"arrêter le disque",
+  "variables":{"x":0,"points":0,"avant":0},
+  "programme":[
+    ["poser","x",["+",480,["*",300,["sin",["*","temps",2]]]]],
+    ["fond",15855062],["rectangle",480,270,760,140,2311242],
+    ["rectangle",480,270,140,140,16759354],
+    ["disque","x",270,42,14632246],["disque","x",270,28,16775399],
+    ["si",["et","action",["=","avant",0]],[
+      ["si",["<",["abs",["-","x",480]],70],
+        [["poser","points",["+","points",1]],["son",450,0.06]],
+        [["resultat",-1]]]
+    ]],
+    ["poser","avant","action"],["score","points"],
+    ["si",["=","points",3],[["resultat",1]]]
+  ]
+}

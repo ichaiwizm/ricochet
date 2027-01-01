@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Lecteur Ricochet
+__LICENCE__-->
+<html lang="fr"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricochet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#173547;font:16px/1.35 system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(96vw,144vh,1400px)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 0}
+h1,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(20px,3vw,34px);letter-spacing:-.05em}
+canvas{display:block;width:100%;border-radius:16px;touch-action:none}button{font:inherit;border:0;border-radius:24px;padding:10px 16px;background:#dce7e5;color:inherit;cursor:pointer}
+dialog{max-width:min(410px,94vw);border:0;border-radius:22px;padding:24px;color:inherit}dialog::backdrop{background:#10233299}
+dialog p{margin:16px 0}#reprendre{background:#056c60;color:white}output{font-weight:bold;font-variant-numeric:tabular-nums}
+</style>
+<main><header><div><h1></h1><p id="but"></p></div><output></output></header>
+<canvas width="1440" height="810"></canvas>
+<footer><span id="aide"></span><nav><button id="son">Son coupé</button> <button id="pause">Échap · Menu</button></nav></footer>
+</main>
+<dialog><h2></h2><p></p><button id="reprendre">Reprendre</button> <button id="quitter">Quitter</button></dialog>
+<script type="application/json" id="jeu">__JEU__</script>
+<script type="module">
+__MACHINE__
+__DESSIN__
+__GESTES__
+</script>
+</html>

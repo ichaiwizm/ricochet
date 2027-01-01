@@ -1,0 +1,30 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Catastrophes</title>
+<link rel="stylesheet" href="./jeu/affichage.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe0ea;color:#3a3330;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded","Helvetica Neue",sans-serif;user-select:none;-webkit-user-select:none;cursor:default}
+#toile{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#attente{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:5vh;background:radial-gradient(80% 70% at 50% 40%,#d9eff4,#bfe0ea);transition:opacity .7s;z-index:20}
+#attente.finie{opacity:0;pointer-events:none}#attente[hidden],#panne[hidden]{display:none}
+#attente h1{display:flex;gap:.06em;margin:0;font-size:clamp(34px,8.4vw,128px);font-weight:900;line-height:1}
+#attente h1 i{font-style:normal;padding:.06em .1em .1em;color:#f4efe6;background:var(--c);transform:rotate(var(--a)) translateY(var(--y));box-shadow:0 .035em 0 #b98a5e,0 .05em 0 #8f6844,0 .12em .18em #3a333040}
+#jauge{position:relative;width:min(46vw,520px);height:22px;background:#d2a77c;box-shadow:inset 0 3px 5px #3a333040}
+#jauge b{position:absolute;inset:3px auto 3px 3px;width:calc(100% - 6px);background:repeating-linear-gradient(90deg,#c9402f 0 7px,#b53626 7px 14px);transform:scaleX(.02);transform-origin:0 50%;transition:transform .35s ease-out}
+#etape{margin:-3vh 0 0;font-size:clamp(15px,1.5vw,20px);font-weight:600}
+#panne{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#f4efe6;z-index:30;padding:10vw}#panne h2{margin:0 0 .5em;font-size:34px}#panne p{margin:0;font-size:18px;max-width:34em}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/","rapier":"./vendor/rapier.mjs"}}</script></head>
+<body><canvas id="toile"></canvas>
+<div id="attente" role="status"><h1 aria-label="Catastrophes"></h1><div id="jauge"><b></b></div><p id="etape">On sort les ciseaux</p></div>
+<div id="panne" role="alert" hidden><h2>La ville ne se monte pas</h2><p></p></div>
+<script>
+// Le titre se découpe avant tout le reste, et la panne se dit même si aucun module ne se charge.
+[...'Catastrophes'].forEach((l, n) => { const i = document.createElement('i'), s = Math.sin(n * 12.9) * 43758.5 % 1; i.textContent = l; i.style.cssText = `--c:${['#c9402f', '#f08a2c', '#3b8fd0', '#74b04c', '#9b6fc0', '#3fb3b5'][n % 6]};--a:${(s * 7).toFixed(1)}deg;--y:${(Math.cos(n * 2.3) * .05).toFixed(3)}em`; document.querySelector('#attente h1').append(i); });
+window.panne = (raison, detail) => {
+  if (window.__erreur) return;
+  window.__erreur = raison + (detail ? '\n' + (detail.stack || detail.message || detail) : ''); console.error(window.__erreur);
+  document.querySelector('#panne p').textContent = raison; document.querySelector('#panne').hidden = false; document.querySelector('#attente').hidden = true;
+};
+addEventListener('error', e => { if (e.target !== window && e.target?.tagName === 'SCRIPT') panne('Un fichier du jeu manque. Il faut réinstaller Ricochet.', e.target.src); else if (!window.__pret) panne('Le jeu s’est arrêté pendant le montage.', e.error || e.message); }, true);
+addEventListener('unhandledrejection', e => { if (!window.__pret) panne('Le jeu s’est arrêté pendant le montage.', e.reason); });
+</script>
+<script type="module" src="./principal.js"></script><script src="./commandes.js"></script></body></html>
