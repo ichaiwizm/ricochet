@@ -295,6 +295,32 @@ function dessinerJeu(canvas, commandes) {
         ctx.fillStyle = couleur(args[0]);
         ctx.fillRect(0, 0, 960, 540);
       }
+      if (type === "texte") {
+        const [message, x, y, taille, c] = args;
+        ctx.fillStyle = couleur(c);
+        ctx.font = "600 " + Math.max(12, Math.min(64, taille)) + "px system-ui";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.fillText(message, x, y, Math.max(1, Math.min(960, 960 - x)));
+      }
+      if (type === "triangle" || type === "trait") {
+        const [x, y, u, v, a, b, c] = args;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(u, v);
+        if (type === "triangle") {
+          ctx.lineTo(a, b);
+          ctx.fillStyle = couleur(c);
+          ctx.fill();
+        } else {
+          ctx.save();
+          ctx.lineWidth = Math.max(0.5, Math.min(96, a));
+          ctx.lineCap = "round";
+          ctx.strokeStyle = couleur(b);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
       if (type === "rectangle") {
         const [x, y, w, h, c] = args;
         ctx.fillStyle = couleur(c);

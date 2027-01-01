@@ -14,7 +14,12 @@ let automate,
   dernierSon = -1;
 const entreesJeu = { px: 480, py: 270 },
   pressees = new Set();
-const axes = [
+const duo = jeu.format === 3 && jeu.joueurs === 2;
+const axes = duo ? [
+  ["gauche", "KeyA"], ["droite", "KeyD"], ["haut", "KeyW"], ["bas", "KeyS"],
+  ["action", "Space"], ["gauche2", "ArrowLeft"], ["droite2", "ArrowRight"],
+  ["haut2", "ArrowUp"], ["bas2", "ArrowDown"], ["action2", "Enter", "NumpadEnter"],
+] : [
   ["gauche", "KeyA", "ArrowLeft"],
   ["droite", "KeyD", "ArrowRight"],
   ["haut", "KeyW", "ArrowUp"],
@@ -22,8 +27,10 @@ const axes = [
   ["action", "Space"],
 ];
 function aide(touches = "ZQSD / WASD") {
-  el("#aide").textContent =
-    touches + " ou flèches · Espace ou clic pour " + jeu.action;
+  el("#aide").textContent = duo
+    ? "J1 · " + touches + " · Espace ou clic pour " + jeu.action +
+      " · J2 · flèches · Entrée pour " + jeu.action2
+    : touches + " ou flèches · Espace ou clic pour " + jeu.action;
   el("dialog p").textContent =
     el("#aide").textContent + " · R pour recommencer";
 }
@@ -35,7 +42,7 @@ async function disposition() {
       ["KeyW", "KeyA", "KeyS", "KeyD"]
         .map((k) => table.get(k))
         .join("")
-        .toUpperCase(),
+        .toUpperCase() || undefined,
     );
   } catch {}
 }
@@ -102,10 +109,11 @@ function debut() {
   dernierSon = -1;
   fini = stop = false;
   pressees.clear();
+  el("#pause").blur();
   el("#pause").textContent = "Échap · Menu";
   el("output").textContent = "";
   try {
-    automate = construire(jeu);
+    automate = construire(jeu, globalThis.suiviDesFormes);
     id = requestAnimationFrame(imageJeu);
   } catch (e) {
     pauseJeu(e.message, true);
@@ -113,6 +121,7 @@ function debut() {
 }
 function reprendreJeu() {
   menu.close();
+  el("#pause").blur();
   if (fini) return debut();
   avant = 0;
   id = requestAnimationFrame(imageJeu);
@@ -141,7 +150,7 @@ addEventListener("keydown", (e) => {
     debut();
     return;
   }
-  if (e.target instanceof HTMLButtonElement && e.code === "Space") return;
+  if (e.target instanceof HTMLButtonElement && ["Space", "Enter", "NumpadEnter"].includes(e.code)) return;
   if (axes.some(([, ...codes]) => codes.includes(e.code))) {
     e.preventDefault();
     pressees.add(e.code);

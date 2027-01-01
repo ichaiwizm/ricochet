@@ -10,3 +10,8 @@ Vérifie le fichier avec lire.mjs puis prépare le HTML dans un nouveau
 fichier. Essaie un échec et une victoire, Échap, la reprise et la sortie.
 Montre le HTML local et distingue le contrôle de démarrage de la partie
 réellement jouée. Aucun envoi sans accord explicite de l’auteur.
+
+Pour des dialogues, deux joueurs ou un tracé, pars du format 3 et choisis
+un exemple dans le tableau du guide. Garde chaque phrase lisible dans le
+programme. N’encode pas les lettres en dessins. En duo, teste que chaque
+personnage répond seul, puis que les deux réagissent au même instant.

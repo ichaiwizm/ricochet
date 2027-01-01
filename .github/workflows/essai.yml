@@ -1,10 +1,10 @@
-name: Essai de la galerie
+name: Essai des trois exemples
 on:
   push:
-    tags: ["controle-pages-[0-9]*"]
+    tags: ["controle-creation-[0-9]*"]
 permissions:
   contents: read
-concurrency: controle-pages
+concurrency: controle-creation
 jobs:
   jouer:
     if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm'
@@ -36,23 +36,7 @@ jobs:
           node --version
           npm ci --prefix controle/partie --ignore-scripts --no-audit --no-fund
           node --test verification.mjs jeux/relais/verification.mjs programmes/essais.test.mjs
-          node vitrine/preparer.mjs
-          mkdir public
-          mv site public/ricochet
-      - name: Jouer depuis la galerie
+      - name: Terminer les trois jeux dans des profils hors ligne
         shell: bash
         working-directory: jeu
-        run: |
-          set -eu
-          if [[ "$RUNNER_OS" == Windows ]]; then
-            python controle/partie/servir.py > serveur.log 2>&1 &
-            serveur=$!
-            trap 'kill "$serveur"' EXIT
-            node controle/partie/galerie.mjs
-          else
-            python3 controle/partie/servir.py > serveur.log 2>&1 &
-            serveur=$!
-            trap 'kill "$serveur"' EXIT
-            sudo safaridriver --enable
-            python3 controle/partie/safari.py
-          fi
+        run: node controle/partie/exemples.mjs

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="238" height="52" viewBox="0 0 238 52" role="img">
+  <title>Jouer maintenant</title>
+  <rect width="238" height="52" rx="26" fill="#146256"/>
+  <path d="M25 17v18l15-9z" fill="#fff9ed"/>
+  <text x="132" y="33" text-anchor="middle" fill="white" font-family="Arial,sans-serif" font-size="18" font-weight="bold">Jouer maintenant</text>
+</svg>
