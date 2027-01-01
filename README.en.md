@@ -18,11 +18,13 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 
 Choose **Défis → Premier caillou**. Aim at the red tower and hold until the red bar fills, then release. Press Escape for controls. The games are in French. After playing, stop the server with Ctrl+C in the terminal.
 
+For **Le relais des toits**, run `node jeux/relais/jouer.mjs` from the same folder.
+
 </details>
 
 ## Le relais des toits
 
-Follow Alma across the rooftops and relight the lighthouse lanterns. Run `node jeux/relais/jouer.mjs` from the same folder.
+Follow Alma across the rooftops and relight the lighthouse lanterns.
 
 [![The start of the rooftop route on Mac](images/relais.jpg)](jeux/relais/README.md)
 

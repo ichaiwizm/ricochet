@@ -18,11 +18,13 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 
 Dans **Défis → Premier caillou**, vise la tour rouge. Maintiens le clic jusqu’à ce que la barre rouge soit pleine, puis relâche. Échap affiche les commandes. Après la partie, arrête le serveur avec Ctrl+C dans le terminal.
 
+Pour **Le relais des toits**, lance `node jeux/relais/jouer.mjs` depuis le même dossier.
+
 </details>
 
 ## Le relais des toits
 
-Suis Alma sur les toits et rallume les lanternes du phare. Lance `node jeux/relais/jouer.mjs` depuis le même dossier.
+Suis Alma sur les toits et rallume les lanternes du phare.
 
 [![Départ de la tournée sur Mac](images/relais.jpg)](jeux/relais/README.md)
 
