@@ -36,7 +36,7 @@ jobs:
           node --version
           npm ci --prefix controle/partie --ignore-scripts --no-audit --no-fund
           node --test jeux/soin/verification.mjs programmes/essais.test.mjs
-      - name: Essayer les huit outils du salon
+      - name: Essayer les sept outils et la main du salon
         shell: bash
         working-directory: jeu
         run: |
