@@ -4,13 +4,17 @@
 
 [English](README.en.md)
 
-Joue à Catastrophes ou donne une idée à ton agent pour créer ton propre jeu en 2D ou en 3D.
+Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou donne une idée à ton agent pour créer ton propre jeu en 2D ou en 3D.
 
 ![Un météore traverse la tour de carton](images/tour.gif)
 
 ## Jouer sur Mac ou Windows
 
-[Télécharge le projet](https://github.com/ichaiwizm/ricochet/archive/refs/heads/essai.zip), décompresse-le et lance `node jouer.mjs` dans le dossier avec [Node.js](https://nodejs.org/fr/download) 20 ou plus. Les ressources se téléchargent au premier lancement. Choisis **Défis**, puis **Premier caillou**. Garde le clic sur la tour rouge une seconde et demie puis relâche. Échap affiche les commandes. Après avoir fermé l’onglet, arrête le serveur avec Ctrl+C dans le terminal.
+1. [Télécharge le ZIP](https://github.com/ichaiwizm/ricochet/archive/refs/heads/essai.zip) et décompresse-le. Installe [Node.js LTS](https://nodejs.org/fr/download) si nécessaire.
+2. Sur Windows, ouvre le dossier qui contient `jouer.mjs`, tape `cmd` dans la barre d’adresse et appuie sur Entrée. Sur Mac, fais un clic droit sur ce dossier dans le Finder, puis choisis **Services → Nouveau terminal au dossier**.
+3. Lance `node jouer.mjs`. Si le navigateur ne s’ouvre pas, ouvre l’adresse affichée. Les ressources se téléchargent au premier lancement.
+
+Dans **Défis → Premier caillou**, vise la tour rouge. Maintiens le clic jusqu’à ce que la barre rouge soit pleine, puis relâche. Échap affiche les commandes. Après la partie, arrête le serveur avec Ctrl+C dans le terminal.
 
 ## Le relais des toits
 

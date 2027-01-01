@@ -30,3 +30,11 @@
 
 @keyframes pose { from { transform: translateX(var(--x, 0)) scale(1.5) rotate(7deg); opacity: 0; } } @keyframes descend { from { translate: 0 -130%; rotate: -5deg; } } @keyframes non { 25% { translate: -9px; } 60% { translate: 9px; } }
 @media (prefers-reduced-motion: reduce) { #jeu * { animation: none !important; transition: none !important; } }
+
+/* Sur une petite fenêtre, garder les cartes à leur taille lisible et faire défiler la planche. */
+#jeu .voile { overflow: auto; overscroll-behavior: contain; place-items: safe center; }
+#jeu .planche:has(.cartes) { box-sizing: border-box; max-width: 100%; }
+@media (max-width: 900px) { #jeu .cartes { grid-template-columns: repeat(4, 184px); } }
+@media (max-width: 740px) { #jeu .cartes { grid-template-columns: repeat(3, 184px); } }
+@media (max-width: 580px) { #jeu .cartes { grid-template-columns: repeat(2, 184px); } }
+@media (max-width: 410px) { #jeu .cartes { grid-template-columns: 184px; } }
