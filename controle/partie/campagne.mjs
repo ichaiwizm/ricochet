@@ -86,6 +86,7 @@ try {
       await p.setViewportSize({width:640,height:400});
       const cartes = p.locator("button.carte");
       await cartes.first().waitFor();
+      await p.locator(".planche").evaluate(e=>Promise.all(e.getAnimations().map(a=>a.finished)));
       if(await cartes.count()!==10) throw Error("Liste incomplète");
       for(const carte of await cartes.all()){
         await carte.scrollIntoViewIfNeeded();
