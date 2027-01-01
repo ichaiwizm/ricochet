@@ -1,0 +1,1570 @@
+{
+  "Ricochet.exe": {
+    "octets": 3770880,
+    "sha256": "95a81c8a922a40eb0aa2a31f3126836b33e4e141d40f596c9033e696f5dfc475"
+  },
+  "Ricochet.png": {
+    "octets": 42113,
+    "sha256": "148f59cbd7e8658788e3906623030c3542cc7e23bf6ef25e252d84cd02dd4ad3"
+  },
+  "WebView2Loader.dll": {
+    "octets": 195440,
+    "sha256": "dd047a017443d2464760e48a135908e95a87d4b2a08e12e2b60ce54d94596044"
+  },
+  "licences/AJIAN-CHARACTER.txt": {
+    "octets": 3109,
+    "sha256": "a01649d4e150a782e21af87cfed1c78567308708380ce08c17a005e2345cc11e"
+  },
+  "licences/CATASTROPHES.md": {
+    "octets": 1182,
+    "sha256": "ce43904456a129f1047594b15327babf58321de3fd082745a2c5acc73fff3790"
+  },
+  "licences/CREDITS-SONS.md": {
+    "octets": 13689,
+    "sha256": "6285e9beb04a8435077ae795c263c0be470a403cc1835c58302e4ff3c791ede9"
+  },
+  "licences/CREDITS-cube.md": {
+    "octets": 431,
+    "sha256": "ba64f54b7b0d282583f17b43d588386c1865caded93a7c7f242a37e39753fd85"
+  },
+  "licences/CREDITS-soin.md": {
+    "octets": 354,
+    "sha256": "fcc43b1b5f93a1f02e4eb963f8aec015b26c4501e78a627408ff6d1befbf7bec"
+  },
+  "licences/DEPENDANCES-rapier-rust.txt": {
+    "octets": 199726,
+    "sha256": "8d70738fc308452589b54b0501953a5d5e6dc6af1c8440dfc188829537b4c4ee"
+  },
+  "licences/GCC-GPL-3.0.txt": {
+    "octets": 35147,
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  "licences/GCC-bibliotheques.txt": {
+    "octets": 2426,
+    "sha256": "62a0e170847ac061d9157abed8b587d29a5b739dd1b56a5a2ffcf4691c431eb0"
+  },
+  "licences/GCC-exception-3.1.txt": {
+    "octets": 3324,
+    "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+  },
+  "licences/LICENCE-Ricochet.txt": {
+    "octets": 1078,
+    "sha256": "ee25213552afa7b63671225b17f037dd8b320de22bd9ae381b6ed0c9c356f1ea"
+  },
+  "licences/LICENCE-ajian.txt": {
+    "octets": 1082,
+    "sha256": "52a836340870fac4d9d675bfe154e613bde3fe5912208f026699865ed7b07847"
+  },
+  "licences/LICENCE-base64-js.txt": {
+    "octets": 1081,
+    "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+  },
+  "licences/LICENCE-programmes.txt": {
+    "octets": 1079,
+    "sha256": "99d1a8bdb597096777b2dc568d13298dc0b470870363a7a34c3beb576a703d8b"
+  },
+  "licences/LICENCE-rapier-rust.txt": {
+    "octets": 11347,
+    "sha256": "ceacfa4d7fa67df64ab09a56fe248c50a3bfc9bc00374d69bd74ad763b14b89c"
+  },
+  "licences/LICENCE-rapier.txt": {
+    "octets": 11343,
+    "sha256": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519"
+  },
+  "licences/LICENCE-three-170.txt": {
+    "octets": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  "licences/LICENCE-three.txt": {
+    "octets": 1081,
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "licences/LICENCE-tslib.txt": {
+    "octets": 806,
+    "sha256": "f8b254da37e08406ccb6c9d8321ef584d1b22f44f9e12d5436325aeea0e6d60b"
+  },
+  "licences/MinGW-w64.txt": {
+    "octets": 2326,
+    "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+  },
+  "licences/NOTICE-ajian.txt": {
+    "octets": 3202,
+    "sha256": "04e708992da1cb3f89eb6a9e0b4825c4e8c2f5e30c89357f4347a348fee0f6a1"
+  },
+  "licences/NSIS.txt": {
+    "octets": 3746,
+    "sha256": "1671b3e58b8cb0d50e08ee5baba11631001a423eb1da5dd74e4d70aa97c261b1"
+  },
+  "licences/PORTEE.txt": {
+    "octets": 967,
+    "sha256": "98906b0f47a8f83f663d4bcde1c11aaeb5d8c448a11b5b91fd6dd3bdced97cc7"
+  },
+  "licences/RELAIS-DES-TOITS.md": {
+    "octets": 1369,
+    "sha256": "a091c786596636eef2710029628f306c1f9d5cc862f8864c117042ffd2c2589e"
+  },
+  "licences/SADIE-II-mention.txt": {
+    "octets": 463,
+    "sha256": "1bf9b822e27a041c665d93bcfd5dd919318b961cec4422e1c14ee409963f6f54"
+  },
+  "licences/SADIE-II.txt": {
+    "octets": 11558,
+    "sha256": "49bbe9114e49214df2ccc324cb3ac8d1d1aa1c3a0947f94c286765e86647b32e"
+  },
+  "licences/SONS-PROMENADES.md": {
+    "octets": 1236,
+    "sha256": "52e9e5760efeb5950b6569b076e2c1355d1f3098db15320979328990616e9c3d"
+  },
+  "licences/WebView2-LICENSE.txt": {
+    "octets": 1487,
+    "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+  },
+  "licences/WebView2-NOTICE.txt": {
+    "octets": 3894,
+    "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+  },
+  "licences/json.txt": {
+    "octets": 1076,
+    "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+  },
+  "licences/winpthreads.txt": {
+    "octets": 9673,
+    "sha256": "097bad62dc50aeb2b6767577dfd099c622e99aa7487bb3818e256e0638f1becb"
+  },
+  "licences/zlib.txt": {
+    "octets": 1002,
+    "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2"
+  },
+  "ressources/anglais.json": {
+    "octets": 29305,
+    "sha256": "0a6a2b8e66c2520664768fa0003ff08f18ca06da8722f0006c991d4e52366957"
+  },
+  "ressources/catalogue.json": {
+    "octets": 11357,
+    "sha256": "d64506685f9f281adb0a783d7da383cfbc9e1028cd121c465f3560f5e4a7e7ff"
+  },
+  "ressources/commandes-page.js": {
+    "octets": 29441,
+    "sha256": "90fc5f69a6f8af5c81bc783303f49de8dd765f6992d46e4ae4bbebecbcbd7ab1"
+  },
+  "ressources/creation.json": {
+    "octets": 3503,
+    "sha256": "599071f910e7d39099882584394429ce58f1a7fa6dba84e62169513e1f80cb0d"
+  },
+  "ressources/galerie.json": {
+    "octets": 6069,
+    "sha256": "e9c2cd9d14d55e3c38b72ada2f917fa1373c0e51ddc5359af968e30c0f57ccdf"
+  },
+  "ressources/jeux/averse/depart.json": {
+    "octets": 36,
+    "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "ressources/jeux/averse/jeu.json": {
+    "octets": 180,
+    "sha256": "c02126d1fd397621ae7dcc0896ae1e21545fd3fde9a388751fc54b4a0a60efde"
+  },
+  "ressources/jeux/averse/vignette.png": {
+    "octets": 55644,
+    "sha256": "eec2fb6df694c1c674dc77b6ee793f569c44c45dc7d64360c59637665ba8b15b"
+  },
+  "ressources/jeux/catastrophes/depart.json": {
+    "octets": 52,
+    "sha256": "e0389bacc80be80ab29c030d5fee54edf5880954cce27b011bb0a8252625fec9"
+  },
+  "ressources/jeux/catastrophes/jeu.json": {
+    "octets": 245,
+    "sha256": "9128a46627ba950e5cf7f68e85d5cc32bea57aad59835363e6d41187fe8e1ea8"
+  },
+  "ressources/jeux/catastrophes/vignette.jpg": {
+    "octets": 1157865,
+    "sha256": "9d4f0db03527e204cccdee53f92efedbd11dd503ef0fa3c850195674976b12b3"
+  },
+  "ressources/jeux/col-de-braise/depart.json": {
+    "octets": 36,
+    "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "ressources/jeux/col-de-braise/jeu.json": {
+    "octets": 179,
+    "sha256": "b69b154c4e67689e32afac04d1e7b3f8e97da1a666418aa6d47738e7d14c32f5"
+  },
+  "ressources/jeux/col-de-braise/vignette.png": {
+    "octets": 88740,
+    "sha256": "0e83d1991dac81a33bddf49ed1d7dbf91fa088693692447ec722d40dd6c42635"
+  },
+  "ressources/jeux/ile-cube/depart.json": {
+    "octets": 36,
+    "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "ressources/jeux/ile-cube/jeu.json": {
+    "octets": 180,
+    "sha256": "a9c1b3cea370390f0ecd3f64c539a7d8c58bac31d7579372b4f671d0363f517d"
+  },
+  "ressources/jeux/ile-cube/vignette.png": {
+    "octets": 469663,
+    "sha256": "a80ad98d2516e206cac94384a878b56f5b4cab814b6a3bcffb31f3c6712a316a"
+  },
+  "ressources/jeux/perles-jumelles/depart.json": {
+    "octets": 36,
+    "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "ressources/jeux/perles-jumelles/jeu.json": {
+    "octets": 181,
+    "sha256": "bdcfe3e705c8ac5f837678a9c9fd26ee284b28be1f00063cde687e9d7fb90ee7"
+  },
+  "ressources/jeux/perles-jumelles/vignette.png": {
+    "octets": 59238,
+    "sha256": "5c233ab7a76a4bd0786ef6dab1e8d2d7af8083d62d92120d0601cd5917df97a0"
+  },
+  "ressources/jeux/relais-des-toits/depart.json": {
+    "octets": 46,
+    "sha256": "f493b534d291fea1afe3ada8bc73a0f6ceb578d958a10b8e009e930965e4f1d0"
+  },
+  "ressources/jeux/relais-des-toits/jeu.json": {
+    "octets": 378,
+    "sha256": "62148970a6b5e13fbb84ccb1b6fb90bf21b2c2f8f5f34b3af1faa4a2f2c5cf10"
+  },
+  "ressources/jeux/soin/depart.json": {
+    "octets": 36,
+    "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "ressources/jeux/soin/jeu.json": {
+    "octets": 185,
+    "sha256": "b6760f074b35683cd8983801de2726ec1264f8c01c443479e62596724846c3b3"
+  },
+  "ressources/jeux/soin/vignette.png": {
+    "octets": 526236,
+    "sha256": "eb038e0e1907593455a0e9c44dfb0aff1c996c3cf3b6191aba4e6d6c2b3f2166"
+  },
+  "ressources/mecaniques/aiguiller.json": {
+    "octets": 80,
+    "sha256": "b95bff09695c077bcdea3b8963686cbca146cfc31b00a86d88f746fd1624b66f"
+  },
+  "ressources/mecaniques/deraper.json": {
+    "octets": 80,
+    "sha256": "961d93a83fa77d782c445187b8d6c981124d961b2ceb4c892d7216ed092ac281"
+  },
+  "ressources/mecaniques/detruire.json": {
+    "octets": 103,
+    "sha256": "24a9bf5f425cb05a08758b51c76f9b01e0634e8cb5c8c111e39216d75e2eb977"
+  },
+  "ressources/mecaniques/explorer.json": {
+    "octets": 87,
+    "sha256": "da539ca7a27e1b1d2d2206fbac4f121939411b9d23e462a541fca306fda00422"
+  },
+  "ressources/mecaniques/interroger.json": {
+    "octets": 83,
+    "sha256": "8c4e7d432c30327c4ce72ef4e02c410b244c8d094a867a6c44bf27f70799af73"
+  },
+  "ressources/mecaniques/passer-un-objet.json": {
+    "octets": 136,
+    "sha256": "60101542f0fd8b1e234b7c4926d44028c5633842b10e81100eefa1ef2de311d7"
+  },
+  "ressources/mecaniques/regarder.json": {
+    "octets": 88,
+    "sha256": "a3a4310c4f985e99c5b2efe2031b6a5eac35214ff00befcbd48d4c6f8699c059"
+  },
+  "ressources/mecaniques/soigner.json": {
+    "octets": 91,
+    "sha256": "d055044b19583d4e4fa2db8efc1d20437f17a44c437a2abd7a3ad134c43da3f0"
+  },
+  "ressources/mondes/bains/monde.json": {
+    "octets": 195,
+    "sha256": "6485f3f4eb61c05b1aeb641d50ddc9b0d29f90b5fe2d036c5aed35bf32032943"
+  },
+  "ressources/mondes/commun/averse/fichiers.json": {
+    "octets": 28,
+    "sha256": "dec17234f0b8f69205d43a932d0b16ef946566e7531b2d9d59b43125706bc573"
+  },
+  "ressources/mondes/commun/averse/index.html": {
+    "octets": 39405,
+    "sha256": "29839f089cf2d0cbf8451b14cb23d3169abee632732cd8ce0c70cdc254fecb90"
+  },
+  "ressources/mondes/commun/carton/catastrophes.html": {
+    "octets": 3514,
+    "sha256": "aa74684872fe9c06d7ee00b53b65fb6bea5483d6e96a3e032375c561be192dee"
+  },
+  "ressources/mondes/commun/carton/effets/confettis.js": {
+    "octets": 13616,
+    "sha256": "f21f9f976d3657310324301fd2616855b950d7f93db5e830200d81cf5a091d2e"
+  },
+  "ressources/mondes/commun/carton/effets/feu.js": {
+    "octets": 30839,
+    "sha256": "c2f3efcdbd2bad9af0b615dbc8cd19da2d0c87fdefebc78dd14a8745c8a8558b"
+  },
+  "ressources/mondes/commun/carton/effets/onde.js": {
+    "octets": 5870,
+    "sha256": "6e1507e4083062612c929e734bed354b6e117d43c27c0f3885e113af69abf323"
+  },
+  "ressources/mondes/commun/carton/effets/ouate.js": {
+    "octets": 22774,
+    "sha256": "497c482a25dbf336d16f6f68ea2153fbe94b170e941f9b1c24d632bcc736be5a"
+  },
+  "ressources/mondes/commun/carton/effets/relief.js": {
+    "octets": 949,
+    "sha256": "a443f085641e088a75d57415a638aa31c26d695361e4d25f1cef5a90268e3512"
+  },
+  "ressources/mondes/commun/carton/fichiers.json": {
+    "octets": 2629,
+    "sha256": "7baed655dfb8bfd1b89b9109a30af6e384ed3a07cfff5ddeb9c2ad63be889cad"
+  },
+  "ressources/mondes/commun/carton/fleaux/feuilles.js": {
+    "octets": 13696,
+    "sha256": "eab04c39197e278e5559009f10e836ecd0f69de2f8073338a13e544c87a9766a"
+  },
+  "ressources/mondes/commun/carton/fleaux/foudre.js": {
+    "octets": 16304,
+    "sha256": "fd72e3a517c2674f278ece93a0ec28b76298831654c78f9e50d80f7944b71ad6"
+  },
+  "ressources/mondes/commun/carton/fleaux/meteores-dessin.js": {
+    "octets": 15963,
+    "sha256": "9c72d1a713df278bd93d72ce108e260cefb46d2cd2f868a0eaf3ba9743ab6c2a"
+  },
+  "ressources/mondes/commun/carton/fleaux/meteores.js": {
+    "octets": 27670,
+    "sha256": "824e938e4c38122377f6537d8634fa510f6180bf288788ca73b925eabe6aea58"
+  },
+  "ressources/mondes/commun/carton/fleaux/seisme.js": {
+    "octets": 27305,
+    "sha256": "97fd9ed27dba0a90ca902c0bbffd2b6a42defb3ce3069da329e6a5b9996093e4"
+  },
+  "ressources/mondes/commun/carton/fleaux/tornade.js": {
+    "octets": 27376,
+    "sha256": "e126461c656c85b01995242fbacbaa00d3cd085d0950481ae365660a26751fc3"
+  },
+  "ressources/mondes/commun/carton/fleaux/vague.js": {
+    "octets": 23239,
+    "sha256": "ed65ae4f1d472f63d0e0d0edfccb8507671b59b2eb24828a9ef71d4c5532fecc"
+  },
+  "ressources/mondes/commun/carton/formes/bateau-cargo.glb": {
+    "octets": 59656,
+    "sha256": "5754b189a26e045be6fe7e30a652cc537c2d5b572584acecf10b70768b0229d0"
+  },
+  "ressources/mondes/commun/carton/formes/bateau-plie-jaune.glb": {
+    "octets": 12736,
+    "sha256": "03fddc331112c37db40b42b7b1b8d1f7b3176513c5e3fdf6ffb3d6bff844f680"
+  },
+  "ressources/mondes/commun/carton/formes/bateau-plie.glb": {
+    "octets": 12740,
+    "sha256": "f64682702758ee58bffd28dfa6426db7cb30b98191a6ee4ab77581fa70ab1ddd"
+  },
+  "ressources/mondes/commun/carton/formes/bateau-voilier.glb": {
+    "octets": 18472,
+    "sha256": "b8c45838fe82077f682b84e2184963a580802ce94fbc1743f3e3ab267428d580"
+  },
+  "ressources/mondes/commun/carton/formes/meteores.json": {
+    "octets": 3214090,
+    "sha256": "07ebee9e1b71ca828130eede6665de10c5fc9fc90f22a8f7a786997ed88de8f0"
+  },
+  "ressources/mondes/commun/carton/formes/vie-rue.glb": {
+    "octets": 785836,
+    "sha256": "e6ffb98102c2f29a535682e79dcadebe2bf0f7d6033d37ac4ac85443a83156b5"
+  },
+  "ressources/mondes/commun/carton/formes/vie-vehicules.glb": {
+    "octets": 1527752,
+    "sha256": "3da524833b5f481454d7ef015ea6bdde61749f9b7c2ee8f9e36a55c3df214742"
+  },
+  "ressources/mondes/commun/carton/immeubles/index.js": {
+    "octets": 983,
+    "sha256": "d37b31fae42e1a6a39cac7daded17dc0e4219d61d53916c525f13642d0b611db"
+  },
+  "ressources/mondes/commun/carton/immeubles/maisons.js": {
+    "octets": 17301,
+    "sha256": "57ba1392999fa047b6283e56656202cddbde81034299d6674ab598a35099006b"
+  },
+  "ressources/mondes/commun/carton/immeubles/outils-port.js": {
+    "octets": 12630,
+    "sha256": "a191f14270f76ceaed1cc0a8295f8362b6ac2cd5124de6987e6e8e421623666e"
+  },
+  "ressources/mondes/commun/carton/immeubles/outils-rue.js": {
+    "octets": 36649,
+    "sha256": "4d5ad11c4901f2c87cbf71bcbfc8c466cc3af93383947e1855ecf7d6ae823f8d"
+  },
+  "ressources/mondes/commun/carton/immeubles/outils-tours.js": {
+    "octets": 21432,
+    "sha256": "60788dff81fe8b642263f0f498528669bb0ee5ce9dc644b1002d445a55f75062"
+  },
+  "ressources/mondes/commun/carton/immeubles/port.js": {
+    "octets": 16610,
+    "sha256": "df01eab40fbe8cf04b1aac3ea0c218010105529b48d7e901b69f8cf5515c24f3"
+  },
+  "ressources/mondes/commun/carton/immeubles/public.js": {
+    "octets": 18655,
+    "sha256": "c3caeb04cd1f5b32a0bcf9385c7ad3334e206398e1cec81406545f8b4395bc8c"
+  },
+  "ressources/mondes/commun/carton/immeubles/rue.js": {
+    "octets": 28952,
+    "sha256": "88008497a6cf07763f295b60ccd46d51487912e636a03e2c3ece6efb71d11403"
+  },
+  "ressources/mondes/commun/carton/immeubles/toit-joueur.js": {
+    "octets": 4737,
+    "sha256": "bef6f9c1debd77446acaa4f8220a45517624e5c40be4beee5743ffba0a7b36bf"
+  },
+  "ressources/mondes/commun/carton/immeubles/tours.js": {
+    "octets": 24710,
+    "sha256": "5b9bc606636bb39af324d7b7d300d3dcf8bf45b97b754be56a84ea49702c292b"
+  },
+  "ressources/mondes/commun/carton/index.html": {
+    "octets": 226,
+    "sha256": "c7abe71f9e22774b07afef6b9a3b2c4e587fa13f601ea6f327e9f9ac4dab848d"
+  },
+  "ressources/mondes/commun/carton/jeu/affichage.css": {
+    "octets": 5373,
+    "sha256": "74a312e50a17b47d89e50d94deb6f71557358592c7398ccdc389f1313484c592"
+  },
+  "ressources/mondes/commun/carton/jeu/affichage.js": {
+    "octets": 17055,
+    "sha256": "da14ae2e05b9090c72232a0394e453ef268745d86b66be76877527f0320e2e29"
+  },
+  "ressources/mondes/commun/carton/jeu/cadence.js": {
+    "octets": 2296,
+    "sha256": "7eaafb53d5117bbde2fe0c19e728de92802b70ab70099fe4dbc4e2eb8fae8e2d"
+  },
+  "ressources/mondes/commun/carton/jeu/camera.js": {
+    "octets": 12081,
+    "sha256": "eefaf2e4285ba55772c301d638bbd6b691c2d314668e050099f02af22ea5a84f"
+  },
+  "ressources/mondes/commun/carton/jeu/choix.js": {
+    "octets": 1065,
+    "sha256": "f94a1644b605402a7c5bb4d1e8fb59149e4089faa4c74abc937086ce3621ce67"
+  },
+  "ressources/mondes/commun/carton/jeu/defis.js": {
+    "octets": 2663,
+    "sha256": "ad741aca86e20e0a3f273b3a74ca947c3bf96c0dd2b66a9c237334491e338554"
+  },
+  "ressources/mondes/commun/carton/jeu/depliage.js": {
+    "octets": 2430,
+    "sha256": "bdb017ccafb6757a7931021b11935507399898b029915b04b48d0586d78c7850"
+  },
+  "ressources/mondes/commun/carton/jeu/papier.js": {
+    "octets": 15570,
+    "sha256": "34d2e426f4ff06bec41b1d5a2d96124479935acca23abc433238d41a97c350dc"
+  },
+  "ressources/mondes/commun/carton/jeu/regles.js": {
+    "octets": 9350,
+    "sha256": "d3da2b5ea2dba52b2a0cf20ad26b7db39ddb57b23650fcf307f400aa56622846"
+  },
+  "ressources/mondes/commun/carton/jeu/visee.js": {
+    "octets": 11534,
+    "sha256": "b0ca911d8b5f48affa3ad0df3fea4a251bf277278f16f0500e10708c24480ed7"
+  },
+  "ressources/mondes/commun/carton/physique/air.js": {
+    "octets": 3879,
+    "sha256": "60a1f1bce96904ee2d9673fac842e937439429f4cdc3e2e2a0173fca9d92964b"
+  },
+  "ressources/mondes/commun/carton/physique/charge.js": {
+    "octets": 10050,
+    "sha256": "c544f387aa245eb7133b4ed75c820407936cf6c054a80a617fdbbdc80f377ff1"
+  },
+  "ressources/mondes/commun/carton/physique/dechirure.js": {
+    "octets": 39049,
+    "sha256": "88369da941df24b7382a1cde415fed6e58818cacd35c9fa9236a127a0acd3261"
+  },
+  "ressources/mondes/commun/carton/physique/monde.js": {
+    "octets": 24883,
+    "sha256": "ffcb5d75624f99572df2f9b4303c7d255e66eec6328dcb05edf33dd62a342640"
+  },
+  "ressources/mondes/commun/carton/physique/structure.js": {
+    "octets": 52490,
+    "sha256": "7403d8681623a04c2565cf0ca200ee389a8097177f43a5390599a13c442d46d3"
+  },
+  "ressources/mondes/commun/carton/principal.js": {
+    "octets": 26355,
+    "sha256": "a811f1e389e5d9b2d21012cdc12cc44729c9ae6fd359795e7813b7802ae9a981"
+  },
+  "ressources/mondes/commun/carton/socle/commun.js": {
+    "octets": 1679,
+    "sha256": "56c1e021db2dfebfbfc01cd6e2249269dcbc12d9c4441a97761c7fc017b688ae"
+  },
+  "ressources/mondes/commun/carton/son/foule.js": {
+    "octets": 4197,
+    "sha256": "d026f340316d087a5b6ca23ef8b3818aa4d639ff60295d50fc0e734525b29e8e"
+  },
+  "ressources/mondes/commun/carton/son/matieres.js": {
+    "octets": 1729,
+    "sha256": "261d17b9dfc861c9295fa5cecc86d0c9ba89f2337c59882e58ff47395ca95520"
+  },
+  "ressources/mondes/commun/carton/son/nappe.js": {
+    "octets": 4239,
+    "sha256": "b5f94e3f922cc6e12aee6e68bcb104d319fc68c47fcda44b3f48a0ae2cbe4aa0"
+  },
+  "ressources/mondes/commun/carton/son/prises.js": {
+    "octets": 3341,
+    "sha256": "41278f1055e679e523fba18fbc407af80918ba83e66d61910d93df8d2436655e"
+  },
+  "ressources/mondes/commun/carton/son/prises/carton-gros.wav": {
+    "octets": 561794,
+    "sha256": "86035666212c12453505371d6c4dd4a05999cf3febd27ab5794db7989fc4e8a5"
+  },
+  "ressources/mondes/commun/carton/son/prises/carton-moyen.wav": {
+    "octets": 759700,
+    "sha256": "49ce05199f99a6428f4a9a1914ae38f5f85ae5d44298168e6d9ba9b220bcf6a3"
+  },
+  "ressources/mondes/commun/carton/son/prises/dechire-carton.wav": {
+    "octets": 1178378,
+    "sha256": "b7738ce23ba89184bea8f77c9cb5143f922ae66a60ed3dc298a33c4b302ef0cf"
+  },
+  "ressources/mondes/commun/carton/son/prises/dechire-long.wav": {
+    "octets": 1264506,
+    "sha256": "70ec997d8df5775e1be13427ff5df604de81d538e3b44d688f45ea989e942cae"
+  },
+  "ressources/mondes/commun/carton/son/prises/dechire-papier.wav": {
+    "octets": 967894,
+    "sha256": "76f7565f632a1866176531dd97f426b2f9394d3d233937fcf5166108fb94b923"
+  },
+  "ressources/mondes/commun/carton/son/prises/deplie.wav": {
+    "octets": 767446,
+    "sha256": "6100088bfb277baae720a865bccd3e3d5b0dc5927c0bbcd4bbe43aa671428a54"
+  },
+  "ressources/mondes/commun/carton/son/prises/eclate.wav": {
+    "octets": 158128,
+    "sha256": "848715e92751fa3e4b0ddaa29b459cddc6d5306ef7c8f29a6113f94ce5265779"
+  },
+  "ressources/mondes/commun/carton/son/prises/feu.wav": {
+    "octets": 1124842,
+    "sha256": "390d2d2b7632a369f701072ed0ef1753f5ef51a640a0cc0ebb30d267a59afc34"
+  },
+  "ressources/mondes/commun/carton/son/prises/flamme.wav": {
+    "octets": 212606,
+    "sha256": "3ef075826c861c8b0774d7e51b17fc50520c4073f439325192295d9d50bf9251"
+  },
+  "ressources/mondes/commun/carton/son/prises/froisse-court.wav": {
+    "octets": 475774,
+    "sha256": "838f3036fda2cf726d4baf5a78b72dd69f1a18c4688faae5c52e80bee9f0ca48"
+  },
+  "ressources/mondes/commun/carton/son/prises/froisse.wav": {
+    "octets": 1702732,
+    "sha256": "f38f9f1b91e637e9367b011b2cc3ed6a4b77c2aebcc2acd094f91025aed394cc"
+  },
+  "ressources/mondes/commun/carton/son/prises/goeland.wav": {
+    "octets": 152964,
+    "sha256": "5810ff1b6703244bed0da0b412ff18c146721d9f20ba7608c3dc7f731191f3f8"
+  },
+  "ressources/mondes/commun/carton/son/prises/grave.wav": {
+    "octets": 363428,
+    "sha256": "61a2b17dd67a7327b2806e888fd836a510529f166293187f6c9bef7afc266993"
+  },
+  "ressources/mondes/commun/carton/son/prises/mer.wav": {
+    "octets": 801782,
+    "sha256": "1cd218f93e6529822e9fffa188c27330bf03a40d9dedb0f5774a01b29c993062"
+  },
+  "ressources/mondes/commun/carton/son/prises/pli.wav": {
+    "octets": 473212,
+    "sha256": "7d2b61f2aee8f922868e9cb4bba538648d9e4a85a9faa4e92513c017dba945e1"
+  },
+  "ressources/mondes/commun/carton/son/prises/roule.wav": {
+    "octets": 620090,
+    "sha256": "3fe65671de8836099b097d625dcfad8e91b6fa15f07d51959acbcfbb2374a3d9"
+  },
+  "ressources/mondes/commun/carton/son/prises/souffle.wav": {
+    "octets": 311390,
+    "sha256": "62e2b36735261ba445053db2d6343d98eb5412296c13467ab25f7fb605a6c5b4"
+  },
+  "ressources/mondes/commun/carton/son/prises/tole.wav": {
+    "octets": 867932,
+    "sha256": "d74362ee1e3d91f3c125c93951eef0945ab125fb734e62cee7847f57446695df"
+  },
+  "ressources/mondes/commun/carton/son/prises/tombe-papier.wav": {
+    "octets": 680752,
+    "sha256": "a6d35f96cfc199e167da5714d185b67dffa93760fb80dd3c2fd3a085178bfe8f"
+  },
+  "ressources/mondes/commun/carton/son/prises/tremble.wav": {
+    "octets": 695324,
+    "sha256": "69a5248f6011c8d615e05468886d21d0db2ff37a45bee804ff915394f31e547c"
+  },
+  "ressources/mondes/commun/carton/son/prises/vole.wav": {
+    "octets": 380698,
+    "sha256": "f4f3ef5cfc165f9f0f539858b59b9f6cd75052309bc64e49d32fffee4db79cc4"
+  },
+  "ressources/mondes/commun/carton/son/son.js": {
+    "octets": 21269,
+    "sha256": "5c7f8c7f1fa3c409b09ffaa2f00325a6e18b30d5cbee7a0cfc3ad3d3916a708b"
+  },
+  "ressources/mondes/commun/carton/son/table.js": {
+    "octets": 7692,
+    "sha256": "ad8abf8f10dfdaf0a2c74fa2c1fea5d22c715cc09c25a8312a11cfeb133d7f3b"
+  },
+  "ressources/mondes/commun/carton/style/assemblage.js": {
+    "octets": 29867,
+    "sha256": "73b60c0c3a68a6deb701d88b443cf0026838649fed3935a9edc111ba16b7f372"
+  },
+  "ressources/mondes/commun/carton/style/ciel.js": {
+    "octets": 37343,
+    "sha256": "6b6c09f418f7a240f20f732f1f3f26248af3080b04730879340a448d915ca6e8"
+  },
+  "ressources/mondes/commun/carton/style/formes-pieces.js": {
+    "octets": 12857,
+    "sha256": "5884d2bb00954486bc0b9e72de610d994ff937306a75516d39f4fcf828e77c4b"
+  },
+  "ressources/mondes/commun/carton/style/lissage.js": {
+    "octets": 3202,
+    "sha256": "4c4b2ef3992c730af3b030a682443dc6f00fdcd760b5bf5ca0e33995378cabd9"
+  },
+  "ressources/mondes/commun/carton/style/matiere.js": {
+    "octets": 17770,
+    "sha256": "f6059dec366278241e70762b53f5e88d1853651255d757cd33c73d1897d6ba71"
+  },
+  "ressources/mondes/commun/carton/vendor/LICENCE-base64-js.txt": {
+    "octets": 1081,
+    "sha256": "5b37224c080cdcc97c871ada971c224e9926370fe74f11b539aa1cf9f3b1aca1"
+  },
+  "ressources/mondes/commun/carton/vendor/LICENCE-rapier.txt": {
+    "octets": 11343,
+    "sha256": "4c05555705e3efde601fb1252ae48f1d63992af8a8fb8947745b7fa834e8f519"
+  },
+  "ressources/mondes/commun/carton/vendor/LICENCE-three.txt": {
+    "octets": 1081,
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "ressources/mondes/commun/carton/vendor/LICENCE-tslib.txt": {
+    "octets": 806,
+    "sha256": "f8b254da37e08406ccb6c9d8321ef584d1b22f44f9e12d5436325aeea0e6d60b"
+  },
+  "ressources/mondes/commun/carton/vendor/addons/loaders/GLTFLoader.js": {
+    "octets": 119952,
+    "sha256": "717f702725ebd3b22b5af22f89695b6389b4e0d9c8b5c30ac2a1031f1ed4a671"
+  },
+  "ressources/mondes/commun/carton/vendor/addons/utils/BufferGeometryUtils.js": {
+    "octets": 41512,
+    "sha256": "fd5a27dce7880979e264b79395d35f123a86835a9ef5b90dc5b4db697abc40c6"
+  },
+  "ressources/mondes/commun/carton/vendor/addons/utils/SkeletonUtils.js": {
+    "octets": 11535,
+    "sha256": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f"
+  },
+  "ressources/mondes/commun/carton/vendor/rapier.mjs": {
+    "octets": 4340292,
+    "sha256": "02dc6a4e2fffc013bab08fbb44fa68f501d8303615e9afe4c7d89ad4eedda0d0"
+  },
+  "ressources/mondes/commun/carton/vendor/three.core.js": {
+    "octets": 1500994,
+    "sha256": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
+  },
+  "ressources/mondes/commun/carton/vendor/three.module.js": {
+    "octets": 675006,
+    "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+  },
+  "ressources/mondes/commun/carton/ville/mer.js": {
+    "octets": 17258,
+    "sha256": "ec90bc99b43e12b0a44835bd306e77ecbc4154347a66c59fb75d089a63fc403a"
+  },
+  "ressources/mondes/commun/carton/ville/plan.js": {
+    "octets": 24056,
+    "sha256": "ae37301b7b355cfad3ce326c4cf68840d117e3e622819c734a461dc7ea10a07d"
+  },
+  "ressources/mondes/commun/carton/ville/pont.js": {
+    "octets": 17982,
+    "sha256": "2971b7405b344d5429319b0297992499aebabb71ce95c6b3e37f7efd743085c9"
+  },
+  "ressources/mondes/commun/carton/ville/sol.js": {
+    "octets": 29424,
+    "sha256": "1d35960b88b62770965222f06d56e5d4764a7254285c6493cfc4cfe9f64550e4"
+  },
+  "ressources/mondes/commun/carton/ville/vehicules.js": {
+    "octets": 18618,
+    "sha256": "b6cc6e4bc3b0a4f7c5db860dc2280a9872e3a5a01ace708f0698f34aced8a173"
+  },
+  "ressources/mondes/commun/carton/ville/vie.js": {
+    "octets": 15378,
+    "sha256": "b785a8a0481d5141a7fabd1b2d1218e672b984b47f61860cfcac85f8f1bbd4d8"
+  },
+  "ressources/mondes/commun/col-de-braise/fichiers.json": {
+    "octets": 28,
+    "sha256": "dec17234f0b8f69205d43a932d0b16ef946566e7531b2d9d59b43125706bc573"
+  },
+  "ressources/mondes/commun/col-de-braise/index.html": {
+    "octets": 48606,
+    "sha256": "92bff90cf519d2df3f292ee6609fbc23c86364af218b1a15991683c02971570b"
+  },
+  "ressources/mondes/commun/cube/ciel.webp": {
+    "octets": 69148,
+    "sha256": "41cb938d8d4ec5dc6156ee86dce66df878d5fd7cda96c31537d351b52a186320"
+  },
+  "ressources/mondes/commun/cube/commandes.js": {
+    "octets": 948,
+    "sha256": "bee33f1b83b3449fd7a206dc1ccc0e1a2151e3c660204137447d55ecc4a96718"
+  },
+  "ressources/mondes/commun/cube/cube.bin": {
+    "octets": 16299348,
+    "sha256": "1ec67edbffbfd1941c5b9be9eeac383428432d243d181835123b598ae0951065"
+  },
+  "ressources/mondes/commun/cube/cube.json": {
+    "octets": 2846,
+    "sha256": "813144a38d679757e0c2e9eb8073b0c1806c8bef5a14cca305997ceff9e93dd5"
+  },
+  "ressources/mondes/commun/cube/fichiers.json": {
+    "octets": 228,
+    "sha256": "72a89a1a6db8f1aa2792c97d75aa84b26f8b2f284432dfc5aa1452526fdc37cf"
+  },
+  "ressources/mondes/commun/cube/index.html": {
+    "octets": 729,
+    "sha256": "79ba73fa0a801b7807346741bc59770fe83fae87c57bfe5c5ebfd5946753aac6"
+  },
+  "ressources/mondes/commun/cube/main.js": {
+    "octets": 31017,
+    "sha256": "ddc5805da4ec976a54e877f5620f254b4e81d659528aaccc2db98af2bd2343f9"
+  },
+  "ressources/mondes/commun/cube/naissance.json": {
+    "octets": 133660,
+    "sha256": "be808f6eb743aba926153e4c461b59be38640504fb522059ea88747e08a7b391"
+  },
+  "ressources/mondes/commun/cube/nuanceurs.js": {
+    "octets": 35588,
+    "sha256": "8bb9d3697ecb2e36e381376f64b32f90968fca635b54eb4cc401794ae8fc90ff"
+  },
+  "ressources/mondes/commun/cube/trait.js": {
+    "octets": 17315,
+    "sha256": "bde8b81ee2b40bb4467ffdd8ef3024bc9168edb630170e7e85cae8dbe51de6e6"
+  },
+  "ressources/mondes/commun/cube/vendor/LICENSE.txt": {
+    "octets": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  "ressources/mondes/commun/cube/vendor/OrbitControls.js": {
+    "octets": 32134,
+    "sha256": "80efaadea4f8a636a65fb0bd08bfef62f3d93a0bb94e2e7500f23176c5c07f4e"
+  },
+  "ressources/mondes/commun/cube/vendor/three.module.js": {
+    "octets": 1314681,
+    "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  "ressources/mondes/commun/cube/ville.bin": {
+    "octets": 10460408,
+    "sha256": "20adc6da879d1becf91de8caa40223680d31de16fe9560c1c6a3dfd72ae5a58e"
+  },
+  "ressources/mondes/commun/cube/ville.json": {
+    "octets": 3265,
+    "sha256": "f0b1d4a5b5646ff3c05169ab182a2743cde12a51028b1cd0dbcf420a9e77dd2e"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/banque.js": {
+    "octets": 5335,
+    "sha256": "3fb51f8f77ed4f0740b65ebe76084c3f6b7498ae18842eb43f4d383ee824e51b"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/horloge.js": {
+    "octets": 2003,
+    "sha256": "9963baf47a6b5526f17ad99541c75c6a0226d415aa97726a499b7169604e199a"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/index.js": {
+    "octets": 4328,
+    "sha256": "d26ff39a014e20ae69cc37264df951857dbac71d2d208ed8d88410d07d9ff2b4"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/lecture.js": {
+    "octets": 6022,
+    "sha256": "fcce9ce7ff2e4c704ce6639b01ae11be302c57e33704b4d32d4a586a777876cc"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/licences/AJIAN-CHARACTER.txt": {
+    "octets": 3109,
+    "sha256": "a01649d4e150a782e21af87cfed1c78567308708380ce08c17a005e2345cc11e"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/licences/MIT.txt": {
+    "octets": 1082,
+    "sha256": "52a836340870fac4d9d675bfe154e613bde3fe5912208f026699865ed7b07847"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/licences/NOTICE.txt": {
+    "octets": 3202,
+    "sha256": "04e708992da1cb3f89eb6a9e0b4825c4e8c2f5e30c89357f4347a348fee0f6a1"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/repos.js": {
+    "octets": 2472,
+    "sha256": "e4ab0c99d5278cd5eb991bcda13e86c8411c68e2b1fc5833edc6f220b16046c3"
+  },
+  "ressources/mondes/commun/gestes-humains/ajian/sequence.js": {
+    "octets": 6906,
+    "sha256": "c37fb9fd6a36b77739f92fab738e73f9ba277d445c6ef231fbd8bb2f3777c8ee"
+  },
+  "ressources/mondes/commun/gestes-humains/bruits/espace.js": {
+    "octets": 5432,
+    "sha256": "5b8d58eabfb6a1534172f5d12100b45296ae77a2c5d23a256c0815080a47819d"
+  },
+  "ressources/mondes/commun/gestes-humains/bruits/index.js": {
+    "octets": 5488,
+    "sha256": "fc6fe01c414e1602e9915f516a46f01f86d1a1ed8ccb6239becfe9f772fa738c"
+  },
+  "ressources/mondes/commun/gestes-humains/bruits/matieres.js": {
+    "octets": 8506,
+    "sha256": "f8e1482bd998ff17c2e626b1fe8753db3760967e55a3da0a2e082c71a7f53178"
+  },
+  "ressources/mondes/commun/gestes-humains/bruits/rivage.js": {
+    "octets": 3079,
+    "sha256": "dbe795cf81d7637c7969b30b489d2c3a91db7d281f19a5a8d45fef8364302b6e"
+  },
+  "ressources/mondes/commun/gestes-humains/courrier/appuis.js": {
+    "octets": 1010,
+    "sha256": "2a75342f9ba040ee0e043039f0d8f6ec73a06caeff6534e6339849888cb4a3d3"
+  },
+  "ressources/mondes/commun/gestes-humains/courrier/forme.js": {
+    "octets": 368039,
+    "sha256": "7293bd5deb6629737977888a46f58e939ee07db9c32d66bdab5d0581a4351ed9"
+  },
+  "ressources/mondes/commun/gestes-humains/courrier/index.js": {
+    "octets": 1840,
+    "sha256": "c06054a75e0fe876a586f91a75b17ee7973d5872794215821fb14357e929f21e"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/corps/bandouliere.js": {
+    "octets": 7916,
+    "sha256": "f0351d935b43f29b43c365c46a028dd8696699c87e1ac6997364a679e3ba76c0"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/corps/baskets.js": {
+    "octets": 7001,
+    "sha256": "4eb8d1b6596186178955b9aa5b275b44561bb6cf81be1a38e621ca58a1568d91"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/corps/cargo.js": {
+    "octets": 7565,
+    "sha256": "9c140ade6aacb60bd64211e64fb326e2b4d710576b8dbd52757cca329f5a88cc"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/corps/coupe.js": {
+    "octets": 7985,
+    "sha256": "e2a35ea3d69f082e414cecec9d11f827516bcb8afdbf4372079a56da99fa543b"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/corps/ferrures.js": {
+    "octets": 7978,
+    "sha256": "33224ec7da0521e764b7b21c349243bd0d38dc33d4d88744e77bf18dcfcbbfdf"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/corps/index.js": {
+    "octets": 2270,
+    "sha256": "8928009584b1cbbc6281a6d51471beca5be0635df8ad6cabda6e6f93e665a2dc"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/corps/veste.js": {
+    "octets": 10414,
+    "sha256": "5b5518c611a15095d4ceedac300a05c96e92c16a441c94406e2c40e68c57bf3b"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/index.js": {
+    "octets": 1000,
+    "sha256": "0996abd93af7dee58328eb5a07bc6e7c53148643bc98c65764b9551f2586bd17"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/mains/index.js": {
+    "octets": 6346,
+    "sha256": "3682c1687e7f22ba341da982c8026acda58218f369f8c59f5924011b2685a8ee"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/mains/mains.bin": {
+    "octets": 902096,
+    "sha256": "d542dcbf45ba493b48cc249e85c741cb4b60d98179d0999904e4c41047f05b89"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/visage/coiffure.js": {
+    "octets": 12156,
+    "sha256": "a1b84a4eb666cb119f9131a5bd3351e40b0c52a61792f862e2552597cbd0b402"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/visage/index.js": {
+    "octets": 1570,
+    "sha256": "9cd58a673beaeb6607ee00fe7a6f81d814a435e0862c9ded4dac0fd7922502e7"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/visage/portrait.js": {
+    "octets": 8605,
+    "sha256": "94bffd9cf6a1699bc9d7871e82338c360605459578ecb7bb209da6511249e52c"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/visage/regard.js": {
+    "octets": 8043,
+    "sha256": "2e9f080e513f50d6faa4954050563cd3c005b2a398e46c87f835e5ea17e8d1e1"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/visage/visiere.js": {
+    "octets": 51123,
+    "sha256": "fabb12931846b868a8f093086df86c39d4263cf3efdf828031e381711766eb05"
+  },
+  "ressources/mondes/commun/gestes-humains/coursiere/visage/volume.js": {
+    "octets": 5809,
+    "sha256": "728e761efa96d9ba447e69039635acb21e42bfcd3eb89292b15dd66c49eeef31"
+  },
+  "ressources/mondes/commun/gestes-humains/fichiers.json": {
+    "octets": 2556,
+    "sha256": "b50fcb2727df317b1ae564c126bdc8fec337b92721b01911b0403de6f457771d"
+  },
+  "ressources/mondes/commun/gestes-humains/index.html": {
+    "octets": 684,
+    "sha256": "bc489714329e91f348b7df1d4a84cc16fb1d5da97d803b773855c07c261df234"
+  },
+  "ressources/mondes/commun/gestes-humains/index.js": {
+    "octets": 7704,
+    "sha256": "00bf3f6a8bfe4b9b9cf0c974f6d1ea9470b9d5febe6b65c886dc1d8d0ca6343f"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/fanions.js": {
+    "octets": 3835,
+    "sha256": "fa293a8e827de2b931906ef8e91d25653a323e58b0e462a53eeb3dc1a4df503d"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/fleurs.js": {
+    "octets": 3066,
+    "sha256": "e4c1109b7c427999a6a4be26f927d43a29f257bf66e1228fb1a08d682a9c5b44"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/formes.js": {
+    "octets": 54855,
+    "sha256": "c4af85dee3eddb36e290bdd09ba1dd4cb0abf403b33ae2b8d7bfc435f68a2fbd"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/index.js": {
+    "octets": 2922,
+    "sha256": "6de217e8be34d21e3df37dc765fb792f70915302f2bf2d44b7a324b81463c12e"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/oliviers.js": {
+    "octets": 8471,
+    "sha256": "2fa3d9e959e4636b1a2637c37ef218e53ec4adc85a6e69a4dc53f463caa4275e"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/pots.js": {
+    "octets": 5136,
+    "sha256": "a68fffd241c7b5ad4e75bb190f6b5dba0d8090e9fb7590cc625ce2de42e0b0de"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/vent.js": {
+    "octets": 1809,
+    "sha256": "9f0880a6909803b448d07f2494e7d5c68a446e31664bfb3d4df990f9dc6f5576"
+  },
+  "ressources/mondes/commun/gestes-humains/jardins/volume.js": {
+    "octets": 6280,
+    "sha256": "ff8bde604467d3cd1e9ac904ea64d75944693c454e050a812804b769436f3ecf"
+  },
+  "ressources/mondes/commun/gestes-humains/large/atelier.js": {
+    "octets": 1850,
+    "sha256": "54fe066ef8a3bee6e5c54a85f9b7541fc56b07bd4ea1d52789df6e58ad78ddd1"
+  },
+  "ressources/mondes/commun/gestes-humains/large/caps.js": {
+    "octets": 8846,
+    "sha256": "8ebd2515598ea46dd0e7a07b25739d6970aba4295f0332f886d05cdee0cae5f5"
+  },
+  "ressources/mondes/commun/gestes-humains/large/ciel.js": {
+    "octets": 5373,
+    "sha256": "7c8c18e1df44319ac5d0cd87498c44daff97533c6955738f5d1a0f589c08c42d"
+  },
+  "ressources/mondes/commun/gestes-humains/large/formes.js": {
+    "octets": 57228,
+    "sha256": "803cda15a614bf2da7430da7caf4e8777cfc58204cf0a21ee1cba93d4fc38983"
+  },
+  "ressources/mondes/commun/gestes-humains/large/houle.js": {
+    "octets": 1349,
+    "sha256": "a8f876e9ee1d88e23a9c7ea3dc722a8dbf090b19dfa03a8bbc14e61b466fcc95"
+  },
+  "ressources/mondes/commun/gestes-humains/large/index.js": {
+    "octets": 717,
+    "sha256": "9d55126cf042aa4e813d7e83e4d36248fb3ccf4f1f2c5eb1ceee5665fdc14a2e"
+  },
+  "ressources/mondes/commun/gestes-humains/large/mer.js": {
+    "octets": 10058,
+    "sha256": "fe7084e92858e80b722de37dad8fdf4d3dcc1e4de6958071806fb97f4823a625"
+  },
+  "ressources/mondes/commun/gestes-humains/large/navigation.js": {
+    "octets": 7677,
+    "sha256": "30f1ab8d9ef0911ad210cfafb86d074536a2958ff4a5144c007d2bac94c73cb4"
+  },
+  "ressources/mondes/commun/gestes-humains/large/phare.js": {
+    "octets": 4848,
+    "sha256": "92a74f67101d04fd1177ec16aef1b743d69c4612003442cb49e5bed8fe13d15e"
+  },
+  "ressources/mondes/commun/gestes-humains/lumiere/index.js": {
+    "octets": 5500,
+    "sha256": "26c28d7dee120b8ada29efb75fa2fa216ad6d2c8f68d4cdc0c4cfaa4ed5fd621"
+  },
+  "ressources/mondes/commun/gestes-humains/pas/index.js": {
+    "octets": 4476,
+    "sha256": "d4beab193e3707948e1ebfb00122b3979cd1c700ed6e77b41e55f6a2bf06a527"
+  },
+  "ressources/mondes/commun/gestes-humains/pilotage/commandes.js": {
+    "octets": 4997,
+    "sha256": "e3b08b62b8023103a2ce609f29002541fc84a37afe3cce0c601343a72b866278"
+  },
+  "ressources/mondes/commun/gestes-humains/pilotage/course.js": {
+    "octets": 6515,
+    "sha256": "b6583cf91ed50f64148c39972410733dfe71213e39bbffe3e68d086bb21987fa"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/LICENCE.txt": {
+    "octets": 1082,
+    "sha256": "52a836340870fac4d9d675bfe154e613bde3fe5912208f026699865ed7b07847"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/attendre.ajm": {
+    "octets": 197370,
+    "sha256": "d7a6cdeadcb5d4443430440d08650c45e2eba707ce24f67e8739d91c4b0ae4e8"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/demi-tour.ajm": {
+    "octets": 81345,
+    "sha256": "ec1fc09d074874c434d8e9efe743021f83216bd9c783dad1b317c155ed5a34dc"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/elan.ajm": {
+    "octets": 88436,
+    "sha256": "1dd4c8d59513ce441c815c3fd81f0f9510ecc7f4028069eb1122b97831ea889f"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/franchir.ajm": {
+    "octets": 107790,
+    "sha256": "c46c0ac880d73bae2f7efcdfa2a923e5d046f769f25cb146013094d147433310"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/freiner.ajm": {
+    "octets": 90533,
+    "sha256": "986ed71147825f184b509b9d677a99ead09544120471611da2603c998d509473"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/index.json": {
+    "octets": 5348,
+    "sha256": "269f34c714664bbaf2742828bdc7183e04d5d79d151a40b10cd39bd3f3a36ee4"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/parcours.ajm": {
+    "octets": 424009,
+    "sha256": "303985b900169da8790bd4566cee24f7795c9181cf30bc2bb4ddea8ebb5e7480"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/remercier.ajm": {
+    "octets": 66075,
+    "sha256": "87bf75e6c1db0bd3f375d22e11000f80c7631b87f73b0c3af4585ee2598867ed"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/repartir.ajm": {
+    "octets": 111809,
+    "sha256": "487874fcc39a1decd4358645c0f16990b0c1efb427003f10221b7808c3ac5a04"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/saisir.ajm": {
+    "octets": 163177,
+    "sha256": "1d10fe70e5c6ee985e7e3815f4b8b9cf940eb6b45bef0a58f3c6f79b3bb288fe"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/saluer.ajm": {
+    "octets": 87496,
+    "sha256": "0d1947d77f2bded657a5c0e88ecf26b569e1edf95b34fcf6ae12a55928b1f6c0"
+  },
+  "ressources/mondes/commun/gestes-humains/prises/tendre.ajm": {
+    "octets": 37497,
+    "sha256": "d558868f1b8ad1d3b71fddd8fc716ba5b222828136bbe9f2f6d30d043dd31803"
+  },
+  "ressources/mondes/commun/gestes-humains/relais.html": {
+    "octets": 694,
+    "sha256": "8c73740c67c49b5df9551422c25343b98c5874ad55bad0a2f6bc14c79c0a9513"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/album.js": {
+    "octets": 2434,
+    "sha256": "07e0001cd8ca9086b5cd9e8d7a97d2649fbda6489a93d7b5045093cb65c15d48"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/indications.js": {
+    "octets": 7088,
+    "sha256": "c57c11b4fb62365eb6e40ef621c2dba66b5e93d0511af02f99e89cb81605ccf6"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/mouvement.js": {
+    "octets": 3573,
+    "sha256": "66720a73b7755b0e2ee6ed501779b3e12cb0cd6f02574033b645041d86ca0616"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/observation.js": {
+    "octets": 5958,
+    "sha256": "6f0b5259deb6061223dc1fd9dbb1847630760cafe11241774c71364c5872d4bc"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/parcours.js": {
+    "octets": 2033,
+    "sha256": "cd66f988e52eafc7a8e9dfb5fa4a11a6f5482727913627dede30ee64cf5e9e39"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/partie.js": {
+    "octets": 7405,
+    "sha256": "c963b22add0d5604d656d3217c7f209a35f01d409b110e278664d5c46748452e"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/partition.js": {
+    "octets": 1895,
+    "sha256": "e0124870dd7a877a5f8b4c455ded3de12e14d370378ea8106349488357bf2088"
+  },
+  "ressources/mondes/commun/gestes-humains/relais/passation.js": {
+    "octets": 9060,
+    "sha256": "c3f03bef6c5d5cd1f5af01d7c4b525d275b36c00034e64c78fd581c8bbea0ee7"
+  },
+  "ressources/mondes/commun/gestes-humains/ressources.js": {
+    "octets": 1301,
+    "sha256": "b1d7c416060e18e0808684944014cc986f5e817befbb0314c7e0d38343bfe1fc"
+  },
+  "ressources/mondes/commun/gestes-humains/style.css": {
+    "octets": 5426,
+    "sha256": "e4451b7fd55f5caa38f8e184602dfd190797d315fa3f681f34f4bdd5ac7eb025"
+  },
+  "ressources/mondes/commun/gestes-humains/terrains/index.js": {
+    "octets": 5245,
+    "sha256": "8ed4d9ad52bc03a2fb87c4bdc657b55a2555bbfcf4776a18a72c3169e39c94d2"
+  },
+  "ressources/mondes/commun/gestes-humains/terrasses/balisage.js": {
+    "octets": 4992,
+    "sha256": "425ca2739855d071e197f0c1df520c237c664b84de17f46750fe1392e1987982"
+  },
+  "ressources/mondes/commun/gestes-humains/terrasses/dallage.js": {
+    "octets": 8714,
+    "sha256": "654be8c41712fa137b719387b35be52086776cbc092d560316dd055050356214"
+  },
+  "ressources/mondes/commun/gestes-humains/terrasses/garde-corps.js": {
+    "octets": 6208,
+    "sha256": "beb6912d8037ce473fe974683b359f516e330b47e1e9b68453ef1e20bca26bf7"
+  },
+  "ressources/mondes/commun/gestes-humains/terrasses/index.js": {
+    "octets": 1054,
+    "sha256": "8a5d155fc39ec55682f88d40a05a1681d3d8e30fc43fcd58f078af1567a0fc6b"
+  },
+  "ressources/mondes/commun/gestes-humains/terrasses/matieres.js": {
+    "octets": 5734,
+    "sha256": "ba64eecaedca465011fe657f25113c4c4f20f35381d250a395abfc897b203e97"
+  },
+  "ressources/mondes/commun/gestes-humains/terrasses/plan.js": {
+    "octets": 3940,
+    "sha256": "42d965a622e160469400750fc03d172b37c1ae8ada825dd44820a8627f318a5f"
+  },
+  "ressources/mondes/commun/gestes-humains/terrasses/quartiers.js": {
+    "octets": 10899,
+    "sha256": "b1045f17cdde2c9a7f8d687a114cbca18e54981eb9f096301fd867bfdb5a9818"
+  },
+  "ressources/mondes/commun/gestes-humains/vendor/LICENCE-three.txt": {
+    "octets": 1081,
+    "sha256": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc"
+  },
+  "ressources/mondes/commun/gestes-humains/vendor/three.core.js": {
+    "octets": 1500993,
+    "sha256": "570876c9d70485ca2bfd22bd7b16cb6b3d568f66f423113eaf699d8111110840"
+  },
+  "ressources/mondes/commun/gestes-humains/vendor/three.module.js": {
+    "octets": 675006,
+    "sha256": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+  },
+  "ressources/mondes/commun/gestes-humains/village/index.js": {
+    "octets": 6972,
+    "sha256": "f027e684f7bcc1ac18597bdcccaa97b4d86eac5d1619c71ae3438786403468c1"
+  },
+  "ressources/mondes/commun/gestes-humains/village/maisons.js": {
+    "octets": 11610,
+    "sha256": "4c8ab872cf8d12999145c20e7454eccd0f823590635d64f3a3e8a7804a51b604"
+  },
+  "ressources/mondes/commun/gestes-humains/village/quais.js": {
+    "octets": 4670,
+    "sha256": "0c2763d26ca9d6a118ecf1393ccbf4be5ec14d78069f17e936673b03485c8df6"
+  },
+  "ressources/mondes/commun/gestes-humains/village/taille.js": {
+    "octets": 4621,
+    "sha256": "15a462359f7f503ddb84e420da55d3a26b94b70ac67013de90aa662dc5de5da3"
+  },
+  "ressources/mondes/commun/gestes-humains/village/treilles.js": {
+    "octets": 4132,
+    "sha256": "7bf2352dcf2b3699d4a43dac07ab1e9d32348f22c886fb59b67f5d83efe63bf1"
+  },
+  "ressources/mondes/commun/perles-jumelles/fichiers.json": {
+    "octets": 28,
+    "sha256": "dec17234f0b8f69205d43a932d0b16ef946566e7531b2d9d59b43125706bc573"
+  },
+  "ressources/mondes/commun/perles-jumelles/index.html": {
+    "octets": 35394,
+    "sha256": "93c45e01ca78ce05772e9fada220afd28a3b100391f3ca685e9b928960ceca3c"
+  },
+  "ressources/mondes/commun/soin/ambiance.js": {
+    "octets": 19882,
+    "sha256": "f71828f4f88567c89d6671ce6181f36fa4c1f4eaf4fe40b18331012be9c1f134"
+  },
+  "ressources/mondes/commun/soin/ambiance.mp3": {
+    "octets": 240788,
+    "sha256": "90e9665a7a0ac9bedafced933ff0ce8f1c71549ad907531f57a57be6d4e666c7"
+  },
+  "ressources/mondes/commun/soin/arrache.mp3": {
+    "octets": 5999,
+    "sha256": "014588f86c6972ef8ac6aa8f5ce12e26b87bf1547998e77ab0bde97b4ec2386e"
+  },
+  "ressources/mondes/commun/soin/chaton.js": {
+    "octets": 12872,
+    "sha256": "25a4f2b577b8e996a879685324579052a4e7abce14e8b0dc1a0d841b4615a16d"
+  },
+  "ressources/mondes/commun/soin/cheveux.js": {
+    "octets": 11801,
+    "sha256": "9cdfbba2da4852d545801f585fd6fe329893ba29dce22d7983aad64843292920"
+  },
+  "ressources/mondes/commun/soin/commandes.js": {
+    "octets": 948,
+    "sha256": "bee33f1b83b3449fd7a206dc1ccc0e1a2151e3c660204137447d55ecc4a96718"
+  },
+  "ressources/mondes/commun/soin/creme.mp3": {
+    "octets": 144866,
+    "sha256": "568cced1d945e017648428a493888aa0e3c98aae7086fa5954698dbf71efd072"
+  },
+  "ressources/mondes/commun/soin/decolle.mp3": {
+    "octets": 144866,
+    "sha256": "eb2cacc720c634ae36ae0101451ddff431dce87cec8848beaed92fa47c7ca3dc"
+  },
+  "ressources/mondes/commun/soin/decor.js": {
+    "octets": 26402,
+    "sha256": "337fb43d894b50c3ee5c2070b82e2d33233ede4fad5f3677e6db1e9628e97d38"
+  },
+  "ressources/mondes/commun/soin/eclat.mp3": {
+    "octets": 29510,
+    "sha256": "4d63f80ce605ae214bb61fe693631df863d18457639d9b3db878777cb863f37f"
+  },
+  "ressources/mondes/commun/soin/eponge.mp3": {
+    "octets": 144866,
+    "sha256": "8e75d645a65ed93a30aa8c4681a9939f4f72206f5d8077d4895d67773a68557e"
+  },
+  "ressources/mondes/commun/soin/fichiers.json": {
+    "octets": 669,
+    "sha256": "37a42fe731fc8a739260bb1ea4e66d59f896b6164a1e7894101675e2b9c7f62e"
+  },
+  "ressources/mondes/commun/soin/formes.js": {
+    "octets": 19928,
+    "sha256": "f3712e8614b2d9098ffbc3a7379aa02eba80009902c3f9b9a06d5f2f2161b6bc"
+  },
+  "ressources/mondes/commun/soin/gestes/concombre.js": {
+    "octets": 11888,
+    "sha256": "4eda007b1e7f8b2ed2e9bf6092b571ff582ed09a397a5ffbca339cee7aaa79ce"
+  },
+  "ressources/mondes/commun/soin/gestes/decolle.js": {
+    "octets": 32200,
+    "sha256": "5241578bc4b18ecb28535d98c7af84eb66ada81cbbe5c336723a871b8e16ca56"
+  },
+  "ressources/mondes/commun/soin/gestes/eponge.js": {
+    "octets": 15149,
+    "sha256": "8d01efac7426d808adea0dbaf6fd17f2cbad6739b3f8400b3a7bb3fff216c340"
+  },
+  "ressources/mondes/commun/soin/gestes/levres.js": {
+    "octets": 6025,
+    "sha256": "52846bfd3049362062468d0220e7ce1a8decb166432628f6438b469937de73ed"
+  },
+  "ressources/mondes/commun/soin/gestes/masque.js": {
+    "octets": 16743,
+    "sha256": "6c81cc11d30eafa1e59d4719e5421cc7298789726e63d9c1b055ca9f5608f67d"
+  },
+  "ressources/mondes/commun/soin/gestes/mousse.js": {
+    "octets": 13888,
+    "sha256": "e011411257ed69d0c572bed159b9eee55cd96fbe3f0a9749d66d970c51385a19"
+  },
+  "ressources/mondes/commun/soin/gestes/rouleau.js": {
+    "octets": 14702,
+    "sha256": "4d02baaf3f7517ac93df7a63deec09a932527c065f4183cd99b5503bfbcff59f"
+  },
+  "ressources/mondes/commun/soin/gestes/serum.js": {
+    "octets": 22832,
+    "sha256": "4ebfb6adfeb0295a24b02ee54c4f3c201a37bc398b42057fb0c731d5948c0806"
+  },
+  "ressources/mondes/commun/soin/goutte-2.mp3": {
+    "octets": 5059,
+    "sha256": "2b6d403225a5045f7b70c0501fdbbcb40733eb11caf11790888f405d46d5c60c"
+  },
+  "ressources/mondes/commun/soin/goutte.mp3": {
+    "octets": 9448,
+    "sha256": "dac0fdfb6a0ae0129d33305196664e3d9200909b9eae45f438eed0683298015e"
+  },
+  "ressources/mondes/commun/soin/habits.js": {
+    "octets": 11943,
+    "sha256": "c20c135ce57f04e4f8ce169d23808b1e24f7eaf3f3f96613095d5aae5a8cb31a"
+  },
+  "ressources/mondes/commun/soin/index.html": {
+    "octets": 1798,
+    "sha256": "c774df399f711ebad6fcfdecf32dce0f4939c40518f36e72d57dae524dfd361e"
+  },
+  "ressources/mondes/commun/soin/lumiere.js": {
+    "octets": 16778,
+    "sha256": "918780e5130b62832733c0d76f82fe3d5f070fda48fa83237590f4e14d63b7a6"
+  },
+  "ressources/mondes/commun/soin/main.js": {
+    "octets": 11796,
+    "sha256": "a06777dec92b8d664d3ce0290561d8f54961a4b80c91562a06256fb88efe05a5"
+  },
+  "ressources/mondes/commun/soin/matiere.js": {
+    "octets": 14102,
+    "sha256": "b8225e7a877a42149233c7b5694b7b75f31a07b8db3a950f1ad91eff7d2fba40"
+  },
+  "ressources/mondes/commun/soin/mousse.mp3": {
+    "octets": 72768,
+    "sha256": "dc22722d888d9cff52b0aaff31b05614034296e2a7500f5b89921154238171ae"
+  },
+  "ressources/mondes/commun/soin/passes.js": {
+    "octets": 764,
+    "sha256": "e613cd0e3024d2fd10f00323c2c4140654e2d31d55a4a33f4e1ee70e02b18188"
+  },
+  "ressources/mondes/commun/soin/pate-2.mp3": {
+    "octets": 7880,
+    "sha256": "36aa33615b38287c28c236348215253332a3aaa5bac3afdfe9237edb0544f139"
+  },
+  "ressources/mondes/commun/soin/pate.mp3": {
+    "octets": 7880,
+    "sha256": "59a9cd17f378f27ed38be12a3269595a525dd8c19672bee0826f38d6ce3eb5ec"
+  },
+  "ressources/mondes/commun/soin/plop-2.mp3": {
+    "octets": 4432,
+    "sha256": "8fb06287e2a1ab694f6feae1234c2e3b71bd34ffecf598a647468a4da8eb384e"
+  },
+  "ressources/mondes/commun/soin/plop.mp3": {
+    "octets": 2238,
+    "sha256": "4b0c977d130f9942b423f4a33b7e20a86e96a6a5492326d0fa1e741dedc8bd00"
+  },
+  "ressources/mondes/commun/soin/pose-2.mp3": {
+    "octets": 6313,
+    "sha256": "27348be15f5223ddbea1d39ccff8d4588f131ca3462182c7737ab5339fccf65a"
+  },
+  "ressources/mondes/commun/soin/pose.mp3": {
+    "octets": 7253,
+    "sha256": "f88fe0018a796bd261ce91f17330854afda80db75db3a2bf017a2d431967483b"
+  },
+  "ressources/mondes/commun/soin/progression.js": {
+    "octets": 3398,
+    "sha256": "c91c35f940f9e85b828af58267c901b2c01857c1d52e67ba2504dee6f940c2ef"
+  },
+  "ressources/mondes/commun/soin/regard.js": {
+    "octets": 20695,
+    "sha256": "2e953741ff1c28dfc274ba6e63a4cf94bb15e71d2ae4051c413de6ab3a667fd2"
+  },
+  "ressources/mondes/commun/soin/ronron.mp3": {
+    "octets": 32017,
+    "sha256": "fd0ea367146acf688468f557a12359a781b39cbb6748384f26db664819a04cac"
+  },
+  "ressources/mondes/commun/soin/rouleau.mp3": {
+    "octets": 144866,
+    "sha256": "e296cc6c09363a5024d9403a1504d11a2dd7cf04f5a6f64f8bdcba9eaa3932a6"
+  },
+  "ressources/mondes/commun/soin/son.js": {
+    "octets": 10786,
+    "sha256": "8ba01c5830199d812a3dac3ee0aad4b9a7d633ccde6448d3bd4dfaa208a799ee"
+  },
+  "ressources/mondes/commun/soin/vendor/BufferGeometryUtils.js": {
+    "octets": 31768,
+    "sha256": "c25b7930e570e9ec56173cd3b866ec8d2e10016630db3937efb439daf1cedbf6"
+  },
+  "ressources/mondes/commun/soin/vendor/LICENSE.txt": {
+    "octets": 1081,
+    "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+  },
+  "ressources/mondes/commun/soin/vendor/three.module.js": {
+    "octets": 1314681,
+    "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  "ressources/mondes/commun/soin/visage.js": {
+    "octets": 18207,
+    "sha256": "8e88ae7bf124089bac025dd99f01dc87004ac43df2de438cc3610ba7afaf70ce"
+  },
+  "ressources/mondes/commun/sons/clapot-1.wav": {
+    "octets": 177644,
+    "sha256": "27a54f055b2980d082c3b4b910d046257aae1c15c6e6d252bb6af3ea2f6c55c3"
+  },
+  "ressources/mondes/commun/sons/clapot-2.wav": {
+    "octets": 111404,
+    "sha256": "a3c15df68677f1db63a0ee86e3baad4cc2bde921d4eaaa1ad8878f61df918310"
+  },
+  "ressources/mondes/commun/sons/clapot-3.wav": {
+    "octets": 152684,
+    "sha256": "6a27ef3ec9e92ca0da407f27374f666984658b5ac7be3845aced4d8039ad6ec7"
+  },
+  "ressources/mondes/commun/sons/clapot-4.wav": {
+    "octets": 134444,
+    "sha256": "14820d7e26e9d141da5caf30012242b98916972f3c185e2f820c916b7e63d0f7"
+  },
+  "ressources/mondes/commun/sons/clapot-5.wav": {
+    "octets": 144044,
+    "sha256": "a2d449a7486611943cf9214b5155dedccdc67b55f6f7fff50b9a411234c32ba5"
+  },
+  "ressources/mondes/commun/sons/clapot-6.wav": {
+    "octets": 163244,
+    "sha256": "a7688b1d404ed77a14b3c505c8b65562ebf74fb3993a9c52d882749b7f0ffb60"
+  },
+  "ressources/mondes/commun/sons/eau-rive-1.wav": {
+    "octets": 1651244,
+    "sha256": "9b9d4b444bd9f5b598542aeb0368fb365f21f6d1b7f01a291a05ec6254c18ddf"
+  },
+  "ressources/mondes/commun/sons/eau-rive-2.wav": {
+    "octets": 2016044,
+    "sha256": "e5f2923ca20bea6d270599e1e58be7e0d4669c82703384d7188d2591870f47b3"
+  },
+  "ressources/mondes/commun/sons/eau-rive-3.wav": {
+    "octets": 2304044,
+    "sha256": "b6f2f163b865832fb84ec77596feb763f3e6405611370e302e59160b3e2cf399"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-1.wav": {
+    "octets": 42586,
+    "sha256": "6ea3f5fc2110002c6c6247075ffa3354a46ff18ed8f878ed7a4eaae55a9cd3f6"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-2.wav": {
+    "octets": 43100,
+    "sha256": "6fe82b1bb880934c84b3ea3fa3b5b2385c005ac70a06188bab59e424ca6eab63"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-3.wav": {
+    "octets": 41784,
+    "sha256": "0f1057367e0b74d499f5e415f0f884c3a4fc0057112b0aa610a0f22d8a6665b3"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-4.wav": {
+    "octets": 40622,
+    "sha256": "a6e75b4693e5b9d1be03ac5e5dab7c9777ab429783d35f1fe5b124aa785eb455"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-5.wav": {
+    "octets": 43158,
+    "sha256": "f4df2aeab12d4c4b7303ecc707d2ea0e253e0bc08eb6d227443606c809a12556"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-6.wav": {
+    "octets": 43428,
+    "sha256": "4fd740128825dfcf9e8a25378335058faa06bd95c82dbf3a69f97fcb22ecb32b"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-7.wav": {
+    "octets": 42918,
+    "sha256": "2b800fd17ebb85385718560466ee672d1893c0c6eeae1fade2b1077684add956"
+  },
+  "ressources/mondes/commun/sons/pas-mousse-8.wav": {
+    "octets": 41424,
+    "sha256": "b41abb9f7c11e90afa25cd6e734ff9c4c39cdc0251e4e9edb95272e8d3f110e0"
+  },
+  "ressources/mondes/commun/sons/pas-pierre-1.wav": {
+    "octets": 34618,
+    "sha256": "aae6230908d824b13c2a8abef352e5c6892d0bcfdf5a0aea0a31210c2a12c420"
+  },
+  "ressources/mondes/commun/sons/pas-pierre-2.wav": {
+    "octets": 35036,
+    "sha256": "9f39148626d7899b9a9ca74120d8d645218a5bb1c307b6aa8e653cf9991bd3c8"
+  },
+  "ressources/mondes/commun/sons/pas-pierre-3.wav": {
+    "octets": 31904,
+    "sha256": "24cb6a11165c41b5bef44a463dfa8eab1c1dfc309ca06959689cd09126e99f24"
+  },
+  "ressources/mondes/commun/sons/pas-pierre-4.wav": {
+    "octets": 32330,
+    "sha256": "88598256741df6a0f56e7dcbc4bd1ceb87a7838806356e92aa379974ad69b80b"
+  },
+  "ressources/mondes/commun/sons/pas-pierre-5.wav": {
+    "octets": 31588,
+    "sha256": "2094b374728948932b43209b37610ac6f2626933f5da609d8a9bc3c9ec8fc18b"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-1.wav": {
+    "octets": 46632,
+    "sha256": "e251883aa790e34b93c86f050830e1728ff94ffcb070cc0f525f351888e0eb16"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-2.wav": {
+    "octets": 46584,
+    "sha256": "abd306183c2905a954ed9aa5643d9f1031461375d16710e6d5f5e0d469cf97e0"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-3.wav": {
+    "octets": 46852,
+    "sha256": "25dcc7e84dd1f343bf3cffab8dfd8902c2ed3aad49c7121cfb8ba9f892f0fcdd"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-4.wav": {
+    "octets": 46670,
+    "sha256": "bc8cf59afe0f2f7d151628a6be41b7cf74580598294ac19945e7ea9084bea2cf"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-5.wav": {
+    "octets": 46496,
+    "sha256": "edb5f3760cc8052edc0b1834a65a0476486ca9b0c73734cf3b82b93e8e2136aa"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-6.wav": {
+    "octets": 46620,
+    "sha256": "d87ac8f64ac7a1284a065e30b1ccafd50a6544bc2a22d81127bfd5d885fa5196"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-7.wav": {
+    "octets": 46552,
+    "sha256": "cdd04894598735a7136e3916ac1d7ed6aead063b79daf128bf031d64c5a0d12f"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-8.wav": {
+    "octets": 46194,
+    "sha256": "98a8742f4fdc2182e6a535bf45a71f79867adb63d0c60b2b188dfc4756e4527a"
+  },
+  "ressources/mondes/commun/sons/pas-ponton-9.wav": {
+    "octets": 46648,
+    "sha256": "472b0baf1d04eb0af3ff4115bb899118212de08230714f53377c035790fe4a02"
+  },
+  "ressources/mondes/commun/sons/pas-terre-1.wav": {
+    "octets": 45462,
+    "sha256": "b6bfa36623553e5faec46a4b8e004fe8336cfbdb8ac2edf6661fb53d6d64e9f6"
+  },
+  "ressources/mondes/commun/sons/pas-terre-2.wav": {
+    "octets": 45548,
+    "sha256": "3654bc006f7fd101cffce188f9ce10afdbe41854aa7dbe76fa482f05b8c1a0e7"
+  },
+  "ressources/mondes/commun/sons/pas-terre-3.wav": {
+    "octets": 40996,
+    "sha256": "33363a8a2de1a886a4a7b5e52aeb26240bc910e61ac802925eaef6ab644a01f1"
+  },
+  "ressources/mondes/commun/sons/pas-terre-4.wav": {
+    "octets": 44080,
+    "sha256": "2ae3d7c702a8fa337b07fe90f16cd97dda57c748e6d72178458b97ba311dd233"
+  },
+  "ressources/mondes/commun/sons/pas-terre-5.wav": {
+    "octets": 44958,
+    "sha256": "328909a793f0fcac783b21b16bf25fb040b941ac31bd851762f11440ec4873b9"
+  },
+  "ressources/mondes/commun/sons/pas-terre-6.wav": {
+    "octets": 43312,
+    "sha256": "e4c218d02b62026c85d6c410ad75afa89d6c8b1b721330fbfb5ecda25528853e"
+  },
+  "ressources/mondes/commun/sons/sons.json": {
+    "octets": 11503,
+    "sha256": "468c42a408d63600c2a782599614123d507aa9b4a916f86a61f77d71f85db2c9"
+  },
+  "ressources/mondes/estuaire/decouverte.json": {
+    "octets": 1868,
+    "sha256": "caa127c703f81db55c405ff0760ccb5c159fb504f3ca7d81c7ba589a024db5b7"
+  },
+  "ressources/mondes/estuaire/monde.bin": {
+    "octets": 3896861,
+    "sha256": "9494fb5670e7cb0ea30ded3599332d691bc3f68a8479db572a94c73ac15ca104"
+  },
+  "ressources/mondes/estuaire/monde.json": {
+    "octets": 608,
+    "sha256": "0108728fe8aba0ef17114e63211561516286487ce18eee536f2b9b00b61c4a00"
+  },
+  "ressources/mondes/estuaire/sons.json": {
+    "octets": 2008,
+    "sha256": "9ca002f5dd69861dce4ea4301c6ed4ecf5586ec2149742644a7f726dbc5bc7e0"
+  },
+  "ressources/mondes/estuaire/vignette.jpg": {
+    "octets": 927948,
+    "sha256": "54cfbef2e23417dd692a2af2f0efe60da22aea8ab19ea6fe722ef0681869502d"
+  },
+  "ressources/mondes/ile-cube/monde.json": {
+    "octets": 201,
+    "sha256": "17d4061fe64966cb277aeff2f01f58a9dc2e95f90c9d2eef5329564ae6489bb5"
+  },
+  "ressources/mondes/perles/monde.json": {
+    "octets": 204,
+    "sha256": "9a643bf808520a90b1061f58dbec09dd22153fa97d2eaa3c3799e418fd20ffee"
+  },
+  "ressources/mondes/postier/decouverte.json": {
+    "octets": 3204,
+    "sha256": "15964ae5d327a912f820024920031cfb4d7718aebe39bf4764b2500998aefb81"
+  },
+  "ressources/mondes/postier/monde.bin": {
+    "octets": 8033781,
+    "sha256": "5c7b18c24dbf355934c30ba383fdc52401fbcd3f5c587ffd251382398c4a184d"
+  },
+  "ressources/mondes/postier/monde.json": {
+    "octets": 568,
+    "sha256": "f6a951d157bf4d37c360eaa675613206f1ef2822b50fa918a20bc76bdd61eef9"
+  },
+  "ressources/mondes/postier/vignette.jpg": {
+    "octets": 522707,
+    "sha256": "14063587998d9dd3fcff8a71800b4144dde51ca7a4d66e26850a6d78b1f0bd7e"
+  },
+  "ressources/mondes/rouages/decouverte.json": {
+    "octets": 1031,
+    "sha256": "969d1844ebed8c7d4b2461206e8cb3d51610695c89345f93808ede8a752d85b8"
+  },
+  "ressources/mondes/rouages/monde.bin": {
+    "octets": 4075710,
+    "sha256": "8996d7fb1406bd46677f977fbb8f48ad39175725e7d7ac5ef19e872160b6e21a"
+  },
+  "ressources/mondes/rouages/monde.json": {
+    "octets": 573,
+    "sha256": "ee6566214eeb2461860b8534d2068eac1e293cbea4784caf9b70f095708e9f50"
+  },
+  "ressources/mondes/rouages/vignette.jpg": {
+    "octets": 1337793,
+    "sha256": "3d61bc3a09dab805f42d98d52d5aa60cf6249c8c9aca67a6153d5fb6c1b277e0"
+  },
+  "ressources/mondes/route-du-col/monde.json": {
+    "octets": 191,
+    "sha256": "d98be1d3c959829e750bab71300f6b89b410d628b8e8593269d117a79cfd3315"
+  },
+  "ressources/mondes/soin/monde.json": {
+    "octets": 210,
+    "sha256": "359f95f03fde714300d4f857b7643be4d44b18430b47785cdd141b8730b7b125"
+  },
+  "ressources/mondes/terrasses-du-port/monde.json": {
+    "octets": 501,
+    "sha256": "1638fa19d2557197691bb672c72133426346c1cf57afa8e97344558815f6adec"
+  },
+  "ressources/mondes/terrasses-du-port/vignette.jpg": {
+    "octets": 640678,
+    "sha256": "073e14ab1b7464773b53981251cc0e53257a57711593ad95002c083abe017dde"
+  },
+  "ressources/mondes/ville-carton/monde.json": {
+    "octets": 259,
+    "sha256": "c4c522e43929806032f6e345637de4722597574953464f04ca0701577b7e1698"
+  },
+  "ressources/rendus/atlas.json": {
+    "octets": 473,
+    "sha256": "36440634af27f7cae8fd2ada269492acd0f95e47bef3989de0a83f7f9b0c7f7a"
+  },
+  "ressources/rendus/dessin.json": {
+    "octets": 36,
+    "sha256": "fceb000d26cc84fc068507fd602cb86a4976501e4607bfd6b6c075bebe593997"
+  },
+  "ressources/rendus/feerique.json": {
+    "octets": 39,
+    "sha256": "942b3d81c3e66e36ad69c37fdd41e9dc68ec9f98295c2c1b57fd1ba944be3747"
+  },
+  "ressources/rendus/orfevrerie.json": {
+    "octets": 419,
+    "sha256": "14315512651ef7c9a864b07c13233e28371711da6fff5451441b3fcd83ee7a08"
+  },
+  "ressources/rendus/papier.json": {
+    "octets": 55,
+    "sha256": "f822e9f003c3d8ee8db182e62b72faf93587b53042e838dc24c150027f4a9131"
+  },
+  "ressources/rendus/pate.json": {
+    "octets": 425,
+    "sha256": "7f69ef21cd2d906567bdce3537baf9b218f8369175b315294088586985c12673"
+  },
+  "ressources/rendus/plein-soleil.json": {
+    "octets": 51,
+    "sha256": "0da15246f84130179686265a672f68280b851037ac9f13fc39771d199f201e58"
+  }
+}

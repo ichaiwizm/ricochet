@@ -1,0 +1,14 @@
+{
+  "amorce": true,
+  "application": "95a81c8a922a40eb0aa2a31f3126836b33e4e141d40f596c9033e696f5dfc475",
+  "architecture": "x86_64",
+  "contenus": "74e6a12a41f247df8f9a0c45cbec7223a4ed3fdd816953a66b71bf1b05a6bf40",
+  "fichiers": 392,
+  "numero": 5,
+  "octets": 58927811,
+  "ok": true,
+  "paquet": "Ricochet-Public-5-Windows-x64.exe",
+  "ressourcesCommunes": 379,
+  "sha256": "52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037",
+  "signature": "aucune"
+}
