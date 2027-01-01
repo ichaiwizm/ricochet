@@ -1,10 +1,10 @@
-name: Essai du salon de soin
+name: Reprise des téléchargements
 on:
   push:
-    tags: ["controle-soin-[0-9]*"]
+    tags: ["controle-reprise-[0-9]*"]
 permissions:
   contents: read
-concurrency: controle-soin
+concurrency: controle-reprise
 jobs:
   jouer:
     if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm'
@@ -34,18 +34,5 @@ jobs:
           mv "ricochet-$GITHUB_SHA" jeu
           cd jeu
           node --version
-          npm ci --prefix controle/partie --ignore-scripts --no-audit --no-fund
-          node --test jeux/soin/verification.mjs programmes/essais.test.mjs
-      - name: Essayer les sept outils et la main du salon
-        shell: bash
-        working-directory: jeu
-        run: |
-          set -eu
-          if [[ "$RUNNER_OS" == Windows ]]; then
-            navigateur="C:/Program Files/Google/Chrome/Application/chrome.exe"
-            if [[ ! -f "$navigateur" ]]; then navigateur="C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"; fi
-          else
-            navigateur="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-          fi
-          test -f "$navigateur"
-          node controle/partie/soins.mjs "$navigateur"
+          node --test reprise.test.mjs verification.mjs jeux/relais/verification.mjs jeux/soin/verification.mjs
+          node vitrine/preparer.mjs

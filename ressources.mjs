@@ -1,3 +1,4 @@
+import { telecharger } from "./telecharger.mjs";
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { gunzipSync } from "node:zlib";
@@ -16,17 +17,7 @@ async function verifier() {
       "/" +
       plan.nom;
     console.log("Téléchargement des ressources de Catastrophes…");
-    const r = await fetch(url, { signal: AbortSignal.timeout(120000) });
-    if (!r.ok)
-      throw Error("Ressources non disponibles. Vérifie la version du jeu.");
-    const morceaux = [];
-    let total = 0;
-    for await (const b of r.body) {
-      total += b.length;
-      if (total > plan.octets) throw Error("Lot trop volumineux.");
-      morceaux.push(b);
-    }
-    lot = Buffer.concat(morceaux);
+    lot = await telecharger(url, plan.octets);
   }
   if (lot.length !== plan.octets || cle(lot) !== plan.sha256)
     throw Error(
