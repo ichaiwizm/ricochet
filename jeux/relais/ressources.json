@@ -1,0 +1,79 @@
+{
+  "nom": "relais-bb766ce33b5b1ae7.gz",
+  "tag": "relais-bb766ce33b5b1ae7",
+  "sha256": "bb766ce33b5b1ae761b87886a379746a44c5df401b0f487a687b74e6ccf9d56b",
+  "octets": 1986590,
+  "taille": 4533633,
+  "contenus": [
+    [
+      "coursiere/mains/mains.bin",
+      902096,
+      "d542dcbf45ba493b48cc249e85c741cb4b60d98179d0999904e4c41047f05b89"
+    ],
+    [
+      "prises/attendre.ajm",
+      197370,
+      "d7a6cdeadcb5d4443430440d08650c45e2eba707ce24f67e8739d91c4b0ae4e8"
+    ],
+    [
+      "prises/demi-tour.ajm",
+      81345,
+      "ec1fc09d074874c434d8e9efe743021f83216bd9c783dad1b317c155ed5a34dc"
+    ],
+    [
+      "prises/elan.ajm",
+      88436,
+      "1dd4c8d59513ce441c815c3fd81f0f9510ecc7f4028069eb1122b97831ea889f"
+    ],
+    [
+      "prises/franchir.ajm",
+      107790,
+      "c46c0ac880d73bae2f7efcdfa2a923e5d046f769f25cb146013094d147433310"
+    ],
+    [
+      "prises/freiner.ajm",
+      90533,
+      "986ed71147825f184b509b9d677a99ead09544120471611da2603c998d509473"
+    ],
+    [
+      "prises/parcours.ajm",
+      424009,
+      "303985b900169da8790bd4566cee24f7795c9181cf30bc2bb4ddea8ebb5e7480"
+    ],
+    [
+      "prises/remercier.ajm",
+      66075,
+      "87bf75e6c1db0bd3f375d22e11000f80c7631b87f73b0c3af4585ee2598867ed"
+    ],
+    [
+      "prises/repartir.ajm",
+      111809,
+      "487874fcc39a1decd4358645c0f16990b0c1efb427003f10221b7808c3ac5a04"
+    ],
+    [
+      "prises/saisir.ajm",
+      163177,
+      "1d10fe70e5c6ee985e7e3815f4b8b9cf940eb6b45bef0a58f3c6f79b3bb288fe"
+    ],
+    [
+      "prises/saluer.ajm",
+      87496,
+      "0d1947d77f2bded657a5c0e88ecf26b569e1edf95b34fcf6ae12a55928b1f6c0"
+    ],
+    [
+      "prises/tendre.ajm",
+      37497,
+      "d558868f1b8ad1d3b71fddd8fc716ba5b222828136bbe9f2f6d30d043dd31803"
+    ],
+    [
+      "vendor/three.core.js",
+      1500994,
+      "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
+    ],
+    [
+      "vendor/three.module.js",
+      675006,
+      "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+    ]
+  ]
+}

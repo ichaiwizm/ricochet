@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "source": "Ajian Motion 6.5.0",
+  "squelette": "ajian-51",
+  "prises": {
+    "attendre": {
+      "origine": "prise",
+      "reference": "move/shift",
+      "nom": "Déplacer son poids d’un pied sur l’autre",
+      "numero": 40,
+      "sourceSha256": "73e8d22c511d7325e7986d1a71ed492ca7f34edc9fd20a5cca93054dce6a57ea",
+      "secondes": 7.8,
+      "images": 469,
+      "objets": [],
+      "fichier": "attendre.ajm",
+      "sha256": "d7a6cdeadcb5d4443430440d08650c45e2eba707ce24f67e8739d91c4b0ae4e8"
+    },
+    "demi-tour": {
+      "origine": "prise",
+      "reference": "move/p180",
+      "nom": "Faire demi-tour à droite sur place",
+      "numero": 52,
+      "sourceSha256": "43257079c9cc1c5c71f4343774b3e81176f22f3197b36da1de3b793967d78f7d",
+      "secondes": 3.2,
+      "images": 193,
+      "objets": [],
+      "fichier": "demi-tour.ajm",
+      "sha256": "ec1fc09d074874c434d8e9efe743021f83216bd9c783dad1b317c155ed5a34dc"
+    },
+    "franchir": {
+      "origine": "prise",
+      "reference": "flight/RailDash",
+      "nom": "Franchir une barrière d’une main et reprendre la course",
+      "numero": 38,
+      "sourceSha256": "1b58a0233c045913f2ed131c1b9cbc09c476a6e29c3006a2e7d674fa44e6f0cb",
+      "secondes": 4.033333333333333,
+      "images": 243,
+      "objets": [
+        "environment"
+      ],
+      "fichier": "franchir.ajm",
+      "sha256": "c46c0ac880d73bae2f7efcdfa2a923e5d046f769f25cb146013094d147433310"
+    },
+    "parcours": {
+      "origine": "prise",
+      "reference": "chain/ChainTerrace",
+      "nom": "Parkour, franchir une barrière puis prendre l’escalier",
+      "numero": 65,
+      "sourceSha256": "4f1dcd6c8f5096be689801ea248eef179977d3a559fc0e782ed198b0df2e119d",
+      "secondes": 16.033333333333335,
+      "images": 963,
+      "objets": [
+        "environment"
+      ],
+      "fichier": "parcours.ajm",
+      "sha256": "303985b900169da8790bd4566cee24f7795c9181cf30bc2bb4ddea8ebb5e7480"
+    },
+    "repartir": {
+      "origine": "prise",
+      "reference": "reverse/ApprovedReverse",
+      "nom": "Sprint et demi-tour",
+      "numero": 37,
+      "sourceSha256": "b1fe5c103a1fe7ffe70c9ce169482c9afdf846cbf532ab3c7510e031bbab6b4d",
+      "secondes": 4.4,
+      "images": 265,
+      "objets": [],
+      "fichier": "repartir.ajm",
+      "sha256": "487874fcc39a1decd4358645c0f16990b0c1efb427003f10221b7808c3ac5a04"
+    },
+    "saisir": {
+      "origine": "prise",
+      "reference": "along/FruitGo14",
+      "nom": "Attraper un fruit au passage en courant",
+      "numero": 43,
+      "sourceSha256": "79d55335237779d8e2902130ed50c2098fcf2c81e887339294938b845f2272a0",
+      "secondes": 4.847222222222222,
+      "images": 350,
+      "objets": [
+        "第一件",
+        "environment"
+      ],
+      "fichier": "saisir.ajm",
+      "sha256": "1d10fe70e5c6ee985e7e3815f4b8b9cf940eb6b45bef0a58f3c6f79b3bb288fe"
+    },
+    "tendre": {
+      "origine": "exemple",
+      "reference": "offer-left",
+      "numero": 21,
+      "nom": "Avancer le pied gauche et tendre un objet",
+      "sourceSha256": "8b9f4a7ba52322fbaf43a79e09eaeb831ce29e7f93476383383a20002d12badf",
+      "secondes": 2.8,
+      "images": 85,
+      "objets": [
+        "payload"
+      ],
+      "fichier": "tendre.ajm",
+      "sha256": "d558868f1b8ad1d3b71fddd8fc716ba5b222828136bbe9f2f6d30d043dd31803"
+    },
+    "saluer": {
+      "origine": "scene",
+      "reference": "saluer.json",
+      "recetteSha256": "6652d74c8d51ab544013c5cbe9c1a8f2a51b58f91325ac571b51a060bdb20b07",
+      "nom": "Faire un signe et regarder sur le côté",
+      "sourceSha256": "0bf6b4c28fb563f59f61cfb26c6c6644766b2d842d6edfafcb26ffc32361ea5f",
+      "secondes": 3.45,
+      "images": 208,
+      "objets": [],
+      "fichier": "saluer.ajm",
+      "sha256": "0d1947d77f2bded657a5c0e88ecf26b569e1edf95b34fcf6ae12a55928b1f6c0"
+    },
+    "remercier": {
+      "origine": "scene",
+      "reference": "remercier.json",
+      "recetteSha256": "4d71c8f9a44d27db2242623c4120beee75cdef3f1606973677b4e2a4ab0c6cf2",
+      "nom": "Saluer de la tête en s’inclinant",
+      "sourceSha256": "7df9415422435070ce90cdb0f48c4aaf13472becf3c5204e5920fbbde1deae45",
+      "secondes": 2.6,
+      "images": 157,
+      "objets": [],
+      "fichier": "remercier.ajm",
+      "sha256": "87bf75e6c1db0bd3f375d22e11000f80c7631b87f73b0c3af4585ee2598867ed"
+    },
+    "elan": {
+      "origine": "route",
+      "reference": "elan.json",
+      "recetteSha256": "8d09f67f89879e21f6e36051aed8c7815a116e7d39a8ee29031e9fefed9b8ee9",
+      "nom": "Prendre son élan jusqu’à la course",
+      "sourceSha256": "4f6b3725af49f7e176478708ea7e80dab9ff0e7b3e2d75dc8c6c515cb2eb5832",
+      "secondes": 3.4833333333333334,
+      "images": 210,
+      "objets": [],
+      "fichier": "elan.ajm",
+      "sha256": "1dd4c8d59513ce441c815c3fd81f0f9510ecc7f4028069eb1122b97831ea889f"
+    },
+    "freiner": {
+      "origine": "route",
+      "reference": "freiner.json",
+      "recetteSha256": "2c4273d9904436a8a31a49f0ce3e63dbda92364368bd884d2d197f1bb33794c6",
+      "nom": "Ralentir, marcher et s’arrêter",
+      "sourceSha256": "39d4c69f6d10b7f74859d3e4c75cc2a515d10c2a6207c136d153dc7d519c4948",
+      "secondes": 3.566666666666667,
+      "images": 215,
+      "objets": [],
+      "fichier": "freiner.ajm",
+      "sha256": "986ed71147825f184b509b9d677a99ead09544120471611da2603c998d509473"
+    }
+  }
+}

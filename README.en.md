@@ -10,6 +10,12 @@ Play Catastrophes or give your coding agent an idea for a new 2D or 3D game.
 
 [Download the project](https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip), unzip it and run `node jouer.mjs` in the project folder using [Node.js](https://nodejs.org/en/download) 20 or later. Game assets download on first launch. Choose **Défis**, then **Premier caillou**. Press and hold on the red tower for a second and a half, then release. Press Escape for controls. The game itself is in French. After closing the tab, press Ctrl+C in the terminal to stop the server.
 
+## Le relais des toits
+
+Follow Alma across the rooftops and relight the lighthouse lanterns. Run `node jeux/relais/jouer.mjs` from the same folder.
+
+[![The start of the rooftop route on Mac](images/relais.jpg)](jeux/relais/README.md)
+
 ## Paste this into your coding agent
 
 ```text
