@@ -1,0 +1,29 @@
+{
+  "nom": "cube-bbca4e746f5ddf4f.gz",
+  "tag": "cube-bbca4e746f5ddf4f",
+  "sha256": "bbca4e746f5ddf4f93dbafe88742a473228b49f4d18bb2ead7a368dd5ef01ee0",
+  "octets": 12168709,
+  "taille": 28143585,
+  "contenus": [
+    [
+      "vendor/three.module.js",
+      1314681,
+      "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    ],
+    [
+      "cube.bin",
+      16299348,
+      "1ec67edbffbfd1941c5b9be9eeac383428432d243d181835123b598ae0951065"
+    ],
+    [
+      "ville.bin",
+      10460408,
+      "20adc6da879d1becf91de8caa40223680d31de16fe9560c1c6a3dfd72ae5a58e"
+    ],
+    [
+      "ciel.webp",
+      69148,
+      "41cb938d8d4ec5dc6156ee86dce66df878d5fd7cda96c31537d351b52a186320"
+    ]
+  ]
+}

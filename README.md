@@ -36,6 +36,12 @@ Pose un masque, passe l’éponge et essaie les sept outils du comptoir.
 
 [![Le salon de soin](images/soin.png)](jeux/soin/README.md)
 
+## L’île-cube
+
+Suis l’eau jusque sous les jardins suspendus. Avec `node jeux/cube/jouer.mjs --trait`, la maquette se dessine à l’encre.
+
+[![L’île-cube](images/jardins.png)](jeux/cube/README.md)
+
 ## Un message à donner à ton agent
 
 ```text

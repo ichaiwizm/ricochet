@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>L'île-cube</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#edf2f7;-webkit-user-select:none;user-select:none}
+html[data-rendu=trait],html[data-rendu=trait] body{background:#fbf4e7}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}canvas:active{cursor:grabbing}
+#mot{display:none}
+</style></head><body><canvas id="vue"></canvas><div id="mot"></div><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/examples/jsm/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+<script src="./commandes.js"></script><script type="module" src="./main.js"></script></body></html>
