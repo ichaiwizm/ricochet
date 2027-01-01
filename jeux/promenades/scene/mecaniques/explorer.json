@@ -1,0 +1,5 @@
+{
+  "module": "promenade",
+  "exige": ["sol", "obstacles"],
+  "pilotage": "visiteur"
+}

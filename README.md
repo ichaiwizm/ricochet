@@ -12,6 +12,10 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 |---|---|---|---|
 | [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) |
 
+| Les îles de verre | La poste de poche | Le mouvement |
+|---|---|---|
+| [![Les îles de verre](images/estuaire.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=estuaire) | [![La poste de poche](images/postier.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=postier) | [![Le mouvement](images/rouages.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=rouages) |
+
 [Déraper en montagne](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html) · [Retrouver les parapluies](https://ichaiwizm.github.io/ricochet/exemples/averse.html) · [Jouer à deux](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html)
 
 ## Un message à donner à ton agent
@@ -35,6 +39,8 @@ Pour **Le relais des toits**, lance `node jeux/relais/jouer.mjs` depuis le même
 Le salon se lance avec `node jeux/soin/jouer.mjs`.
 
 Pour explorer les jardins, lance `node jeux/cube/jouer.mjs`.
+
+Pour les [trois mondes](jeux/promenades/), lance `node jeux/promenades/jouer.mjs estuaire`. Remplace `estuaire` par `postier` ou `rouages` pour changer de monde.
 
 </details>
 

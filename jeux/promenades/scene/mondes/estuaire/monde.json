@@ -1,0 +1,39 @@
+{
+  "nom": "Les îles de verre",
+  "dit": "Mène le voilier de la plage au ponton à travers les passes.",
+  "entree": "promenade",
+  "rendu": "atlas",
+  "format": "maquette",
+  "offre": [
+    "sol",
+    "obstacles",
+    "flottaison",
+    "sons",
+    "decouverte"
+  ],
+  "mecanique": "explorer",
+  "ordre": 60,
+  "ambiance": 1,
+  "soleil": [
+    -1.08,
+    -1.03
+  ],
+  "accueil": {
+    "centre": [
+      0,
+      0,
+      1.35
+    ],
+    "recul": 56,
+    "azimut": -115,
+    "hauteur": 33,
+    "plafond": 24,
+    "position": [
+      4.28,
+      -4.92,
+      0.62
+    ],
+    "cap": 174,
+    "site": -6
+  }
+}

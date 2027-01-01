@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "ambiances": [
+    {
+      "son": "eau-rive",
+      "variante": 1,
+      "ou": [
+        -4,
+        -2.9,
+        0.1
+      ],
+      "portee": 20
+    },
+    {
+      "son": "eau-rive",
+      "variante": 2,
+      "ou": [
+        -1.6,
+        1.1,
+        0.1
+      ],
+      "portee": 20
+    },
+    {
+      "son": "eau-rive",
+      "variante": 3,
+      "ou": [
+        2.6,
+        0.6,
+        0.1
+      ],
+      "portee": 20
+    },
+    {
+      "son": "eau-rive",
+      "variante": 1,
+      "ou": [
+        3,
+        -3.6,
+        0.1
+      ],
+      "portee": 20
+    },
+    {
+      "son": "eau-rive",
+      "variante": 2,
+      "ou": [
+        -3.4,
+        3.4,
+        0.1
+      ],
+      "portee": 20
+    },
+    {
+      "son": "eau-rive",
+      "variante": 3,
+      "ou": [
+        -3.4,
+        -5.6,
+        0.1
+      ],
+      "portee": 20
+    }
+  ],
+  "hasards": [
+    {
+      "son": "clapot",
+      "attente": [
+        4,
+        14
+      ],
+      "ou": [
+        [
+          3.1,
+          -1.6,
+          0.05
+        ],
+        [
+          3.1,
+          -3.4,
+          0.05
+        ],
+        [
+          3.4,
+          -5.4,
+          0.05
+        ],
+        [
+          -0.6,
+          -4.2,
+          0.05
+        ],
+        [
+          1.2,
+          1,
+          0.05
+        ]
+      ],
+      "gain": -2
+    }
+  ],
+  "pas": {
+    "foulee": [
+      0.72,
+      1.15
+    ],
+    "sols": [
+      {
+        "son": "pas-terre",
+        "x": [
+          -7.5,
+          -1.5
+        ],
+        "y": [
+          -7.5,
+          -3.4
+        ],
+        "z": [
+          0,
+          0.3
+        ]
+      },
+      {
+        "son": "pas-ponton",
+        "matieres": [
+          "bois"
+        ]
+      },
+      {
+        "son": "pas-pierre",
+        "matieres": [
+          "enduit",
+          "pierre"
+        ],
+        "gain": -13
+      },
+      {
+        "son": "pas-mousse",
+        "matieres": [
+          "feuillage"
+        ]
+      }
+    ],
+    "ailleurs": "pas-terre"
+  }
+}

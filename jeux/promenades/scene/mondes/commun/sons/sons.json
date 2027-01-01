@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "sons": {
+    "clapot": {
+      "titre": "Un clapot",
+      "boucle": false,
+      "pascals": 0.09072,
+      "portee": 12,
+      "variantes": [
+        {
+          "fichier": "clapot-1.wav",
+          "sha256": "27a54f055b2980d082c3b4b910d046257aae1c15c6e6d252bb6af3ea2f6c55c3",
+          "licence": "CC0 1.0",
+          "auteur": "tec studios",
+          "source": "https://freesound.org/s/88168/"
+        },
+        {
+          "fichier": "clapot-2.wav",
+          "sha256": "a3c15df68677f1db63a0ee86e3baad4cc2bde921d4eaaa1ad8878f61df918310",
+          "licence": "CC0 1.0",
+          "auteur": "tec studios",
+          "source": "https://freesound.org/s/88168/"
+        },
+        {
+          "fichier": "clapot-3.wav",
+          "sha256": "6a27ef3ec9e92ca0da407f27374f666984658b5ac7be3845aced4d8039ad6ec7",
+          "licence": "CC0 1.0",
+          "auteur": "tec studios",
+          "source": "https://freesound.org/s/88168/"
+        },
+        {
+          "fichier": "clapot-4.wav",
+          "sha256": "14820d7e26e9d141da5caf30012242b98916972f3c185e2f820c916b7e63d0f7",
+          "licence": "CC0 1.0",
+          "auteur": "Eelke",
+          "source": "https://freesound.org/s/279047/"
+        },
+        {
+          "fichier": "clapot-5.wav",
+          "sha256": "a2d449a7486611943cf9214b5155dedccdc67b55f6f7fff50b9a411234c32ba5",
+          "licence": "CC0 1.0",
+          "auteur": "Eelke",
+          "source": "https://freesound.org/s/279047/"
+        },
+        {
+          "fichier": "clapot-6.wav",
+          "sha256": "a7688b1d404ed77a14b3c505c8b65562ebf74fb3993a9c52d882749b7f0ffb60",
+          "licence": "CC0 1.0",
+          "auteur": "Eelke",
+          "source": "https://freesound.org/s/279047/"
+        }
+      ]
+    },
+    "eau-rive": {
+      "titre": "L'eau contre la rive",
+      "boucle": true,
+      "pascals": 0.43139,
+      "portee": 14,
+      "variantes": [
+        {
+          "fichier": "eau-rive-1.wav",
+          "sha256": "9b9d4b444bd9f5b598542aeb0368fb365f21f6d1b7f01a291a05ec6254c18ddf",
+          "licence": "CC0 1.0",
+          "auteur": "pflanigan",
+          "source": "https://freesound.org/s/390287/"
+        },
+        {
+          "fichier": "eau-rive-2.wav",
+          "sha256": "e5f2923ca20bea6d270599e1e58be7e0d4669c82703384d7188d2591870f47b3",
+          "licence": "Domaine public",
+          "auteur": "Pierrot Desperes",
+          "source": "https://archive.org/details/aporee_51993_59367"
+        },
+        {
+          "fichier": "eau-rive-3.wav",
+          "sha256": "b6f2f163b865832fb84ec77596feb763f3e6405611370e302e59160b3e2cf399",
+          "licence": "Domaine public",
+          "auteur": "Pierrot Desperes",
+          "source": "https://archive.org/details/aporee_51993_59367"
+        }
+      ]
+    },
+    "pas-mousse": {
+      "titre": "Un pas sur la mousse",
+      "boucle": false,
+      "pascals": 0.07324,
+      "portee": 6,
+      "variantes": [
+        {
+          "fichier": "pas-mousse-1.wav",
+          "sha256": "6ea3f5fc2110002c6c6247075ffa3354a46ff18ed8f878ed7a4eaae55a9cd3f6",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-2.wav",
+          "sha256": "6fe82b1bb880934c84b3ea3fa3b5b2385c005ac70a06188bab59e424ca6eab63",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-3.wav",
+          "sha256": "0f1057367e0b74d499f5e415f0f884c3a4fc0057112b0aa610a0f22d8a6665b3",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-4.wav",
+          "sha256": "a6e75b4693e5b9d1be03ac5e5dab7c9777ab429783d35f1fe5b124aa785eb455",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-5.wav",
+          "sha256": "f4df2aeab12d4c4b7303ecc707d2ea0e253e0bc08eb6d227443606c809a12556",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-6.wav",
+          "sha256": "4fd740128825dfcf9e8a25378335058faa06bd95c82dbf3a69f97fcb22ecb32b",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-7.wav",
+          "sha256": "2b800fd17ebb85385718560466ee672d1893c0c6eeae1fade2b1077684add956",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-8.wav",
+          "sha256": "b41abb9f7c11e90afa25cd6e734ff9c4c39cdc0251e4e9edb95272e8d3f110e0",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        }
+      ]
+    },
+    "pas-pierre": {
+      "titre": "Un pas sur la pierre",
+      "boucle": false,
+      "pascals": 1.33989,
+      "portee": 12,
+      "variantes": [
+        {
+          "fichier": "pas-pierre-1.wav",
+          "sha256": "aae6230908d824b13c2a8abef352e5c6892d0bcfdf5a0aea0a31210c2a12c420",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-2.wav",
+          "sha256": "9f39148626d7899b9a9ca74120d8d645218a5bb1c307b6aa8e653cf9991bd3c8",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-3.wav",
+          "sha256": "24cb6a11165c41b5bef44a463dfa8eab1c1dfc309ca06959689cd09126e99f24",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-4.wav",
+          "sha256": "88598256741df6a0f56e7dcbc4bd1ceb87a7838806356e92aa379974ad69b80b",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-5.wav",
+          "sha256": "2094b374728948932b43209b37610ac6f2626933f5da609d8a9bc3c9ec8fc18b",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        }
+      ]
+    },
+    "pas-ponton": {
+      "titre": "Un pas sur les planches du ponton",
+      "boucle": false,
+      "pascals": 0.16972,
+      "portee": 16,
+      "variantes": [
+        {
+          "fichier": "pas-ponton-1.wav",
+          "sha256": "e251883aa790e34b93c86f050830e1728ff94ffcb070cc0f525f351888e0eb16",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-2.wav",
+          "sha256": "abd306183c2905a954ed9aa5643d9f1031461375d16710e6d5f5e0d469cf97e0",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-3.wav",
+          "sha256": "25dcc7e84dd1f343bf3cffab8dfd8902c2ed3aad49c7121cfb8ba9f892f0fcdd",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-4.wav",
+          "sha256": "bc8cf59afe0f2f7d151628a6be41b7cf74580598294ac19945e7ea9084bea2cf",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-5.wav",
+          "sha256": "edb5f3760cc8052edc0b1834a65a0476486ca9b0c73734cf3b82b93e8e2136aa",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-6.wav",
+          "sha256": "d87ac8f64ac7a1284a065e30b1ccafd50a6544bc2a22d81127bfd5d885fa5196",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-7.wav",
+          "sha256": "cdd04894598735a7136e3916ac1d7ed6aead063b79daf128bf031d64c5a0d12f",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-8.wav",
+          "sha256": "98a8742f4fdc2182e6a535bf45a71f79867adb63d0c60b2b188dfc4756e4527a",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-9.wav",
+          "sha256": "472b0baf1d04eb0af3ff4115bb899118212de08230714f53377c035790fe4a02",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        }
+      ]
+    },
+    "pas-terre": {
+      "titre": "Un pas sur la terre et le gravier",
+      "boucle": false,
+      "pascals": 0.101,
+      "portee": 8,
+      "variantes": [
+        {
+          "fichier": "pas-terre-1.wav",
+          "sha256": "b6bfa36623553e5faec46a4b8e004fe8336cfbdb8ac2edf6661fb53d6d64e9f6",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-2.wav",
+          "sha256": "3654bc006f7fd101cffce188f9ce10afdbe41854aa7dbe76fa482f05b8c1a0e7",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-3.wav",
+          "sha256": "33363a8a2de1a886a4a7b5e52aeb26240bc910e61ac802925eaef6ab644a01f1",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-4.wav",
+          "sha256": "2ae3d7c702a8fa337b07fe90f16cd97dda57c748e6d72178458b97ba311dd233",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-5.wav",
+          "sha256": "328909a793f0fcac783b21b16bf25fb040b941ac31bd851762f11440ec4873b9",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-6.wav",
+          "sha256": "e4c218d02b62026c85d6c410ad75afa89d6c8b1b721330fbfb5ecda25528853e",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        }
+      ]
+    }
+  }
+}

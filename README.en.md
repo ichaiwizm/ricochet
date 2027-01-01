@@ -12,6 +12,10 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 |---|---|---|---|
 | [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) |
 
+| Les îles de verre | La poste de poche | Le mouvement |
+|---|---|---|
+| [![Les îles de verre](images/estuaire.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=estuaire) | [![La poste de poche](images/postier.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=postier) | [![Le mouvement](images/rouages.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=rouages) |
+
 [Drift down the pass](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html) · [Find the umbrellas](https://ichaiwizm.github.io/ricochet/exemples/averse.html) · [Play together](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html)
 
 ## Paste this into your coding agent
@@ -35,6 +39,8 @@ For **Le relais des toits**, run `node jeux/relais/jouer.mjs` from the same fold
 To open the salon, run `node jeux/soin/jouer.mjs`.
 
 To explore the gardens, run `node jeux/cube/jouer.mjs`.
+
+To [explore the three worlds](jeux/promenades/), run `node jeux/promenades/jouer.mjs estuaire`. Replace `estuaire` with `postier` or `rouages` to switch worlds.
 
 </details>
 

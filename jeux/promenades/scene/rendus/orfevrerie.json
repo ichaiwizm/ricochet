@@ -1,0 +1,30 @@
+{
+  "nom": "Orfèvrerie",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette"
+  ],
+  "palette": {
+    "encre": "1A2333",
+    "papier": "192539",
+    "ombre": "707689",
+    "lumiere": "FFF1D7",
+    "horizon": "8C7583",
+    "zenith": "2A374A",
+    "dessin": [
+      0.12,
+      0.93,
+      0.055
+    ],
+    "matiere": [
+      1.27,
+      0.55,
+      0.01
+    ],
+    "air": [
+      0.24,
+      0,
+      0
+    ]
+  }
+}

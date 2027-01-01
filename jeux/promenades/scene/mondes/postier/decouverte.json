@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "genre": "courrier",
+  "points": {
+    "messager": {"objet":"postier/milo", "centre":[0,-0.5,1.12], "rayon":0.41, "exact":true, "mobile":true},
+    "boite": {"objet":"postier/boite", "centre":[1.38,0.28,0.91], "rayon":0.35, "exact":true, "mobile":true},
+    "carte": {"objet":"postier/carte", "centre":[-1.6,1.06,0.94], "rayon":0.45, "face":1, "exact":true, "mobile":true},
+    "cire": {"objet":"postier/cachetee", "centre":[-1.23,-0.35,0.026], "rayon":0.225, "exact":true, "mobile":true},
+    "avion": {"objet":"postier/pli", "centre":[-1.37,0.3,0.75], "rayon":0.29, "exact":true, "mobile":true},
+    "chat": {"objet":"postier/chaton", "centre":[-1.8,1.77,0.82], "rayon":0.4, "face":-1, "exact":true, "mobile":true},
+    "reponse": {"objet":"postier/reponse", "centre":[1.425,1.447,0.026], "rayon":0.21, "face":-1, "exact":true, "mobile":true},
+    "ficelle": {"objet":"postier/bobine", "centre":[-0.94,1.453,0.135], "rayon":0.172, "exact":true, "mobile":true},
+    "liasse": {"objet":"postier/liasse", "centre":[0.993,-0.327,0.14], "rayon":0.203, "exact":true, "mobile":true},
+    "bleue": {"objet":"postier/timbree", "centre":[1.828,1.073,0.016], "rayon":0.21, "face":-1, "exact":true, "mobile":true}
+  },
+  "partie": {
+    "avion":"avion", "chat":"chat", "messager":"messager", "boite":"boite", "carte":"carte",
+    "tournees": [
+      {
+        "nom":"Le pli secret",
+        "fin":"Roussette a signé d’une patte. Milo a enfin de ses nouvelles.",
+        "lettres":[
+          {"pour":"cire", "adresse":"Clique sur la lettre au sol, près du grand colis.", "indice":"Cherche le cachet rouge sur la lettre au sol."},
+          {"pour":"avion", "adresse":"Je suis en papier et j’ai deux ailes. Qui suis-je ?", "indice":"Mon nez orange dépasse du petit paquet bleu."},
+          {"pour":"chat", "adresse":"Pour celle qui ronronne derrière le phare… Glisse pour tourner.", "indice":"Cherche un panier au dos de la carte postale."},
+          {"pour":"reponse", "adresse":"La réponse au cachet vert est derrière la boîte.", "indice":"Choisis le cachet vert, près de la porte ouverte."},
+          {"pour":"messager", "adresse":"Donne la réponse au petit facteur.", "indice":"Clique sur Milo, le lapin."}
+        ]
+      },
+      {
+        "nom":"Le gardien de nuit",
+        "fin":"Sept petits mots pour le gardien du phare. Cette nuit, il veille.",
+        "lettres":[
+          {"pour":"liasse", "adresse":"Sept lettres dans un seul nœud. Trouve-les.", "indice":"Regarde le petit paquet ficelé aux pieds du facteur."},
+          {"pour":"ficelle", "adresse":"Le fil va casser ! Trouve la bobine qui a roulé à côté du panier.", "indice":"Sur le sol près du chat, un rouleau rouge et blanc."},
+          {"pour":"bleue", "adresse":"Une seule enveloppe porte une bordure rouge et bleue.", "indice":"Au dos de la boîte, prends la lettre sans cachet."},
+          {"pour":"carte", "adresse":"À qui écrire ? Cherche la tour qui guide les bateaux.", "indice":"Regarde le paysage en relief sur la grande carte."},
+          {"pour":"boite", "adresse":"Tout est prêt. Où glisser le courrier ?", "indice":"Clique sur la boîte rouge."}
+        ]
+      }
+    ]
+  }
+}
