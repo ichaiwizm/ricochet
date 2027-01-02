@@ -44,12 +44,12 @@ To publish with ChatGPT or Claude, start from the [prompt on Discover](https://r
 
 ## The app
 
-Nine games and one world on your computer. It is a test version and is not signed yet, so Windows or your Mac will warn you when you open it.
+Eighteen games and three worlds on your computer, 1.3 GB once installed. It is a test version and is not signed yet, so Windows or your Mac will warn you when you open it.
 
-[![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg)
+[![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
 
 <details>
-<summary>Open on Windows · EXE · 59 MB</summary>
+<summary>Open on Windows · EXE · 843 MB</summary>
 
 1. Open the downloaded .exe. Your browser may warn you that the installer is unsigned.
 2. If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.
@@ -65,14 +65,14 @@ The walks require Direct3D 11, feature level 11.0.
 SHA-256
 
 ```
-52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037
+a113baa8a00ee06679b2776fa975026fbd94227cfccab9173480cb4125f163a8
 ```
 
 </details>
 </details>
 
 <details>
-<summary>Open on Mac · DMG · 61 MB</summary>
+<summary>Open on Mac · DMG · 863 MB</summary>
 
 1. On macOS 15 or later, open the .dmg, drag Ricochet Public into Applications, then open the copy.
 2. If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy & Security. Next to Ricochet Public, click Open or Open Anyway and confirm.
@@ -86,7 +86,7 @@ SHA-256
 SHA-256
 
 ```
-b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
+4dfe5394d186e4b1a795adea3d43ffb1eea3b41f3e37863fc6f13996701ece4b
 ```
 
 </details>

@@ -44,12 +44,12 @@ Pour publier avec ChatGPT ou Claude, pars plutôt du [message de Découvrir](htt
 
 ## L’application
 
-Neuf jeux et un monde sur ton ordinateur. C’est une version d’essai, pas encore signée : Windows et ton Mac te préviendront à l’ouverture.
+Dix-huit jeux et trois mondes sur ton ordinateur, 1,3 Go une fois installés. C’est une version d’essai, pas encore signée : Windows et ton Mac te préviendront à l’ouverture.
 
-[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg)
+[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
 
 <details>
-<summary>Ouvrir sur Windows · EXE · 59 Mo</summary>
+<summary>Ouvrir sur Windows · EXE · 843 Mo</summary>
 
 1. Ouvre le fichier .exe téléchargé. Ton navigateur peut te prévenir que l’installateur n’est pas signé.
 2. Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».
@@ -65,14 +65,14 @@ Les promenades demandent Direct3D 11, niveau 11.0.
 SHA-256
 
 ```
-52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037
+a113baa8a00ee06679b2776fa975026fbd94227cfccab9173480cb4125f163a8
 ```
 
 </details>
 </details>
 
 <details>
-<summary>Ouvrir sur Mac · DMG · 61 Mo</summary>
+<summary>Ouvrir sur Mac · DMG · 863 Mo</summary>
 
 1. Sur macOS 15 ou ultérieur, ouvre le .dmg, fais glisser Ricochet Public dans Applications et ouvre la copie.
 2. Si Apple indique ne pas pouvoir vérifier l’app, ferme l’alerte et vérifie la provenance du fichier. Si tu lui fais confiance, va dans Réglages Système → Confidentialité et sécurité. À côté de Ricochet Public, clique sur « Ouvrir » ou « Ouvrir quand même », puis confirme.
@@ -86,7 +86,7 @@ SHA-256
 SHA-256
 
 ```
-b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
+4dfe5394d186e4b1a795adea3d43ffb1eea3b41f3e37863fc6f13996701ece4b
 ```
 
 </details>
