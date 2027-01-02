@@ -21,7 +21,7 @@ export const PAGES={
   comete:{chemin:"petits-mondes/comete.html",titre:"La ville de la comète · The Comet City",phrase:"Photographie la comète à chacun de ses trois passages. Catch the comet on each of its three passes."},
   alpin:{chemin:"petits-mondes/alpin.html",titre:"Village sous la neige · Village in the Snow",phrase:"Prends le train en main et freine à temps. Drive the little train and brake in time."},
   phare:{chemin:"petits-mondes/phare.html",titre:"L’île au phare · Lighthouse Island",phrase:"Trouve la baleine et ramène un canot au port. Find the whale and bring a rowboat home."},
-  embruns:{chemin:"petits-mondes/embruns.html",titre:"Les carillons d’été · Summer Chimes",phrase:"Fais tinter les clochettes au passage des pétales. Ring each bell the moment a petal touches it."},
+  embruns:{chemin:"petits-mondes/embruns.html",titre:"Les carillons d’été · Summer Chimes",phrase:"Trois clochettes face à la mer. Fais sonner la bonne quand son pétale arrive. Three bells facing the sea. Ring the right one as its petal arrives."},
   remise:{chemin:"petits-mondes/remise.html",titre:"La roue libre · Freewheel",phrase:"Répare un vélo et rouvre l’atelier. Fix a bike and reopen the workshop."},
   traverse:{chemin:"petits-mondes/traverse.html",titre:"Après la séance · After the Movie",phrase:"Trois sardines, trois chatons, un taxi. Traverse la rue au bon moment. Three sardines, three kittens, one taxi. Cross the street at the right moment."},
   lisiere:{chemin:"petits-mondes/lisiere.html",titre:"Le grand roux · The Great Red Stag",phrase:"Suis le regard du cerf et trouve six animaux cachés. Follow the stag’s gaze and find six hidden animals."},
