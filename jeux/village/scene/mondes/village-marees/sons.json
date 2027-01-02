@@ -1,0 +1,345 @@
+{
+ "version": 1,
+ "ambiances": [
+  {
+   "son": "eau-rive",
+   "variante": 1,
+   "ou": [
+    -14.9336,
+    -17.0325,
+    0.1
+   ],
+   "portee": 24
+  },
+  {
+   "son": "eau-rive",
+   "variante": 2,
+   "ou": [
+    -13.0816,
+    -13.6903,
+    0.1
+   ],
+   "portee": 24,
+   "gain": -1
+  },
+  {
+   "son": "eau-rive",
+   "variante": 3,
+   "ou": [
+    -15.8089,
+    -7.9963,
+    0.1
+   ],
+   "portee": 24
+  },
+  {
+   "son": "eau-rive",
+   "variante": 1,
+   "ou": [
+    -21.1502,
+    -7.4302,
+    0.1
+   ],
+   "portee": 24,
+   "gain": -1
+  },
+  {
+   "son": "eau-rive",
+   "variante": 2,
+   "ou": [
+    -24.0181,
+    -11.526,
+    0.1
+   ],
+   "portee": 24
+  },
+  {
+   "son": "eau-rive",
+   "variante": 3,
+   "ou": [
+    -21.3564,
+    -17.6624,
+    0.1
+   ],
+   "portee": 24,
+   "gain": -1
+  },
+  {
+   "son": "eau-rive",
+   "ou": [
+    4.4,
+    -20.0,
+    0.1
+   ],
+   "variante": 1,
+   "portee": 23,
+   "gain": -3
+  },
+  {
+   "son": "eau-rive",
+   "ou": [
+    17.4,
+    -21.5,
+    0.1
+   ],
+   "variante": 2,
+   "portee": 23,
+   "gain": -3
+  },
+  {
+   "son": "eau-rive",
+   "ou": [
+    26.0,
+    -14.0,
+    0.1
+   ],
+   "variante": 3,
+   "portee": 23,
+   "gain": -3
+  },
+  {
+   "son": "eau-rive",
+   "ou": [
+    -7.8,
+    -19.0,
+    0.1
+   ],
+   "variante": 1,
+   "portee": 23,
+   "gain": -3
+  }
+ ],
+ "hasards": [
+  {
+   "son": "clapot",
+   "attente": [
+    4,
+    14
+   ],
+   "ou": [
+    [
+     -13.2705,
+     -17.0983,
+     0.05
+    ],
+    [
+     -11.4518,
+     -16.4186,
+     0.05
+    ],
+    [
+     -15.343,
+     -15.5251,
+     0.05
+    ],
+    [
+     -12.9836,
+     -15.4681,
+     0.05
+    ],
+    [
+     -22.626,
+     -16.1631,
+     0.05
+    ],
+    [
+     -14.6212,
+     -9.4383,
+     0.05
+    ]
+   ],
+   "gain": -2
+  },
+  {
+   "son": "clapot",
+   "attente": [
+    5,
+    14
+   ],
+   "ou": [
+    [
+     4.4,
+     -20,
+     0.1
+    ],
+    [
+     17.4,
+     -18,
+     0.1
+    ],
+    [
+     25.0,
+     -18.0,
+     0.1
+    ]
+   ],
+   "gain": -3
+  }
+ ],
+ "pas": {
+  "foulee": [
+   0.72,
+   1.15
+  ],
+  "sols": [
+   {
+    "son": "pas-ponton",
+    "x": [
+     -13.6,
+     -10.65
+    ],
+    "y": [
+     -17.92,
+     -15.88
+    ]
+   },
+   {
+    "son": "pas-ponton",
+    "x": [
+     3.42,
+     5.38
+    ],
+    "y": [
+     -25.12,
+     -17.84
+    ]
+   },
+   {
+    "son": "pas-ponton",
+    "x": [
+     16.42,
+     18.38
+    ],
+    "y": [
+     -22.14,
+     -17.18
+    ]
+   },
+   {
+    "son": "pas-ponton",
+    "x": [
+     -0.7,
+     3.2
+    ],
+    "y": [
+     -6.72,
+     -3.28
+    ]
+   },
+   {
+    "son": "pas-bois",
+    "x": [
+     -24.0,
+     -13.0
+    ],
+    "z": [
+     1.42,
+     1.9
+    ]
+   },
+   {
+    "son": "pas-bois",
+    "x": [
+     -5.95,
+     -0.55
+    ],
+    "y": [
+     -1.4,
+     4.6
+    ]
+   },
+   {
+    "son": "pas-bois",
+    "x": [
+     3.4,
+     8.5
+    ],
+    "y": [
+     -1.5,
+     4.1
+    ]
+   },
+   {
+    "son": "pas-pierre",
+    "y": [
+     -26.0,
+     -6.64
+    ],
+    "gain": -6
+   },
+   {
+    "son": "pas-pierre",
+    "x": [
+     -7.6,
+     3.4
+    ],
+    "y": [
+     -3.29,
+     20.4
+    ],
+    "gain": -8
+   }
+  ],
+  "ailleurs": "pas-mousse"
+ },
+ "gestes": [
+  {
+   "quand": "s-asseoir",
+   "geste": "coussin",
+   "son": "tissu-glisse",
+   "retard": 0.1
+  },
+  {
+   "quand": "s-asseoir",
+   "geste": "coussin",
+   "son": "coussin-assis",
+   "retard": 0.85
+  },
+  {
+   "quand": "s-asseoir",
+   "geste": "coussin",
+   "son": "bois-craque",
+   "retard": 0.95,
+   "gain": -3,
+   "chance": 0.6
+  },
+  {
+   "quand": "se-lever",
+   "geste": "coussin",
+   "son": "coussin-leve"
+  },
+  {
+   "quand": "se-lever",
+   "geste": "coussin",
+   "son": "tissu-glisse",
+   "retard": 0.15
+  },
+  {
+   "quand": "se-lever",
+   "geste": "coussin",
+   "son": "bois-craque",
+   "retard": 0.5,
+   "gain": -4,
+   "chance": 0.5
+  },
+  {
+   "quand": "lit",
+   "geste": "cahier",
+   "son": "livre-prend"
+  },
+  {
+   "quand": "page",
+   "geste": "cahier",
+   "son": "page",
+   "main": true,
+   "gain": -4
+  },
+  {
+   "quand": "referme",
+   "geste": "cahier",
+   "son": "livre-pose",
+   "retard": 0.42,
+   "gain": -6
+  }
+ ]
+}

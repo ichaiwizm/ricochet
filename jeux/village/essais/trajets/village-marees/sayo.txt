@@ -1,0 +1,16 @@
+taille 1280 800
+descendre
+aller .4 -13.1
+aller 5.25 -12.64
+rejoindre 2 Saluer Sayo
+
+agir
+pause 1
+photo sayo-parle
+parole 1 2
+pause 2
+page 1
+parole 2 2
+pause 1
+retour
+pause 4

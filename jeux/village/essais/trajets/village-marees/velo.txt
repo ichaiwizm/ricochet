@@ -1,0 +1,33 @@
+# Monter la rue à vélo, faire demi-tour sur le palier, redescendre jusqu'au port et reposer le vélo.
+descendre
+aller 2.45 -11.12
+viser 3.385 -10 1.94
+verbe Prendre le vélo
+agir
+pause .7
+selle
+rouler 1.9 -8.2
+rouler 1.35 -5.4
+rouler 1.45 .2
+rouler .95 4.2
+photo montee
+rouler 1.05 7.6
+photo palier
+rouler .3 9.5
+rouler -.95 8.9
+photo demi-tour
+rouler -.5 7.2
+rouler .6 6
+rouler 1.45 3.2
+photo descente
+rouler 1.5 -1.5
+rouler 1.3 -6
+photo passage-bas
+rouler .8 -9.4
+rouler -1.9 -11.6
+rouler -3.6 -11.9
+photo port
+tenir -1 0 1.2
+retour
+pause 1.4
+libre

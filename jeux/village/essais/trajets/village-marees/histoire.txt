@@ -1,0 +1,52 @@
+# L'histoire de la tasse, du quai au logis et retour, puis un bonjour à Sayo.
+taille 1280 800
+descendre
+photo arrivee
+aller -3.2 -15.2
+viser -4.2 -16.3 2.3
+verbe Dire bonjour
+agir
+pause 1.5
+parole 1 2
+photo voisin-avant
+page 1
+parole 2 2
+retour
+aller 1.35 -13.4
+aller 1.45 -1.9
+photo porte
+aller 2.25 1.15
+aller 3.35 1.65
+aller 5.85 2.45
+viser 5.96 1.445 3.006
+verbe Prendre la tasse
+agir
+pause .8
+photo tasse
+aller 3.25 1.75
+aller 1.55 1
+aller 1.55 -.85
+aller .4 -13.1
+aller -2.2 -13.2
+aller -3.2 -15.2
+viser -4.2 -16.3 2.3
+verbe Dire bonjour
+agir
+pause 1
+parole 1 1
+retour
+aller -3.45 -15.55
+viser -3.78 -16.33 1.62
+verbe Reposer
+agir
+pause 1.2
+photo servi
+pause 9
+viser -4.2 -16.3 2.3
+verbe Dire bonjour
+agir
+pause .8
+parole 1 2
+page 1
+parole 2 2
+retour

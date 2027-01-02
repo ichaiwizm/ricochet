@@ -1,0 +1,17 @@
+{
+  "nom": "Diorama",
+  "bibliotheque": "Encre",
+  "formats": ["maquette"],
+  "palette": {
+    "encre": "213643",
+    "papier": "78ABB4",
+    "ombre": "A0B1C6",
+    "lumiere": "FFF1DC",
+    "horizon": "F4DABA",
+    "zenith": "79AEC5",
+    "dessin": [0, 1, 0],
+    "matiere": [0.4, 0.2, 0],
+    "air": [0.45, 0, 120],
+    "bassin": [0.84, 0.97, 0.85]
+  }
+}

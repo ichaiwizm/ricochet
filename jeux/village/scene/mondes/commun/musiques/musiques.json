@@ -1,0 +1,137 @@
+{
+ "version": 1,
+ "frequence": 48000,
+ "musiques": {
+  "jour-de-marche": {
+   "titre": "Jour de marché",
+   "fichier": "jour-de-marche.flac",
+   "sha256": "122300dd3a8810d63ee400c191f7d62cb9c48895fcd891b7de1be0eb55e4a6d8",
+   "images": 5720371,
+   "licence": "Création originale, instruments CC0 1.0",
+   "fins": {
+    "fichier": "jour-de-marche-fins.flac",
+    "sha256": "62336c17986a1edc11c5876e343ca2e4ce58ccc1e94190d5a5774860071a336d",
+    "sorties": [
+     {
+      "a": 257923,
+      "depuis": 0,
+      "images": 243334
+     },
+     {
+      "a": 504253,
+      "depuis": 243334,
+      "images": 243861
+     },
+     {
+      "a": 997754,
+      "depuis": 487195,
+      "images": 244074
+     },
+     {
+      "a": 1491150,
+      "depuis": 731269,
+      "images": 244392
+     },
+     {
+      "a": 1984261,
+      "depuis": 975661,
+      "images": 244996
+     },
+     {
+      "a": 2479950,
+      "depuis": 1220657,
+      "images": 243021
+     },
+     {
+      "a": 2972065,
+      "depuis": 1463678,
+      "images": 244620
+     },
+     {
+      "a": 3467281,
+      "depuis": 1708298,
+      "images": 243119
+     },
+     {
+      "a": 3713680,
+      "depuis": 1951417,
+      "images": 243577
+     },
+     {
+      "a": 3958428,
+      "depuis": 2194994,
+      "images": 245686
+     },
+     {
+      "a": 4452168,
+      "depuis": 2440680,
+      "images": 245660
+     },
+     {
+      "a": 4947815,
+      "depuis": 2686340,
+      "images": 243727
+     },
+     {
+      "a": 5203198,
+      "depuis": 2930067,
+      "images": 243034
+     }
+    ]
+   }
+  },
+  "fenetres-allumees": {
+   "titre": "Fenêtres allumées",
+   "fichier": "fenetres-allumees.flac",
+   "sha256": "3423c1485e86835a1e28a4165564ef757fc0805e9d1ffc429d9c36d19b44c2f7",
+   "images": 7406725,
+   "licence": "Création originale, instruments CC0 1.0",
+   "fins": {
+    "fichier": "fenetres-allumees-fins.flac",
+    "sha256": "252df1c27e42053ddcd90cef0c1f922cce8a0dd23e34dd6321df870149143217",
+    "sorties": [
+     {
+      "a": 651695,
+      "depuis": 0,
+      "images": 357684
+     },
+     {
+      "a": 1338489,
+      "depuis": 357684,
+      "images": 330281
+     },
+     {
+      "a": 1999472,
+      "depuis": 687965,
+      "images": 330917
+     },
+     {
+      "a": 2663194,
+      "depuis": 1018882,
+      "images": 331056
+     },
+     {
+      "a": 3329512,
+      "depuis": 1349938,
+      "images": 330858
+     },
+     {
+      "a": 4668417,
+      "depuis": 1680796,
+      "images": 331028
+     },
+     {
+      "a": 5341305,
+      "depuis": 2011824,
+      "images": 331126
+     },
+     {
+      "a": 6016101,
+      "depuis": 2342950,
+      "images": 331638
+     }
+    ]
+   }
+  }
+ }
+}

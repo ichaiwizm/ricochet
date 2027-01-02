@@ -1,0 +1,28 @@
+descendre
+aller 2.45 -11.12
+viser 3.385 -10 1.94
+photo bicyclette
+verbe Prendre le vélo
+agir
+pause .7
+selle
+photo guidon
+tenir 1 0 .91
+tenir 0 1 .38
+tenir 1 1 .465
+photo haut
+tenir 1 0 1.15
+position 1.42 -5.3 .25
+photo passage-velo
+tenir 1 0 1.35
+position 1.43 .32 .25
+photo coeur-rue
+tenir 1 0 .50
+tenir 0 -1 .34
+tenir 1 0 1.65
+tenir 1 0 1.3
+position -.34 8.07 .25
+photo haut2
+retour
+pause 1.4
+libre

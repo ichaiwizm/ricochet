@@ -1,0 +1,11 @@
+*.o
+*.d
+moteur-web/lecteur.*
+scene/mondes/*/monde.bin
+scene/mondes/commun/sons/*.wav
+scene/mondes/commun/musiques/*.flac
+telechargements/
+scene/lecteur.mjs
+scene/lecteur.wasm
+scene/mondes/*/vignette.jpg
+village-*.gz

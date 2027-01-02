@@ -1,0 +1,11 @@
+{
+  "lieux": [
+    {
+      "id": "village-marees",
+      "musique": [
+        {"morceau": "jour-de-marche", "heures": [6, 17]},
+        {"morceau": "fenetres-allumees", "heures": [17, 6]}
+      ]
+    }
+  ]
+}

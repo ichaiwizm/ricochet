@@ -1,0 +1,49 @@
+descendre
+aller 1.40 3.20
+aller -.55 9.55
+cap -72 -11
+photo rue
+aller -2.35 12.95
+aller -4.85 17.35
+viser -4.33 18.45 4.85
+verbe asseoir
+agir
+pause 1.2
+position -4.33 18.45 .07
+photo banc-place
+retour
+pause .4
+aller -7.75 19.75
+aller -11.15 25.15
+viser -13.3 29 9.36
+photo sanctuaire
+viser 1.4 -4.30 3.12
+photo vers-le-port
+aller -7.75 19.75
+aller -4.85 17.35
+aller -2.35 12.95
+aller -.55 9.55
+aller 1.40 3.20
+aller 2.75 4.85
+aller 5.45 5.55
+aller 9.05 4.95
+aller 9.55 5.35
+cap 90 6
+photo escalier
+aller 9.65 13.45
+aller 9.35 14.35
+aller 5.75 14.55
+aller 5.15 15.45
+aller 5.95 20.25
+aller 6.85 20.65
+aller 8.42 20.74
+viser 9.35 21.32 6.15
+verbe asseoir
+agir
+pause 1.2
+position 9.35 21.32 .07
+photo belvedere
+retour
+pause .42
+position 8.42 20.74 .12
+libre

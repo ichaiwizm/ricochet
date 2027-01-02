@@ -1,0 +1,89 @@
+descendre
+aller -1.60 -13.1
+viser -1.50 -15.00 1.56
+photo mikan
+pause 1.35
+photo mikan-route
+cap -77 -73
+pause .85
+photo mikan-pied
+pause 1.1
+photo mikan-calme
+aller -3.32 -15.21
+viser -4.23 -16.54 2.26
+photo eventail
+verbe Dire bonjour
+agir
+parole 1 2
+pause 1.5
+regard 6 80
+photo eventail-parle
+agir
+parole 2 2
+agir
+libre
+viser -2.82 -16.27 1.55
+verbe asseoir
+agir
+pause 1.1
+position -2.82 -16.27 .07
+photo banc-quai
+viser -4.6 -19.4 1.05
+verbe Suivre les barques
+agir
+pause .97
+photo barques
+retour
+retour
+pause .4
+aller -5.05 -15.45
+aller -6.25 -16.55
+aller -7.85 -16.55
+aller -8.15 -16.25
+viser -16.59 -13.6 4.26
+verbe Voir la galerie
+agir
+pause 1
+photo galerie
+retour
+aller -9.15 -16.85
+aller -9.35 -17.25
+aller -9.85 -17.75
+aller -10.15 -17.75
+aller -10.45 -17.35
+aller -12.45 -16.65
+viser -16.59 -13.6 4.45
+photo pont
+aller -15.45 -14.55
+aller -15.65 -14.25
+aller -15.15 -13.55
+aller -14.85 -13.45
+aller -14.35 -13.45
+aller -13.95 -13.05
+aller -13.95 -11.15
+aller -19.15 -7.65
+aller -19.35 -7.65
+aller -21.45 -10.05
+viser -20.87 -11.149 1.73
+verbe asseoir
+agir
+pause 1.25
+photo galerie-assis
+position -20.87 -11.15 .08
+viser -20.67 -10.64 1.72
+verbe Lire
+agir
+lecture 1 5
+pause .6
+photo cahier
+page 1
+page 1
+page 1
+page 1
+lecture 5 5
+page 1
+libre
+retour
+pause .3
+remonter
+photo village-nuit

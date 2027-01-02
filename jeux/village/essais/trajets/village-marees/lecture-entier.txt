@@ -1,0 +1,115 @@
+photo village
+descendre
+photo premiere
+aller 1.26 -6.7
+photo passage
+aller 1.36 -2.35
+photo maisons
+aller 1.37 2.54
+cap -174 -6
+photo devanture
+aller -1.32 2.52
+viser -1.95 1.41 3.8
+photo shiori
+agir
+parole 1 2
+pause 1.5
+regard 3 20
+photo shiori-parle
+page 1
+parole 2 2
+retour
+viser -2.34 3.15 3.70
+verbe Lire
+agir
+lecture 1 4
+photo carnet
+page 1
+page 1
+page 1
+lecture 4 4
+page -1
+lecture 3 4
+retour
+aller -1.96 2.26
+aller -2.61 1.86
+aller -2.83 .69
+aller -1.89 .43
+viser -.97 -.20 3.10
+verbe asseoir
+agir
+pause 1.1
+position -.97 -.20 .07
+photo assis-plaid
+retour
+aller -1.761 .114
+viser -.98 -.82 3.12
+verbe asseoir
+agir
+pause 1.2
+position -.98 -.82 .07
+photo assis-baie
+retour
+aller -2.41 .66
+viser -2.295 -.40 3.11
+verbe asseoir
+agir
+pause 1.1
+position -2.295 -.40 .07
+photo table
+viser -3.44 -.63 3.38
+verbe Feuilleter
+agir
+lecture 1 5
+pause .62
+photo album
+page 1
+page 1
+page 1
+page 1
+lecture 5 5
+retour
+retour
+libre
+pause .25
+aller -3.41 .74
+aller -3.65 .55
+viser -4.328 -.524 3.11
+verbe asseoir
+agir
+pause 1.1
+position -4.33 -.52 .07
+photo bleue
+retour
+pause .25
+aller -3.31 .78
+aller -3.15 1.75
+aller -3.46 1.76
+viser -4.4 2.48 3.03
+verbe asseoir
+agir
+pause 1.1
+position -4.40 2.48 .07
+retour
+pause .25
+viser -3.55 2.48 3.03
+verbe asseoir
+agir
+pause 1.1
+position -3.55 2.48 .07
+photo comptoir
+retour
+pause .25
+viser -2.70 2.48 3.03
+verbe asseoir
+agir
+pause 1.1
+position -2.7 2.48 .07
+retour
+pause .25
+aller -2.61 1.86
+aller -1.96 2.26
+aller -1.25 2.45
+aller 1.39 2.55
+cap -90 -7
+photo vers-mer-nuit

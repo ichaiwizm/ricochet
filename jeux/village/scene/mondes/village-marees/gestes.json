@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "gestes": [
+    {
+      "id": "coussin",
+      "genre": "assise",
+      "objet": "@marees/marees/zabuton",
+      "cap": 133.0,
+      "site": -9
+    },
+    {
+      "id": "cahier",
+      "genre": "lecture",
+      "objet": "@marees/marees/livre",
+      "titre": "Cahier de la galerie",
+      "pages": [
+        "Mardi. Repeint le pont en rouge. Il restait un fond de pot, alors j’ai aussi fait le seau. Personne n’a rien dit pour le seau.",
+        "Mercredi. Quelqu’un laisse ses sandales devant le rideau, en travers. Je les redresse le soir. Le matin elles sont de nouveau en travers.",
+        "Vendredi. L’eau est montée jusqu’à la deuxième marche. J’ai mangé assis sur la troisième pour surveiller. Il manquait du sel.",
+        "Dimanche. J’ai compté les nénuphars deux fois. Sept, puis huit. J’ai écrit huit, ça faisait mieux.",
+        "Lundi. Si tu lis ça sur mon coussin, laisse le cahier ouvert en partant. Fermé, il gondole."
+      ]
+    },
+    {
+      "id": "banc-quai",
+      "genre": "assise",
+      "objet": "village-marees/banc-quai",
+      "cap": -90,
+      "site": -6,
+      "hauteur": 0.47
+    },
+    {
+      "id": "banc-place",
+      "genre": "assise",
+      "objet": "village-marees/banc-place",
+      "cap": -124,
+      "site": -6,
+      "hauteur": 0.47
+    },
+    {
+      "id": "banc-vue",
+      "genre": "assise",
+      "objet": "village-marees/banc-vue",
+      "cap": 53,
+      "site": -6,
+      "hauteur": 0.47
+    },
+    {
+      "id": "librairie-chaise-bleue",
+      "objet": "librairie/librairie-chaise-bleue",
+      "genre": "assise",
+      "cap": -10,
+      "site": -18,
+      "hauteur": 0.4
+    },
+    {
+      "id": "librairie-chaise-corail",
+      "objet": "librairie/librairie-chaise-corail",
+      "genre": "assise",
+      "cap": -161,
+      "site": -18,
+      "hauteur": 0.4
+    },
+    {
+      "id": "librairie-album",
+      "objet": "librairie/librairie-album",
+      "genre": "lecture",
+      "portee": 1.6,
+      "verbe": "Feuilleter",
+      "titre": "La voile orange",
+      "pages": [
+        "Il avait mis une voile orange à sa barque pour que sa fille la reconnaisse au milieu des autres.",
+        "Chaque soir elle descendait à la cale avec un seau. Une fois sur deux, il contenait déjà un crabe.",
+        "En avril, le voisin a changé sa voile. En mai, son frère aussi. En juin, tout le port était orange.",
+        "Il a demandé à sa fille comment elle faisait, maintenant.",
+        "« Tu rentres en zigzag. Les autres, ils vont tout droit. »"
+      ]
+    },
+    {
+      "id": "librairie-coussin-baie",
+      "objet": "librairie/librairie-coussin-baie",
+      "genre": "assise",
+      "cap": 166,
+      "site": -8,
+      "hauteur": 0.74
+    },
+    {
+      "id": "librairie-coussin-plaid",
+      "objet": "librairie/librairie-coussin-plaid",
+      "genre": "assise",
+      "cap": -151,
+      "site": -8,
+      "hauteur": 0.74
+    },
+    {
+      "id": "librairie-tabouret-1",
+      "objet": "librairie/librairie-tabouret-1",
+      "genre": "assise",
+      "cap": 90,
+      "site": -13,
+      "hauteur": 0.72,
+      "portee": 1.3
+    },
+    {
+      "id": "librairie-tabouret-2",
+      "objet": "librairie/librairie-tabouret-2",
+      "genre": "assise",
+      "cap": 90,
+      "site": -13,
+      "hauteur": 0.72,
+      "portee": 1.3
+    },
+    {
+      "id": "librairie-tabouret-3",
+      "objet": "librairie/librairie-tabouret-3",
+      "genre": "assise",
+      "cap": 90,
+      "site": -13,
+      "hauteur": 0.72,
+      "portee": 1.3
+    },
+    {
+      "id": "librairie-carnet",
+      "objet": "librairie/librairie-carnet",
+      "genre": "lecture",
+      "titre": "Objets retrouvés",
+      "portee": 1.4,
+      "pages": [
+        "Une clé plate sur une ficelle. Rapportée par un garçon qui l’a trouvée sous le banc. Elle ouvre la caisse. Je la garde.",
+        "Un gant gauche, en laine grise. La dame du premier est passée trois fois voir si le droit était arrivé.",
+        "Un autre gant gauche, en laine grise. Il s’avère que deux dames du premier attendent ici leur train.",
+        "Les deux dames ont échangé leurs gants ce matin. Elles les ont oubliés sur le comptoir."
+      ]
+    },
+    {
+      "id": "logis-shoji",
+      "objet": "logis/logis-shoji",
+      "genre": "porte",
+      "gond": [
+        6.625,
+        -1.46,
+        3.92
+      ],
+      "bord": [
+        5.275,
+        -1.46,
+        3.92
+      ],
+      "glisse": 1.35,
+      "passage": false,
+      "ouverte": false,
+      "portee": 1.82
+    },
+    {
+      "id": "logis-tasse",
+      "objet": "logis/logis-tasse",
+      "genre": "prise",
+      "verbe": "Prendre la tasse",
+      "portee": 1.38,
+      "main": 29,
+      "depots": [
+        {
+          "id": "fenetre",
+          "ou": [
+            7.28,
+            -1.16,
+            3.0385
+          ],
+          "cap": -43
+        },
+        {
+          "id": "bahut",
+          "ou": [
+            8.1,
+            -0.04,
+            3.3975
+          ],
+          "cap": 135
+        },
+        {
+          "id": "banc",
+          "ou": [
+            -3.78,
+            -16.33,
+            1.59
+          ],
+          "cap": -70
+        }
+      ]
+    },
+    {
+      "id": "logis-coussin-mer",
+      "objet": "logis/logis-coussin-mer",
+      "genre": "assise",
+      "cap": -87,
+      "site": -11,
+      "hauteur": 0.79,
+      "portee": 1.55
+    },
+    {
+      "id": "logis-coussin-the",
+      "objet": "logis/logis-coussin-the",
+      "genre": "assise",
+      "cap": -116,
+      "site": -19,
+      "hauteur": 0.79,
+      "portee": 1.55
+    },
+    {
+      "id": "libraire",
+      "genre": "conversation",
+      "objet": "habitants/shiori",
+      "portee": 1.8,
+      "nom": "Shiori",
+      "verbe": "Parler à Shiori",
+      "repliques": [
+        "Si tu cherches une place près de la fenêtre, il faut faire vite. Dès que le soleil arrive sur la banquette, elle est prise.",
+        "La petite là-bas, elle laisse toujours la moitié du coussin libre. Le temps que tu t’assoies, elle a déjà doublé de longueur."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "tasse"
+          ],
+          "repliques": [
+            "Oh, la tasse du voisin. Garde-la loin des livres, s’il te plaît.",
+            "Il doit être sur son banc, au bord de l’eau. Il n’en bouge que pour le chat."
+          ]
+        },
+        {
+          "etapes": [
+            "servi"
+          ],
+          "repliques": [
+            "La tasse est revenue au banc, à ce qu’on dit. Ici, les nouvelles vont plus vite que le train.",
+            "Si tu cherches une place près de la fenêtre, il faut faire vite. Dès que le soleil arrive sur la banquette, elle est prise."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flotteurs",
+      "genre": "conversation",
+      "objet": "habitants/genzo",
+      "portee": 2.4,
+      "nom": "Genzō",
+      "verbe": "Parler à Genzō",
+      "repliques": [
+        "Quand j’étais petit, je croyais qu’on attachait les boules de verre aux filets pour retrouver la mer dans le noir.",
+        "Tiens, regarde le feu tout au bout de la digue. De là-bas, on voit le port entier entre deux de ces boules."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "tasse"
+          ],
+          "repliques": [
+            "C’est la tasse du banc, ça. Marche doucement, il compte les gouttes.",
+            "Tiens, regarde le feu tout au bout de la digue. De là-bas, on voit le port entier entre deux de ces boules."
+          ]
+        },
+        {
+          "etapes": [
+            "servi"
+          ],
+          "repliques": [
+            "Il t’a dit merci ? Alors tu fais partie du quai, maintenant.",
+            "Tiens, regarde le feu tout au bout de la digue. De là-bas, on voit le port entier entre deux de ces boules."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "eventail",
+      "genre": "conversation",
+      "objet": "habitants/vieux",
+      "portee": 2.2,
+      "nom": "Le voisin à l’éventail",
+      "verbe": "Dire bonjour",
+      "repliques": [
+        "Assieds-toi si tu veux. Sur ce banc, on sent la brise avant que les barques se mettent à tourner.",
+        "J’avais un cahier pour noter l’heure des marées. Je l’ai laissé sur la galerie, derrière la maison au pont rouge. Maintenant tout le monde écrit dedans."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "depart",
+            "chemin",
+            "rentree"
+          ],
+          "repliques": [
+            "Bonjour. J’ai laissé ma tasse au logis, sur la table ronde. C’est la porte ouverte à droite, juste après la voie.",
+            "J’irais bien la chercher. Mais dès que je me lève, le chat prend le banc."
+          ]
+        },
+        {
+          "etapes": [
+            "tasse"
+          ],
+          "repliques": [
+            "Ah, la voilà. Pose-la ici, à côté de moi. Pas trop près du bord."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feu",
+      "genre": "regard",
+      "verbe": "Regarder le feu du port",
+      "depuis": [
+        17.4,
+        -20.6,
+        1.03
+      ],
+      "rayon": 1.65,
+      "vers": [
+        26.55,
+        -22.09,
+        4.13
+      ],
+      "champ": 37
+    },
+    {
+      "id": "retour-des-barques",
+      "genre": "regard",
+      "verbe": "Observer le pont rouge",
+      "depuis": [
+        4.4,
+        -23.3,
+        1.03
+      ],
+      "vers": [
+        -14.14,
+        -15.5,
+        2.87
+      ],
+      "rayon": 2.15,
+      "champ": 24
+    },
+    {
+      "id": "pont-depuis-le-quai",
+      "genre": "regard",
+      "verbe": "Voir la galerie",
+      "depuis": [
+        -8.35,
+        -16.3,
+        1.2
+      ],
+      "vers": [
+        -16.59,
+        -13.6,
+        4.26
+      ],
+      "rayon": 1.6,
+      "champ": 38
+    },
+    {
+      "id": "quai-du-large",
+      "genre": "regard",
+      "verbe": "Suivre les barques",
+      "depuis": [
+        -2.82,
+        -16.3,
+        1.2
+      ],
+      "vers": [
+        -4.6,
+        -19.4,
+        1.05
+      ],
+      "rayon": 1.3,
+      "champ": 47
+    },
+    {
+      "id": "sayo",
+      "genre": "conversation",
+      "objet": "habitants/sayo",
+      "portee": 2.2,
+      "nom": "Sayo",
+      "verbe": "Saluer Sayo",
+      "repliques": [
+        "Bonjour ! Je ne pose rien par terre, la dernière fois une mouette est partie avec le ruban.",
+        "Le vélo près du passage est à tout le monde. Laisse-le où tu veux, on finit toujours par le retrouver."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "tasse"
+          ],
+          "repliques": [
+            "Tu portes la tasse du voisin ? Il est sur le banc, au bord de l’eau. Va, ça refroidit."
+          ]
+        },
+        {
+          "etapes": [
+            "servi"
+          ],
+          "repliques": [
+            "Le voisin a retrouvé sa tasse ! Il va me le raconter pendant trois jours.",
+            "Le vélo près du passage est à tout le monde. Laisse-le où tu veux, on finit toujours par le retrouver."
+          ]
+        }
+      ]
+    }
+  ],
+  "velo": true,
+  "histoire": {
+    "etapes": [
+      {
+        "id": "depart",
+        "dit": "Le voisin du banc a oublié sa tasse au logis, la maison ouverte de l’autre côté de la voie. Tu la lui rapportes ?",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "logis-tasse"
+              }
+            ],
+            "vers": "tasse"
+          },
+          {
+            "quand": [
+              {
+                "pres": [
+                  1.4,
+                  -1.9,
+                  1.9
+                ],
+                "a": 1.6
+              }
+            ],
+            "vers": "chemin"
+          }
+        ]
+      },
+      {
+        "id": "chemin",
+        "dit": "Le logis, c’est la porte ouverte à droite.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "logis-tasse"
+              }
+            ],
+            "vers": "tasse"
+          }
+        ]
+      },
+      {
+        "id": "tasse",
+        "dit": "Le thé est encore chaud. Le voisin attend sur son banc, au bord de l’eau.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "logis-tasse",
+                "a": "banc"
+              }
+            ],
+            "vers": "servi"
+          },
+          {
+            "quand": [
+              {
+                "pose": "logis-tasse",
+                "a": "origine"
+              }
+            ],
+            "pendant": 0.5,
+            "vers": "rentree"
+          }
+        ]
+      },
+      {
+        "id": "rentree",
+        "dit": "La tasse a retrouvé la table du logis.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "logis-tasse"
+              }
+            ],
+            "vers": "tasse"
+          }
+        ]
+      },
+      {
+        "id": "servi",
+        "dit": "« Pile tiède, merci. Assieds-toi, l’autre banc est libre. »",
+        "fin": true
+      }
+    ]
+  }
+}
