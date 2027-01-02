@@ -49,7 +49,8 @@ try {
     const page = await nav.contexts()[0].newPage(), erreurs = [], lus = [];
     page.on("pageerror", (e) => erreurs.push("page : " + e.message.slice(0, 300)));
     page.on("crash", () => erreurs.push("page arrêtée"));
-    page.on("console", (m) => { const t = m.text(); if (m.type() === "error" || /error X\d{4}|Shader Error|WebGLProgram|CONTEXT_LOST|context lost/i.test(t)) erreurs.push(m.type() + " : " + t.slice(0, 400)); });
+    // Direct3D donne aussi de simples avertissements (« warning X3595 ») : ils ne sont pas des pannes.
+    page.on("console", (m) => { const t = m.text(); if (m.type() === "error" || /error X\d{4}|Shader Error|CONTEXT_LOST|context lost/i.test(t)) erreurs.push(m.type() + " : " + t.slice(0, 400)); });
     await page.route("**/*", (x) => { const u = new URL(x.request().url()); return u.origin === origine || ["data:", "blob:"].includes(u.protocol) ? x.continue() : x.abort(); });
     await page.addInitScript(relever);
     const t0 = performance.now(), lire = () => Promise.race([attendre(20000), page.evaluate(() => ({ ...window.__dessin, attente: !!document.querySelector("#attente")?.checkVisibility?.({ opacityProperty: true, visibilityProperty: true }) })).catch(() => {})]);
