@@ -163,6 +163,7 @@ if(essai) window.ricochetEssai={manuel:false, get s() { return s; }, get etat() 
 const replacer=()=>{ if(prochain && etat!=="fin") { rival=prochain; prochain=null; } requestAnimationFrame(replacer); }; replacer();
 P.set(s.x, s.y, s.z); tailler(); remettre(); ecrireSon();
 // L’accueil dit quel parcours s’ouvre, et mène à l’autre.
+document.title=dire("La descente aux lanternes");
 $("autre").textContent=dire(JOUR ? "Le grand parcours" : "Le ricochet du jour"); $("autre").onclick=changer; $("defier").onclick=defier; addEventListener("hashchange", ()=>location.reload());
 if(JOUR) {
   for(const i of ["titre", "but"]) delete $(i).dataset.mot;       // les mots de la page arrivent après ce fichier et les remplaceraient
