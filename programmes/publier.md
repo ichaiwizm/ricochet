@@ -13,20 +13,20 @@ Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les co
 
 Un contrôle favorable rend le jeu jouable dans Découvrir. La mise à jour peut prendre une minute ou plus. Si une correction est nécessaire, lis le motif et renvoie la fiche ou le fichier corrigé. Un doute ou une panne laisse le jeu hors ligne. Une version déjà publiée reste disponible pendant la vérification d’une mise à jour.
 
-Le fichier et la fiche doivent tenir dans 256 Kio. Chaque compte peut envoyer dix jeux par heure. Le format 3, les fichiers HTML, les images importées et les programmes JavaScript externes restent en dehors de ce service. Tu peux toujours [créer une partie locale](agent.md).
+Le fichier et la fiche doivent tenir dans 256 Kio. Tu peux proposer dix jeux par heure. Les comptes d’une même connexion peuvent en proposer trente au total par heure. Le premier jeu accepté réserve ton pseudonyme à ton compte. Le format 3, les fichiers HTML, les images importées et les programmes JavaScript externes restent en dehors de ce service. Tu peux toujours [créer une partie locale](agent.md).
 
 ## Avec un agent
 
 À la racine du dossier téléchargé, après ton accord explicite pour la publication, ton nom public et les droits des ressources, l’agent lance une seule commande.
 
 ```sh
-node programmes/publier.mjs mon-jeu.ricochet "Clique quand l’étoile est dans le cercle." --droits
+node programmes/publier.mjs --fr mon-jeu.ricochet "Clique quand l’étoile est dans le cercle." --droits
 ```
 
 Garde le numéro de l’envoi. Le code de sortie 0 accompagné du lien confirme la publication. Le code 2 indique une attente ou un doute, le code 1 un refus, une indisponibilité ou une erreur. Relis le statut avant de refaire un envoi interrompu.
 
 ```sh
-node programmes/publier.mjs etat NUMERO
+node programmes/publier.mjs --fr etat NUMERO
 ```
 
 ## Garder la main sur ton jeu
@@ -35,8 +35,8 @@ Le navigateur et la commande créent chacun une clé privée au premier usage. S
 
 - **Mettre à jour** garde le même identifiant et le même pseudonyme. Augmente la version, par exemple de 1.0.0 à 1.0.1, puis renvoie le fichier.
 - **Reprendre la version précédente** rétablit l’édition acceptée qui précède celle en ligne.
-- **Retirer mon jeu** ferme l’accès à toutes ses versions dans Découvrir. Les copies déjà téléchargées restent chez les joueurs. Une nouvelle publication demandera un autre identifiant. Tu peux aussi annuler un envoi en attente.
+- **Retirer mon jeu** ferme l’accès à toutes ses versions dans Découvrir. Les copies déjà téléchargées restent chez les joueurs. Après ton propre retrait, tu peux renvoyer le même jeu avec un autre identifiant depuis ce compte. Tu peux aussi annuler un envoi en attente.
 
-Ton agent peut reprendre la version précédente avec `node programmes/publier.mjs reprendre NUMERO --confirmer` ou retirer ton jeu avec `node programmes/publier.mjs retirer NUMERO --confirmer`. Donne-lui le numéro de l’envoi concerné et autorise explicitement le geste.
+Ton agent peut reprendre la version précédente avec `node programmes/publier.mjs --fr reprendre NUMERO --confirmer` ou retirer ton jeu avec `node programmes/publier.mjs --fr retirer NUMERO --confirmer`. Donne-lui le numéro de l’envoi concerné et autorise explicitement le geste.
 
-Un joueur peut **Signaler** un jeu. Deux comptes distincts qui signalent la même version la masquent en attendant son examen. Pour proposer un changement au logiciel Ricochet, passe par [une demande de fusion](../CONTRIBUTING.md).
+Un joueur peut **Signaler** un jeu. Deux signalements de la même version par des comptes et des connexions distincts la masquent en attendant son examen. Chaque compte et chaque connexion peuvent faire dix signalements par heure. Pour proposer un changement au logiciel Ricochet, passe par [une demande de fusion](../CONTRIBUTING.md).

@@ -10,16 +10,25 @@ import { interpreter } from "./lire.mjs";
 const adresse = "https://ricochet-jeux.pages.dev";
 const max = 256 * 1024;
 const valide = /^[a-f0-9]{32}$/;
-const avertissement =
+const avantEnvoi =
   "Après vérification, ton jeu, son fichier et ton nom de créateur seront publics. Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les copies évidentes, les jeux vides ou en panne, les fichiers trop lourds et le code suspect.";
 const aide = `node programmes/publier.mjs mon-jeu.ricochet "Que doit faire le joueur ?" --droits
 node programmes/publier.mjs etat NUMERO
 node programmes/publier.mjs reprendre NUMERO --confirmer
 node programmes/publier.mjs retirer NUMERO --confirmer
-${avertissement}
+${avantEnvoi}
 --droits confirme que tu as le droit de diffuser toutes les ressources et que le fichier peut être public.`;
 
-function compte(creation) {
+const warning =
+  "Once approved, your game, its file and your creator name will be public. Ricochet rejects sexual, hateful or shocking content, scams, obvious copies, empty or broken games, oversized files and suspicious code.";
+const help = `node programmes/publier.mjs --en my-game.ricochet "What should the player do?" --droits
+node programmes/publier.mjs --en etat NUMBER
+node programmes/publier.mjs --en reprendre NUMBER --confirmer
+node programmes/publier.mjs --en retirer NUMBER --confirmer
+${warning}
+--droits confirms you may distribute every asset and want this file made public.`;
+
+function compte(creation, t) {
   const dossier = join(homedir(), ".ricochet");
   const fichier = join(dossier, "ricochet-cle-privee.txt");
   try {
@@ -38,12 +47,15 @@ function compte(creation) {
     if (/^[A-Za-z0-9_-]{43}$/.test(cle)) return cle;
   } catch {}
   throw Error(
-    "Compte indisponible. Vérifie le fichier privé .ricochet/ricochet-cle-privee.txt de ton dossier personnel.",
+    t(
+      "Compte indisponible. Vérifie le fichier privé .ricochet/ricochet-cle-privee.txt de ton dossier personnel.",
+      "Account unavailable. Check your private .ricochet/ricochet-cle-privee.txt file in your home folder.",
+    ),
   );
 }
 
-async function appel(route, cle, corps, reprise) {
-  const headers = { Authorization: "Bearer " + cle };
+async function appel(t, route, cle, corps, reprise) {
+  const headers = { "Accept-Language": t("fr", "en"), Authorization: "Bearer " + cle };
   if (corps) headers["Content-Type"] = "application/json";
   if (reprise) headers["X-Ricochet-Reprise"] = reprise;
   let r, d;
@@ -57,70 +69,118 @@ async function appel(route, cle, corps, reprise) {
     });
     d = await r.json();
   } catch {
-    throw Error("Connexion interrompue. Vérifie tes envois dans Découvrir avant de renvoyer le jeu.");
+    throw Error(
+      t(
+        "Connexion interrompue. Vérifie tes envois dans Découvrir avant de renvoyer le jeu.",
+        "Connection interrupted. Check My games before you resubmit.",
+      ),
+    );
   }
-  if (!r.ok) throw Error(d.erreur || "Ricochet est indisponible. Réessaie plus tard.");
+  if (!r.ok)
+    throw Error(
+      d.erreur ||
+        t("Ricochet est indisponible. Réessaie plus tard.", "Ricochet is unavailable. Try again later."),
+    );
   return d;
 }
 
-function source(fichier, description) {
-  if (!/\.ricochet$/i.test(fichier)) throw Error("Choisis un fichier .ricochet.");
+function source(fichier, description, t) {
+  if (!/\.ricochet$/i.test(fichier))
+    throw Error(t("Choisis un fichier .ricochet.", "Choose a .ricochet file."));
   let donnees;
   try {
     const stat = lstatSync(fichier);
     if (!stat.isFile() || stat.size > max) throw Error();
     donnees = readFileSync(fichier);
   } catch {
-    throw Error("Fichier ordinaire requis, limité à 256 Kio.");
+    throw Error(t("Fichier ordinaire requis, limité à 256 Kio.", "Choose a regular file up to 256 KiB."));
   }
   let jeu;
   try {
     jeu = interpreter(donnees);
   } catch (e) {
-    throw Error(e instanceof SyntaxError ? "Le fichier ne contient pas de JSON lisible." : e.message);
+    throw Error(
+      e instanceof SyntaxError
+        ? t("Le fichier ne contient pas de JSON lisible.", "The file does not contain valid JSON.")
+        : e.message,
+    );
   }
-  if (jeu.format !== 2) throw Error("La publication accepte le format 2. Le format 3 reste local.");
-  if (description.trim().length > 240) throw Error("Écris une description de 240 caractères au plus.");
+  if (jeu.format !== 2)
+    throw Error(
+      t(
+        "La publication accepte le format 2. Le format 3 reste local.",
+        "Publish a format 2 file. Format 3 is local only.",
+      ),
+    );
+  if (description.trim().length > 240)
+    throw Error(
+      t("Écris une description de 240 caractères au plus.", "Use up to 240 characters for the description."),
+    );
   const corps = JSON.stringify({ jeu, description: description.trim(), droits: true });
-  if (Buffer.byteLength(corps) > max) throw Error("Le jeu et sa fiche dépassent 256 Kio.");
+  if (Buffer.byteLength(corps) > max)
+    throw Error(t("Le jeu et sa fiche dépassent 256 Kio.", "The game and its listing exceed 256 KiB."));
   return corps;
 }
 
-export async function publier(args) {
+export async function publier(args, langue = "fr") {
+  if (args[0] === "--en" || args[0] === "--fr") {
+    langue = args[0].slice(2);
+    args = args.slice(1);
+  }
+  const anglais = /^en(?:$|[-_])/i.test(langue);
+  const t = (fr, en) => (anglais ? en : fr);
   const [a, b, accord] = args;
   const consultation = a === "etat" && args.length === 2;
   const gestion = ["reprendre", "retirer"].includes(a) && accord === "--confirmer" && args.length === 3;
   const envoi = accord === "--droits" && args.length === 3 && b.trim() && a.endsWith(".ricochet");
-  if ((!envoi && !consultation && !gestion) || (!envoi && !valide.test(b))) throw Error(aide);
-  const corps = envoi ? source(a, b) : null;
-  const cle = compte(Boolean(envoi));
+  if ((!envoi && !consultation && !gestion) || (!envoi && !valide.test(b))) throw Error(t(aide, help));
+  const corps = envoi ? source(a, b, t) : null;
+  const cle = compte(Boolean(envoi), t);
   let ticket = b;
   if (envoi) {
-    console.log(avertissement);
+    console.log(t(avantEnvoi, warning));
     const numero = randomBytes(16).toString("hex");
-    const reponse = await appel("", cle, corps, numero);
+    const reponse = await appel(t, "", cle, corps, numero);
     ticket = reponse.ticket;
-    if (!valide.test(ticket)) throw Error("Reçu illisible. Vérifie tes envois dans Découvrir.");
-    console.log("Envoi reçu. Garde ce numéro", ticket);
+    if (!valide.test(ticket))
+      throw Error(
+        t(
+          "Reçu illisible. Vérifie tes envois dans Découvrir.",
+          "Missing submission ID. Check My games in Discover.",
+        ),
+      );
+    console.log(t("Envoi reçu. Garde ce numéro", "Submitted. Save this number"), ticket);
   }
   if (gestion) {
-    const r = await appel("/" + ticket + "/" + a, cle, "{}");
+    const r = await appel(t, "/" + ticket + "/" + a, cle, "{}");
     console.log(r.motif);
     return 0;
   }
   const fin = Date.now() + (envoi ? 90000 : 0);
   let attente = 3000;
   for (;;) {
-    const d = await appel("/" + ticket, cle);
+    const d = await appel(t, "/" + ticket, cle);
     if (d.etat !== "attente" || Date.now() >= fin) {
       console.log(d.motif);
       if (d.etat === "visible") {
-        console.log(adresse + "/#jeu-" + ticket);
+        console.log(adresse + t("/#jeu-", "/?lang=en#jeu-") + ticket);
         return 0;
       }
-      if (d.etat === "attente") console.log("Suivre cet envoi avec node programmes/publier.mjs etat", ticket);
+      if (d.etat === "attente")
+        console.log(
+          t(
+            "Suivre cet envoi avec node programmes/publier.mjs etat",
+            "Check progress with node programmes/publier.mjs --en etat",
+          ),
+          ticket,
+        );
       if (["doute", "refuse"].includes(d.etat))
-        console.log("Tu peux corriger et renvoyer le fichier maintenant.");
+        console.log(
+          t(
+            "Tu peux corriger et renvoyer le fichier maintenant.",
+            "You can fix your file and resubmit it now.",
+          ),
+        );
       // Un agent ne peut annoncer une publication que pour un jeu visible.
       return ["attente", "doute"].includes(d.etat) ? 2 : 1;
     }
@@ -135,7 +195,7 @@ if (
   realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
   try {
-    process.exitCode = await publier(process.argv.slice(2));
+    process.exitCode = await publier(process.argv.slice(2), Intl.DateTimeFormat().resolvedOptions().locale);
   } catch (e) {
     console.error(e.message);
     process.exitCode = 1;

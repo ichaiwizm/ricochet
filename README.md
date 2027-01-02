@@ -7,6 +7,7 @@ Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou
 [Découvrir les jeux de la communauté](https://ricochet-jeux.pages.dev/?lang=fr) · [Publier ton jeu](https://ricochet-jeux.pages.dev/?lang=fr#publier) · [Guide pour ton agent](programmes/publier.md)
 
 **Version d’essai · 9 jeux et 1 monde**
+
 L’app n’a pas encore de signature officielle.
 
 [![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg)
@@ -89,7 +90,7 @@ Le salon se lance avec `node jeux/soin/jouer.mjs`.
 
 Pour explorer les jardins, lance `node jeux/cube/jouer.mjs`.
 
-Pour les [trois mondes](jeux/promenades/), lance `node jeux/promenades/jouer.mjs estuaire`. Remplace `estuaire` par `postier` ou `rouages` pour changer de monde.
+Pour les [trois promenades](jeux/promenades/), lance `node jeux/promenades/jouer.mjs estuaire`. Remplace `estuaire` par `postier` ou `rouages` pour changer de monde.
 
 </details>
 

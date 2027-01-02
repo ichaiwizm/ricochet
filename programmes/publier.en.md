@@ -13,20 +13,20 @@ Ricochet rejects sexual, hateful or shocking content, scams, obvious copies, emp
 
 Once it passes, the game appears in Discover. Updates can take a minute or more to reach everyone. If the game needs changes, read the reason, edit it and resubmit. An uncertain result or an outage keeps it offline. An existing version stays available while an update is checked.
 
-The game and listing must fit in 256 KiB. Each account can submit ten games per hour. Format 3, HTML files, imported images and external JavaScript are outside this service. You can still [play locally](agent.md).
+The game and listing must fit in 256 KiB. Each account can submit ten games per hour. Accounts on the same connection can submit thirty in total per hour. Your first accepted game reserves your creator name for your account. Format 3, HTML files, imported images and external JavaScript are outside this service. You can still [play locally](agent.md).
 
 ## With a coding agent
 
 First, confirm that you want to make the file and creator name public and that you have the rights to all the assets. The agent can then run this command from the downloaded folder.
 
 ```sh
-node programmes/publier.mjs my-game.ricochet "Click when the star is in the circle." --droits
+node programmes/publier.mjs --en my-game.ricochet "Click when the star is in the circle." --droits
 ```
 
-Keep the submission number. Exit code 0 with a game link confirms publication. Code 2 means pending or on hold. Code 1 means rejected, unavailable or an error. Check the status before resubmitting after a connection problem. Some status messages are in French.
+Keep the submission number. Exit code 0 with a game link confirms publication. Code 2 means pending or on hold. Code 1 means rejected, unavailable or an error. Check the status before resubmitting after a connection problem. The --en option requests English messages. Local game validation can still return French details.
 
 ```sh
-node programmes/publier.mjs etat NUMBER
+node programmes/publier.mjs --en etat NUMBER
 ```
 
 ## Manage your game
@@ -35,8 +35,8 @@ The browser and command line each create their own private account key. Back it 
 
 - To **update**, keep your game ID and nickname, increase the version and submit the file again.
 - **Restore the previous version** brings back the earlier approved release.
-- **Remove my game** makes all its versions unavailable in Discover. Downloaded copies remain with players. A new publication will require a new game ID. You can also cancel pending submissions.
+- **Remove my game** makes all its versions unavailable in Discover. Downloaded copies remain with players. After removing your game yourself, you can publish it again with a new ID from the same account. You can also cancel pending submissions.
 
-With your explicit permission, your agent can run `node programmes/publier.mjs reprendre NUMBER --confirmer` to restore the previous version or `node programmes/publier.mjs retirer NUMBER --confirmer` to remove the game.
+With your explicit permission, your agent can run `node programmes/publier.mjs --en reprendre NUMBER --confirmer` to restore the previous version or `node programmes/publier.mjs --en retirer NUMBER --confirmer` to remove the game.
 
-Players can report games. Two different accounts reporting the same version hide it pending review. Use a [pull request](../CONTRIBUTING.md) to propose changes to Ricochet itself.
+Players can report games. Reports on the same version from two different accounts on separate connections hide it pending review. Each account and connection can make up to ten reports per hour. Use a [pull request](../CONTRIBUTING.md) to propose changes to Ricochet itself.

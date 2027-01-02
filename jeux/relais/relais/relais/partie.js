@@ -142,7 +142,9 @@ export function organiser({camera,toile,montage,regles,rig,sol,parapet,visite,so
       if(pret) info='livrer';
       else if(proche) info='poste';
       else if(p.z>plan.arrivee-1.6) info=p.x>.2?'droite':'gauche';
-      else if(p.rappel) info='elan';
+      // En gardant la marche enfoncée on revient au bord avant la fin du
+      // rappel. Laisser le temps de voir la passerelle puis la touche de saut.
+      else if(p.rappel && p.z<vide.z-4) info='elan';
       else if(Math.cos(p.cap)<.15) info='tourner';
       else if(p.appui && (p.contre==='mur'||(approche(appui.z,3.55)&&p.hauteur<appui.y-.2&&Math.abs(p.x)<1.4))) info='saut';
       else if(p.appui && glissade) info='glisse';

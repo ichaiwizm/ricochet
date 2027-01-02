@@ -38,7 +38,8 @@ export function installerProgression(couches) {
     const instruction = fini ? 'Bravo ! Essaie les autres soins.'
       : mousse ? (outil === 'eponge' ? 'Essuie la mousse sur les taches.' : 'Prends l’éponge bleue et essuie la mousse.')
       : outil === 'mousse' ? 'Frotte une tache pour faire mousser.'
-      : 'Prends le pinceau rose et frotte une tache.';
+      : outil === 'levres' ? 'Ce pinceau sert aux lèvres. Prends la grosse brosse ronde.'
+      : 'Prends la grosse brosse ronde et frotte une tache.';
     if (instruction !== message.textContent) message.textContent = instruction;
     jauge.value = nettoyees;
     etat.textContent = nettoyees + ' / ' + total + ' taches nettoyées';

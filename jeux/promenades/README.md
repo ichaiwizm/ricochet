@@ -1,4 +1,4 @@
-# Trois mondes à explorer
+# Trois promenades à jouer
 
 Ouvre le terminal à la racine du dépôt, avec Node.js 20 ou plus récent. La première commande télécharge une archive commune d’environ 21 Mo et en vérifie l’empreinte. Ensuite tu peux jouer sans connexion.
 

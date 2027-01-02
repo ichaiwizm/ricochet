@@ -145,7 +145,11 @@ async function demarrer() {
   const vers = (p, r) => { rendu.setRenderTarget(r); rendu.render(p.s, cam); };
 
   const reg = new OrbitControls(cam, toile); Object.assign(reg, { enableDamping: true, dampingFactor: .05, enablePan: false, minDistance: 11, maxDistance: 80, minPolarAngle: .12, maxPolarAngle: 3.02, rotateSpeed: .6, autoRotate: !fige, autoRotateSpeed: .28 });
-  reg.addEventListener('start', () => { reg.autoRotate = false; mot.style.opacity = 0; });
+  function manipuler() {
+    reg.autoRotate = false;
+    mot.style.opacity = 0;
+  }
+  reg.addEventListener('start', manipuler);
   let ech = 1, dpr = 1, W = 0, H = 0;
   function cadrer(placer) { W = innerWidth; H = innerHeight; dpr = Math.min(devicePixelRatio || 1, 1.5); const w = Math.round(W * dpr * ech), h = Math.round(H * dpr * ech); rendu.setPixelRatio(1); rendu.setSize(w, h, false); cam.aspect = W / H; cam.updateProjectionMatrix(); tailler(w, h);
     if (placer) placerA({}); }
@@ -166,15 +170,16 @@ async function demarrer() {
     final.u.uImage.value = R.tout.texture; final.u.uHalo.value = s.texture; vers(final, null); }
   if (fige) { mot.remove(); window.__pret = true; window.__voir = o => { u.uTemps.value = o.t ?? 20; u.uNuit.value = o.nuit ?? 0; batir(o.ne ?? FINI); placerA(o); dessiner(); rendu.getContext().finish(); }; return; }
 
-  mot.style.opacity = 0; const refaire = document.getElementById('refaire'); let dit = false; const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; if (calme) batir(FINI);
+  mot.textContent = 'Fais glisser l’île pour la tourner. Pince pour zoomer.';
+  const refaire = document.getElementById('refaire'); const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; if (calme) batir(FINI);
   const construire = () => { reg.autoRotate = true; batir(0); }; if (refaire) refaire.onclick = construire;
-  const avancer = dt => { if (u.uNe.value >= FINI) return; const t = u.uNe.value + dt; batir(t > FIN ? FINI : t); if (t > FIN) { depuis = avant; cumul = 0; if (!dit && reg.autoRotate) { dit = true; mot.textContent = 'Fais-la tourner, va voir dessous'; mot.style.opacity = 1; setTimeout(() => mot.style.opacity = 0, 6000); } } };
+  const avancer = dt => { if (u.uNe.value >= FINI) return; const t = u.uNe.value + dt; batir(t > FIN ? FINI : t); if (t > FIN) { depuis = avant; cumul = 0; } };
   let nuit = 0; const heure = document.getElementById('heure'), passer = n => { nuit = n ? 1 : 0; document.documentElement.classList.toggle('nuit', !!nuit); if (heure) heure.textContent = nuit ? 'Jour' : 'Nuit'; }; if (heure) heure.onclick = () => passer(!nuit);
   let avant = performance.now(), cumul = 0, nbi = 0, depuis = avant; const debut = avant;
   const image = m => { if (m - avant > 1000) { depuis = m; cumul = 0; } const dt = Math.min(.05, Math.max(0, m - avant) / 1000); avant = m; u.uTemps.value += dt; u.uNuit.value += (nuit - u.uNuit.value) * Math.min(1, dt * 2.2); reg.update(dt); avancer(dt); final.u.uVoile.value = Math.min(1, (m - debut) / 500); dessiner();
     cumul++; if (m - depuis > 1500) { const ips = cumul * 1000 / (m - depuis); cumul = 0; depuis = m; if (document.visibilityState === 'visible' && m - debut > 3000 && u.uNe.value >= FINI) { const n = ips < 40 ? Math.max(.45, ech * .84) : ips > 57 && nbi < 3 && ech < 1 ? Math.min(1, ech * 1.1) : ech; if (Math.abs(n - ech) > .02) { if (n > ech) nbi++; ech = n; cadrer(false); } } } };
   // le pincement du pavé tactile, tel que Safari et l'application le donnent
-  let pince = 0; toile.addEventListener('gesturestart', e => { e.preventDefault(); reg.autoRotate = false; pince = cam.position.distanceTo(reg.target); app?.postMessage({ etat: 'geste' }); });
+  let pince = 0; toile.addEventListener('gesturestart', e => { e.preventDefault(); manipuler(); pince = cam.position.distanceTo(reg.target); app?.postMessage({ etat: 'geste' }); });
   toile.addEventListener('gesturechange', e => { e.preventDefault(); if (pince) cam.position.sub(reg.target).setLength(Math.min(reg.maxDistance, Math.max(reg.minDistance, pince / e.scale))).add(reg.target); });
   reg.addEventListener('start', () => app?.postMessage({ etat: 'geste' }));
   toile.addEventListener('webglcontextlost', () => app?.postMessage({ etat: 'erreur' }));

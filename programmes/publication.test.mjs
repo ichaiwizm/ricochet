@@ -75,6 +75,15 @@ test("L’agent envoie uniquement un fichier validé, sa fiche et la confirmatio
     assert.equal(await publier(["etat", ticket]), sortie);
     assert.ok(messages.slice(avant).every((m) => !m.includes("/#jeu-")));
   }
+  assert.ok(appels.every(([, options]) => options.headers["Accept-Language"] === "fr"));
+  etat = "visible";
+  const avant = messages.length;
+  assert.equal(await publier(["--en", ...proposition]), 0);
+  assert.match(messages[avant], /will be public.*rejects/);
+  assert.ok(appels.slice(-2).every(([, options]) => options.headers["Accept-Language"] === "en"));
+  assert.ok(messages.at(-1).endsWith("/?lang=en#jeu-" + ticket));
+  assert.equal(await publier(["--fr", "etat", ticket], "en-US"), 0);
+  assert.equal(appels.at(-1)[1].headers["Accept-Language"], "fr");
   assert.ok(messages.some((m) => m.includes(ticket)));
   assert.ok(messages.every((m) => !m.includes(cle) && !m.includes(dossier)));
 });

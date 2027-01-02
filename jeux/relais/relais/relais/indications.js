@@ -7,6 +7,16 @@ export function presenter({toile, phases, action, visite}) {
   const cadre = document.getElementById('gestes');
   const clavier = () => window.ricochetEntrees;
   const lettre = c => clavier()?.libelle?.('Key'+c) || c;
+  // Garder les positions physiques jusqu’au dessin, même quand la disposition
+  // change pendant une indication. Une lettre déjà affichée ne sert jamais de clé.
+  function libelle(cle) {
+    if (!cle || !/^[A-Z]$/.test(cle)) return cle || '';
+    const t = lettre(cle);
+    if (t === cle && (cle === 'W' || cle === 'A') && !clavier()?.lettres?.()) {
+      return cle === 'W' ? 'Z / W' : 'Q / A';
+    }
+    return t;
+  }
   const lignes = [];
   function boite(classe,parent = cadre) {
     const b = document.createElement('div');
@@ -20,7 +30,8 @@ export function presenter({toile, phases, action, visite}) {
     const k = document.createElement('kbd'), texte = document.createElement('span');
     b.append(k,texte);
     function ecrire(label, cle = touche) {
-      const t = !cle ? '' : cle.length === 1 && /[A-Z]/.test(cle) ? lettre(cle) : cle;
+      touche = cle;
+      const t = libelle(cle);
       if (texte.textContent !== label) texte.textContent = label;
       if (k.textContent !== t) k.textContent = t;
       k.hidden = !t;
@@ -75,7 +86,8 @@ export function presenter({toile, phases, action, visite}) {
   const total=course.timbres.length;
   const mots={
     depart:['Suis Alma','W'],
-    poste:['','E'], versGauche:['','A'], versDroite:['','D'],
+    poste:['','E'],
+    versGauche:['←  Décale-toi à gauche','A'], versDroite:['Décale-toi à droite  →','D'],
     ventGauche:['Vent vers la gauche · compense','D'],
     ventDroite:['Vent vers la droite · compense','A'],
     avance:['Continue tout droit',''],
@@ -110,7 +122,6 @@ export function presenter({toile, phases, action, visite}) {
     bilan.hidden=!fini;
     const lieu=tournee[e.etape];
     const suivantLieu=tournee[e.etape+1];
-    const clavierActif=clavier()?.lettres?.()||['Z / W','Q / A','S','D'];
     if(fini) {
       album(e.album,e.etape);
       revoir.b.hidden=!!suivantLieu;
@@ -132,11 +143,8 @@ export function presenter({toile, phases, action, visite}) {
       gain.textContent=bonus;
     }
     if(e.info) {
-      mots.depart=[lieu.nom+'  ·  '+(e.etape?lieu.but:'Suis Alma'),clavierActif[0]];
+      mots.depart[0]=lieu.nom+'  ·  '+(e.etape?lieu.but:'Suis Alma');
       mots.poste=[e.poste?.nom,'E'];
-      mots.versGauche=['←  Décale-toi à gauche',clavierActif[1]];
-      mots.versDroite=['Décale-toi à droite  →',clavierActif[3]];
-      mots.ventDroite[1]=clavierActif[1];
       mots.suivre=[lieu.but,''];
       mots.livrer=['Livrer '+lieu.colis,'E'];
       const [texte,touche,nom]=mots[e.info];

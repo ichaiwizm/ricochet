@@ -7,6 +7,7 @@ Knock down a cardboard city in Catastrophes, race across the rooftops with Alma,
 [Discover community games](https://ricochet-jeux.pages.dev/?lang=en) · [Publish your game](https://ricochet-jeux.pages.dev/?lang=en#publier) · [Agent guide](programmes/publier.en.md)
 
 **Test version · 9 games and 1 world**
+
 The app does not have an official signature yet.
 
 [![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg)
@@ -89,7 +90,7 @@ To open the salon, run `node jeux/soin/jouer.mjs`.
 
 To explore the gardens, run `node jeux/cube/jouer.mjs`.
 
-To [explore the three worlds](jeux/promenades/), run `node jeux/promenades/jouer.mjs estuaire`. Replace `estuaire` with `postier` or `rouages` to switch worlds.
+To [play the three walks](jeux/promenades/), run `node jeux/promenades/jouer.mjs estuaire`. Replace `estuaire` with `postier` or `rouages` to switch worlds.
 
 </details>
 
