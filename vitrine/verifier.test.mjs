@@ -35,10 +35,10 @@ test("Le retour requiert un menu unique et n’altère pas le lecteur autonome",
   assert.equal(lecteur(jeu),fichier);
   assert.throws(()=>retour(fichier+fichier,"averse",true));
 });
-test("Les onze accès de la galerie ont chacun un menu",()=>{
+test("Les douze accès de la galerie ont chacun un menu",()=>{
   const accueil=lire("vitrine/index.html");
-  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,11);
-  for(const dossier of ["catastrophes","jeux/cube/cube","jeux/relais/relais","jeux/soin/soin","jeux/promenades/scene"]){
+  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,12);
+  for(const dossier of ["catastrophes","jeux/cube/cube","jeux/relais/relais","jeux/soin/soin","jeux/promenades/scene","jeux/marteau/marteau"]){
     const edition=retour(lire(dossier+"/commandes.js"),"test");
     assert.equal(edition.match(/Retour à la galerie/g)?.length,1);
   }
@@ -72,14 +72,14 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
   }
 });
 
-test("Les dix cartes indiquent les activités incluses dans l’application", () => {
+test("Les onze cartes disent où l’on joue, dans l’application ou dans le navigateur", () => {
   const cartes = [...lire("vitrine/index.html").matchAll(/<a data-jeu id="([a-z-]+)"[^>]*>([\s\S]*?)<\/a>/g)];
   const dansApp = new Set();
-  assert.equal(cartes.length,10);
+  assert.equal(cartes.length,11);
   for (const [,id,html] of cartes) {
     assert.equal((html.match(/class="disponible/g) || []).length,1);
-    assert.ok(html.includes('data-en="In the app">Dans l’app'),id);
-    dansApp.add(id);
+    if (html.includes('data-en="In the app">Dans l’app')) dansApp.add(id);
+    else assert.ok(html.includes('data-en="In your browser">Dans le navigateur'),id);
   }
   assert.equal(dansApp.size,10);
 });

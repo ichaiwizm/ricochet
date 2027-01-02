@@ -1,0 +1,111 @@
+--- a/Jolt/Geometry/ConvexHullBuilder.cpp
++++ b/Jolt/Geometry/ConvexHullBuilder.cpp
+@@ -302,6 +302,7 @@
+ {
+ 	// Free the faces possibly left over from an earlier hull
+ 	FreeFaces();
++	mFolded = false;
+ 
+ 	// Test that we have at least 3 points
+ 	if (mPositions.size() < 3)
+@@ -590,6 +591,11 @@
+ 		// Add the point to the hull
+ 		Faces new_faces;
+ 		AddPoint(face_with_furthest_point, furthest_point_idx, coplanar_tolerance_sq, new_faces);
++		if (mFolded)
++		{
++			outError = "Hull folds onto itself";
++			return EResult::TooFewFaces;
++		}
+ 
+ 		// Redistribute points on conflict lists belonging to removed faces
+ 		for (const Face *face : mFaces)
+@@ -658,7 +664,7 @@
+ 
+ 	// Loop on faces that were modified until nothing needs to be checked anymore
+ 	Faces affected_faces = outNewFaces;
+-	while (!affected_faces.empty())
++	while (!affected_faces.empty() && !mFolded)
+ 	{
+ 		// Take the next face
+ 		Face *face = affected_faces.back();
+@@ -670,7 +676,7 @@
+ 			MergeDegenerateFace(face, affected_faces);
+ 
+ 			// Merge with coplanar neighbours (or when the neighbour forms a concave edge)
+-			if (!face->mRemoved)
++			if (!face->mRemoved && !mFolded)
+ 				MergeCoplanarOrConcaveFaces(face, inCoplanarToleranceSq, affected_faces);
+ 		}
+ 	}
+@@ -879,8 +885,12 @@
+ 	Edge *other_edge = inEdge->mNeighbourEdge;
+ 	Face *other_face = other_edge->mFace;
+ 
+-	// Check if attempting to merge with self
+-	JPH_ASSERT(face != other_face);
++	// Ricochet: merging a face with itself would loop forever, give up on this hull instead
++	if (face == other_face)
++	{
++		mFolded = true;
++		return;
++	}
+ 
+ #ifdef JPH_CONVEX_BUILDER_DEBUG
+ 	DrawWireFace(face, Color::sGreen);
+@@ -966,6 +976,8 @@
+ 
+ 		// Merge with face on longest edge
+ 		MergeFaces(longest_edge);
++		if (mFolded)
++			return;
+ 
+ 		// Remove any invalid edges
+ 		RemoveInvalidEdges(inFace, ioAffectedFaces);
+@@ -997,6 +1009,8 @@
+ 			&& inFace->mNormal.Dot(other_face->mNormal) > 0.0f) // Never merge faces that are back to back
+ 		{
+ 			MergeFaces(edge);
++			if (mFolded)
++				return;
+ 			merged = true;
+ 		}
+ 
+@@ -1047,6 +1061,13 @@
+ 
+ 					// Remove edge
+ 					Edge *prev_edge = edge->GetPreviousEdge();
++
++					// Ricochet: without these two edges fewer than 2 remain, the whole hull collapsed into this face
++					if (prev_edge == next_edge || next_edge->mNextEdge == prev_edge)
++					{
++						mFolded = true;
++						return;
++					}
+ 					prev_edge->mNextEdge = next_edge->mNextEdge;
+ 					if (inFace->mFirstEdge == edge || inFace->mFirstEdge == next_edge)
+ 						inFace->mFirstEdge = prev_edge;
+@@ -1080,6 +1101,13 @@
+ 				// First merge the neighbours edges
+ 				Edge *neighbour_edge = next_edge->mNeighbourEdge;
+ 				Edge *next_neighbour_edge = neighbour_edge->mNextEdge;
++
++				// Ricochet: both faces must share these two edges back to back, otherwise an edge still in use would be deleted
++				if (next_neighbour_edge != edge->mNeighbourEdge)
++				{
++					mFolded = true;
++					return;
++				}
+ 				if (neighbour_face->mFirstEdge == next_neighbour_edge)
+ 					neighbour_face->mFirstEdge = neighbour_edge;
+ 				neighbour_edge->mNextEdge = next_neighbour_edge->mNextEdge;
+--- a/Jolt/Geometry/ConvexHullBuilder.h
++++ b/Jolt/Geometry/ConvexHullBuilder.h
+@@ -267,6 +267,7 @@
+ 	};
+ 	using CoplanarList = Array<Coplanar>;
+ 
++	bool				mFolded = false;					///< Ricochet: a face had to be merged with itself, the hull cannot be built with this tolerance
+ 	CoplanarList		mCoplanarList;						///< List of positions that are coplanar to a face but outside of the face, these are added to the hull at the end
+ 
+ #ifdef JPH_CONVEX_BUILDER_DEBUG

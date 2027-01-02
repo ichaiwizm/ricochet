@@ -58,9 +58,9 @@ b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 
 ![A meteor hits the cardboard tower](images/tour.gif)
 
-| Catastrophes | Le relais des toits | Le salon de soin | L’île-cube |
-|---|---|---|---|
-| [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) |
+| Catastrophes | Le relais des toits | Le salon de soin | L’île-cube | The Hammer |
+|---|---|---|---|---|
+| [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![The Hammer](images/marteau.jpg)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) |
 
 | Les îles de verre | La poste de poche | Le mouvement |
 |---|---|---|
@@ -87,6 +87,8 @@ Choose **Défis → Premier caillou**. Aim at the red tower and hold until the r
 For **Le relais des toits**, run `node jeux/relais/jouer.mjs` from the same folder.
 
 To open the salon, run `node jeux/soin/jouer.mjs`.
+
+To play **The Hammer**, run `node jeux/marteau/jouer.mjs`.
 
 To explore the gardens, run `node jeux/cube/jouer.mjs`.
 

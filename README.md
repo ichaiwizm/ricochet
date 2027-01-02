@@ -58,9 +58,9 @@ b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 
 ![Un météore traverse la tour de carton](images/tour.gif)
 
-| Catastrophes | Le relais des toits | Le salon de soin | L’île-cube |
-|---|---|---|---|
-| [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) |
+| Catastrophes | Le relais des toits | Le salon de soin | L’île-cube | Le marteau |
+|---|---|---|---|---|
+| [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![Le marteau](images/marteau.jpg)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) |
 
 | Les îles de verre | La poste de poche | Le mouvement |
 |---|---|---|
@@ -87,6 +87,8 @@ Dans **Défis → Premier caillou**, vise la tour rouge. Maintiens le clic jusqu
 Pour **Le relais des toits**, lance `node jeux/relais/jouer.mjs` depuis le même dossier.
 
 Le salon se lance avec `node jeux/soin/jouer.mjs`.
+
+Pour **Le marteau**, lance `node jeux/marteau/jouer.mjs`.
 
 Pour explorer les jardins, lance `node jeux/cube/jouer.mjs`.
 

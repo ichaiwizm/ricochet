@@ -1,0 +1,8 @@
+/marteau-*.gz
+/marteau/etabli/
+/marteau/etabli.mjs
+/marteau/etabli.wasm
+/marteau/vendor/three.*.js
+/moteur-web/.sortie/
+/moteur-web/JoltPhysics/
+__pycache__/

@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="icon" href="data:,"><title>Le marteau</title>
+<link rel="stylesheet" href="./marteau.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head><body><canvas id="vue"></canvas>
+<section id="carnet" hidden aria-live="polite"><p id="rang"></p><h1 id="titre"></h1><p id="detail"></p><p id="coups"></p><ol id="points"></ol></section>
+<p id="aide" hidden aria-live="polite"></p>
+<div id="force" hidden><i></i></div>
+<section id="fin" hidden><h2></h2><p class="note"></p><dl></dl><div><button id="libre"></button><button id="encore"></button></div></section>
+<div id="attente"><h1>Le marteau</h1><progress max="1" value="0"></progress><p></p></div>
+<script src="./commandes.js"></script><script type="module" src="./main.js"></script></body></html>
