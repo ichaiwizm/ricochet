@@ -37,7 +37,10 @@
 #jeu .gros { height: 54px; } #jeu .reglage { display: grid; grid-template-columns: 110px 240px; align-items: center; gap: 14px; }
 #jeu input[type=range] { appearance: none; -webkit-appearance: none; width: 240px; height: 22px; margin: 0; background: #b98a5e; clip-path: polygon(0 20%, 34% 0, 71% 14%, 100% 0, 99% 88%, 60% 100%, 25% 86%, 1% 100%); cursor: pointer; overflow: visible; } #jeu input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 22px; background: #c9402f; }
 @media (max-width: 1120px), (max-height: 720px) { #jeu .cartes { zoom: .8; } #jeu .planche { padding: 30px 34px; gap: 16px; } }
-@media (max-width: 860px) { #jeu .fleaux { zoom: .78; } #jeu .outils, #jeu .gauche { zoom: .8; } #jeu .consigne { font-size: 15px; } }
+@media (max-width: 860px) { #jeu .consigne { font-size: 15px; } }
+/* Les vignettes se placent entre « Défis » et les outils, rapetissent, puis passent dessous : aucune n'est couverte. */
+@media (max-width: 1079px) { #jeu .fleaux { left: 160px; right: 246px; justify-content: center; transform: none; } }
+@media (max-width: 999px) { #jeu .fleaux { zoom: .78; } #jeu .outils, #jeu .gauche { zoom: .8; } }
 
 @keyframes pose { from { transform: translateX(var(--x, 0)) scale(1.5) rotate(7deg); opacity: 0; } } @keyframes descend { from { translate: 0 -130%; rotate: -5deg; } } @keyframes non { 25% { translate: -9px; } 60% { translate: 9px; } }
 @media (prefers-reduced-motion: reduce) { #jeu * { animation: none !important; transition: none !important; } }
@@ -56,3 +59,24 @@
   #jeu .aide { bottom: 112px; padding: 6px 18px 7px; font-size: 14px; }
   #jeu .protege { padding: 4px 10px; font-size: 12px; }
 }
+@media (max-width: 789px) {
+  #jeu .fleaux { left: 0; right: 0; }
+  #jeu .outils, #jeu .gauche { bottom: 138px; }
+  #jeu .jauge { bottom: 176px; }
+  #jeu .aide { bottom: 212px; }
+}
+@media (max-width: 489px) { #jeu .fleaux { zoom: .58; } }
+
+/* « Challenges » est plus large que « Défis » : la rangée anglaise rapetisse et passe dessous un peu plus tôt. */
+@media (max-width: 1099px) {
+  #jeu:lang(en) .fleaux { zoom: .78; left: 260px; right: 246px; justify-content: center; transform: none; }
+  #jeu:lang(en) .outils, #jeu:lang(en) .gauche { zoom: .8; }
+}
+@media (max-width: 859px) {
+  #jeu:lang(en) .fleaux { left: 0; right: 0; }
+  #jeu:lang(en) .outils, #jeu:lang(en) .gauche { bottom: 138px; }
+  #jeu:lang(en) .jauge { bottom: 176px; }
+  #jeu:lang(en) .aide { bottom: 212px; }
+}
+@media (max-width: 489px) { #jeu:lang(en) .fleaux { zoom: .58; } }
+@media (max-width: 389px) { #jeu:lang(en) .gauche { zoom: .66; } }
