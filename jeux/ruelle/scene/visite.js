@@ -35,7 +35,7 @@ async function jouer() {
 
   // MARK: état de la page
   const touches=new Set();
-  let actif=!entrees.ouvert, fige=false, dernier=0, aide=0, prise=null, manche=null, tenue=false;
+  let actif=!entrees.ouvert, fige=false, dernier=0, aide=0, accueil=true, marche=0, prise=null, manche=null, tenue=false;
   const tactile=()=>matchMedia("(pointer:coarse)").matches && !matchMedia("(any-pointer:fine)").matches;
   const capture=()=>document.pointerLockElement===toile;
   const axe=(plus, moins)=>Number(plus.some(c=>touches.has(c)))-Number(moins.some(c=>touches.has(c)));
@@ -49,7 +49,7 @@ async function jouer() {
   function conseiller(s=7) { aide=s; }
 
   window.ricochetJeu={nom:t("nom"), commandes({libelle, source, marche}) {
-    const l=[[t("pause.fleches", {touches:marche}), t("pause.diriger")], [t("pause.maj"), t("pause.presser")],
+    const l=[[t("pause.faire"), t("but")], [t("pause.fleches", {touches:marche}), t("pause.diriger")], [t("pause.maj"), t("pause.presser")],
       [t(source==="souris" ? "pause.souris" : source==="pave" ? "pause.pave" : "pause.sourisOuPave"), t("pause.tourner")],
       ["Tab", t(capture() ? "pause.liberer" : "pause.reprendreVue")]];
     if(sons) l.push([libelle("KeyM"), t(sons.actif ? "pause.couper" : "pause.activer")]);
@@ -62,7 +62,7 @@ async function jouer() {
   addEventListener("keydown", e=>{
     if(!actif || e.metaKey || e.ctrlKey || e.altKey) return;
     const c=e.code;
-    if(MARCHE.has(c)) { e.preventDefault(); touches.add(c); if(!c.startsWith("Shift")) aide=Math.min(aide, 1.5); return; }
+    if(MARCHE.has(c)) { e.preventDefault(); touches.add(c); return; }
     if(e.target instanceof HTMLButtonElement && (c==="Space" || c==="Enter" || c==="Tab")) return;
     if(c==="Tab") { e.preventDefault(); if(!e.repeat) { if(capture()) relacher(); else capturer(); conseiller(); } return; }
     if(e.repeat) return;
@@ -154,10 +154,18 @@ async function jouer() {
 
   function textes(dt) {
     aide-=dt;
+    // Les touches et le but restent lisibles tant que Sayo n’a pas fait ses premiers pas.
+    if(accueil) {
+      if([...touches].some(c=>!c.startsWith("Shift")) || Math.hypot(manche?.avant??0, manche?.cote??0)>.15) marche+=dt;
+      if(marche>1.2) accueil=false;
+      aide=Math.max(aide, 4);
+    }
     if(aide>0) {
       const marche=entrees.lettres() ? [..."WASD"].map(c=>entrees.libelle("Key"+c)).join("\u00a0") : t("pause.ou");
-      ecrire($("aide"), t(tactile() ? "aide.doigts" : capture() ? "aide.tenue" : "aide.libre", {touches:marche}));
+      ecrire($("aide"), t(tactile() ? "aide.doigts" : capture() ? "aide.tenue" : "aide.libre", {touches:marche}).replaceAll(" · ", "\u00a0· "));
     }
+    ecrire($("dit"), t("but"));
+    montrer($("dit"), aide>0);
     montrer($("aide"), aide>0);
   }
 
@@ -180,7 +188,8 @@ async function jouer() {
     if(dt) for(let i=0;i<n;i++) avancer(dt/n);
     sons?.suivre(dt);
     peindre();
-    textes(dt);
+    // Une machine lente avance la ruelle par petits pas. Les textes, eux, suivent la montre.
+    textes(Math.min(1, vrai));
     if(vrai) niveau.suivre(vrai);
     requestAnimationFrame(image);
   }

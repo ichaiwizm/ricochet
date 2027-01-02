@@ -2,6 +2,7 @@
 (window.ricochetTextes ??= {}).en = {
   nom: 'The Harbour Lane',
   vue: 'The Harbour Lane. Press Esc for controls.',
+  but: 'Walk Sayo down the stone lane to the water.',
 
   ouverture: {
     debut: 'Opening',
@@ -32,6 +33,7 @@
   pause: {
     titre: 'Paused',
     commandes: 'Controls',
+    faire: 'To do',
     suite: 'More controls ↓',
     reprendre: 'Resume',
     quitter: 'Quit',

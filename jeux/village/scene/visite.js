@@ -39,6 +39,8 @@ async function jouer() {
   // MARK: état de la page
   const touches=new Set();
   let actif=!entrees.ouvert, fige=false, dernier=0, aide=0, conseil=null, avis="", finAvis=0, but="", silence=0;
+  // Les touches et le premier but restent lisibles tant que le visiteur n’a pas fait ses premiers pas.
+  let accueil=!options.has("maquette"), marche=0;
   let prise=null, manche=null, pince=null, tenue=false, tient=false;
   const tactile=()=>matchMedia("(pointer:coarse)").matches && !matchMedia("(any-pointer:fine)").matches;
   const capture=()=>document.pointerLockElement===toile;
@@ -264,21 +266,26 @@ async function jouer() {
     if(verbe) { ecrire($("geste").lastElementChild, verbe); ecrire($("geste").firstElementChild, tactile() ? "•" : e); }
     finAvis-=dt;
     const parle=m.UTF8ToString(m._dit());
-    if(buts.has(parle)) but=buts.get(parle) ? parle : "";
+    if(buts.has(parle)) { if(but!==parle) accueil&&=!but; but=buts.get(parle) ? parle : ""; }
+    if(accueil) {
+      if(axe(["KeyW","ArrowUp","KeyD","ArrowRight"],[]) || axe(["KeyS","ArrowDown","KeyA","ArrowLeft"],[]) || manche?.bouge) marche+=dt;
+      if(!pied || page || marche>1.2) accueil=false;
+      aide=Math.max(aide, 4); avis=but; finAvis=4;
+    }
     // Sans rien faire d’utile pendant un moment, on relit le but.
     silence=parle || page || finAvis>0 || !pied ? 0 : silence+dt;
     if(silence>25) { silence=0; rappeler(); }
     const dit=finAvis>0 && !page ? avis : pied && !page ? dire(parle) : "";
     montrer($("dit"), !!dit); ecrire($("dit"), dit);
     aide-=dt;
-    const voir=aide>0 && !page && (!pied || m._pose());
+    const voir=aide>0 && !page;
     if(voir) {
       const marche=entrees.lettres() ? [..."WASD"].map(c=>entrees.libelle("Key"+c)).join(" ") : dire("Z Q S D ou W A S D");
       conseil=tactile()
         ? pied ? "À gauche pour marcher, à droite pour regarder, toucher pour agir" : "Glisse pour tourner · Descendre pour marcher"
         : pied ? marche+dire(" ou flèches pour marcher · ")+(capture() ? "" : dire("clique dans l’image pour regarder · "))+e+dire(" ou clic pour agir · Échap pour les commandes")
                : "Glisse pour tourner · Double clic ou Entrée pour descendre · Échap pour les commandes";
-      ecrire($("aide"), conseil);
+      ecrire($("aide"), dire(conseil).replaceAll(" · ", "\u00a0· "));
     }
     montrer($("aide"), voir);
     ecrire($("hauteur"), pied ? "Remonter" : "Descendre");
@@ -311,12 +318,14 @@ async function jouer() {
     sons?.suivre(dt);
     m._oublierEvenements();
     peindre();
-    textes(dt);
+    // Une machine lente avance le lieu par petits pas. Les textes, eux, suivent la montre.
+    textes(Math.min(1, vrai));
     if(vrai) niveau.suivre(vrai);
     requestAnimationFrame(image);
   }
   m._avancer(0, 0, 0, false);
   if(!options.has("maquette")) m._descendre();
+  but=[...buts].find(([, reste])=>reste)?.[0] ?? "";
   conseiller(12);
   peindre(); textes(0);
   montrer($("barre"), true);

@@ -2,6 +2,7 @@
 (window.ricochetTextes ??= {}).fr = {
   nom: 'La ruelle du port',
   vue: 'La ruelle du port. Échap pour les commandes.',
+  but: 'Descends la ruelle avec Sayo, jusqu’à l’eau.',
 
   ouverture: {
     debut: 'Ouverture',
@@ -32,6 +33,7 @@
   pause: {
     titre: 'En pause',
     commandes: 'Commandes',
+    faire: 'À faire',
     suite: 'Plus de commandes ↓',
     reprendre: 'Reprendre',
     quitter: 'Quitter',
