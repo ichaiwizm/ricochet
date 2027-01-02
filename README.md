@@ -36,13 +36,23 @@ Des jeux et des petits mondes en 3D, gratuits, à jouer dans ton navigateur. San
 
 ## Crée ton propre jeu
 
-Remplace l’idée, puis copie ce message. Dans une simple discussion, avec ChatGPT ou Claude, tu reçois une page à ouvrir pour jouer chez toi. Avec un agent de code, tu reçois un jeu que tu peux aussi publier dans [Découvrir](https://ricochet-jeux.pages.dev/?lang=fr).
+Remplace l’idée, puis copie ce message dans ChatGPT, Claude ou ton agent de code. Tu reçois un fichier à déposer dans [Découvrir](https://ricochet-jeux.pages.dev/?lang=fr#publier) pour y jouer, puis le publier.
 
 ```text
-Crée un jeu original avec un but, des commandes, une victoire et un moyen de rejouer. Mon idée est une course 3D avec dérapages. En simple discussion, sans accès aux fichiers, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe, et précise-moi qu’il sert à jouer chez moi et ne peut pas être envoyé à Découvrir. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le et suis programmes/agent.md du début à la fin. Le résultat est un seul fichier .ricochet, celui que Découvrir accepte. Si une partie de mon idée ne peut pas encore être publiée, dis-le-moi avant de commencer. Joue jusqu’au bout, montre-moi le jeu, puis propose-moi de le publier dans Découvrir. Avant l’envoi, fais-moi confirmer le pseudonyme et mes droits sur toutes les ressources, et rappelle-moi que le jeu, son fichier et ce nom seront publics. Envoie une seule fois, suis le résultat sans renvoyer, donne-moi le lien pour jouer et dis-moi comment mettre à jour ou retirer le jeu. N’affiche jamais ma clé privée.
+Crée un jeu original que je publierai dans Découvrir, la page des jeux de Ricochet. Il lui faut un but clair, une victoire et une surprise. Mon idée est une course 3D avec dérapages.
+
+Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le et suis programmes/agent.md du début à la fin. Le résultat est un seul fichier .ricochet. Si une partie de mon idée ne peut pas encore être publiée, dis-le-moi avant de commencer. Joue jusqu’au bout, montre-moi le jeu, puis propose-moi de le publier. Avant l’envoi, fais-moi confirmer le pseudonyme et mes droits sur toutes les ressources, et rappelle-moi que le jeu, son fichier et ce nom seront publics. Envoie une seule fois, suis le résultat sans renvoyer, donne-moi le lien pour jouer et dis-moi comment mettre à jour ou retirer le jeu. N’affiche jamais ma clé privée.
+
+En simple discussion, donne-moi un seul fichier, mon-jeu.html, avec un seul script et rien d’autre dans la page.
+- Il commence par const game = { title: "40 caractères", goal: "80", action: "ce que fait Espace, 30", win: "60", lose: "60", language: "fr" }, puis tes variables, puis function frame(), appelée 60 fois par seconde, qui redessine tout l’écran de 960 × 540.
+- Dessine seulement avec background(couleur), rect(x, y, largeur, hauteur, couleur), circle(x, y, rayon, couleur), line(x1, y1, x2, y2, épaisseur, couleur), triangle(x1, y1, x2, y2, x3, y3, couleur) et text(mots, x, y, taille 12 à 64, couleur, "left", "center" ou "right"). Couleurs pleines seulement, écrites "#rrggbb", ou rgb(rouge, vert, bleu) de 0 à 255 pour une couleur calculée. Une variable qui contient une couleur calculée ne reçoit jamais un "#rrggbb" : donne-lui rgb(...) partout. Si mon idée est en 3D, dessine la profondeur avec ces formes.
+- Lis left, right, up, down, action (Espace ou clic), tapLeft, tapRight, tapUp, tapDown, tap, mouseX, mouseY, dt et time. Ils existent déjà. Joue un son avec beep(fréquence, secondes). Termine par win() ou lose(). Pour deux joueurs au même clavier, ajoute players: 2, action2: "ce que fait Entrée" et win2: "60" dans game, lis left2, right2, up2, down2, action2 et tap2, et termine par win() ou win(2).
+- JavaScript simple : let, const, fonctions, if, for, objets, listes et Math. Pas de document, window, canvas, class, this, new, null, bibliothèque, fichier extérieur ni récursion. Une variable, une propriété ou une liste garde toujours la même sorte de valeur : un nombre reste un nombre, jamais un texte, true ou un objet. Un texte gardé dans une variable ou rendu par une fonction s’affiche seul : n’y colle rien et ne l’allonge pas, mets un second text(...) à côté. Une liste garde 64 éléments au plus, et l’écran 400 formes et 20 textes. Les textes affichés n’ont que des lettres, des chiffres et . , ' ! ? : ; ( ) -
+- Le site montre déjà le titre, le but, les commandes et l’écran de fin.
+Termine par cette phrase : « Ouvre https://ricochet-jeux.pages.dev/?lang=fr#publier, dépose ce fichier, joue ta partie, puis publie. »
 ```
 
-Pour publier avec ChatGPT ou Claude, pars plutôt du [message de Découvrir](https://ricochet-jeux.pages.dev/?lang=fr#publier). Dépose le fichier reçu, joue ta partie, puis publie. Un fichier .ricochet se dépose au même endroit. Tu peux aussi lire le [guide d’envoi](programmes/publier.md).
+Un agent de code peut aussi l’envoyer pour toi, avec ton accord. Voir le [guide d’envoi](programmes/publier.md).
 
 ## L’application
 

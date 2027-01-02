@@ -36,13 +36,23 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 ## Make your own game
 
-Change the idea, then copy this prompt. In a plain chat like ChatGPT or Claude, you get a page to open and play on your computer. With a coding agent, you get a game you can also publish on [Discover](https://ricochet-jeux.pages.dev/?lang=en).
+Change the idea, then copy this prompt into ChatGPT, Claude or your coding agent. You get a file to drop on [Discover](https://ricochet-jeux.pages.dev/?lang=en#publier), where you play it, then publish it.
 
 ```text
-Make an original game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. In a plain chat with no file access, return one self-contained index.html that runs offline in a browser, with no external dependencies, and tell me it is for playing at home and cannot be sent to Discover. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. The result is a single .ricochet file, the one Discover accepts. If part of my idea cannot be published yet, tell me before you start. Play the game to the end, show it to me, then offer to publish it on Discover. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key.
+Make an original game that I will publish on Discover, the Ricochet games page. It needs a clear goal, a win and a surprise. My idea is a 3D drifting race.
+
+If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. The result is a single .ricochet file. If part of my idea cannot be published yet, tell me before you start. Play the game to the end, show it to me, then offer to publish it. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key.
+
+In a plain chat, give me one file, my-game.html, with a single script and nothing else in the page.
+- It starts with const game = { title: "40 characters", goal: "80", action: "what Space does, 30", win: "60", lose: "60", language: "en" }, then your variables, then function frame(), called 60 times a second, which redraws the whole 960 × 540 screen.
+- Draw only with background(colour), rect(x, y, width, height, colour), circle(x, y, radius, colour), line(x1, y1, x2, y2, thickness, colour), triangle(x1, y1, x2, y2, x3, y3, colour) and text(words, x, y, size 12 to 64, colour, "left", "center" or "right"). Solid colours only, written "#rrggbb", or rgb(red, green, blue) from 0 to 255 for a computed colour. A variable that holds a computed colour never receives a "#rrggbb": give it rgb(...) everywhere. If my idea is in 3D, draw the depth with these shapes.
+- Read left, right, up, down, action (Space or click), tapLeft, tapRight, tapUp, tapDown, tap, mouseX, mouseY, dt and time. They already exist. Play a sound with beep(pitch, seconds). End with win() or lose(). For two players on one keyboard, add players: 2, action2: "what Enter does" and win2: "60" to game, read left2, right2, up2, down2, action2 and tap2, and end with win() or win(2).
+- Plain JavaScript: let, const, functions, if, for, objects, lists and Math. No document, window, canvas, class, this, new, null, library, outside file or recursion. A variable, a property or a list always keeps the same kind of value: a number stays a number, never a text, true or an object. A text kept in a variable or returned by a function is shown alone: never glue anything to it or make it longer, use a second text(...) beside it. Lists hold 64 items at most, and the screen 400 shapes and 20 texts. Displayed text uses letters, digits and . , ' ! ? : ; ( ) - only.
+- The site already shows the title, the goal, the controls and the end screen.
+Finish with this sentence: “Open https://ricochet-jeux.pages.dev/?lang=en#publier, drop this file, play it, then publish it.”
 ```
 
-To publish with ChatGPT or Claude, start from the [prompt on Discover](https://ricochet-jeux.pages.dev/?lang=en#publier) instead. Drop in the file you get, play a round, then publish. A .ricochet file goes in the same place. You can also read the [publishing guide](programmes/publier.en.md).
+A coding agent can also send it for you, once you agree. See the [publishing guide](programmes/publier.en.md).
 
 ## The app
 

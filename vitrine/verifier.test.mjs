@@ -13,15 +13,15 @@ for(const [langue,fichier] of [["fr","README.md"],["en","README.en.md"]]){
     const bloc=lire(fichier).split("```text\n")[1]?.split("\n```")[0];
     // La branche d’essai donne son propre ZIP.
     assert.equal(bloc?.replace(/refs\/heads\/essai[-a-z]*\.zip/,"refs/heads/main.zip"),modele);
-    assert.ok(modele.includes("programmes/agent.md")&&modele.includes("index.html"));
+    assert.ok(modele.includes("programmes/agent.md")&&modele.includes(langue==="en"?"my-game.html":"mon-jeu.html"));
     assert.ok(modele.includes("https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip"));
     // Le message conduit jusqu’au jeu en ligne sans contourner l’accord.
     const attendus=langue==="en"
-      ? ["single .ricochet file","cannot be sent to Discover","creator name","my rights","will be public","Submit once","without resubmitting","link to play","update or remove","Never display my private key"]
-      : ["seul fichier .ricochet","ne peut pas être envoyé à Découvrir","pseudonyme","mes droits","seront publics","une seule fois","sans renvoyer","lien pour jouer","mettre à jour ou retirer","N’affiche jamais ma clé privée"];
+      ? ["single .ricochet file","https://ricochet-jeux.pages.dev/?lang=en#publier","creator name","my rights","will be public","Submit once","without resubmitting","link to play","update or remove","Never display my private key"]
+      : ["seul fichier .ricochet","https://ricochet-jeux.pages.dev/?lang=fr#publier","pseudonyme","mes droits","seront publics","une seule fois","sans renvoyer","lien pour jouer","mettre à jour ou retirer","N’affiche jamais ma clé privée"];
     for(const phrase of attendus)assert.ok(modele.includes(phrase),phrase);
     assert.doesNotMatch(modele,/format \d/);
-    assert.ok(modele.length<1300);
+    assert.ok(modele.length<3100);
     assert.ok(message("L’été & les pommes",langue).includes("L’été & les pommes"));
   });
 }
