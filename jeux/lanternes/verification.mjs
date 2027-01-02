@@ -19,6 +19,18 @@ test("Chaque mot de la page a son anglais, sans tiret long", ()=>{ const mots=re
 const jour=(date, corps)=>new Promise((oui, non)=>{ const f=new Worker(`globalThis.ricochetJour=${JSON.stringify(date)}; (async()=>{ const P=await import(${JSON.stringify(ici("piste.js").href)}), G=await import(${JSON.stringify(ici("glisse.js").href)}), J=await import(${JSON.stringify(ici("jour.js").href)});
   const descendre=soin=>{ const k=G.skieur(), trace=[]; let chutes=0; k.parti=true; for(let i=0;i<30000 && !k.fini;i++) { if(trace.length/2<=k.temps/.05-.0001) trace.push(Math.round(k.x*100), Math.round(-k.z*100)); G.avancer(k, G.pilote(k, soin)); for(const [q] of k.evenements) if(q==="chute") chutes++; k.evenements.length=0; } return {fini:k.fini, temps:k.temps, ratees:k.ratees, chutes, trace}; };
   require("node:worker_threads").parentPort.postMessage(await (${corps})({P, G, J, descendre})); })();`, {eval:true}); f.once("message", oui); f.once("error", non); });
+test("Les cloches des lanternes montent sans jamais devenir perçantes, sur le grand parcours et sur celui du jour", async()=>{
+  const duJour=await jour("2027-01-02", ({P})=>P.portes.length), {sons, montee}=await import("./scene/son.js"), lancees=[];
+  // Un faux contexte audio : il garde la hauteur de chaque oscillateur lancé, rien ne sonne.
+  const reglage=()=>new Proxy({value:0}, {get:(o, k)=>k in o ? o[k] : ()=>{}}), noeud=()=>new Proxy({}, {get:(o, k)=>o[k]??=k==="connect" ? x=>x : ["start", "stop"].includes(k) ? ()=>{} : k==="getChannelData" ? ()=>new Float32Array(1) : reglage(), set:(o, k, v)=>{ o[k]=v; return true; }});
+  const avant=globalThis.AudioContext; try { for(const cadence of [22050, 44100, 48000]) for(const n of [portes.length, duJour]) {
+    globalThis.AudioContext=class { sampleRate=cadence; currentTime=0; state="running"; destination=noeud(); constructor() { return new Proxy(this, {get:(o, k)=>k in o ? o[k] : k==="createOscillator" ? ()=>{ const o=noeud(); lancees.push(o); return o; } : ()=>noeud()}); } resume() {} suspend() {} };
+    const s=sons(); lancees.length=0; for(let i=0;i<n;i++) s.jouer("porte"); s.jouer("part"); s.jouer("arrive");
+    const f=lancees.map(o=>o.frequency.value); assert.ok(f.length>=3*n && f.every(x=>x>200 && x<cadence/2), `${Math.max(...f)} Hz à ${cadence}`);
+  } } finally { globalThis.AudioContext=avant; }
+  for(let r=0;r<200;r++) assert.ok(montee(r)<=10, "la lanterne "+(r+1)+" sonne trop haut");
+  for(let r=1;r<portes.length;r++) assert.ok(r%5===0 || montee(r)===montee(r-1)+1); for(let r=5;r<20;r+=5) assert.ok(montee(r)>montee(r-5), "la vague ne part pas plus haut");
+});
 test("Chaque jour a sa piste, la même à chaque ouverture, finie sans chute ni porte manquée", async()=>{
   const lire=({P, descendre})=>{ const a=descendre(.7), b=descendre(.05); return {dessin:JSON.stringify([P.portes, P.TREMPLINS]), fini:a.fini && b.fini, ratees:a.ratees+b.ratees, chutes:a.chutes+b.chutes, temps:[a.temps, b.temps], portes:P.portes.length, jour:"" }; }, vus=new Set();
   for(const date of ["2027-01-02", "2027-01-03", "2027-02-28", "2028-02-29", "2031-12-31"]) { const r=await jour(date, lire); assert.ok(r.fini && !r.ratees && !r.chutes, date); assert.ok(r.temps[0]>30 && r.temps[1]<45, date+" : "+r.temps); assert.ok(r.portes>=9 && r.portes<=12, date); vus.add(r.dessin); }

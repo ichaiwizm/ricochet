@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 // Jouer le ricochet du jour, envoyer un défi, puis le relever, dans un vrai Chrome sans fenêtre et sans bruit.
-// node essais/jour.mjs [--jour=2027-01-02] [--images=dossier] [--chrome=chemin]
+// node essais/jour.mjs [--jour=2027-01-02] [--images=dossier] [--chrome=chemin] [--lent]
+// --lent passe le rendu au processeur, pour une machine sans carte graphique.
 // Le presse-papiers de la machine n’est utilisé que sous Linux ou en intégration continue ; ailleurs, un faux le remplace pour ne rien effacer.
 // Demande Node 22 et playwright-core. Le jeu avance image par image : le résultat ne dépend pas de la machine.
 import {mkdirSync} from "node:fs"; import {once} from "node:events"; import {createRequire} from "node:module"; import {join} from "node:path"; import {servir} from "../jouer.mjs";
 const choix=Object.fromEntries(process.argv.slice(2).map(a=>{ const [n, ...v]=a.replace(/^--/, "").split("="); return [n, v.join("=") || true]; })), {chromium}=createRequire(process.env.PLAYWRIGHT ?? import.meta.url)("playwright-core");
 const date=choix.jour ?? "2027-01-02", serveur=servir(); await once(serveur, "listening"); const base="http://127.0.0.1:"+serveur.address().port, attendu=(vrai, quoi)=>{ if(!vrai) throw Error(quoi); }, depart=Date.now(), vrai=process.platform==="linux" || !!process.env.CI, plaintes=[], dehors=[];
-const navigateur=await chromium.launch({headless:true, ...choix.chrome ? {executablePath:choix.chrome} : {channel:"chrome"}, args:["--mute-audio", "--ignore-gpu-blocklist", ...process.platform==="linux" ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : []]});
+const navigateur=await chromium.launch({headless:true, ...choix.chrome ? {executablePath:choix.chrome} : {channel:"chrome"}, args:["--mute-audio", "--ignore-gpu-blocklist", ...process.platform==="linux" || choix.lent ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : []]});
 if(choix.images) mkdirSync(choix.images, {recursive:true});
 const ouvrir=async(adresse, langue="fr-FR", copie=true)=>{
   const c=await navigateur.newContext({viewport:{width:960, height:600}, locale:langue, serviceWorkers:"block", permissions:copie && vrai ? ["clipboard-read", "clipboard-write"] : []}), p=await c.newPage();
