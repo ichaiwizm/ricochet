@@ -1,0 +1,63 @@
+name: Ouvrir les six jeux corrigés sur Windows, moteur de dessin normal
+on:
+  push:
+    tags: ["controle-collection-17"]
+permissions:
+  contents: read
+concurrency: controle-collection
+jobs:
+  parcourir:
+    if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' && github.triggering_actor == 'ichaiwizm' && github.event.deleted == false && github.event.forced == false && github.ref == 'refs/tags/controle-collection-17' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [windows-latest]
+        partie: [corriges]
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 40
+    steps:
+      - name: Installer Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          token: ''
+          package-manager-cache: false
+      - name: Télécharger la révision relue et les ressources vérifiées
+        timeout-minutes: 6
+        id: installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 -o jeu.zip "https://github.com/ichaiwizm/ricochet/archive/$GITHUB_SHA.zip"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            pwsh -NoProfile -NonInteractive -Command 'Expand-Archive -LiteralPath jeu.zip -DestinationPath . -ErrorAction Stop'
+          else
+            unzip -q jeu.zip
+          fi
+          mv "ricochet-$GITHUB_SHA" jeu
+          cd jeu
+          node --version
+          npm ci --prefix controle/port --ignore-scripts --no-audit --no-fund
+          npm ci --prefix controle/windows --ignore-scripts --no-audit --no-fund
+          node vitrine/preparer.mjs > inventaire.txt
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          const liste = readFileSync("controle/archives.sha256", "utf8").trimEnd().split(/\r?\n/);
+          for (const ligne of liste) {
+            const [, somme, fichier] = /^([a-f0-9]{64})  ((?:jeux\/[a-z-]+\/)?[a-z-]+-[a-f0-9]{16}\.gz|vitrine\/film-[a-f0-9]{16}\.mp4)$/.exec(ligne);
+            if (createHash("sha256").update(readFileSync(fichier)).digest("hex") !== somme) throw Error("Ressource différente");
+            console.log("Archive conforme", somme);
+          }
+          JS
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; import {createHash} from "node:crypto"; const b=readFileSync("inventaire.txt","utf8").split(/\r?\n/).filter(l=>/^[0-9a-f]{64} /.test(l)).join("\n")+"\n";if(createHash("sha256").update(b).digest("hex")!=="c7557aa28d658d0e70be98895a8a9332653013a37167d80caff9316f53f01c9a")throw Error("Inventaire différent de la copie relue"); console.log(b.trim().split("\n").length,"fichiers vérifiés")'
+          node --test programmes/essais.test.mjs programmes/publication.test.mjs vitrine/verifier.test.mjs vitrine/langues.test.mjs vitrine/nuanceurs.test.mjs jeux/serre/serre.test.mjs vitrine/du-jour.test.mjs jeux/pli/pli.test.mjs catastrophes/jeu/defi-partage.test.mjs jeux/marteau/verification.mjs jeux/village/verification.mjs jeux/chut/verification.mjs jeux/cube/verification.mjs jeux/promenades/verification.mjs jeux/ruelle/verification.mjs jeux/petits-mondes/verification.mjs jeux/convoi/verification.mjs jeux/atelier/verification.mjs jeux/lanternes/verification.mjs jeux/renard/verification.mjs jeux/pasteques/verification.mjs
+      - name: Ouvrir les jeux du groupe corriges dans Edge, moteur normal
+        timeout-minutes: 30
+        if: "!cancelled() && steps.installation.outcome == 'success' && matrix.partie == 'corriges'"
+        shell: bash
+        working-directory: jeu
+        env:
+          IMAGES: '1'
+          TENIR: '45'
+        run: node controle/windows/ouvrir.mjs site vues cube/cube.html cube/cube.html?rendu=trait catastrophes/catastrophes.html marteau/marteau.html lanternes/index.html exemples/col-de-braise.html exemples/perles-jumelles.html
