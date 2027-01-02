@@ -116,11 +116,11 @@
     const zoom = souris ? 'Molette' : pave ? 'Deux doigts' : 'Deux doigts ou molette';
     const disposition = lettres();
     const marche = disposition ? positions.map(libelle).join('  ') : 'ZQSD ou WASD';
-    const lignes = [], ajouter = (g, a) => lignes.push([g, a]);
+    const dire = ricochetLangue.dire, lignes = [], ajouter = (g, a) => lignes.push([dire(g), dire(a)]);
     ajouter('Clic', 'Suivre un indice ou une bouée');
     ajouter('Glisser ou ← →', 'Tourner la maquette');
     ajouter('Alt et glisser', 'Décaler la vue');
-    ajouter(zoom + ', + ou −', 'Se rapprocher ou reculer');
+    ajouter(dire(zoom) + dire(', + ou −'), 'Se rapprocher ou reculer');
     ajouter(libelle('KeyC'), 'Recentrer');
     ajouter('Entrée', 'Descendre à pied ou remonter');
     ajouter(marche, 'Marcher à hauteur des personnages');
@@ -181,10 +181,10 @@
         @media(max-height:600px),(max-width:440px) {
           dialog { padding:18px; font-size:14px; } dl { margin:10px 0 14px; } dl div { padding:5px 0; } }
       </style>
-      <dialog aria-labelledby="titre"><h1 id="titre">En pause</h1>
-        <header><small></small><span id="suite" hidden>Plus de commandes ↓</span></header>
-        <dl aria-label="Commandes"></dl>
-        <footer><button>Reprendre</button><button>Quitter</button></footer>
+      <dialog aria-labelledby="titre"><h1 id="titre">${ricochetLangue.dire('En pause')}</h1>
+        <header><small></small><span id="suite" hidden>${ricochetLangue.dire('Plus de commandes ↓')}</span></header>
+        <dl aria-label="${ricochetLangue.dire('Commandes')}"></dl>
+        <footer><button>${ricochetLangue.dire('Reprendre')}</button><button>${ricochetLangue.dire('Quitter')}</button></footer>
       </dialog>`;
     dialogue = cadre.querySelector('dialog'); liste = cadre.querySelector('dl');
     liste.addEventListener('scroll', indiquerSuite, {passive:true});
@@ -246,6 +246,6 @@
   profil(p.lettres, p.pointage, p); lireClavier();
 })
 
-({page:"promenade",nom:document.title,eau:new URLSearchParams(location.search).get("lieu")==="estuaire"},signal=>{
+({page:"promenade",nom:ricochetLangue.dire({estuaire:"Les îles de verre",postier:"La poste de poche",rouages:"Le mouvement"}[new URLSearchParams(location.search).get("lieu")]??"Promenades"),eau:new URLSearchParams(location.search).get("lieu")==="estuaire"},signal=>{
   if(signal==="quitter")location.replace(location.pathname.startsWith("/ricochet/") ? "../" : "./sortie.html");
 },false);

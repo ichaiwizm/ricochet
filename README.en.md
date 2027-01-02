@@ -8,21 +8,21 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)** · Five meteors to bring down the red tower. Win a challenge, then send it to a friend with your score to beat.
 
-| The Rooftop Relay | Le Village des marées | The Harbour Lane |
+| The Rooftop Relay | The Tidal Village | The Harbour Lane |
 |---|---|---|
-| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) |
+| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) |
 
-| The Hammer | The Spa | The Cube Island |
+| The Tide House | The Hammer | The Spa |
 |---|---|---|
-| [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) | [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) |
+| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
 
-| Les îles de verre | La poste de poche | Le mouvement |
-|---|---|---|
-| [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
-
-| Hush | Col de braise | L’averse des bains | Perles jumelles |
+| The Cube Island | The Glass Islands | The Pocket Post Office | The Movement |
 |---|---|---|---|
-| [![Hush](images/vignettes/chut.webp)](https://ichaiwizm.github.io/ricochet/chut/chut.html) | [![Col de braise](images/vignettes/col-de-braise.webp)](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html?lang=en) | [![L’averse des bains](images/vignettes/averse.webp)](https://ichaiwizm.github.io/ricochet/exemples/averse.html?lang=en) | [![Perles jumelles](images/vignettes/perles-jumelles.webp)](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html?lang=en) |
+| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Glass Islands](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![The Pocket Post Office](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![The Movement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
+
+| Hush | Ember Pass | Downpour at the Baths | Twin Pearls |
+|---|---|---|---|
+| [![Hush](images/vignettes/chut.webp)](https://ichaiwizm.github.io/ricochet/chut/chut.html) | [![Ember Pass](images/vignettes/col-de-braise.webp)](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html?lang=en) | [![Downpour at the Baths](images/vignettes/averse.webp)](https://ichaiwizm.github.io/ricochet/exemples/averse.html?lang=en) | [![Twin Pearls](images/vignettes/perles-jumelles.webp)](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html?lang=en) |
 
 ## Make your own game
 
@@ -92,7 +92,7 @@ b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 2. On Windows, open the folder containing `jouer.mjs`, type `cmd` in the address bar and press Enter. On Mac, right-click that folder in Finder and choose **Services → New Terminal at Folder**.
 3. Run `node jouer.mjs`. If your browser stays closed, open the address shown in the terminal. Game assets download on first launch.
 
-Choose **Challenges → First stone**. Aim at the red tower and hold until the red bar fills, then release. Press Escape for controls. These games follow your browser’s language, in English or French; the village and the three walks are in French for now. After playing, stop the server with Ctrl+C in the terminal.
+Choose **Challenges → First stone**. Aim at the red tower and hold until the red bar fills, then release. Press Escape for controls. These games follow your browser’s language, in English or French. After playing, stop the server with Ctrl+C in the terminal.
 
 For **The Rooftop Relay**, run `node jeux/relais/jouer.mjs` from the same folder.
 

@@ -76,3 +76,19 @@ test("Les pas respectent la matière et le chemin de terre au bord de l’eau", 
     assert.equal(varianteDeSol(pas,[-3,-4,.2,matiere]).son,"pas-terre");
   }
 });
+
+test("Chaque phrase d’une promenade existe en anglais", () => {
+  const lire = (f) => readFileSync(new URL("./scene/" + f, import.meta.url), "utf8");
+  const connues = new Set([...lire("langue.js").matchAll(/^    "((?:[^"\\]|\\.)*)": "/gm)].map((m) => m[1]));
+  const manquent = [];
+  const voir = (x, cle = "") => {
+    if (typeof x === "string") { if (["titre", "conseil", "nom", "fin", "adresse", "indice"].includes(cle) && !connues.has(x)) manquent.push(x); }
+    else if (Array.isArray(x)) x.forEach((v) => voir(v, cle));
+    else if (x && typeof x === "object") for (const [k, v] of Object.entries(x)) voir(v, k);
+  };
+  for (const lieu of ["estuaire", "postier", "rouages"]) { voir(JSON.parse(lire(`mondes/${lieu}/decouverte.json`))); voir(JSON.parse(lire(`mondes/${lieu}/monde.json`)).nom, "nom"); }
+  // Les phrases du moteur : celles qu'il affiche, pas les refus d'un fichier mal écrit.
+  for (const f of ["Constellations", "Courrier", "Traversee"]) for (const ligne of readFileSync(new URL(`./moteur-web/moteur/escales/${f}.cpp`, import.meta.url), "utf8").split("\n"))
+    if (/titre|phrase|commentaire|\?\s*$|^\s*"|type==/.test(ligne)) for (const [, t] of ligne.matchAll(/"([^"]{5,})"/g)) for (const m of t.split(/ {3,}/)) if (/[a-zé] [a-zàé]/i.test(m) && !connues.has(m.replace(/^·\s*/, "")) && !/throw|attendue|Il (faut un mouvement|manque une consigne)/.test(ligne + "\n" + m)) manquent.push(m);
+  assert.deepEqual(manquent, []);
+});

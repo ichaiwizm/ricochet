@@ -41,6 +41,9 @@ for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais
       if(jeu==='promenades'){
         copier(jeu+'/'+nom,page);
         for(const lieu of ['estuaire','postier','rouages'])copier(jeu+'/'+lieu+'.html',partager(page,lieu));
+      }else if(jeu==='village'){
+        copier(jeu+'/'+nom,partager(page,jeu));
+        copier(jeu+'/marees.html',partager(page,'marees'));
       }else copier(jeu+'/'+nom,partager(page,jeu));
       continue;
     }
@@ -75,5 +78,5 @@ for(const nom of ['col-de-braise','averse','perles-jumelles']){
   copier('exemples/'+nom+'.html', partager(retour(lecteur(jeu),nom,true),nom));
   copier(nom+'.png',lire('images/'+nom+'.png'));
 }
-if (inventaire.digest('hex') !== '75521acfb6abe6bb3cf4f5a0baa0b45d4f7569f2b21661451cd5188c08176dd9')
+if (inventaire.digest('hex') !== '51bf98f027d8567526da0ed803cb7d42a17b87fd53cacbbea5dda62e8f3d2d10')
   throw Error('Le site diffère de la version relue.');

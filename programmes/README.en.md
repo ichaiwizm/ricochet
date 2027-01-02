@@ -44,6 +44,15 @@ Expressions use `+ - * / % min max sin cos abs racine entier < > = et ou`.
 Inputs are `gauche`, `droite`, `haut`, `bas` (left, right, up, down), `action`
 (Space or click), `clic` (1 for a single frame), `px`, `py`, `temps` and `dt` in seconds.
 
+- Write `action` as a plain verb, such as "brake" or "turn the sun". The player
+  shows it right after the key, as in "Space or click" then your verb.
+- A click sets `clic`, and `action` with it, for one frame only. For something
+  that must be held on a trackpad, read `appui`, available with `"format": 3`, or
+  start with one click and stop with another.
+- The player announces arrows and letters as soon as your program reads `gauche`,
+  `droite`, `haut` or `bas`, but cannot tell what they do. Say it in `but`, or
+  leave them out if they do nothing.
+
 Every parameter is required unless the table says optional. An error names the
 place to fix, such as `programme[3][2][0]`, counted from 0. Examples to copy are
 in `programmes/exemples/`.

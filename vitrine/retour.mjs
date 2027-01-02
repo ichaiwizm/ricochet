@@ -11,6 +11,7 @@ function versLaGalerie(bouton,jeu) {
       const lieu=new URLSearchParams(location.search).get("lieu");
       jeu=["estuaire","postier","rouages"].includes(lieu)?lieu:"postier";
     }
+    if(jeu==="village" && new URLSearchParams(location.search).get("lieu")==="marees")jeu="marees";
     retour.hash=jeu;
     location.replace(retour);
   };

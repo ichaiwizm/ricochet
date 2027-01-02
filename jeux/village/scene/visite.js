@@ -8,7 +8,8 @@ const $=id=>document.getElementById(id), toile=$("vue"), entrees=window.ricochet
 const options=new URLSearchParams(location.search), essai=options.has("essai");
 const attente=$("attente");
 const montrer=(e, oui)=>{ if(e.hidden===oui) e.hidden=!oui; };
-const ecrire=(e, texte)=>{ if(e.textContent!==texte) e.textContent=texte; };
+const dire=ricochetLangue.dire;
+const ecrire=(e, texte)=>{ texte=dire(texte); if(e.textContent!==texte) e.textContent=texte; };
 
 function echec(e) {
   console.error(e);
@@ -27,17 +28,17 @@ async function jouer() {
   attente.style.backgroundImage=`linear-gradient(#dfeaf055,#dfeaf055),url("${chemin}vignette.jpg")`;
   const barre=attente.querySelector("progress"), note=attente.querySelector("p");
   ecrire(note, "Le décor arrive…");
-  const {m, fiche, style}=await ouvrir(id, part=>{ barre.value=.9*part; if(part===1) ecrire(note, "Le dessin se prépare…"); });
+  const {m, fiche, style, buts}=await ouvrir(id, part=>{ barre.value=.9*part; if(part===1) ecrire(note, "Le dessin se prépare…"); });
   ecrire(attente.querySelector("strong"), fiche.nom);
-  document.title=fiche.nom+" · Ricochet";
-  toile.setAttribute("aria-label", fiche.nom+". Échap pour les commandes.");
+  document.title=dire(fiche.nom)+" · Ricochet";
+  toile.setAttribute("aria-label", dire(fiche.nom)+". "+dire("Échap pour les commandes."));
   const peintre=await preparer(toile, m, fiche, style, part=>{ barre.value=.9+.1*part; });
   const niveau=qualite(peintre.gl, options.has("qualite") ? Number(options.get("qualite")) : undefined);
-  const mots=p=>m.UTF8ToString(p);
+  const mots=p=>dire(m.UTF8ToString(p));
 
   // MARK: état de la page
   const touches=new Set();
-  let actif=!entrees.ouvert, fige=false, dernier=0, aide=0, conseil=null, avis="", finAvis=0;
+  let actif=!entrees.ouvert, fige=false, dernier=0, aide=0, conseil=null, avis="", finAvis=0, but="", silence=0;
   let prise=null, manche=null, pince=null, relachePrevu=false, tient=false;
   const tactile=()=>matchMedia("(pointer:coarse)").matches && !matchMedia("(any-pointer:fine)").matches;
   const capture=()=>document.pointerLockElement===toile;
@@ -57,6 +58,8 @@ async function jouer() {
   }
   function lacher() { touches.clear(); prise=null; pince=null; poserManche(null); dernier=0; }
   function conseiller(s=7) { aide=s; }
+  /// Ce qu’il reste à faire se relit au retour de la pause.
+  function rappeler() { if(but) { avis=but; finAvis=6; } }
 
   // MARK: gestes, avec les mots de l'application
   function agir() { if(m._aPied()) m._agir(); }
@@ -69,31 +72,32 @@ async function jouer() {
     conseiller(9);
   }
   function commandes({libelle, source, marche, zoom}) {
-    const l=[], e=libelle("KeyE"), dit=(g, a)=>l.push([g, a]);
+    const l=[], e=libelle("KeyE"), dit=(g, a)=>l.push([dire(g), dire(a)]), fleches=dire("Flèches ou")+" "+marche, valider=e+dire(", Entrée ou clic");
+    if(but) dit("À faire", but);
     const regard=source==="souris" ? "Souris" : source==="pave" ? "Pavé tactile" : "Souris ou pavé tactile";
     if(!m._aPied()) {
-      dit("Flèches ou "+marche, "Tourner la maquette");
+      dit(fleches, "Tourner la maquette");
       dit("Glisser", "Tourner la maquette");
-      dit(zoom+", + ou −", "Se rapprocher ou reculer");
+      dit(zoom+dire(", + ou −"), "Se rapprocher ou reculer");
       dit("Alt et glisser", "Déplacer la vue");
       dit(libelle("KeyC"), "Recentrer");
       dit("Entrée ou double clic", "Descendre à pied");
     } else if(m._page()) {
       const parole=!!m._parole();
       dit("← →", parole ? "Relire ou continuer" : "Tourner les pages");
-      dit(e+", Entrée ou clic", parole ? "Continuer, ou saluer à la fin" : "Feuilleter, ou fermer à la fin");
+      dit(valider, parole ? "Continuer, ou saluer à la fin" : "Feuilleter, ou fermer à la fin");
       dit("Retour arrière", parole ? "Terminer la conversation" : "Fermer le livre");
     } else if(m._enSelle()) {
-      dit("Flèches ou "+marche, "Pédaler, tourner et freiner");
+      dit(fleches, "Pédaler, tourner et freiner");
       dit("↓ maintenue", "Reculer après l’arrêt");
       dit(regard, "Regarder autour de soi");
-      dit(e+", Entrée ou clic", "Freiner et descendre du vélo");
+      dit(valider, "Freiner et descendre du vélo");
     } else {
-      dit("Flèches ou "+marche, "Marcher");
+      dit(fleches, "Marcher");
       dit("Maj maintenue", "Courir");
       dit(regard, "Regarder autour de soi");
-      dit(e+", Entrée ou clic", "Faire le geste proposé");
-      if(m._velo()) dit(e+" ou clic près du vélo", "Monter en selle");
+      dit(valider, "Faire le geste proposé");
+      if(m._velo()) dit(e+dire(" ou clic près du vélo"), "Monter en selle");
       dit("Retour arrière", "Se relever, ou remonter si déjà debout");
       dit("Tab", capture() ? "Libérer le pointeur" : "Reprendre le contrôle de la vue");
     }
@@ -101,7 +105,8 @@ async function jouer() {
     dit("Échap", "Reprendre");
     return l;
   }
-  window.ricochetJeu={nom:fiche.nom, commandes};
+  window.ricochetJeu={nom:dire(fiche.nom), commandes};
+  entrees.profil();   // Une pause ouverte pendant le chargement reçoit la liste complète.
 
   // MARK: clavier. Les touches de marche gardent leur place, quelle que soit la langue.
   const MARCHE=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","ShiftLeft","ShiftRight"]);
@@ -121,7 +126,7 @@ async function jouer() {
     else if(c==="Backspace") { e.preventDefault(); revenir(); }
     else if(c==="KeyC") m._recentrer();
     else if(c==="KeyM") basculerSon();
-    else if(c==="F1" || c==="KeyH") { e.preventDefault(); conseiller(); }
+    else if(c==="F1" || c==="KeyH") { e.preventDefault(); conseiller(); rappeler(); }
   });
   addEventListener("keyup", e=>{
     touches.delete(e.code);
@@ -231,12 +236,12 @@ async function jouer() {
   }
   addEventListener("ricochet-menu", e=>{
     actif=!e.detail; lacher(); sons?.pause(!actif);
-    if(actif) { if(m._aPied()) capturer(); toile.focus({preventScroll:true}); requestAnimationFrame(image); }
+    if(actif) { if(m._aPied()) { capturer(); rappeler(); } toile.focus({preventScroll:true}); requestAnimationFrame(image); }
   });
   addEventListener("ricochet-clavier", lacher);
   addEventListener("blur", lacher);
   document.addEventListener("visibilitychange", ()=>{ if(document.hidden && actif && !essai) entrees.menu(true); });
-  toile.addEventListener("webglcontextlost", e=>{ e.preventDefault(); actif=false; echec(Error("La carte graphique a été reprise par une autre application. Recharge la page pour revenir au village.".replace(" au village", ""))); });
+  toile.addEventListener("webglcontextlost", e=>{ e.preventDefault(); actif=false; echec(Error("La carte graphique a été reprise par une autre application. Recharge la page pour revenir.")); });
 
   // MARK: textes de l'instant
   function textes(dt) {
@@ -247,22 +252,27 @@ async function jouer() {
       livre.className=parole ? "parole" : "page";
       ecrire(livre.querySelector("h2"), mots(m._titre()));
       ecrire(livre.querySelector("p"), mots(m._passage()));
-      ecrire(livre.querySelector("footer span"), parole ? "" : page+" sur "+m._pages());
-      ecrire(livre.querySelector("footer button"), (tactile() ? "Toucher" : e+" ou clic")+" pour "+(parole ? derniere ? "saluer" : "continuer" : derniere ? "refermer" : "tourner la page"));
+      ecrire(livre.querySelector("footer span"), parole ? "" : page+dire(" sur ")+m._pages());
+      ecrire(livre.querySelector("footer button"), (tactile() ? dire("Toucher") : e+dire(" ou clic"))+dire(parole ? derniere ? " pour saluer" : " pour continuer" : derniere ? " pour refermer" : " pour tourner la page"));
     }
     const verbe=pied && !page ? mots(m._verbe()) : "";
     montrer($("geste"), !!verbe);
     if(verbe) { ecrire($("geste").lastElementChild, verbe); ecrire($("geste").firstElementChild, tactile() ? "•" : e); }
     finAvis-=dt;
-    const dit=finAvis>0 ? avis : pied && !page ? mots(m._dit()) : "";
+    const parle=m.UTF8ToString(m._dit());
+    if(buts.has(parle)) but=buts.get(parle) ? parle : "";
+    // Sans rien faire d’utile pendant un moment, on relit le but.
+    silence=parle || page || finAvis>0 || !pied ? 0 : silence+dt;
+    if(silence>25) { silence=0; rappeler(); }
+    const dit=finAvis>0 && !page ? avis : pied && !page ? dire(parle) : "";
     montrer($("dit"), !!dit); ecrire($("dit"), dit);
     aide-=dt;
     const voir=aide>0 && !page && (!pied || m._pose());
     if(voir) {
-      const marche=entrees.lettres() ? [..."WASD"].map(c=>entrees.libelle("Key"+c)).join(" ") : "Z Q S D ou W A S D";
+      const marche=entrees.lettres() ? [..."WASD"].map(c=>entrees.libelle("Key"+c)).join(" ") : dire("Z Q S D ou W A S D");
       conseil=tactile()
         ? pied ? "À gauche pour marcher, à droite pour regarder, toucher pour agir" : "Glisse pour tourner · Descendre pour marcher"
-        : pied ? marche+" ou flèches pour marcher · "+(capture() ? "" : "clique dans l’image pour regarder · ")+e+" ou clic pour agir · Échap pour les commandes"
+        : pied ? marche+dire(" ou flèches pour marcher · ")+(capture() ? "" : dire("clique dans l’image pour regarder · "))+e+dire(" ou clic pour agir · Échap pour les commandes")
                : "Glisse pour tourner · Double clic ou Entrée pour descendre · Échap pour les commandes";
       ecrire($("aide"), conseil);
     }

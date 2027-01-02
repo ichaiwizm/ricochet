@@ -1,6 +1,6 @@
-# Crédits et licences du Village des marées
+# Crédits et licences du Village et de la Maison des marées
 
-Le code, le dessin à l’encre, le village, les maisons, le vélo, les chats, les textes et les musiques sont faits pour Ricochet et suivent la [licence MIT](../../LICENSE), sauf les éléments ci-dessous. Les bruitages gardent leurs propres droits, fichier par fichier dans [SONS.md](SONS.md).
+Le code, le dessin à l’encre, le village, les maisons, le pavillon et ses objets, le vélo, les chats, les textes et les musiques sont faits pour Ricochet et suivent la [licence MIT](../../LICENSE), sauf les éléments ci-dessous. Les bruitages gardent leurs propres droits, fichier par fichier dans [SONS.md](SONS.md).
 
 | Élément | Provenance | Conditions |
 | --- | --- | --- |
@@ -19,6 +19,10 @@ Le code, le dessin à l’encre, le village, les maisons, le vélo, les chats, l
 | Sayo | `Neutral_FW` | Cycle de marche répété le long du quai. |
 
 Les chats sont animés par calcul. Le décalage de leurs pattes s’inspire de [cette étude du pas du chat](https://journals.physiology.org/doi/full/10.1152/jn.00240.2026), sans en reprendre de données.
+
+## Objets de la Maison des marées
+
+Le chat roux est Roussette, le chaton de [La poste de poche](../promenades), avec une nouvelle pose. La lanterne de sol et la tasse viennent du logis du village, le seau vient des bains. La maison, le pont, l’étang, le cahier, les sandales et le coussin sont faits pour ce lieu. Tous sont des créations de Ricochet.
 
 ## Lecteur compilé
 

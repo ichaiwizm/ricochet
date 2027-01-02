@@ -7,17 +7,18 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./promenade.css">
 <title>Promenades · Ricochet</title>
+<script src="./langue.js"></script>
 </head>
 <body>
 <canvas id="vue" aria-label="Maquette à explorer. Entrée pour marcher, Échap pour les commandes."></canvas>
 <canvas id="points" aria-hidden="true"></canvas>
-<div id="avance" role="status"><strong>Ouverture de la promenade</strong><progress max="100"></progress><p></p><a href="../" hidden>Retour</a></div>
+<div id="avance" role="status"><strong data-dire>Ouverture de la promenade</strong><progress max="100"></progress><p></p><a href="../" hidden data-dire>Retour</a></div>
 <div id="indication" hidden><strong></strong><span></span></div>
 <div id="gestes" hidden>
 <button id="pause" aria-label="Pause et commandes">Ⅱ</button>
-<button id="retourner" title="Voir le revers de la maquette">Demi-tour</button>
-<button id="descendre">À pied</button>
-<button id="bruits" aria-pressed="false" hidden>Son coupé</button>
+<button id="retourner" title="Voir le revers de la maquette" data-dire>Demi-tour</button>
+<button id="descendre" data-dire>À pied</button>
+<button id="bruits" aria-pressed="false" hidden data-dire>Son coupé</button>
 </div>
 <script src="./commandes.js"></script>
 <script type="module" src="./promenade.js"></script>

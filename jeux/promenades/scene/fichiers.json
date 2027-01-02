@@ -1,6 +1,7 @@
 {
   "fichiers": [
     "commandes.js",
+    "langue.js",
     "lecteur.mjs",
     "lecteur.wasm",
     "mecaniques/explorer.json",

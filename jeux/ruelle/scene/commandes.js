@@ -241,8 +241,12 @@
 })
 
 ({
-  get nom() { return window.ricochetJeu?.nom; },
-  commandes: o => window.ricochetJeu?.commandes(o) ?? [[window.ricochetLangue.t('pause.echap'), window.ricochetLangue.t('pause.reprendre')]]
+  get nom() { return window.ricochetJeu?.nom ?? window.ricochetLangue.t('nom'); },
+  commandes: o => window.ricochetJeu?.commandes(o) ?? (t => [
+    // Pendant le chargement, les commandes de la marche sont déjà utiles.
+    [t('pause.fleches', {touches:o.marche}), t('pause.diriger')], [t('pause.maj'), t('pause.presser')],
+    [t(o.source === 'souris' ? 'pause.souris' : o.source === 'pave' ? 'pause.pave' : 'pause.sourisOuPave'), t('pause.tourner')],
+    [t('pause.echap'), t('pause.reprendre')]])(window.ricochetLangue.t)
 }, signal => {
   if (signal === "quitter") location.replace(location.pathname.startsWith("/ricochet/") ? "../" : "./sortie.html"+location.search);
 });

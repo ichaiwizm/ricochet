@@ -74,7 +74,11 @@ export function lecteur(jeu) {
     GESTES: lire("gestes.js"),
     JEU: donnees,
   };
-  return lire("lecteur.html").replace(
+  // Un jeu sans traduction garde sa langue partout, touches comprises, même
+  // dans un navigateur réglé autrement. Sinon le lecteur suit le navigateur.
+  const langue = jeu.format === 3 && !Object.keys(jeu.langues ?? {}).length ? (jeu.langue ?? "fr") : null;
+  const page = lire("lecteur.html");
+  return (langue ? page.replace('<html lang="fr">', `<html lang="${langue}" data-langue="${langue}">`) : page).replace(
     /__(LICENCE|MACHINE|DESSIN|GESTES|JEU)__/g,
     (_, nom) => textes[nom],
   );

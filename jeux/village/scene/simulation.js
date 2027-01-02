@@ -14,7 +14,8 @@ async function facultatif(chemin) {
 export async function ouvrir(id, avancement=()=>{}) {
   const chemin="./mondes/"+id+"/";
   const [m, texte, gestes, monde]=await Promise.all([
-    charger(), obtenir(chemin+"monde.json").then(r=>r.text()), facultatif(chemin+"gestes.json"), obtenir(chemin+"monde.bin")
+    charger(), obtenir(chemin+"monde.json").then(r=>r.text()), facultatif(chemin+"gestes.json"), obtenir(chemin+"monde.bin"),
+    ricochetLangue.code==="en" ? obtenir(chemin+"anglais.json").then(r=>r.json()).then(ricochetLangue.ajouter) : null
   ]);
   const fiche=JSON.parse(texte);
   const style=await obtenir("./rendus/"+fiche.rendu+".json").then(r=>r.json());
@@ -30,5 +31,7 @@ export async function ouvrir(id, avancement=()=>{}) {
     return m.HEAPU8.subarray(base, base+taille);
   }});
   if(!m._demarrer((style.palette?.bassin?.[0]??0)>0)) throw Error("Ce lieu ne s’ouvre pas : "+m.UTF8ToString(m._refus())+".");
-  return {m, fiche, style};
+  // Les buts de l’histoire, que la page sait redire.
+  const buts=new Map((gestes ? JSON.parse(gestes).histoire?.etapes ?? [] : []).map(e=>[e.dit, !e.fin]));
+  return {m, fiche, style, buts};
 }

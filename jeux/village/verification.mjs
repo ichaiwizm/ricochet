@@ -58,20 +58,31 @@ test("Le pas suit le sol et la musique change sur une fin de phrase", () => {
   assert.equal(fin.piste, jour.piste);
   assert.notEqual(nuit.piste, jour.piste);
 });
-test("Les trajets du village arrivent au bout avec le moteur du navigateur", async () => {
+test("Chaque phrase d’un lieu existe en anglais", () => {
+  for (const { id } of lire("lieux.json").lieux) {
+    const anglais = lire(`mondes/${id}/anglais.json`), { gestes, histoire } = lire(`mondes/${id}/gestes.json`);
+    const phrases = [lire(`mondes/${id}/monde.json`).nom, ...histoire.etapes.map((e) => e.dit)];
+    for (const g of gestes) phrases.push(...[g.verbe, g.titre].filter(Boolean), ...(g.pages ?? []), ...(g.repliques ?? []), ...(g.selon ?? []).flatMap((x) => x.repliques));
+    for (const p of phrases) assert.ok(anglais[p], id + " : " + p);
+  }
+});
+test("Les trajets de chaque lieu arrivent au bout avec le moteur du navigateur", async () => {
   const temporaire = mkdtempSync(join(tmpdir(), "village-"));
   after(() => rmSync(temporaire, { recursive: true }));
   const lecteur = join(temporaire, "lecteur.mjs");
   writeFileSync(lecteur, ressources.get("lecteur.mjs"));
   const { default: charger } = await import(pathToFileURL(lecteur));
-  const brut = await deplier(new Response(ressources.get("mondes/village-marees/monde.bin")));
-  for (const nom of ["histoire", "sayo", "logis", "chat", "velo", "lecture-entier", "genzo", "jardin", "montee"]) {
+  const trajets = { "village-marees": ["histoire", "sayo", "logis", "chat", "velo", "lecture-entier", "genzo", "jardin", "montee"], marees: ["histoire"] };
+  for (const [lieu, noms] of Object.entries(trajets)) {
+  const brut = await deplier(new Response(ressources.get("mondes/" + lieu + "/monde.bin")));
+  for (const nom of noms) {
     const m = await charger({ wasmBinary: ressources.get("lecteur.wasm") });
     m.FS.mkdir("/lieu");
-    for (const f of ["monde.json", "gestes.json"]) m.FS.writeFile("/lieu/" + f, readFileSync(new URL("./scene/mondes/village-marees/" + f, import.meta.url)));
+    for (const f of ["monde.json", "gestes.json"]) m.FS.writeFile("/lieu/" + f, readFileSync(new URL("./scene/mondes/" + lieu + "/" + f, import.meta.url)));
     const ou = m._reserver(brut.length);
     m.HEAPU8.set(brut, ou);
     assert.ok(m._demarrer(true), m.UTF8ToString(m._refus()));
-    await trajet(m, readFileSync(new URL("./essais/trajets/village-marees/" + nom + ".txt", import.meta.url), "utf8"));
+    await trajet(m, readFileSync(new URL("./essais/trajets/" + lieu + "/" + nom + ".txt", import.meta.url), "utf8"));
+  }
   }
 });

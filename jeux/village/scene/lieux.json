@@ -3,8 +3,39 @@
     {
       "id": "village-marees",
       "musique": [
-        {"morceau": "jour-de-marche", "heures": [6, 17]},
-        {"morceau": "fenetres-allumees", "heures": [17, 6]}
+        {
+          "morceau": "jour-de-marche",
+          "heures": [
+            6,
+            17
+          ]
+        },
+        {
+          "morceau": "fenetres-allumees",
+          "heures": [
+            17,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": "marees",
+      "musique": [
+        {
+          "morceau": "jour-de-marche",
+          "heures": [
+            6,
+            17
+          ]
+        },
+        {
+          "morceau": "fenetres-allumees",
+          "heures": [
+            17,
+            6
+          ]
+        }
       ]
     }
   ]

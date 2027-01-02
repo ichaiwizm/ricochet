@@ -55,6 +55,7 @@ async function jouer() {
     if(sons) l.push([libelle("KeyM"), t(sons.actif ? "pause.couper" : "pause.activer")]);
     return [...l, [t("pause.echap"), t("pause.reprendre")]];
   }};
+  entrees.profil();   // Une pause ouverte pendant le chargement reçoit la liste complète.
 
   // MARK: clavier. Les touches de marche gardent leur place, quelle que soit la langue.
   const MARCHE=new Set(["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight","ShiftLeft","ShiftRight"]);

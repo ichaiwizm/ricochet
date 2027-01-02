@@ -9,7 +9,7 @@ Depuis la racine, prépare une page neuve avec
 Ouvre-la, joue jusqu’au bout, vérifie le clavier et le pavé tactile, puis montre-la.
 Propose ensuite de la publier. Sans accord explicite, tout reste en local.
 
-Pour une création à publier, vise le format 2 et suis le [guide d’envoi](programmes/publier.md).
+Pour une création à publier, suis le [guide d’envoi](programmes/publier.md).
 Demande l’accord de l’auteur sur la diffusion du fichier, son nom public et les droits des ressources.
 Envoie une seule fois et n’affiche jamais sa clé privée.
 Ne dis que le jeu est en ligne qu’après avoir obtenu le lien et vérifié la fiche.

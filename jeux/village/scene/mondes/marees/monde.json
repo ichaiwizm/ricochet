@@ -1,0 +1,61 @@
+{
+  "nom": "La Maison des marées",
+  "dit": "Diorama · Du pont rouge aux lanternes",
+  "entree": "promenade",
+  "rendu": "diorama",
+  "format": "maquette",
+  "offre": [
+    "sol",
+    "obstacles",
+    "gestes",
+    "sons"
+  ],
+  "mecanique": "explorer",
+  "ambiance": 1,
+  "soleil": [
+    -0.5,
+    -0.6666667
+  ],
+  "accueil": {
+    "centre": [
+      -0.34,
+      -1.18,
+      2.24
+    ],
+    "recul": 59.5,
+    "champ": 14.3,
+    "azimut": -54.76,
+    "hauteur": 26.64,
+    "plafond": 18,
+    "position": [
+      0,
+      -7.42,
+      0.6675
+    ],
+    "cap": 90,
+    "site": -5,
+    "instant": 0
+  },
+  "effets": {
+    "pieds": [
+      0.58,
+      0.72,
+      0.49
+    ],
+    "trait": [
+      0.43,
+      0.35,
+      0.08
+    ],
+    "littoral": [
+      1.0,
+      0.94,
+      0.82
+    ],
+    "foyers": [
+      0.92,
+      0.76,
+      0.62
+    ]
+  }
+}

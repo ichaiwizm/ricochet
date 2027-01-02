@@ -1,7 +1,7 @@
 import { ouvrir, indications } from "./simulation.js";
 import { preparer } from "./rendu.js";
 import { rivage } from "./rivage.js";
-const $=nom=>document.getElementById(nom);
+const $=nom=>document.getElementById(nom),{dire}=ricochetLangue;
 const toile=$("vue"),dessus=$("points"),calque=dessus.getContext("2d");
 const demande=new URLSearchParams(location.search).get("lieu");
 const id=["estuaire","postier","rouages"].includes(demande)?demande:"postier";
@@ -9,14 +9,14 @@ document.body.dataset.lieu=id;
 const cible=$("indication"),avance=$("avance"),barre=avance.querySelector("progress");
 function preciser(lu,total){
   if(total)barre.value=100*lu/total;
-  avance.querySelector("p").textContent=lu===total?"Installation du décor…":(lu/1e6).toFixed(1)+" Mo reçus";
+  avance.querySelector("p").textContent=lu===total?dire("Installation du décor…"):(lu/1e6).toFixed(1)+dire(" Mo reçus");
 }
 function echec(e){
   console.error(e);
   avance.hidden=false;
-  avance.querySelector("strong").textContent="La visite n’a pas pu commencer";
+  avance.querySelector("strong").textContent=dire("La visite n’a pas pu commencer");
   barre.hidden=true;
-  avance.querySelector("p").textContent=e.message||"Recharge la page.";
+  avance.querySelector("p").textContent=dire(e.message||"Recharge la page.");
   const a=avance.querySelector("a");
   if(!location.pathname.startsWith("/ricochet/"))a.href="./sortie.html";
   a.hidden=false;
@@ -56,17 +56,18 @@ function marqueurs(t,instant,pied){
     }
     c.closePath();c.fill();
   }
-  if(cible.firstElementChild.textContent!==t.titre)cible.firstElementChild.textContent=t.titre;
-  const conseil=id==="estuaire" && t.titre.startsWith("Le banc de sable")
+  const titre=dire(t.titre);
+  if(cible.firstElementChild.textContent!==titre)cible.firstElementChild.textContent=titre;
+  const conseil=dire(id==="estuaire" && t.titre.startsWith("Le banc de sable")
     ?"Clique dans le cercle sur la plage ou glisse le voilier jusqu’aux marches."
-    :t.phrase;
+    :t.phrase);
   if(cible.lastElementChild.textContent!==conseil)cible.lastElementChild.textContent=conseil;
   cible.hidden=!t.titre&&!t.phrase;cible.classList.toggle("haut",t.haut);
 }
 async function jouer(){
   const {m,fiche,brut}=await ouvrir(id,preciser);
   const dessiner=preparer(toile,m,brut,id,fiche);
-  document.title=fiche.nom+" · Ricochet";
+  document.title=dire(fiche.nom)+" · Ricochet";
   const sons=id==="estuaire"?rivage($("bruits"),m):null;
   const touches=new Set();
   let dernier=0,maintenant=0,reste=0,actif=!ricochetEntrees.ouvert,main=null;
@@ -81,7 +82,7 @@ async function jouer(){
   const xy=e=>[e.clientX/innerWidth,e.clientY/innerHeight];
   function changer(){
     m._changer();
-    $("descendre").textContent=m._aPied()?"Remonter":"À pied";
+    $("descendre").textContent=dire(m._aPied()?"Remonter":"À pied");
     $("retourner").hidden=!!m._aPied();
   }
   function annuler(){

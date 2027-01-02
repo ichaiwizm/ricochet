@@ -71,8 +71,15 @@ Déclare `a` à -0.3142 pour une pointe en haut et `k` à 0.
 Quelques points utiles avant d’écrire.
 
 - Tous les paramètres d’un tableau sont obligatoires, sauf ceux dits facultatifs.
-- `clic` vaut 1 pendant une seule image. Pour un effet qui dure, range `temps`
-  dans une variable à ce moment-là et compare ensuite.
+- Écris `action` comme un verbe à l’infinitif, par exemple « freiner », car le
+  lecteur le place après la touche : « Espace ou clic » puis ton verbe.
+- `clic` vaut 1 pendant une seule image, et `action` aussi quand elle vient du
+  clic. Pour un effet qui dure, range `temps` dans une variable à ce moment-là et
+  compare ensuite. Pour un geste à maintenir au pavé tactile, lis `appui`, qui
+  existe avec `"format": 3`, ou fais commencer le geste par un clic et finir par un autre.
+- Le lecteur annonce les flèches et les lettres dès que ton programme lit
+  `gauche`, `droite`, `haut` ou `bas`, sans savoir à quoi elles servent. Dis-le
+  dans `but`, ou ne les lis pas si elles ne servent à rien.
 - Un nombre au hasard se tire avec une suite, par exemple
   `["poser","h",["%",["+",["*","h",137],53],1009]]` donne un entier de 0 à 1008.
   Ajoute `["entier",["*","temps",60]]` au premier geste du joueur pour que deux

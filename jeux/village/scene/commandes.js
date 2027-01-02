@@ -3,6 +3,7 @@
 ((p, signaler) => {
   'use strict';
   if (top !== self || window.ricochetEntrees) return;
+  const dire = window.ricochetLangue?.dire ?? (x => x);
   const positions = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
   const clavier = new Map();
   const touchesDuMenu = new Set();
@@ -121,8 +122,8 @@
     const disposition = lettres();
     return p.commandes({
       libelle, source,
-      marche: disposition ? positions.map(libelle).join(' ') : 'Z Q S D ou W A S D',
-      zoom: source === 'souris' ? 'Molette' : source === 'pave' ? 'Deux doigts' : 'Deux doigts ou molette'
+      marche: disposition ? positions.map(libelle).join(' ') : dire('Z Q S D ou W A S D'),
+      zoom: dire(source === 'souris' ? 'Molette' : source === 'pave' ? 'Deux doigts' : 'Deux doigts ou molette')
     });
   }
   function actualiser() {
@@ -172,11 +173,11 @@
         @media(max-height:600px),(max-width:440px) {
           dialog { padding:18px; font-size:14px; } dl { margin:10px 0 14px; } dl div { padding:5px 0; } }
       </style>
-      <dialog aria-labelledby="titre"><h1 id="titre">En pause</h1>
-        <header><small></small><span id="suite" hidden>Plus de commandes ↓</span></header>
-        <dl aria-label="Commandes"></dl>
-        <footer><button>Reprendre</button><button>Quitter</button></footer>
-        <a href="./credits.html" target="_blank" rel="noopener">Crédits</a>
+      <dialog aria-labelledby="titre"><h1 id="titre">${dire("En pause")}</h1>
+        <header><small></small><span id="suite" hidden>${dire("Plus de commandes ↓")}</span></header>
+        <dl aria-label="${dire("Commandes")}"></dl>
+        <footer><button>${dire("Reprendre")}</button><button>${dire("Quitter")}</button></footer>
+        <a href="./credits.html" target="_blank" rel="noopener">${dire("Crédits")}</a>
       </dialog>`;
     dialogue = cadre.querySelector('dialog'); liste = cadre.querySelector('dl');
     liste.addEventListener('scroll', indiquerSuite, {passive:true});
@@ -240,8 +241,13 @@
 })
 
 ({
-  get nom() { return window.ricochetJeu?.nom; },
-  commandes: o => window.ricochetJeu?.commandes(o) ?? [['Échap', 'Reprendre']]
+  get nom() { return window.ricochetJeu?.nom ?? window.ricochetLangue.dire(new URLSearchParams(location.search).get('lieu') === 'marees' ? 'La Maison des marées' : 'Le Village des marées'); },
+  commandes: o => window.ricochetJeu?.commandes(o) ?? [
+    // Pendant le chargement, les commandes du départ à pied sont déjà utiles.
+    [['Flèches ou', ' ' + o.marche], 'Marcher'], [['Maj maintenue'], 'Courir'],
+    [[o.source === 'souris' ? 'Souris' : o.source === 'pave' ? 'Pavé tactile' : 'Souris ou pavé tactile'], 'Regarder autour de soi'],
+    [[o.libelle('KeyE'), ', Entrée ou clic'], 'Faire le geste proposé'], [['Échap'], 'Reprendre']
+  ].map(([geste, action]) => [geste.map(window.ricochetLangue.dire).join(''), window.ricochetLangue.dire(action)])
 }, signal => {
   if (signal === "quitter") location.replace(location.pathname.startsWith("/ricochet/") ? "../" : "./sortie.html");
 });

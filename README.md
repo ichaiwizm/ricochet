@@ -12,13 +12,13 @@ Des jeux et des petits mondes en 3D, gratuits, à jouer dans ton navigateur. San
 |---|---|---|
 | [![Le relais des toits](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html) | [![La ruelle du port](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html) |
 
-| Le marteau | Le salon de soin | L’île-cube |
+| La Maison des marées | Le marteau | Le salon de soin |
 |---|---|---|
-| [![Le marteau](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) | [![Le salon de soin](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html) |
+| [![La Maison des marées](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees) | [![Le marteau](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) | [![Le salon de soin](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html) |
 
-| Les îles de verre | La poste de poche | Le mouvement |
-|---|---|---|
-| [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages) |
+| L’île-cube | Les îles de verre | La poste de poche | Le mouvement |
+|---|---|---|---|
+| [![L’île-cube](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages) |
 
 | Chut | Col de braise | L’averse des bains | Perles jumelles |
 |---|---|---|---|

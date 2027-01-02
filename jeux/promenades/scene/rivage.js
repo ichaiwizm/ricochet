@@ -43,14 +43,14 @@ export function rivage(bouton,m){
   function erreur(){
     actif=false;
     if(volume)volume.gain.value=0;
-    bouton.textContent="Son indisponible";
+    bouton.textContent=ricochetLangue.dire("Son indisponible");
     bouton.setAttribute("aria-pressed","false");
     bouton.disabled=true;
   }
   async function basculer(){
     if(bouton.disabled)return;
     actif=!actif;
-    bouton.textContent=actif?"Son actif":"Son coupé";bouton.setAttribute("aria-pressed",String(actif));
+    bouton.textContent=ricochetLangue.dire(actif?"Son actif":"Son coupé");bouton.setAttribute("aria-pressed",String(actif));
     try{
       if(!contexte){
         contexte=new AudioContext();

@@ -396,3 +396,12 @@ test("Les paramètres annoncés dans les erreurs sont ceux du lecteur", () => {
         nombres.includes(n) ? essai() : assert.throws(essai, undefined, `${nom} ${n}`);
       }
 });
+
+test("Sans traduction, le lecteur garde la langue du jeu au lieu de mêler deux langues", () => {
+  const seul = JSON.parse(readFileSync(new URL("exemples/averse-3.ricochet", import.meta.url), "utf8"));
+  assert.ok(seul.langues.en);
+  assert.doesNotMatch(lecteur(seul), /<html[^>]*data-langue/);
+  delete seul.langues;
+  assert.match(lecteur(seul), /<html lang="fr" data-langue="fr">/);
+  assert.match(lecteur({ ...seul, langue: "en" }), /<html lang="en" data-langue="en">/);
+});

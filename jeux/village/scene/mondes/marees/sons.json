@@ -1,0 +1,299 @@
+{
+  "version": 1,
+  "ambiances": [
+    {
+      "son": "eau-rive",
+      "variante": 1,
+      "ou": [
+        -1.7,
+        -5.3,
+        0.1
+      ],
+      "portee": 24
+    },
+    {
+      "son": "eau-rive",
+      "variante": 2,
+      "ou": [
+        2.1,
+        -4.9,
+        0.1
+      ],
+      "portee": 24,
+      "gain": -1
+    },
+    {
+      "son": "eau-rive",
+      "variante": 3,
+      "ou": [
+        5.2,
+        0.6,
+        0.1
+      ],
+      "portee": 24
+    },
+    {
+      "son": "eau-rive",
+      "variante": 1,
+      "ou": [
+        2.6,
+        5.3,
+        0.1
+      ],
+      "portee": 24,
+      "gain": -1
+    },
+    {
+      "son": "eau-rive",
+      "variante": 2,
+      "ou": [
+        -2.4,
+        5.3,
+        0.1
+      ],
+      "portee": 24
+    },
+    {
+      "son": "eau-rive",
+      "variante": 3,
+      "ou": [
+        -5.9,
+        -0.4,
+        0.1
+      ],
+      "portee": 24,
+      "gain": -1
+    }
+  ],
+  "hasards": [
+    {
+      "son": "clapot",
+      "attente": [
+        4,
+        14
+      ],
+      "ou": [
+        [
+          -0.8,
+          -6.7,
+          0.05
+        ],
+        [
+          0.8,
+          -7.8,
+          0.05
+        ],
+        [
+          -0.7,
+          -4.1,
+          0.05
+        ],
+        [
+          0.7,
+          -6.0,
+          0.05
+        ],
+        [
+          -5.4,
+          1.5,
+          0.05
+        ],
+        [
+          4.7,
+          -1.2,
+          0.05
+        ]
+      ],
+      "gain": -2
+    }
+  ],
+  "pas": {
+    "foulee": [
+      0.72,
+      1.15
+    ],
+    "sols": [
+      {
+        "son": "pas-ponton",
+        "x": [
+          -0.9,
+          0.9
+        ],
+        "y": [
+          -8.0,
+          -3.55
+        ]
+      },
+      {
+        "son": "pas-bois",
+        "z": [
+          1.3,
+          1.9
+        ]
+      },
+      {
+        "son": "pas-pierre",
+        "gain": -9,
+        "x": [
+          -1.1,
+          1.1
+        ],
+        "y": [
+          -3.55,
+          -3.1
+        ],
+        "z": [
+          1.16,
+          1.3
+        ]
+      },
+      {
+        "son": "pas-pierre",
+        "gain": -9,
+        "x": [
+          3.2,
+          4.05
+        ],
+        "z": [
+          1.16,
+          1.3
+        ]
+      },
+      {
+        "son": "pas-pierre",
+        "gain": -9,
+        "x": [
+          -4.05,
+          -3.2
+        ],
+        "z": [
+          1.16,
+          1.3
+        ]
+      }
+    ],
+    "ailleurs": "pas-mousse"
+  },
+  "gestes": [
+    {
+      "quand": "s-asseoir",
+      "geste": "coussin",
+      "son": "tissu-glisse",
+      "retard": 0.1
+    },
+    {
+      "quand": "s-asseoir",
+      "geste": "coussin",
+      "son": "coussin-assis",
+      "retard": 0.85
+    },
+    {
+      "quand": "s-asseoir",
+      "geste": "coussin",
+      "son": "bois-craque",
+      "retard": 0.95,
+      "gain": -3,
+      "chance": 0.6
+    },
+    {
+      "quand": "se-lever",
+      "geste": "coussin",
+      "son": "coussin-leve"
+    },
+    {
+      "quand": "se-lever",
+      "geste": "coussin",
+      "son": "tissu-glisse",
+      "retard": 0.15
+    },
+    {
+      "quand": "se-lever",
+      "geste": "coussin",
+      "son": "bois-craque",
+      "retard": 0.5,
+      "gain": -4,
+      "chance": 0.5
+    },
+    {
+      "quand": "lit",
+      "geste": "cahier",
+      "son": "livre-prend"
+    },
+    {
+      "quand": "page",
+      "geste": "cahier",
+      "son": "page",
+      "main": true,
+      "gain": -4
+    },
+    {
+      "quand": "referme",
+      "geste": "cahier",
+      "son": "livre-pose",
+      "retard": 0.42,
+      "gain": -6
+    },
+    {
+      "quand": "prend",
+      "geste": "lanterne",
+      "son": "bois-craque",
+      "gain": -6
+    },
+    {
+      "quand": "pose",
+      "geste": "lanterne",
+      "son": "livre-pose",
+      "gain": -4
+    },
+    {
+      "quand": "prend",
+      "geste": "sandales",
+      "son": "tissu-glisse",
+      "gain": -4
+    },
+    {
+      "quand": "pose",
+      "geste": "sandales",
+      "son": "pas-bois",
+      "gain": -2
+    },
+    {
+      "quand": "pose",
+      "geste": "sandales",
+      "son": "pas-bois",
+      "retard": 0.14,
+      "gain": -4
+    },
+    {
+      "quand": "prend",
+      "geste": "seau",
+      "son": "clapot",
+      "gain": -3
+    },
+    {
+      "quand": "pose",
+      "geste": "seau",
+      "son": "pas-bois",
+      "gain": 1
+    },
+    {
+      "quand": "pose",
+      "geste": "seau",
+      "son": "clapot",
+      "retard": 0.12,
+      "gain": -8
+    },
+    {
+      "quand": "prend",
+      "geste": "tasse",
+      "son": "pas-pierre",
+      "gain": -9
+    },
+    {
+      "quand": "pose",
+      "geste": "tasse",
+      "son": "livre-pose",
+      "gain": -7
+    }
+  ]
+}

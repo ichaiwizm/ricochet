@@ -1,0 +1,294 @@
+{
+  "version": 1,
+  "gestes": [
+    {
+      "id": "lanterne",
+      "genre": "prise",
+      "objet": "prises/andon",
+      "verbe": "Prendre la lanterne",
+      "portee": 1.9,
+      "main": 0,
+      "depots": [
+        {
+          "id": "seuil",
+          "ou": [
+            0.72,
+            -2.42,
+            1.7
+          ],
+          "cap": -97
+        }
+      ]
+    },
+    {
+      "id": "sandales",
+      "genre": "prise",
+      "objet": "marees/geta",
+      "verbe": "Prendre les sandales",
+      "portee": 1.8,
+      "main": 0,
+      "depots": [
+        {
+          "id": "droites",
+          "ou": [
+            -0.7,
+            -2.42,
+            1.7
+          ],
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "seau",
+      "genre": "prise",
+      "objet": "prises/seau",
+      "verbe": "Prendre le seau",
+      "portee": 1.9,
+      "main": 0,
+      "depots": [
+        {
+          "id": "cahier",
+          "ou": [
+            1.25,
+            3.08,
+            1.7
+          ],
+          "cap": 20
+        }
+      ]
+    },
+    {
+      "id": "cahier",
+      "genre": "lecture",
+      "objet": "marees/livre",
+      "titre": "Cahier de la galerie",
+      "pages": [
+        "Mardi. Repeint le pont en rouge. Il restait un fond de pot, alors j’ai aussi fait le seau. Personne n’a rien dit pour le seau.",
+        "Mercredi. Quelqu’un laisse ses sandales devant le rideau, en travers. Je les redresse le soir. Le matin elles sont de nouveau en travers.",
+        "Vendredi. L’eau est montée jusqu’à la deuxième marche. J’ai mangé assis sur la troisième pour surveiller. Il manquait du sel.",
+        "Dimanche. J’ai compté les nénuphars deux fois. Sept, puis huit. J’ai écrit huit, ça faisait mieux.",
+        "Lundi. Si tu lis ça sur mon coussin, laisse le cahier ouvert en partant. Fermé, il gondole.",
+        "Aujourd’hui. Parti chercher du sel. Si quelqu’un passe : ma tasse est restée sur une pierre de la rive, côté grand érable. Pose-la près du coussin. Le chat garde la place."
+      ],
+      "verbe": "Lire le cahier"
+    },
+    {
+      "id": "tasse",
+      "genre": "prise",
+      "objet": "prises/tasse",
+      "verbe": "Prendre la tasse",
+      "portee": 1.9,
+      "main": 0,
+      "depots": [
+        {
+          "id": "coussin",
+          "ou": [
+            0.56,
+            3.1,
+            1.7
+          ],
+          "cap": -40
+        }
+      ]
+    },
+    {
+      "id": "coussin",
+      "genre": "assise",
+      "objet": "marees/zabuton",
+      "cap": 78,
+      "site": -9,
+      "portee": 2.0
+    },
+    {
+      "id": "chat",
+      "genre": "conversation",
+      "objet": "prises/chat",
+      "portee": 1.9,
+      "nom": "Le chat",
+      "verbe": "Saluer le chat",
+      "repliques": [
+        "Il ouvre un œil, puis le referme. Le coussin est à toi, semble-t-il, mais pas le chat."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "depart",
+            "pont",
+            "sandales",
+            "seau",
+            "ranger",
+            "cahier"
+          ],
+          "repliques": [
+            "Il ouvre un œil, regarde tes mains, puis le cahier.",
+            "Il se rendort. Il n’a pas l’air de croire que tu sais lire."
+          ]
+        },
+        {
+          "etapes": [
+            "tasse"
+          ],
+          "repliques": [
+            "Son nez remue dans la direction du grand érable. Il y a encore du thé, par là."
+          ]
+        }
+      ]
+    }
+  ],
+  "histoire": {
+    "etapes": [
+      {
+        "id": "depart",
+        "dit": "Le gardien a oublié sa lanterne sur le pont. Prends-la.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "lanterne"
+              }
+            ],
+            "vers": "pont"
+          }
+        ]
+      },
+      {
+        "id": "pont",
+        "dit": "Pose-la en haut des marches, à droite du rideau.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "lanterne",
+                "a": "seuil"
+              }
+            ],
+            "vers": "sandales"
+          },
+          {
+            "quand": [
+              {
+                "pose": "lanterne",
+                "a": "origine"
+              }
+            ],
+            "pendant": 0.5,
+            "vers": "depart"
+          }
+        ]
+      },
+      {
+        "id": "sandales",
+        "dit": "Ses sandales sont en travers. Range-les bien droites, à gauche du rideau.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "sandales",
+                "a": "droites"
+              }
+            ],
+            "vers": "seau"
+          }
+        ]
+      },
+      {
+        "id": "seau",
+        "dit": "Redescends et suis les dalles à droite. Son seau rouge traîne au bord de l’eau.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "seau"
+              }
+            ],
+            "vers": "ranger"
+          },
+          {
+            "quand": [
+              {
+                "pose": "seau",
+                "a": "cahier"
+              }
+            ],
+            "vers": "cahier"
+          }
+        ]
+      },
+      {
+        "id": "ranger",
+        "dit": "Continue jusque derrière la maison et pose le seau sur la galerie, près du cahier.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "seau",
+                "a": "cahier"
+              }
+            ],
+            "vers": "cahier"
+          },
+          {
+            "quand": [
+              {
+                "pose": "seau",
+                "a": "origine"
+              }
+            ],
+            "pendant": 0.5,
+            "vers": "seau"
+          }
+        ]
+      },
+      {
+        "id": "cahier",
+        "dit": "Le cahier est resté ouvert. Lis-le jusqu’à la dernière page.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "fait": "cahier"
+              }
+            ],
+            "vers": "tasse"
+          }
+        ]
+      },
+      {
+        "id": "tasse",
+        "dit": "Sa tasse est sur une pierre de la rive, côté grand érable. Rapporte-la près du coussin.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "tasse",
+                "a": "coussin"
+              }
+            ],
+            "vers": "place"
+          }
+        ]
+      },
+      {
+        "id": "place",
+        "dit": "Tout est en ordre. Assieds-toi sur le coussin, à côté du chat.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "assis": "coussin"
+              }
+            ],
+            "pendant": 1.5,
+            "vers": "fin"
+          }
+        ]
+      },
+      {
+        "id": "fin",
+        "dit": "« Tu peux rester. Je rentre avec la marée. » C’était écrit sous la tasse.",
+        "fin": true
+      }
+    ]
+  }
+}
