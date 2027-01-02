@@ -183,8 +183,9 @@ async function demarrer() {
   let nuit = 0; const heure = document.getElementById('heure'), passer = n => { nuit = n ? 1 : 0; document.documentElement.classList.toggle('nuit', !!nuit); if (heure) heure.textContent = nuit ? 'Jour' : 'Nuit'; }; if (heure) heure.onclick = () => passer(!nuit);
   let avant = performance.now(), cumul = 0, nbi = 0, depuis = avant; const debut = avant;
   const image = m => { if (m - avant > 1000) { depuis = m; cumul = 0; } const reel = Math.max(0, m - avant) / 1000, dt = Math.min(.05, reel); avant = m; u.uTemps.value += dt; u.uNuit.value += (nuit - u.uNuit.value) * Math.min(1, dt * 2.2); reg.update(dt); avancer(reel > .2 ? Math.min(1.5, reel) : dt);   // très lent : l’île se construit au temps réel
-     final.u.uVoile.value = Math.min(1, (m - debut) / 500); dessiner();
-    cumul++; if (m - depuis > 1500) { const ips = cumul * 1000 / (m - depuis); cumul = 0; depuis = m; if (document.visibilityState === 'visible' && m - debut > 3000 && u.uNe.value >= FINI) { const n = ips < 40 ? Math.max(.45, ech * .84) : ips > 57 && nbi < 3 && ech < 1 ? Math.min(1, ech * 1.1) : ech; if (Math.abs(n - ech) > .02) { if (n > ech) nbi++; ech = n; cadrer(false); } } } };
+     // La finesse se règle avant le dessin : changer la taille de l’image l’efface.
+     cumul++; if (m - depuis > 1500) { const ips = cumul * 1000 / (m - depuis); cumul = 0; depuis = m; if (document.visibilityState === 'visible' && m - debut > 3000 && u.uNe.value >= FINI) { const n = ips < 40 ? Math.max(.45, ech * .84) : ips > 57 && nbi < 3 && ech < 1 ? Math.min(1, ech * 1.1) : ech; if (Math.abs(n - ech) > .02) { if (n > ech) nbi++; ech = n; cadrer(false); } } }
+     final.u.uVoile.value = Math.min(1, (m - debut) / 500); dessiner(); };
   // le pincement du pavé tactile, tel que Safari et l'application le donnent
   let pince = 0; toile.addEventListener('gesturestart', e => { e.preventDefault(); manipuler(); pince = cam.position.distanceTo(reg.target); app?.postMessage({ etat: 'geste' }); });
   toile.addEventListener('gesturechange', e => { e.preventDefault(); if (pince) cam.position.sub(reg.target).setLength(Math.min(reg.maxDistance, Math.max(reg.minDistance, pince / e.scale))).add(reg.target); });

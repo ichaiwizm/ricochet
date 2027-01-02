@@ -154,9 +154,10 @@ function image(dt) {
 }
 let robot=0;
 function boucle(t) {
-  requestAnimationFrame(boucle); const brut=dernier ? (t-dernier)/1000 : 1/60; dernier=t; if(arret || essai && window.ricochetEssai.manuel) return; image(Math.min(brut, .05));
-  // Trop lent deux secondes de suite : un peu moins de finesse. La partie garde toujours son allure.
+  requestAnimationFrame(boucle); const brut=dernier ? (t-dernier)/1000 : 1/60; dernier=t; if(arret || essai && window.ricochetEssai.manuel) return;
+  // Trop lent deux secondes de suite : un peu moins de finesse. La partie garde toujours son allure. Avant le dessin : changer la taille l’efface.
   if(brut<.25) { vues++; cumul+=brut; if(cumul>2) { const m=cumul/vues; lents=m>1/50 ? lents+1 : 0; if(lents>1 && niveau>.65) { niveau=Math.max(.65, niveau*.8); lents=0; tailler(); } vues=cumul=0; } }
+  image(Math.min(brut, .05));
 }
 if(essai) window.ricochetEssai={manuel:false, get s() { return s; }, get etat() { return etat; }, get niveau() { return niveau; }, get son() { return son; }, rendu, cam, rival, MEDAILLES, get passage() { return passage; }, get lien() { return lien(passage); }, conseil:()=>pilote(s, 1), partir, recommencer, piloter:x=>{ robot=x; }, passer(t, pas=1/60) { for(;t>0;t-=pas) image(pas); }, finesse(x) { niveau=x; tailler(); } };
 const replacer=()=>{ if(prochain && etat!=="fin") { rival=prochain; prochain=null; } requestAnimationFrame(replacer); }; replacer();
