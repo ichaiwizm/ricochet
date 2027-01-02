@@ -13,7 +13,10 @@ const autre = () => { const q = new URLSearchParams(location.search); if (grand)
 const commencer = $("#commencer"); commencer.textContent = d("Chargement…", "Loading…"); $("#rejouer").textContent = d("Rejouer", "Play again"); $("#partir").textContent = d("Quitter", "Quit");
 const ouvrier = new Worker("./ouvrier.js", { type: "module" }), TOTAL = grand ? 38e6 : 30.2e6; let images = 0, recu = 0;
 const avancement = () => { if (!pret) commencer.textContent = d("Chargement ", "Loading ") + Math.min(99, Math.round(recu / TOTAL * 75 + images * 24)) + " %"; };
-const echec = m => { console.error(m); commencer.disabled = true; commencer.textContent = /webgl2/.test(m) ? d("Ce navigateur n’affiche pas la 3D (WebGL 2).", "This browser cannot display 3D (WebGL 2).") : d("Le jeu n’a pas pu se charger. Recharge la page.", "The game could not load. Reload the page."); window.__erreur = m; };
+// Une panne en pleine partie ramène à l'accueil, avec de quoi repartir.
+const panne = m => { if (window.__erreur) return; console.error(m); window.__erreur = m; joue = pret = false; son?.suspend(); document.exitPointerLock?.(); document.body.classList.remove("joue"); $("#dedans").hidden = true; $("#fin").hidden = true; $("#ouverture ul").replaceChildren(); for (const b of document.querySelectorAll(".autre")) b.hidden = true; g2.clearRect(0, 0, verre.width, verre.height); $("#ouverture .but").textContent = d("Le jeu s’est arrêté. Recharge la page pour recommencer.", "The game stopped. Reload the page to start again."); $("#ouverture").hidden = false; commencer.disabled = false; commencer.textContent = d("Recharger", "Reload"); commencer.onclick = () => location.reload(); commencer.focus(); };
+toile.addEventListener("webglcontextlost", () => panne("image perdue"));
+const echec = m => { if (pret) return panne(m); console.error(m); commencer.disabled = true; commencer.textContent = /webgl2/.test(m) ? d("Ce navigateur n’affiche pas la 3D (WebGL 2).", "This browser cannot display 3D (WebGL 2).") : d("Le jeu n’a pas pu se charger. Recharge la page.", "The game could not load. Reload the page."); window.__erreur = m; };
 ouvrier.onerror = x => echec(x.message); const attend = [];
 ouvrier.onmessage = async ({ data: k }) => {
   if (k.recu) { recu = k.recu; avancement(); }

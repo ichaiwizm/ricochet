@@ -43,10 +43,12 @@ Pour travailler sur le jeu, prends une copie neuve du dépôt, puis depuis `jeux
 
 ```sh
 node extraire.mjs
+git clone --depth 1 --branch v5.7.0 https://github.com/jrouwe/JoltPhysics moteur-web/JoltPhysics
+git -C moteur-web/JoltPhysics apply ../jolt.patch
 make -C moteur-web -j4
 python3 -m http.server 8022 --bind 127.0.0.1 --directory convoi
 ```
 
-La compilation demande GNU Make et Emscripten. Ouvre ensuite `http://127.0.0.1:8022/convoi.html`.
+La retouche de Jolt évite une boucle sans fin sur une enveloppe repliée. La compilation demande GNU Make et Emscripten. Ouvre ensuite `http://127.0.0.1:8022/convoi.html`.
 
 [Origine des formes, des mouvements et du code](ORIGINES.md)
