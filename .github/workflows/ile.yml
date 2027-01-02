@@ -1,0 +1,39 @@
+name: Vérifier la correction de l’île-cube sous Windows
+on:
+  push:
+    tags: ["controle-ile-2"]
+permissions:
+  contents: read
+concurrency: controle-ile
+jobs:
+  relever:
+    if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' && github.triggering_actor == 'ichaiwizm' && github.event.deleted == false && github.event.forced == false && github.ref == 'refs/tags/controle-ile-2' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: [telle-quelle, trait, sans-minuteur]
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Installer Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          token: ''
+          package-manager-cache: false
+      - name: Télécharger la révision relue
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 -o jeu.zip "https://github.com/ichaiwizm/ricochet/archive/$GITHUB_SHA.zip"
+          pwsh -NoProfile -NonInteractive -Command 'Expand-Archive -LiteralPath jeu.zip -DestinationPath . -ErrorAction Stop'
+          mv "ricochet-$GITHUB_SHA" jeu
+          cd jeu
+          npm ci --prefix controle/ile --ignore-scripts --no-audit --no-fund
+          (cd controle/ile && tr -d '\r' < pages.sha256 | sha256sum -c -)
+      - name: Ouvrir l’île dans Edge visible et relever la carte graphique
+        timeout-minutes: 10
+        shell: bash
+        working-directory: jeu/controle/ile
+        run: node ile.mjs "${{ matrix.variante }}"
