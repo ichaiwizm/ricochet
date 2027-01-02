@@ -1,0 +1,39 @@
+name: Ajouter un jeu pendant que Ricochet est ouvert sur Windows
+on:
+  push:
+    tags: ["controle-ajout-windows-1"]
+permissions:
+  contents: read
+concurrency: controle-ajout-windows-1
+jobs:
+  ajouter:
+    if: >-
+      github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' &&
+      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-ajout-windows-1' &&
+      github.event.created == true && github.event.deleted == false && github.event.forced == false &&
+      github.run_attempt == 1
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - name: Ouvrir Col de braise, recevoir Perles jumelles et y jouer sans redémarrer
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $racine = Join-Path $env:RUNNER_TEMP 'ricochet'
+          $dossier = Join-Path $racine 'paquet'
+          New-Item -ItemType Directory -Path $racine,$dossier,(Join-Path $racine 'Windows') | Out-Null
+          Set-Location -LiteralPath $racine
+          $sources = "https://raw.githubusercontent.com/ichaiwizm/ricochet/$env:GITHUB_SHA"
+          function Recevoir-FichierRicochet([string]$Adresse,[string]$Nom,[string]$Empreinte) {
+            curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 60 --output $Nom $Adresse
+            if ($LASTEXITCODE -ne 0) { throw "Échec du téléchargement de $Nom" }
+            $somme = (Get-FileHash -LiteralPath $Nom -Algorithm SHA256).Hash
+            if ($somme -ne $Empreinte) { throw "Empreinte incorrecte pour $Nom" }
+            Write-Output "SHA-256 vérifié pour $Nom"
+          }
+          Recevoir-FichierRicochet "$sources/Windows/compte.ps1" 'Windows/compte.ps1' '94386378c0fa967d2f61b1b5982c767316a7b431e514b7cd08752af5fdc7af7b'
+          Recevoir-FichierRicochet "$sources/Windows/ajout.ps1" 'Windows/ajout.ps1' '0d72d81cbf7c2d6be97450aa9f21908a6034a93e8765d12c2742b1451a339f5d'
+          Recevoir-FichierRicochet "$sources/paquet/recu.json" 'paquet/recu.json' 'c5ff4daa42037a18a44cf3f4477f1e564c7f886877e9b3da78898d5329e97438'
+          Recevoir-FichierRicochet "$sources/paquet/Ricochet-essai-ajout.zip" 'paquet/Ricochet-essai-ajout.zip' '298dc045e9dfa19d9ca11530be2a59c10f67836b3553a283e966fc92c5aec5b8'
+          pwsh -NoProfile -File Windows/compte.ps1 -Dossier $dossier
+          if ($LASTEXITCODE -ne 0) { throw 'Le contrôle sous le compte ordinaire a échoué.' }

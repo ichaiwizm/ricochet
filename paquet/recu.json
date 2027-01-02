@@ -1,0 +1,287 @@
+{
+ "application": "099403b8bf09ce2ff87a75f5ab544bbd35d13f4a02e31b463bdf054c9d5dd3bb",
+ "archive": "298dc045e9dfa19d9ca11530be2a59c10f67836b3553a283e966fc92c5aec5b8",
+ "editions": {
+  "ajout": {
+   "empreinte": "1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d",
+   "fichiers": 35,
+   "jeux": [
+    "col-de-braise",
+    "perles-jumelles"
+   ],
+   "numero": 52
+  },
+  "depart": {
+   "empreinte": "c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078",
+   "fichiers": 28,
+   "jeux": [
+    "col-de-braise"
+   ],
+   "numero": 51
+  }
+ },
+ "fichiers": {
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d.json": {
+   "octets": 10877,
+   "sha256": "1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/Ricochet.exe": {
+   "octets": 2144768,
+   "sha256": "099403b8bf09ce2ff87a75f5ab544bbd35d13f4a02e31b463bdf054c9d5dd3bb"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/Ricochet.png": {
+   "octets": 42113,
+   "sha256": "148f59cbd7e8658788e3906623030c3542cc7e23bf6ef25e252d84cd02dd4ad3"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/WebView2Loader.dll": {
+   "octets": 195440,
+   "sha256": "dd047a017443d2464760e48a135908e95a87d4b2a08e12e2b60ce54d94596044"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/GCC-GPL-3.0.txt": {
+   "octets": 35147,
+   "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/GCC-bibliotheques.txt": {
+   "octets": 2426,
+   "sha256": "62a0e170847ac061d9157abed8b587d29a5b739dd1b56a5a2ffcf4691c431eb0"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/GCC-exception-3.1.txt": {
+   "octets": 3324,
+   "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/LICENCE-Ricochet.txt": {
+   "octets": 1078,
+   "sha256": "ee25213552afa7b63671225b17f037dd8b320de22bd9ae381b6ed0c9c356f1ea"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/LICENCE-programmes.txt": {
+   "octets": 1079,
+   "sha256": "99d1a8bdb597096777b2dc568d13298dc0b470870363a7a34c3beb576a703d8b"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/MinGW-w64.txt": {
+   "octets": 2326,
+   "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/NSIS.txt": {
+   "octets": 3746,
+   "sha256": "1671b3e58b8cb0d50e08ee5baba11631001a423eb1da5dd74e4d70aa97c261b1"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/PORTEE.txt": {
+   "octets": 967,
+   "sha256": "98906b0f47a8f83f663d4bcde1c11aaeb5d8c448a11b5b91fd6dd3bdced97cc7"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/WebView2-LICENSE.txt": {
+   "octets": 1487,
+   "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/WebView2-NOTICE.txt": {
+   "octets": 3894,
+   "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/json.txt": {
+   "octets": 1076,
+   "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/licences/winpthreads.txt": {
+   "octets": 9673,
+   "sha256": "097bad62dc50aeb2b6767577dfd099c622e99aa7487bb3818e256e0638f1becb"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/actifs/objets.json": {
+   "octets": 3,
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/catalogue.json": {
+   "octets": 2177,
+   "sha256": "15691b216012046f12c0347f5b4fada85cd3250b0202058e319dd0a92df33899"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/commandes-page.js": {
+   "octets": 29441,
+   "sha256": "90fc5f69a6f8af5c81bc783303f49de8dd765f6992d46e4ae4bbebecbcbd7ab1"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/galerie.json": {
+   "octets": 1849,
+   "sha256": "1420f52e13ddfe510da7597b5c1be90d90b2eba54ee6617a92ae5cf927305e52"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/jeux/col-de-braise/depart.json": {
+   "octets": 36,
+   "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/jeux/col-de-braise/jeu.json": {
+   "octets": 179,
+   "sha256": "b69b154c4e67689e32afac04d1e7b3f8e97da1a666418aa6d47738e7d14c32f5"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/jeux/col-de-braise/vignette.png": {
+   "octets": 88740,
+   "sha256": "0e83d1991dac81a33bddf49ed1d7dbf91fa088693692447ec722d40dd6c42635"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/jeux/perles-jumelles/depart.json": {
+   "octets": 36,
+   "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/jeux/perles-jumelles/jeu.json": {
+   "octets": 181,
+   "sha256": "bdcfe3e705c8ac5f837678a9c9fd26ee284b28be1f00063cde687e9d7fb90ee7"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/jeux/perles-jumelles/vignette.png": {
+   "octets": 59238,
+   "sha256": "5c233ab7a76a4bd0786ef6dab1e8d2d7af8083d62d92120d0601cd5917df97a0"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mecaniques/aiguiller.json": {
+   "octets": 80,
+   "sha256": "b95bff09695c077bcdea3b8963686cbca146cfc31b00a86d88f746fd1624b66f"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mecaniques/deraper.json": {
+   "octets": 80,
+   "sha256": "961d93a83fa77d782c445187b8d6c981124d961b2ceb4c892d7216ed092ac281"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mondes/commun/col-de-braise/fichiers.json": {
+   "octets": 28,
+   "sha256": "dec17234f0b8f69205d43a932d0b16ef946566e7531b2d9d59b43125706bc573"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mondes/commun/col-de-braise/index.html": {
+   "octets": 48606,
+   "sha256": "92bff90cf519d2df3f292ee6609fbc23c86364af218b1a15991683c02971570b"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mondes/commun/perles-jumelles/fichiers.json": {
+   "octets": 28,
+   "sha256": "dec17234f0b8f69205d43a932d0b16ef946566e7531b2d9d59b43125706bc573"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mondes/commun/perles-jumelles/index.html": {
+   "octets": 35394,
+   "sha256": "93c45e01ca78ce05772e9fada220afd28a3b100391f3ca685e9b928960ceca3c"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mondes/perles/monde.json": {
+   "octets": 204,
+   "sha256": "9a643bf808520a90b1061f58dbec09dd22153fa97d2eaa3c3799e418fd20ffee"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/mondes/route-du-col/monde.json": {
+   "octets": 191,
+   "sha256": "d98be1d3c959829e750bab71300f6b89b410d628b8e8593269d117a79cfd3315"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/ressources/rendus/dessin.json": {
+   "octets": 36,
+   "sha256": "fceb000d26cc84fc068507fd602cb86a4976501e4607bfd6b6c075bebe593997"
+  },
+  "ajout/1fce4ab78ec40809fb25cb66a27233329c8eadc12f7a0d2e5ac8053cdd96831d/version.json": {
+   "octets": 390,
+   "sha256": "d9fa1150823b27db471c5da2afd318fbb154774ec9e76e25414d643aae86caf2"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078.json": {
+   "octets": 8855,
+   "sha256": "c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/Ricochet.exe": {
+   "octets": 2144768,
+   "sha256": "099403b8bf09ce2ff87a75f5ab544bbd35d13f4a02e31b463bdf054c9d5dd3bb"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/Ricochet.png": {
+   "octets": 42113,
+   "sha256": "148f59cbd7e8658788e3906623030c3542cc7e23bf6ef25e252d84cd02dd4ad3"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/WebView2Loader.dll": {
+   "octets": 195440,
+   "sha256": "dd047a017443d2464760e48a135908e95a87d4b2a08e12e2b60ce54d94596044"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/GCC-GPL-3.0.txt": {
+   "octets": 35147,
+   "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/GCC-bibliotheques.txt": {
+   "octets": 2426,
+   "sha256": "62a0e170847ac061d9157abed8b587d29a5b739dd1b56a5a2ffcf4691c431eb0"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/GCC-exception-3.1.txt": {
+   "octets": 3324,
+   "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/LICENCE-Ricochet.txt": {
+   "octets": 1078,
+   "sha256": "ee25213552afa7b63671225b17f037dd8b320de22bd9ae381b6ed0c9c356f1ea"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/LICENCE-programmes.txt": {
+   "octets": 1079,
+   "sha256": "99d1a8bdb597096777b2dc568d13298dc0b470870363a7a34c3beb576a703d8b"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/MinGW-w64.txt": {
+   "octets": 2326,
+   "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/NSIS.txt": {
+   "octets": 3746,
+   "sha256": "1671b3e58b8cb0d50e08ee5baba11631001a423eb1da5dd74e4d70aa97c261b1"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/PORTEE.txt": {
+   "octets": 967,
+   "sha256": "98906b0f47a8f83f663d4bcde1c11aaeb5d8c448a11b5b91fd6dd3bdced97cc7"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/WebView2-LICENSE.txt": {
+   "octets": 1487,
+   "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/WebView2-NOTICE.txt": {
+   "octets": 3894,
+   "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/json.txt": {
+   "octets": 1076,
+   "sha256": "46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/licences/winpthreads.txt": {
+   "octets": 9673,
+   "sha256": "097bad62dc50aeb2b6767577dfd099c622e99aa7487bb3818e256e0638f1becb"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/actifs/objets.json": {
+   "octets": 3,
+   "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/catalogue.json": {
+   "octets": 1298,
+   "sha256": "a5d789b1891a320be86e4dd4ad0499671e20a5c09a7c30f832c574c86f64974e"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/commandes-page.js": {
+   "octets": 29441,
+   "sha256": "90fc5f69a6f8af5c81bc783303f49de8dd765f6992d46e4ae4bbebecbcbd7ab1"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/galerie.json": {
+   "octets": 1325,
+   "sha256": "f028f251b5dbe0d28247c9c5acb2bc06e182090ba136047d4ddacae755d48a4c"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/jeux/col-de-braise/depart.json": {
+   "octets": 36,
+   "sha256": "41fd3adcc01e915dcb507adc0dc4ac57cc0dc501bea62854fc7aabdb7545cf1a"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/jeux/col-de-braise/jeu.json": {
+   "octets": 179,
+   "sha256": "b69b154c4e67689e32afac04d1e7b3f8e97da1a666418aa6d47738e7d14c32f5"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/jeux/col-de-braise/vignette.png": {
+   "octets": 88740,
+   "sha256": "0e83d1991dac81a33bddf49ed1d7dbf91fa088693692447ec722d40dd6c42635"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/mecaniques/deraper.json": {
+   "octets": 80,
+   "sha256": "961d93a83fa77d782c445187b8d6c981124d961b2ceb4c892d7216ed092ac281"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/mondes/commun/col-de-braise/fichiers.json": {
+   "octets": 28,
+   "sha256": "dec17234f0b8f69205d43a932d0b16ef946566e7531b2d9d59b43125706bc573"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/mondes/commun/col-de-braise/index.html": {
+   "octets": 48606,
+   "sha256": "92bff90cf519d2df3f292ee6609fbc23c86364af218b1a15991683c02971570b"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/mondes/route-du-col/monde.json": {
+   "octets": 191,
+   "sha256": "d98be1d3c959829e750bab71300f6b89b410d628b8e8593269d117a79cfd3315"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/ressources/rendus/dessin.json": {
+   "octets": 36,
+   "sha256": "fceb000d26cc84fc068507fd602cb86a4976501e4607bfd6b6c075bebe593997"
+  },
+  "depart/c4a232f3d0a84a8aee7f96f259bf204899ce7b5df2a17b81f053ff105b0d4078/version.json": {
+   "octets": 390,
+   "sha256": "37fbcd0812377e141489af58c4a7267938ec912b4724a879f79eeaa37ea67b1b"
+  }
+ },
+ "format": 1,
+ "source": "74e6a12a41f247df8f9a0c45cbec7223a4ed3fdd816953a66b71bf1b05a6bf40"
+}
