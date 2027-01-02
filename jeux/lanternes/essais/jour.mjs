@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // Jouer le ricochet du jour, envoyer un défi, puis le relever, dans un vrai Chrome sans fenêtre et sans bruit.
 // node essais/jour.mjs [--jour=2027-01-02] [--images=dossier] [--chrome=chemin]
+// Le presse-papiers de la machine n’est utilisé que sous Linux ou en intégration continue ; ailleurs, un faux le remplace pour ne rien effacer.
 // Demande Node 22 et playwright-core. Le jeu avance image par image : le résultat ne dépend pas de la machine.
 import {mkdirSync} from "node:fs"; import {once} from "node:events"; import {createRequire} from "node:module"; import {join} from "node:path"; import {servir} from "../jouer.mjs";
 const choix=Object.fromEntries(process.argv.slice(2).map(a=>{ const [n, ...v]=a.replace(/^--/, "").split("="); return [n, v.join("=") || true]; })), {chromium}=createRequire(process.env.PLAYWRIGHT ?? import.meta.url)("playwright-core");
-const date=choix.jour ?? "2027-01-02", serveur=servir(); await once(serveur, "listening"); const base="http://127.0.0.1:"+serveur.address().port, attendu=(vrai, quoi)=>{ if(!vrai) throw Error(quoi); }, depart=Date.now(), plaintes=[], dehors=[];
+const date=choix.jour ?? "2027-01-02", serveur=servir(); await once(serveur, "listening"); const base="http://127.0.0.1:"+serveur.address().port, attendu=(vrai, quoi)=>{ if(!vrai) throw Error(quoi); }, depart=Date.now(), vrai=process.platform==="linux" || !!process.env.CI, plaintes=[], dehors=[];
 const navigateur=await chromium.launch({headless:true, ...choix.chrome ? {executablePath:choix.chrome} : {channel:"chrome"}, args:["--mute-audio", "--ignore-gpu-blocklist", ...process.platform==="linux" ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : []]});
 if(choix.images) mkdirSync(choix.images, {recursive:true});
 const ouvrir=async(adresse, langue="fr-FR", copie=true)=>{
-  const c=await navigateur.newContext({viewport:{width:960, height:600}, locale:langue, serviceWorkers:"block", permissions:copie ? ["clipboard-read", "clipboard-write"] : []}), p=await c.newPage();
+  const c=await navigateur.newContext({viewport:{width:960, height:600}, locale:langue, serviceWorkers:"block", permissions:copie && vrai ? ["clipboard-read", "clipboard-write"] : []}), p=await c.newPage();
+  if(copie && !vrai) await p.addInitScript(()=>{ let t=""; Object.defineProperty(navigator, "clipboard", {value:{writeText:async x=>{ t=x; }, readText:async()=>t}}); });
   if(!copie) await p.addInitScript(()=>{ Object.defineProperty(navigator, "clipboard", {value:undefined}); document.execCommand=()=>false; });
   p.on("pageerror", e=>plaintes.push(e.message)); p.on("console", m=>{ if(m.type()==="error") plaintes.push(m.text()); });
   await p.route("**", r=>{ const u=r.request().url(); if(u.startsWith(base) || /^(data|blob):/.test(u)) return r.continue(); dehors.push(u); return r.abort(); });
@@ -27,6 +29,6 @@ try {
   p=await ouvrir(`/?essai&jour=${date}${rapide.hash}`); const t3=await descendre(p, .5); attendu(t3>t2 && await mot(p, "fin-titre")==="Le défi tient encore", "un passage plus lent gagne le défi"); await photo(p, "5-perdu"); await p.context().close();
   p=await ouvrir(suite.slice(0, -9)); attendu((await mot(p, "but")).includes("abîmé"), "un lien abîmé ne se dit pas"); await p.context().close();
   attendu(!plaintes.length, "la page se plaint : "+plaintes.slice(0, 4).join(" | ")); attendu(!dehors.length, "demande au dehors : "+dehors[0]);
-  console.log(`Ricochet du ${date} : premier ${t.toFixed(2)} s, défi relevé en ${t2.toFixed(2)} s, défi manqué en ${t3.toFixed(2)} s, lien de ${lien.length} caractères.`);
+  console.log(`Ricochet du ${date} : premier ${t.toFixed(2)} s, défi relevé en ${t2.toFixed(2)} s, défi manqué en ${t3.toFixed(2)} s, lien de ${lien.length} caractères, presse-papiers ${vrai ? "vrai" : "remplacé"}.`);
 } catch(e) { process.exitCode=1; console.log(e.message, plaintes.slice(0, 4).join(" | ")); }
 console.log(`Durée du banc : ${Math.round((Date.now()-depart)/1000)} s.`); await navigateur.close(); serveur.close();
