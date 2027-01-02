@@ -14,6 +14,7 @@
 <button id="pause" aria-label="Pause et commandes">Pause</button>
 <span></span>
 <button id="son" aria-pressed="false" data-dire hidden>Son coupé</button>
+<button id="rejouer" data-dire hidden>Rejouer l’histoire</button>
 <button id="hauteur" data-dire>Remonter</button>
 <button id="plein" aria-label="Plein écran" data-dire hidden>Plein écran</button>
 </div>
@@ -21,7 +22,7 @@
 <section id="livre" aria-live="polite" hidden><h2></h2><p></p><footer><span></span><button></button></footer></section>
 <div id="bas"><p id="dit" role="status" hidden></p>
 <p id="aide" role="status" hidden></p></div>
-<div id="attente" role="status"><div><strong data-dire>Ouverture</strong><progress max="1"></progress><p></p><a href="../" data-dire hidden>Retour</a></div></div>
+<div id="attente" role="status"><div><strong data-dire>Ouverture</strong><p id="promesse" hidden></p><p id="mains" hidden></p><progress max="1"></progress><p class="etat"></p><a href="../" data-dire hidden>Retour</a></div></div>
 <script src="./langue.js"></script>
 <script src="./commandes.js"></script>
 <script type="module" src="./visite.js"></script>

@@ -30,6 +30,8 @@ kbd{font:650 12px/1 inherit;font-family:inherit;min-width:24px;padding:6px 7px;t
 #attente>div{display:grid;justify-items:center;gap:12px;min-width:260px;max-width:calc(100vw - 28px);padding:22px 30px;border-radius:18px;background:#fffdf7f2;box-shadow:0 10px 36px #0f1a2a33;text-align:center}
 #attente strong{font-size:18px}
 #attente p{margin:0;font-size:14px;color:#526078;max-width:44ch}
+#attente #promesse{font-size:17px;color:var(--encre);max-width:34ch;text-wrap:balance}
+#attente #mains{text-wrap:balance;margin-bottom:6px}
 progress{width:220px;height:6px;accent-color:#1f5f62}
 #manche{position:fixed;width:112px;height:112px;margin:-56px;border-radius:50%;border:2px solid #fffdf7b0;background:#1d243322;pointer-events:none}
 #manche i{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fffdf7d9}
