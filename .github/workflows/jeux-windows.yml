@@ -1,0 +1,61 @@
+name: Jouer les activités de Ricochet sous Windows
+on:
+  push:
+    tags: ["controle-jeux-windows-3"]
+permissions:
+  contents: read
+concurrency: controle-jeux-windows-3
+jobs:
+  jeux:
+    if: >-
+      github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' &&
+      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-jeux-windows-3' &&
+      github.event.created == true && github.event.deleted == false && github.event.forced == false &&
+      github.run_attempt == 1
+    name: ${{ matrix.nom }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: 'ile-fr-1', langue: fr, duree: 120, calme: '0', activites: "jeu/ile-cube" }
+          - { nom: 'ile-fr-2', langue: fr, duree: 120, calme: '0', activites: "jeu/ile-cube" }
+          - { nom: 'ile-en', langue: en, duree: 120, calme: '0', activites: "jeu/ile-cube" }
+          - { nom: 'ile-entiere', langue: fr, duree: 900, calme: '0', activites: "jeu/ile-cube" }
+          - { nom: 'ile-calme', langue: fr, duree: 120, calme: '1', activites: "jeu/ile-cube" }
+    steps:
+      - name: Installer comme un joueur et jouer
+        shell: pwsh
+        env:
+          LANGUE: ${{ matrix.langue }}
+          DUREE: ${{ matrix.duree }}
+          ACTIVITES: ${{ matrix.activites }}
+          CALME: ${{ matrix.calme }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $racine = Join-Path $env:RUNNER_TEMP 'ricochet'
+          New-Item -ItemType Directory -Path $racine, (Join-Path $racine 'jeux'), (Join-Path $racine 'images') | Out-Null
+          Set-Location -LiteralPath $racine
+          function Recevoir([string]$Adresse, [string]$Nom, [string]$Empreinte) {
+            curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 360 --output $Nom $Adresse
+            if ($LASTEXITCODE -ne 0) { throw "Échec du téléchargement de $Nom" }
+            if ((Get-FileHash -LiteralPath $Nom -Algorithm SHA256).Hash -ne $Empreinte) { throw "Empreinte incorrecte pour $Nom" }
+          }
+          $sources = "https://raw.githubusercontent.com/ichaiwizm/ricochet/$env:GITHUB_SHA"
+          Recevoir "$sources/jeux/jouer.py" 'jeux/jouer.py' 'de69755114df07055fa0016d5bc1fc4affc3536412c8e4e707f61a91d8a9cd93'
+          Recevoir "$sources/jeux/gestes.py" 'jeux/gestes.py' '9d74071a70943eda20c065d5741e8e910a3b35a059d05de26814b2cd86a23c07'
+          Recevoir "$sources/jeux/gestes.json" 'jeux/gestes.json' '4855398e56f6cbc444016c81407375f5b4245f3272f517b206c4d8f236787415'
+          Recevoir "$sources/jeux/element.ps1" 'jeux/element.ps1' 'b5a93e59856c112aa229eb3be30afa72ca36c8163fcf29a8521d5c46ee9e309e'
+          Recevoir "$sources/jeux/lancer.ps1" 'jeux/lancer.ps1' 'be4b0451b0cc80d44b0e1b46e09a1a3660931371c488e4cbff9664fdf8236654'
+          Recevoir "$sources/jeux/commandes.py" 'jeux/commandes.py' '03198a3c73285ea62142405580f7a6e3cff6962934b3c8820dad2e69d2c455b9'
+          Recevoir 'https://github.com/ichaiwizm/ricochet/releases/download/essai-distribution-6-2/Ricochet-Public-6.2-Windows-x64.exe' 'Ricochet-Public-6.2-Windows-x64.exe' '664c556072badcb35ee361b598421c1c5f40232800b708819288de4c7aeed990'
+          jeux/lancer.ps1 -Installateur "$racine/Ricochet-Public-6.2-Windows-x64.exe" -Images "$racine/images" -Application '4aa9cc949873dbfc222918551372dc9fcf44cbe42a0900d7b1e09daf2d75744f' -Commandes '2ac409016c9ec2085e4501c526a5bb0a7eea69352c4282fd29efc7cdccc2624c' -Activites ($env:ACTIVITES -split ' ')
+          exit $LASTEXITCODE
+      - name: Garder les images une journée
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: images-${{ matrix.nom }}
+          path: ${{ runner.temp }}/ricochet/images
+          retention-days: 1
