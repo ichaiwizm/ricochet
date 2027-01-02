@@ -15,6 +15,8 @@ Lis [le guide du format](README.md) et l’exemple le plus proche,
 
 Pour des phrases à l’écran, des images, deux joueurs, plusieurs niveaux ou un
 tracé, prends la structure complète et un exemple du tableau du guide.
+`programmes/exemples/lanternes-du-quai-3.ricochet` réunit tables, sons, phrases
+de fin, anglais, trajet et couverture, avec son robot à côté.
 Ne parle pas à l’auteur de structure ni de numéro. Il crée un jeu et le publie.
 Le fichier `.ricochet` est le seul à envoyer, la page HTML sert à essayer.
 
@@ -29,10 +31,16 @@ geste simple, une victoire et un échec si l’idée s’y prête. Relie les
 mouvements à `dt`. Tout doit se jouer au pavé tactile. Demande une règle
 à l’auteur seulement si elle change vraiment le jeu.
 
-Découvrir joue avant de publier. Avec la structure complète, enregistre un
-trajet qui traverse tout le jeu jusqu’à la victoire, avec un petit robot comme
-dans le guide, et choisis la `couverture`. Le contrôle rejoue ce trajet, puis
-essaie seul quelques touches.
+Découvrir joue avant de publier. Avec la structure complète, procède dans
+cet ordre. Le contrôle rejoue ce trajet, puis essaie seul quelques touches.
+
+1. Termine le jeu sans `trajet` ni `couverture`. Une couverture mise d’avance
+   fait refuser le fichier.
+2. Enregistre un trajet qui traverse tout le jeu jusqu’à la victoire, avec un
+   petit robot comme dans le guide. La commande écrit un nouveau fichier.
+3. Ajoute la `couverture` dans ce nouveau fichier. C’est lui que tu envoies.
+
+Si tu changes le jeu ensuite, enregistre de nouveau.
 
 Avec la structure simple, il joue environ cinq secondes sans connaître les
 règles. Il ne touche à rien pendant 0,2 seconde, appuie 0,2 seconde sur droite, haut,

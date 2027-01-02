@@ -160,12 +160,13 @@ test("Un jeu de format 2 conserve son titre avec emoji composé",()=>{
   assert.equal(interpreter(Buffer.from(JSON.stringify(j))).titre,j.titre);
 });
 
-test("Les aides ne proposent que les commandes lues par les cinq exemples", () => {
+test("Les aides ne proposent que les commandes lues par les six exemples", () => {
   const attendues = {
     cible: ["action"],
     piste: ["action", "droite", "gauche"],
     "col-de-braise-3": ["action", "bas", "droite", "gauche", "haut"],
     "perles-jumelles-3": ["action", "action2", "clic"],
+    "lanternes-du-quai-3": ["appui", "droite", "gauche"],
     "averse-3": ["action", "bas", "clic", "droite", "gauche", "haut"],
   };
   for (const [nom, liste] of Object.entries(attendues)) {
@@ -404,4 +405,23 @@ test("Sans traduction, le lecteur garde la langue du jeu au lieu de mêler deux 
   delete seul.langues;
   assert.match(lecteur(seul), /<html lang="fr" data-langue="fr">/);
   assert.match(lecteur({ ...seul, langue: "en" }), /<html lang="en" data-langue="en">/);
+});
+
+test("L’exemple complet se gagne avec son robot, et son trajet enregistré est celui du robot", async () => {
+  const dossier = mkdtempSync(join(tmpdir(), "ricochet-"));
+  try {
+    const complet = exemple("lanternes-du-quai-3");
+    for (const champ of ["tables", "sons", "fin", "langues", "trajet", "couverture"]) assert.ok(champ in complet, champ);
+    const { trajet, couverture, ...sans } = complet;
+    const depart = join(dossier, "sans.ricochet"), sortie = join(dossier, "avec.ricochet");
+    writeFileSync(depart, JSON.stringify({ ...sans, couverture }));
+    const robot = fileURLToPath(new URL("exemples/lanternes-du-quai.robot.mjs", import.meta.url));
+    await assert.rejects(essayer([depart, robot, sortie]), /La couverture se choisit dans le trajet/);
+    writeFileSync(depart, JSON.stringify(sans));
+    const { lignes } = await essayer([depart, robot, sortie]);
+    assert.ok(lignes.some((l) => l.includes("victoire, score 12")));
+    assert.deepEqual(JSON.parse(readFileSync(sortie)).trajet, trajet);
+  } finally {
+    rmSync(dossier, { recursive: true });
+  }
 });

@@ -106,6 +106,7 @@ adaptant le verbe au jeu. Tout ce qui précède reste valable.
 
 | Exemple | À modifier |
 |---|---|
+| `programmes/exemples/lanternes-du-quai-3.ricochet` | La place et la vitesse de chaque lanterne dans les tables. C’est l’exemple complet, avec ses sons, ses phrases de fin, son anglais, son trajet, sa couverture et son robot. |
 | `programmes/exemples/averse-3.ricochet` | Les répliques des trois témoins, puis l’identité des propriétaires des parapluies. |
 | `programmes/exemples/perles-jumelles-3.ricochet` | Le rythme des perles. Espace et Entrée changent la ligne des poissons. |
 | `programmes/exemples/col-de-braise-3.ricochet` | Braque à gauche ou à droite pour prendre la corde. Haut accélère, bas freine. Un clic au milieu d’une bande dorée donne le meilleur élan. Au pavé tactile, tu peux aussi laisser la voiture suivre la route et cliquer pour déraper. |
@@ -162,6 +163,7 @@ clic. `graine` est un nombre de 0 à 1, tiré une fois au début de chaque parti
 
 Écris à côté du jeu un petit robot qui le joue, puis lance la commande. Elle
 crée un nouveau fichier avec le trajet à l’intérieur. Le robot reste chez toi.
+Celui de l’exemple complet est `programmes/exemples/lanternes-du-quai.robot.mjs`.
 
 ```js
 export default (pas, valeurs) =>
@@ -174,6 +176,15 @@ node programmes/essayer.mjs mon-jeu.ricochet robot.mjs avec-trajet.ricochet
 
 Le robot peut aussi renvoyer `{ touches: "clic", px: 480, py: 270 }`. Fais-le
 passer par chaque niveau et aller jusqu’à la victoire, en trois minutes au plus.
+
+`valeurs.get` lit les variables du jeu, pas ses tables. Si le robot a besoin
+d’un nombre rangé dans une table, range-le d’abord dans une variable, comme
+`["poser", "lx", ["lire", "places", "rang"]]` dans l’exemple complet.
+
+Ajoute la couverture après l’enregistrement, dans le nouveau fichier. Écris par
+exemple `"couverture": 600` pour l’image de la dixième seconde. Sans trajet dans
+le même fichier, elle fait refuser le jeu. Si tu changes le jeu, enregistre de
+nouveau avant de l’envoyer.
 
 ## Limites du lecteur expérimental
 

@@ -55,7 +55,8 @@ Inputs are `gauche`, `droite`, `haut`, `bas` (left, right, up, down), `action`
 
 Every parameter is required unless the table says optional. An error names the
 place to fix, such as `programme[3][2][0]`, counted from 0. Examples to copy are
-in `programmes/exemples/`.
+in `programmes/exemples/`. `lanternes-du-quai-3.ricochet` is the complete one,
+with tables, sounds, closing sentences, English, a recorded run, a cover and its robot.
 
 ## Images, dialogue and two players
 
@@ -104,7 +105,12 @@ node programmes/essayer.mjs my-game.ricochet robot.mjs with-run.ricochet
 ```
 
 It can also return `{ touches: "clic", px: 480, py: 270 }`. Visit every level
-and reach the win within three minutes.
+and reach the win within three minutes. `values.get` reads variables, not tables.
+Copy a table number into a variable first if the robot needs it.
+
+Add `couverture` after recording, in the new file, for example `"couverture": 600`
+for the picture at ten seconds. Without a run in the same file, the game is
+refused. Record again if you change the game.
 
 ## Limits
 
