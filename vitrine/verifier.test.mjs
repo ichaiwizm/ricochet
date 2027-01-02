@@ -84,7 +84,7 @@ test("La page montre les jeux, puis la création, puis l’application", () => {
   assert.ok(place('id="perles-jumelles"')<place('<section id="creation"') && place('<section id="creation"')<place('<section id="app"'));
   // La signature se dit là où l’on télécharge, jamais avant.
   assert.ok(page.indexOf("Pas encore signée")>place('class="obtenir"'));
-  for(const doc of ["README.md","README.en.md"].map(lire))assert.ok(doc.indexOf("images/tour.gif")<doc.indexOf("```text") && doc.indexOf("```text")<doc.indexOf(".dmg"));
+  for(const doc of ["README.md","README.en.md"].map(lire))assert.ok(doc.indexOf("images/tour.webp")<doc.indexOf("```text") && doc.indexOf("```text")<doc.indexOf(".dmg"));
 });
 test("Chaque jeu a son aperçu quand on partage son lien",()=>{
   const page=lire("vitrine/index.html"), cartes=[...page.matchAll(/<a data-jeu id="([a-z-]+)" href="([^"?]+)/g)];

@@ -17,6 +17,7 @@ import { ressources as vallee } from '../jeux/convoi/ressources.mjs';
 import { ressources as table } from '../jeux/atelier/ressources.mjs';
 import { ressources as renard } from '../jeux/renard/ressources.mjs';
 import { ressources as route } from '../jeux/pasteques/ressources.mjs';
+import { film } from './film.mjs';
 import { createHash } from 'node:crypto';
 const racine = new URL('../', import.meta.url);
 const sortie = new URL('site/', racine);
@@ -66,6 +67,7 @@ for(const nom of Object.keys(PAGES).filter(n=>n!=='accueil')){
 }
 for (const image of ['accueil.png','relais.jpg','soin.png','jardins.png','estuaire.jpg','postier.jpg','rouages.jpg','marteau.jpg','village.jpg','ruelle.jpg','chut.jpg']) copier(image,lire('images/'+image));
 copier('vignettes/decouvrir.webp',lire('images/vignettes/decouvrir.webp'));
+copier('partage/ricochet.mp4',film);
 copier('licence.txt', lire('LICENSE'));
 for (const licence of ["Emscripten","libcxx","libcxxabi","compiler-rt","libunwind","musl"]) {
   const fichier="LICENCES/"+licence+".txt";
@@ -99,5 +101,5 @@ for(const nom of ['col-de-braise','averse','perles-jumelles']){
   copier('exemples/'+nom+'.html', partager(retour(lecteur(jeu),nom,true),nom));
   copier(nom+'.png',lire('images/'+nom+'.png'));
 }
-if (inventaire.digest('hex') !== 'be23b808dbd6dbe34a8ac8d48551bf5c3f272717308e89cb89ff7ab1e6cdb5d7')
+if (inventaire.digest('hex') !== 'ac811ee7eb7c11a0a5b18901a354caccaa9c4dec3fa073542bde5a84877a9707')
   throw Error('Le site diffère de la version relue.');

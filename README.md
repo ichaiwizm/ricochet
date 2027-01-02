@@ -4,7 +4,9 @@ Des jeux et des petits mondes en 3D, gratuits, à jouer dans ton navigateur. San
 
 [![Jouer maintenant](images/jouer.svg)](https://ichaiwizm.github.io/ricochet/)
 
-[![Un météore traverse la tour de carton](images/tour.gif)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou)
+[![Cinq jeux de Ricochet en train d’être joués](images/tour.webp)](https://ichaiwizm.github.io/ricochet/)
+
+[Voir la vidéo](https://ichaiwizm.github.io/ricochet/partage/ricochet.mp4)
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou)** · Cinq météores pour abattre la tour rouge. Réussis un défi, puis envoie-le à un ami avec ton score à battre.
 

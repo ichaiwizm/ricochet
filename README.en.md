@@ -4,7 +4,9 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 [![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/?lang=en)
 
-[![A meteor hits the cardboard tower](images/tour.gif)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)
+[![Five Ricochet games being played](images/tour.webp)](https://ichaiwizm.github.io/ricochet/?lang=en)
+
+[Watch the video](https://ichaiwizm.github.io/ricochet/partage/ricochet.mp4)
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)** · Five meteors to bring down the red tower. Win a challenge, then send it to a friend with your score to beat.
 
