@@ -1,4 +1,4 @@
-import { deplier } from "./scene/pli.js";
+import { desserrer } from "./scene/serre.js";
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -63,7 +63,7 @@ test("Les trajets de chaque lieu arrivent au bout avec le moteur du navigateur",
   const { default: charger } = await import(pathToFileURL(lecteur));
   const trajets = { japon: ["histoire"] };
   for (const [lieu, noms] of Object.entries(trajets)) {
-  const brut = await deplier(new Response(ressources.get("mondes/" + lieu + "/monde.bin")));
+  const brut = await desserrer(new Response(ressources.get("mondes/" + lieu + "/monde.bin")), readFileSync(new URL("./scene/serre.wasm", import.meta.url)));
   for (const nom of noms) {
     const m = await charger({ wasmBinary: ressources.get("lecteur.wasm") });
     m.FS.mkdir("/lieu");
@@ -74,4 +74,11 @@ test("Les trajets de chaque lieu arrivent au bout avec le moteur du navigateur",
     await trajet(m, readFileSync(new URL("./essais/trajets/" + lieu + "/" + nom + ".txt", import.meta.url), "utf8"));
   }
   }
+});
+test("Une maquette coupée ou abîmée est refusée", async () => {
+  const lecteur = readFileSync(new URL("./scene/serre.wasm", import.meta.url)), lot = Buffer.from(ressources.get("mondes/japon/monde.bin"));
+  const faux = (o, v) => { const b = Buffer.from(lot); b.writeUInt32LE(v, o); return b; }, refuse = (b, r) => assert.rejects(desserrer(new Response(b), lecteur, r));
+  const blocs = lot.readUInt32LE(16), debut = 20 + 20 * blocs, gros = Buffer.from(lot); gros.fill(0x5a, debut + 3000, debut + 9000);
+  for (const b of [lot.subarray(0, 10), lot.subarray(0, debut + 99), lot.subarray(0, debut + 2e6), faux(8, 1000), faux(16, 9e6), faux(20, 7), faux(28, 2 ** 31), faux(36, 9), gros]) await refuse(b);
+  await refuse(lot, { plafond: 1000 });
 });

@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // Rejouer des trajets avec le moteur du navigateur, sans dessin : node essais/sans-image.mjs <lieu> [trajet…]
 import {readFileSync, readdirSync, existsSync} from "node:fs";
-import {deplier} from "../scene/pli.js";
+import {desserrer} from "../scene/serre.js";
 import charger from "../scene/lecteur.mjs";
 import {trajet} from "./trajet.js";
 const [lieu="japon", ...choisis]=process.argv.slice(2).filter(x=>x!=="--tout"), bavard=process.argv.includes("--tout");
 const ici=new URL("../scene/", import.meta.url), chemin=new URL("mondes/"+lieu+"/", ici), dossier=new URL("trajets/"+lieu+"/", import.meta.url);
 const fiche=JSON.parse(readFileSync(new URL("monde.json", chemin)));
 const style=JSON.parse(readFileSync(new URL("rendus/"+fiche.rendu+".json", ici)));
-const lot=readFileSync(new URL("monde.bin", chemin)), brut=await deplier(new Response(lot));
+const lot=readFileSync(new URL("monde.bin", chemin)), brut=await desserrer(new Response(lot), readFileSync(new URL("serre.wasm", ici)));
 let refuses=0;
 for(const nom of choisis.length ? choisis : readdirSync(dossier).filter(n=>n.endsWith(".txt")).map(n=>n.slice(0,-4)).sort()) {
   const m=await charger();

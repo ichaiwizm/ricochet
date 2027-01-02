@@ -8,7 +8,7 @@ Depuis la racine du dépôt, avec Node.js 20 ou plus récent :
 node jeux/renard/jouer.mjs
 ```
 
-La première fois, une archive d’environ 55 Mo se télécharge et son empreinte est vérifiée. Ensuite, le jeu tourne sans connexion. Il faut un navigateur avec WebGL 2.
+La première fois, une archive d’environ 31 Mo se télécharge et son empreinte est vérifiée. Ensuite, le jeu tourne sans connexion. Il faut un navigateur avec WebGL 2.
 
 La partie dure environ cinq minutes. Le cuisinier, la grand-mère, l’enfant de la flaque et le tanuki ont aussi quelque chose à dire, et leurs phrases changent au fil de l’histoire.
 
@@ -32,6 +32,7 @@ Le son est coupé à l’ouverture. Le bouton **Son coupé** le lance. Le jeu r�
 - `scene/encre.js` enchaîne les passes du dessin. `scene/visite.js` tient la page et les gestes, `scene/son.js` les bruits de pluie et de pas, `scene/qualite.js` les sept niveaux de finesse.
 - `scene/mondes/japon/gestes.json` décrit ce que l’on peut prendre, à qui l’on parle et l’histoire. C’est le premier fichier à modifier. `anglais.json`, à côté, donne chaque phrase en anglais. Les mots de la page sont dans `scene/langue.js`.
 - `"eclaircie"` dans `monde.json` est le nombre de secondes que met la pluie à s’arrêter après la dernière étape.
+- [`../serre/`](../serre) allège la maquette pour le réseau. `serrer.py` arrondit les places à un demi-millimètre au plus et serre le reste à l’octet près, puis `serre.c` la relit dans la page.
 - `sources/prises.py` montre comment le bol, le seau de yuzus et le chapeau ont été préparés. Il travaille sur les fichiers de l’atelier, qui ne sont pas dans le dépôt.
 
 Pour recompiler le moteur, avec GNU Make et Emscripten 3.1.69 :

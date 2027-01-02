@@ -1,6 +1,6 @@
 // Charger un lieu : son module, ses fiches, puis sa maquette dépliée directement dans la mémoire du module.
 import charger from "./lecteur.mjs";
-import {deplier} from "./pli.js";
+import {desserrer} from "./serre.js";
 
 async function obtenir(chemin) {
   const reponse=await fetch(chemin);
@@ -19,7 +19,8 @@ export async function ouvrir(id, avancement=()=>{}, annoncer=()=>{}) {
     obtenir(chemin+"monde.json").then(r=>r.text()), facultatif(chemin+"gestes.json"),
     ricochetLangue.code==="en" ? obtenir(chemin+"anglais.json").then(r=>r.json()).then(ricochetLangue.ajouter) : null
   ]).then(l=>{ annoncer(JSON.parse(l[0]), histoire(l[1])[0]?.dit ?? ""); return l; });
-  const [m, [texte, gestes], monde]=await Promise.all([charger(), textes, obtenir(chemin+"monde.bin")]);
+  const lecteur=obtenir("./serre.wasm");
+  const [m, [texte, gestes], monde]=await Promise.all([charger(), textes, obtenir(chemin+"monde.bin"), lecteur]);
   const fiche=JSON.parse(texte);
   const style=await obtenir("./rendus/"+fiche.rendu+".json").then(r=>r.json());
   m.FS.mkdir("/lieu");
@@ -28,7 +29,7 @@ export async function ouvrir(id, avancement=()=>{}, annoncer=()=>{}) {
   if(fiche.effets?.fenetres) m.FS.writeFile("/lieu/fenetres.json", await obtenir(chemin+"fenetres.json").then(r=>r.text()));
 
   // La maquette se déplie pendant qu'elle arrive, directement à sa place dans la mémoire du module.
-  await deplier(monde, {avancer:avancement, place:taille=>{
+  await desserrer(monde, lecteur, {avancer:avancement, place:taille=>{
     const base=m._reserver(taille);
     if(!base) throw Error("Cette maquette demande trop de mémoire.");
     return m.HEAPU8.subarray(base, base+taille);

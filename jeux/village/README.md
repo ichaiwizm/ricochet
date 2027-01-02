@@ -16,7 +16,7 @@ node jeux/village/jouer.mjs marees
 
 Sa lanterne est restée sur le pont, ses sandales sont en travers et son cahier dit le reste. La partie dure environ trois minutes et finit sur un coussin, à côté du chat.
 
-La première fois, une archive d’environ 54 Mo se télécharge et son empreinte est vérifiée. Ensuite, le jeu tourne sans connexion. Il faut un navigateur avec WebGL 2.
+La première fois, une archive d’environ 43 Mo se télécharge et son empreinte est vérifiée. Ensuite, le jeu tourne sans connexion. Il faut un navigateur avec WebGL 2.
 
 | Geste | Commande |
 | --- | --- |
@@ -54,6 +54,6 @@ Ouvre ensuite `http://127.0.0.1:8021/visite.html`. L’extraction s’arrête si
 
 ## Ajouter un lieu du même dessin
 
-Rien dans le moteur ni dans l’afficheur ne nomme le village. Un lieu est un dossier `scene/mondes/<lieu>/` avec `monde.bin`, `monde.json`, `gestes.json`, `sons.json` et `anglais.json`, plus une entrée dans `scene/lieux.json` pour ses musiques. Ouvre-le avec `?lieu=<lieu>`. Après un ajout, `node jeux/village/emballer.mjs` refait l’archive et les inventaires.
+Rien dans le moteur ni dans l’afficheur ne nomme le village. Un lieu est un dossier `scene/mondes/<lieu>/` avec `monde.bin` (la maquette passée par [`../serre/serrer.py`](../serre)), `monde.json`, `gestes.json`, `sons.json` et `anglais.json`, plus une entrée dans `scene/lieux.json` pour ses musiques. Ouvre-le avec `?lieu=<lieu>`. Après un ajout, `node jeux/village/emballer.mjs` refait l’archive et les inventaires.
 
 Crédits dans [ORIGINES.md](ORIGINES.md) et [SONS.md](SONS.md).

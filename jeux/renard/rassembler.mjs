@@ -36,9 +36,11 @@ for(const f of fichiers) await copier(join(atelier, f), join(web, f));
 // Le monde, sa fiche et le style qu'il demande.
 const source=join(atelier, "mondes", lieu), cible=join(ici, "scene/mondes", lieu);
 const catalogue=JSON.parse(await readFile(join(source, "monde.json")));
-for(const nom of ["monde.json", "gestes.json", "monde.bin", "fenetres.json"]) {
+for(const nom of ["monde.json", "gestes.json", "fenetres.json"]) {
   try { await copier(join(source, nom), join(cible, nom)); } catch(e) { if(e.code!=="ENOENT") throw e; }
 }
+// La maquette est serrée pour le réseau. Il faut Python et NumPy.
+execFileSync("python3", [join(ici, "../serre/serrer.py"), join(source, "monde.bin"), join(cible, "monde.bin")], {stdio:"inherit"});
 const trajets=join(atelier, "outils/escales", lieu, "visite");
 for(const nom of await readdir(trajets).catch(()=>[])) if(nom.endsWith(".txt")) await copier(join(trajets, nom), join(ici, "essais/trajets", lieu, nom));
 await copier(join(atelier, "rendus", catalogue.rendu+".json"), join(ici, "scene/rendus", catalogue.rendu+".json"));

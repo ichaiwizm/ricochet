@@ -1,9 +1,9 @@
 {
-  "tag": "renard-914ea926b8db45fe",
-  "nom": "renard-914ea926b8db45fe.gz",
-  "octets": 55506655,
-  "taille": 58471901,
-  "sha256": "914ea926b8db45feea8f6a69acb07a93e084dfbc5286943dd883db7b2bef571d",
+  "tag": "renard-4d0b81d45b7a9bc4",
+  "nom": "renard-4d0b81d45b7a9bc4.gz",
+  "octets": 31740992,
+  "taille": 33801024,
+  "sha256": "4d0b81d45b7a9bc42d9445bfbad36a2ab92aeb9b7a1b51a0053de0753f7bf799",
   "contenus": [
     [
       "lecteur.mjs",
@@ -342,8 +342,8 @@
     ],
     [
       "mondes/japon/monde.bin",
-      48541031,
-      "56d50c5753791e137b32adaba254cc78b3053d3304ff8e5fc63a4b0b5dec90ed"
+      23870154,
+      "1ebac56cc2e50a81c0a11bea98baae6a121e1d2a9b7148990f641442849309a5"
     ],
     [
       "mondes/japon/vignette.jpg",

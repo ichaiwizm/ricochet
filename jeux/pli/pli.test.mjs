@@ -7,7 +7,7 @@ import { plier } from './plier.mjs';
 const lire = f => readFileSync(new URL(f, import.meta.url)), egal = (a, b) => assert.equal(Buffer.compare(Buffer.from(a), Buffer.from(b)), 0);
 // Des sommets qui avancent doucement, puis du hasard, puis une queue qui ne tombe pas juste.
 const brut = (() => { const f = new Float32Array(150000); for (let i = 0; i < f.length; i++) f[i] = Math.sin(i / 90) + i % 3; let h = 7; return Buffer.concat([Buffer.from(f.buffer), Buffer.from(Uint8Array.from({ length: 70001 }, () => (h = h * 1103515245 + 12345 & 0x7fffffff) >> 16))]); })();
-test('Chaque jeu lit avec le même lecteur', () => { for (const j of ['village/scene', 'promenades/scene', 'marteau/marteau', 'cube/cube']) egal(lire('./pli.js'), lire(`../${j}/pli.js`)); });
+test('Chaque jeu lit avec le même lecteur', () => { for (const j of ['promenades/scene', 'marteau/marteau', 'cube/cube']) egal(lire('./pli.js'), lire(`../${j}/pli.js`)); });
 test('Le rangement rend chaque octet, même arrivé par petits morceaux', async () => {
   const range = plier(brut); assert.ok(range.length < deflateSync(brut, { level: 9 }).length);
   egal(await deplier(new Response(range)), brut); let i = 0, dit = 0;
@@ -26,12 +26,12 @@ test('Un fichier coupé, menteur ou démesuré est refusé', async () => {
 test("Chaque page qui lit un fichier rangé importe le lecteur commun, identique partout", async () => {
   const { readdirSync, readFileSync } = await import("node:fs"), ici = new URL("../", import.meta.url), commun = readFileSync(new URL("./pli.js", import.meta.url), "utf8");
   let lecteurs = 0;
-  for (const jeu of ["chut/chut/", "cube/cube/", "marteau/marteau/", "promenades/scene/", "village/scene/"]) {
+  for (const jeu of ["chut/chut/", "cube/cube/", "marteau/marteau/", "promenades/scene/"]) {
     const dossier = new URL(jeu, ici); assert.equal(readFileSync(new URL("pli.js", dossier), "utf8"), commun, jeu);
     for (const f of readdirSync(dossier).filter(f => f.endsWith(".js") && f !== "pli.js")) {
       const t = readFileSync(new URL(f, dossier), "utf8"); if (!/\bdeplier\(/.test(t)) continue;
       assert.match(t, /import\s*\{\s*deplier\s*\}\s*from\s*["']\.\/pli\.js["']/, jeu + f); lecteurs++;
     }
   }
-  assert.ok(lecteurs >= 5);
+  assert.ok(lecteurs >= 4);
 });
