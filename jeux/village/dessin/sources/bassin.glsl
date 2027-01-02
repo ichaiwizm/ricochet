@@ -194,6 +194,8 @@ vec3 jpMatiereRive(vec3 col,vec3 p,vec3 n,vec3 v,vec3 pigment,int m,float ombre,
     float air=jpPositif(.42+.58*n.z);
     vec3 haut=mix(vec3(.067,.093,.132),vec3(.197,.154,.108),soleil);
     vec3 jour=col*(.91+.13*soleil-.21*ombre)+haut*air*(.34+.31*soleil);
+    // Le quai clair renvoie le jour dans les faces à l'ombre : la pierre y reste chaude, la tuile bleue et le bois rouge.
+    if(m!=14) jour+=pigment*vec3(.30,.245,.215)*JPEffetFoyers.x*(1.-soleil)*(1.-.62*air);
     if(m==5) jour+=vec3(.136,.102,.127)*soleil;
     if(m==1) jour+=vec3(.033,.014,.006)*soleil;
     float bord=jpCarre(1.-face)*air;
@@ -283,9 +285,12 @@ vec3 jpEauDormante(vec3 p,vec3 v,vec3 teinte,vec4 retour,float souffle,float t,f
         col+=JPEffetLittoral.y*soir*vec3(.52,.25,.14)*.75*ecailles;
     }
     souffle*=1.+JPEffetLittoral.z*(.66+.48*ride+.31*vague);
-    float energie=1.-exp(-.59*lueur-3.52*souffle);
+    float large=JPEffetLittoral.y*nuit*(1.-part);
+    float energie=1.-exp(-(.59+3.2*large)*lueur-3.52*souffle);
+    energie*=1.-.45*large*(1.-smoothstep(-.9,.9,ride+.5*vague));
     // De près, les rides creusent doucement la traînée d'une lanterne.
     energie*=1.-JPEffetLittoral.y*part*nuit*.40*(1.-smoothstep(-.95,.85,ride+.5*vague));
+    cuivre=mix(cuivre,vec3(1.,.70,.47),large);
     col=mix(col,cuivre,JPBassin.x*energie*(.64+.36*nuit));
     vec3 voilee=jpBrumeBasse(col,p,v,nuit,t);
     // La brume boit les traînées des lanternes sans les éteindre.

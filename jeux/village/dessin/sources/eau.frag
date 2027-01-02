@@ -104,21 +104,36 @@ void main(){
         float largeur=.0034+.0011*vague;
         float hauteur=mix(.081,.046+.036*JPEffetLittoral.y*jpNuit(t),part);
         hauteur*=1.+JPEffetLittoral.z*(.21+.29*nuit);
+        // Vue d'en haut, une lanterne ne couvre qu'un point : les rides l'étalent en nappe chaude.
+        float large=JPEffetLittoral.y*nuit*(1.-part);
+        hauteur*=1.+.35*large;
         float seuil=.52-.404*nuit;
         for(int k=-7;k<=7;++k){
             float a=float(k)/7.;
             float y=centre.y+a*hauteur;
             vec2 q=vec2(centre.x,y);
             vec2 pasFil=vec2(largeur*(1.+abs(a)),0.);
-            q.x+=nappe*.0062*(float(k&1)*2.-1.)*(1.-.5*abs(a));
+            q.x+=(nappe*.0062+large*.0055)*(float(k&1)*2.-1.)*(1.-.5*abs(a));
             vec4 fil=texture(miroirVille,q+pasFil*(.42*ride*(1.-.7*nappe)+.58*vague));
             float feu=smoothstep(seuil,seuil+.47,fil.r);
             float bord=smoothstep(.0,.018,min(y,1.-y));
             souffle+=feu*bord*(1.-a*a);
         }
         retour.rgb/=max(.012,retour.a);
-        souffle*=.108*(.92+.19*ride+.21*crete);
+        souffle*=.108*(.92+.19*ride+.21*crete)*(1.+2.2*large);
         sortie=vec4(jpEauDormante(p,v,teinte,retour,souffle,t,ombre,part,vague,ride,pix,.5/carte.z),1.);
+        // De jour et à pied, l'eau abritée par un quai, un pont ou des rochers tourne à l'émeraude.
+        float pres=JPEffetFoyers.x*part*(1.-nuit)*(1.-smoothstep(22.,38.,loin));
+        if(pres>.01){
+            float terre=0.;
+            for(int i=0;i<16;i++){
+                float angle=2.39996*float(i)+.5*vague;
+                vec2 u=(p.xy+(.35+.17*float(i))*vec2(cos(angle),sin(angle))-carte.xy)*carte.zw;
+                float haut=zCarte.x-textureLod(hauteurs,u,0.).x/zCarte.y;
+                terre+=smoothstep(.10,.30,haut)*(1.-.035*float(i));
+            }
+            sortie.rgb*=mix(vec3(1.),vec3(.66,.80,.70),pres*smoothstep(.3,6.5,terre)*(1.-smoothstep(.45,.72,sortie.r)));   // l'écume reste blanche
+        }
         return;
     }
     if(JPClimat==1 && !flaque){

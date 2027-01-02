@@ -113,7 +113,9 @@ vec3 jpIllustrer(vec3 p,vec3 n,vec3 v,vec3 pigment,int m,float pix,float ombre,f
     float modele=jpPositif(.30+.70*a);
     float brut=mix(aplats,modele,JPDessin.y)*(1.-ombre*.91), eclaire=jpTons(brut,m);
     float voute=.5+.5*n.z;
-    vec3 sombre=pigment*JPOmbre*(.85+.22*voute);
+    // Matière 14, la peau. Le sang garde l'ombre rosée là où le bleu du ciel la rendrait grise.
+    bool peau=m==14;
+    vec3 sombre=pigment*(peau?mix(JPOmbre,vec3(.92,.71,.66),.86):JPOmbre)*(.85+.22*voute);
     vec3 clair=pigment*JPLumiere*1.109;
     vec3 c=jpLisiere(mix(sombre,clair,eclaire),brut,m);
     vec3 reflet=reflect(-v,n);
@@ -149,7 +151,7 @@ vec3 jpIllustrer(vec3 p,vec3 n,vec3 v,vec3 pigment,int m,float pix,float ombre,f
             }
         }
     }
-    vec3 nocturne=pigment*vec3(.293,.362,.589)*(.53+.33*voute+.28*eclaire);
+    vec3 nocturne=pigment*(peau?vec3(.385,.345,.485):vec3(.293,.362,.589))*(.53+.33*voute+.28*eclaire);
     nocturne+=vec3(.027,.043,.088)*voute;
     c=mix(c,nocturne,nuit);
     if(mouille*ciel>.01 && n.z>.1){
