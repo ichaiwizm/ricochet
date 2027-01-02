@@ -11,7 +11,7 @@ Chaque jeu garde ses crédits dans son dossier.
 | La ruelle du port | [crédits de la ruelle](jeux/ruelle/ORIGINES.md), [bruitages](jeux/ruelle/SONS.md) | 100STYLE, CC BY 4.0 |
 | Les petits mondes | [crédits des petits mondes](jeux/petits-mondes/ORIGINES.md), [bruitages](jeux/petits-mondes/SONS.md) | base de mouvements de la CMU |
 | La descente aux lanternes | [origines de la descente](jeux/lanternes/ORIGINES.md) | Three.js, MIT ; tout le reste est original |
-| L’atelier | [origines de L’atelier](jeux/atelier/ORIGINES.md) | SADIE II, Apache 2.0 ; tout le reste est original |
+| L’atelier | [origines de L’atelier](jeux/atelier/ORIGINES.md) | SADIE II, Apache 2.0 ; Jolt Physics et meshoptimizer, MIT ; tout le reste est original |
 | Le convoi | [crédits du convoi](jeux/convoi/ORIGINES.md) | base de mouvements de la CMU ; 100STYLE, CC BY 4.0 |
 | Les promenades | [la côte](jeux/promenades/scene/sources/escales/estuaire/ORIGINES.md), [la poste](jeux/promenades/scene/sources/escales/postier/ORIGINES.md), [l’horloge](jeux/promenades/scene/sources/escales/rouages/ORIGINES.md) | voir chaque page |
 | Le relais des toits | [crédits du relais](jeux/relais/ORIGINES.md) | voir la page |

@@ -48,6 +48,7 @@
     pave: 'Pavé tactile',
     sourisOuPave: 'Souris ou pavé tactile',
     tourner: 'Tourner la vue autour de Sayo',
+    rappeler: 'Revoir le but et les touches',
     liberer: 'Libérer le pointeur',
     reprendreVue: 'Reprendre le contrôle de la vue',
     couper: 'Couper le son',

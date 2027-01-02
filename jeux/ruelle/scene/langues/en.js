@@ -48,6 +48,7 @@
     pave: 'Trackpad',
     sourisOuPave: 'Mouse or trackpad',
     tourner: 'Look around Sayo',
+    rappeler: 'Show the goal and the keys again',
     liberer: 'Release the pointer',
     reprendreVue: 'Take control of the view again',
     couper: 'Turn the sound off',

@@ -105,6 +105,7 @@ async function jouer() {
       dit("Tab", capture() ? "Libérer le pointeur" : "Reprendre le contrôle de la vue");
     }
     if(sons) dit(libelle("KeyM"), sons.actif ? "Couper le son" : "Activer le son");
+    dit(libelle("KeyH"), "Revoir le but et les touches");
     dit("Échap", "Reprendre");
     return l;
   }

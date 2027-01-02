@@ -78,6 +78,7 @@
     "Couper le son": "Turn the sound off",
     "Activer le son": "Turn the sound on",
     "Échap": "Esc",
+    "Revoir le but et les touches": "Show the goal and the keys again",
     "Reprendre": "Resume",
     "À faire": "To do",
     "Choisis un endroit dégagé au sol": "Pick a clear spot on the ground",

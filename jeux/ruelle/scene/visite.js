@@ -53,6 +53,7 @@ async function jouer() {
       [t(source==="souris" ? "pause.souris" : source==="pave" ? "pause.pave" : "pause.sourisOuPave"), t("pause.tourner")],
       ["Tab", t(capture() ? "pause.liberer" : "pause.reprendreVue")]];
     if(sons) l.push([libelle("KeyM"), t(sons.actif ? "pause.couper" : "pause.activer")]);
+    l.push([libelle("KeyH"), t("pause.rappeler")]);
     return [...l, [t("pause.echap"), t("pause.reprendre")]];
   }};
   entrees.profil();   // Une pause ouverte pendant le chargement reçoit la liste complète.

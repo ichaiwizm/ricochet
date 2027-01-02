@@ -1,7 +1,7 @@
 // Le dessin de la ruelle dans le navigateur. L'ordre des passes est celui de Rivage dans l'application.
 import nuanceurs from "./nuanceurs.js";
 
-const OMBRE_LOIN=2048, LISTES=["loin0","loin1","pres0","pres1","miroir","sec","eau","vitre"];
+const OMBRE_LOIN=2048, LISTES=["loin0","loin1","pres0","pres1","miroir","sec","eau","vitre"], VUES=["sec","eau","vitre"];
 const CADRE=560, LAMPES=73*16;
 
 export async function preparer(toile, m, fiche, tables, avancement=()=>{}) {
@@ -107,7 +107,7 @@ export async function preparer(toile, m, fiche, tables, avancement=()=>{}) {
     for(const q of l.passes) matieres.push(new Float32Array(q[1]));
     const x=lots[i]; x.cadrage=new Float32Array(12); x.cadrage.set(l.cadre); x.genre=[0,0,0,0];
     if(l.trajet) { x.genre=[1,0,0,0]; x.route=route++; }
-    if(l.corps) { x.genre=[2, l.base, debuts[corps++], os]; os+=l.corps.nombre; }
+    if(l.corps) { x.sayo=!l.corps.images; x.genre=[2, l.base, debuts[corps++], os]; os+=l.corps.nombre; }
   });
   const posesH=h=>Math.ceil(h/512); let places=null, osIci=null, osAvant=null, osH=Math.ceil(Math.max(1, os)/256), osNeufs=true;
   osIci=image(768, osH, gl.RGBA32F); osAvant=image(768, osH, gl.RGBA32F);
@@ -160,7 +160,12 @@ export async function preparer(toile, m, fiche, tables, avancement=()=>{}) {
   const plein=()=>{ gl.bindVertexArray(vide); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   const peints=()=>livres.forEach((x, k)=>lire(k, x, F.peint));
   const jour=()=>{ lire(9, ombres[0].carte, F.ombre); lire(10, ombres[1].carte, F.ombre); lire(11, ciel, F.tour); lire(12, sondes, F.lisse); };
-  let I=null, F32=null, U32=null, routes=0, appels=0;
+  let I=null, F32=null, U32=null, routes=0, appels=0, efface=false;
+  /// Contre un mur, l’œil peut arriver dans le corps de Sayo : ne plus la montrer, sans perdre son ombre ni son reflet.
+  function contre(oeil) {
+    const e=m._etat()/4, x=F32[e], y=F32[e+1], pieds=F32[e+2];
+    return Math.hypot(oeil[0]-x, oeil[1]-y, oeil[2]-Math.min(pieds+1.5, Math.max(pieds+.2, oeil[2])))<.5;
+  }
   function montrer(liste, prog, autre, avant) {
     const k=LISTES.indexOf(liste), [ou, n]=[U32[I+k*2], U32[I+k*2+1]]; if(!n) return;
     gl.bindVertexArray(formes);
@@ -168,7 +173,7 @@ export async function preparer(toile, m, fiche, tables, avancement=()=>{}) {
       const q=vif ? autre : prog; if(!q) continue;
       let lot=-1, matiere=-1, pose=-1, premier=true;
       for(let i=0, p=ou/4;i<n;i++, p+=6) {
-        const l=U32[p+4], x=lots[l]; if((x.genre[0]===2)!==vif && autre) continue;
+        const l=U32[p+4], x=lots[l]; if(x.sayo && efface && VUES.includes(liste)) continue; if((x.genre[0]===2)!==vif && autre) continue;
         if(premier) { gl.useProgram(q.p); avant?.(q); premier=false; }
         if(l!==lot) {
           lot=l; gl.uniform4fv(q.u("cadrage"), x.cadrage); gl.uniform4iv(q.u("genre"), x.genre);
@@ -193,7 +198,7 @@ export async function preparer(toile, m, fiche, tables, avancement=()=>{}) {
       ombrer(ombre); m._epargner(simple); tailler(l, h, Math.max(1, densite)); appels=0;
       const base=m._preparer(l, h, densite); F32=m.HEAPF32; U32=m.HEAPU32;
       const o=base/4, hier=F32.subarray(o+(CADRE+LAMPES)/4, o+(CADRE+LAMPES)/4+16), pas=F32.subarray(o+(CADRE+LAMPES)/4+16, o+(CADRE+LAMPES)/4+20);
-      I=o+(CADRE+LAMPES)/4+20; const q=I+16, r=k=>U32[q+k]; routes=r(2)/4;
+      I=o+(CADRE+LAMPES)/4+20; const q=I+16, r=k=>U32[q+k]; routes=r(2)/4; efface=contre(F32.subarray(o+80, o+83));
       const lampes=r(9);
       gl.bindBuffer(gl.UNIFORM_BUFFER, blocs[0]); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, F32, o, CADRE/4);
       gl.bindBuffer(gl.UNIFORM_BUFFER, blocs[1]); gl.bufferSubData(gl.UNIFORM_BUFFER, 0, F32, o+CADRE/4, LAMPES/4);
