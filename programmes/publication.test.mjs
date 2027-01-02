@@ -86,4 +86,25 @@ test("L’agent envoie uniquement un fichier validé, sa fiche et la confirmatio
   assert.equal(appels.at(-1)[1].headers["Accept-Language"], "fr");
   assert.ok(messages.some((m) => m.includes(ticket)));
   assert.ok(messages.every((m) => !m.includes(cle) && !m.includes(dossier)));
+  // Le numéro de reprise précède l’appel. Une coupure ne crée pas de second envoi.
+  const debut = messages.length;
+  let coupe = true;
+  const vrai = globalThis.fetch;
+  t.mock.method(globalThis, "fetch", async (...a) => {
+    if (!coupe) return vrai(...a);
+    assert.match(messages.at(-1), /^Numéro de reprise.* [0-9a-f]{32}$/);
+    appels.push(a);
+    throw TypeError("coupure");
+  });
+  const reprise = () => appels.findLast(([a]) => a === origine)[1].headers["X-Ricochet-Reprise"];
+  await assert.rejects(publier(proposition), (e) => e.message.includes("--reprise " + reprise()));
+  const numero = reprise();
+  assert.equal(messages.at(-1).slice(-32), numero);
+  assert.ok(debut < messages.length);
+  coupe = false;
+  const corps = appels.findLast(([a]) => a === origine)[1].body;
+  assert.equal(await publier([...proposition, "--reprise", numero]), 0);
+  assert.equal(reprise(), numero);
+  assert.equal(appels.findLast(([a]) => a === origine)[1].body, corps);
+  await assert.rejects(publier([...proposition, "--reprise", "faux"]), /--droits/);
 });

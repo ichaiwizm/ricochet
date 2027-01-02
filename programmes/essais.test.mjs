@@ -1,8 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { construire } from "./machine.mjs";
 import { interpreter, lecteur } from "./lire.mjs";
+import { essayer } from "./essayer.mjs";
+import { partieFormat2 } from "./trajet.mjs";
+const chemin = (nom) => fileURLToPath(new URL("exemples/" + nom + ".ricochet", import.meta.url));
 const fichier = (nom) =>
   readFileSync(new URL("exemples/" + nom + ".ricochet", import.meta.url));
 const exemple = (nom) => interpreter(fichier(nom));
@@ -204,4 +208,26 @@ test("Le col reste gagnable au seul clic, une course sans dérapage se perd", ()
     }
     assert.equal(r.resultat?.[0],aide ? 1 : -1);
   }
+});
+test("La partie du contrôle se joue chez soi et nomme ce qu’elle ne montre pas", () => {
+  for (const nom of ["cible", "piste"]) {
+    const { manquants, immobile, instants } = partieFormat2(exemple(nom));
+    assert.deepEqual(manquants, [], nom);
+    assert.equal(immobile, false);
+    assert.equal(instants.length, 6);
+  }
+  const jeu = JSON.parse(fichier("cible"));
+  // Une victoire peinte par un choix n’est pas vue, par une variable elle l’est.
+  const rare = ["=", "temps", 99];
+  const disque = (couleur) => ["disque", 80, 80, 20, couleur];
+  const avec = (...ajout) => partieFormat2({ ...jeu, variables: { ...jeu.variables, teinte: 255 }, programme: [...jeu.programme, ...ajout] });
+  const [[nom, place]] = avec(disque(["choix", rare, 1, 2])).manquants;
+  assert.match(nom, /^côté vrai de \["choix",\["=","temps",99\]/);
+  assert.equal(place, String(jeu.programme.length));
+  assert.equal(avec(["si", rare, [disque(1)]]).manquants[0][0], "disque");
+  assert.deepEqual(avec(["si", rare, [["poser", "teinte", 1]]], disque("teinte")).manquants, []);
+  const { lignes, absents } = essayer([chemin("cible")]);
+  assert.equal(absents.length, 0);
+  assert.match(lignes.at(-1), /peut donc encore refuser/);
+  assert.throws(() => essayer([chemin("averse-3")]), /reste local/);
 });

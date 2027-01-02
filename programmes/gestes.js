@@ -49,6 +49,8 @@ function aide(touches = dispositionActive) {
       const geste = second ? "Entrée" : touche ? "Espace ou clic" : "Clic";
       actions.push(geste + " pour " + jeu["action" + suffixe]);
     }
+    // Un jeu qui suit le pointeur le dit, même quand aucune touche ne sert.
+    if (!second && (commandes.has("px") || commandes.has("py"))) actions.unshift("Déplace le pointeur");
     if (actions.length) {
       indications.push((duo ? (second ? "J2 · " : "J1 · ") : "") + actions.join(" · "));
     }
@@ -161,7 +163,16 @@ el("#quitter").onclick = () => {
 };
 el("#pause").onclick = () => (stop ? debut() : pauseJeu());
 addEventListener("keydown", (e) => {
-  if (e.ctrlKey || e.altKey || e.metaKey || stop || menu.open) return;
+  if (e.ctrlKey || e.altKey || e.metaKey || stop) return;
+  // Le menu annonce R, en pause comme à la fin.
+  if (menu.open) {
+    if (e.code === "KeyR" && !e.repeat) {
+      e.preventDefault();
+      menu.close();
+      debut();
+    }
+    return;
+  }
   if (e.code === "Escape" && !e.repeat) {
     e.preventDefault();
     pauseJeu();

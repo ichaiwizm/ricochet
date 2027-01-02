@@ -13,6 +13,7 @@ const valide = /^[a-f0-9]{32}$/;
 const avantEnvoi =
   "Après vérification, ton jeu, son fichier et ton nom de créateur seront publics. Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les copies évidentes, les jeux vides ou en panne, les fichiers trop lourds et le code suspect.";
 const aide = `node programmes/publier.mjs mon-jeu.ricochet "Que doit faire le joueur ?" --droits
+node programmes/publier.mjs mon-jeu.ricochet "Que doit faire le joueur ?" --droits --reprise NUMERO
 node programmes/publier.mjs etat NUMERO
 node programmes/publier.mjs reprendre NUMERO --confirmer
 node programmes/publier.mjs retirer NUMERO --confirmer
@@ -22,6 +23,7 @@ ${avantEnvoi}
 const warning =
   "Once approved, your game, its file and your creator name will be public. Ricochet rejects sexual, hateful or shocking content, scams, obvious copies, empty or broken games, oversized files and suspicious code.";
 const help = `node programmes/publier.mjs --en my-game.ricochet "What should the player do?" --droits
+node programmes/publier.mjs --en my-game.ricochet "What should the player do?" --droits --reprise NUMBER
 node programmes/publier.mjs --en etat NUMBER
 node programmes/publier.mjs --en reprendre NUMBER --confirmer
 node programmes/publier.mjs --en retirer NUMBER --confirmer
@@ -54,6 +56,8 @@ function compte(creation, t) {
   );
 }
 
+class Coupure extends Error {}
+
 async function appel(t, route, cle, corps, reprise) {
   const headers = { "Accept-Language": t("fr", "en"), Authorization: "Bearer " + cle };
   if (corps) headers["Content-Type"] = "application/json";
@@ -69,7 +73,7 @@ async function appel(t, route, cle, corps, reprise) {
     });
     d = await r.json();
   } catch {
-    throw Error(
+    throw new Coupure(
       t(
         "Connexion interrompue. Vérifie tes envois dans Découvrir avant de renvoyer le jeu.",
         "Connection interrupted. Check My games before you resubmit.",
@@ -129,18 +133,43 @@ export async function publier(args, langue = "fr") {
   }
   const anglais = /^en(?:$|[-_])/i.test(langue);
   const t = (fr, en) => (anglais ? en : fr);
-  const [a, b, accord] = args;
+  const [a, b, accord, option, suite] = args;
   const consultation = a === "etat" && args.length === 2;
   const gestion = ["reprendre", "retirer"].includes(a) && accord === "--confirmer" && args.length === 3;
-  const envoi = accord === "--droits" && args.length === 3 && b.trim() && a.endsWith(".ricochet");
+  const relance = args.length === 5 && option === "--reprise" && valide.test(suite);
+  const envoi = accord === "--droits" && (args.length === 3 || relance) && b.trim() && a.endsWith(".ricochet");
   if ((!envoi && !consultation && !gestion) || (!envoi && !valide.test(b))) throw Error(t(aide, help));
   const corps = envoi ? source(a, b, t) : null;
   const cle = compte(Boolean(envoi), t);
   let ticket = b;
   if (envoi) {
     console.log(t(avantEnvoi, warning));
-    const numero = randomBytes(16).toString("hex");
-    const reponse = await appel(t, "", cle, corps, numero);
+    // Connu avant l’envoi. Le même numéro avec le même fichier retrouve le
+    // premier envoi, il n’en crée jamais un second.
+    const numero = relance ? suite : randomBytes(16).toString("hex");
+    console.log(
+      t(
+        "Numéro de reprise, à garder si la connexion coupe :",
+        "Recovery number, keep it in case the connection drops:",
+      ),
+      numero,
+    );
+    let reponse;
+    try {
+      reponse = await appel(t, "", cle, corps, numero);
+    } catch (e) {
+      if (!(e instanceof Coupure)) throw e;
+      throw Error(
+        t(
+          "Connexion interrompue, l’envoi est peut-être arrivé. Refais la même commande avec --reprise " +
+            numero +
+            ". Il ne partira pas deux fois.",
+          "Connection interrupted, your game may have arrived. Run the same command with --reprise " +
+            numero +
+            ". It will not be sent twice.",
+        ),
+      );
+    }
     ticket = reponse.ticket;
     if (!valide.test(ticket))
       throw Error(
@@ -149,7 +178,7 @@ export async function publier(args, langue = "fr") {
           "Missing submission ID. Check My games in Discover.",
         ),
       );
-    console.log(t("Envoi reçu. Garde ce numéro", "Submitted. Save this number"), ticket);
+    console.log(t("Envoi reçu. Numéro de l’envoi", "Submitted. Submission number"), ticket);
   }
   if (gestion) {
     const r = await appel(t, "/" + ticket + "/" + a, cle, "{}");

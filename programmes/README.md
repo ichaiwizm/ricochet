@@ -8,12 +8,13 @@ Dans `cible.ricochet`, la position d’un disque et l’instant du clic donnent 
 Si tu veux [publier ton jeu](publier.md), pars du format 2 comme ces deux exemples.
 Le format 3, les pages HTML et les jeux à deux restent jouables en local.
 
-Avec Node.js 20 ou plus, dans ce dossier, lance ces commandes.
+Avec Node.js 20 ou plus, lance ces commandes depuis le dossier qui contient `programmes`.
 
 ```sh
-node lire.mjs exemples/piste.ricochet
-node lire.mjs exemples/piste.ricochet essai.html
-node --test essais.test.mjs
+node programmes/lire.mjs programmes/exemples/piste.ricochet
+node programmes/essayer.mjs programmes/exemples/piste.ricochet
+node programmes/lire.mjs programmes/exemples/piste.ricochet essai.html
+node --test programmes/*.test.mjs
 ```
 
 Ouvre le fichier HTML pour jouer. Essaie Espace ou un clic au pavé tactile.
@@ -48,7 +49,20 @@ Les angles sont en radians, sauf le champ de vision qui est en degrés.
 Les entrées en lecture seule sont `temps` et `dt` en secondes, `gauche`, `droite`,
 `haut`, `bas`, `action` (espace ou clic), `clic`, `px` et `py` (pointeur dans
 une surface de 960 par 540). L’axe Y monte en 3D et descend en 2D.
-Garde la caméra hors des volumes. Le dessin par faces peut se tromper pour
+En 2D, le format 2 dessine des rectangles droits et des disques. Pour une
+étoile, répète des disques de plus en plus petits le long de cinq branches.
+
+```json
+["repeter", 5, [
+  ["poser", "a", ["+", "a", 1.2566]], ["poser", "k", 0],
+  ["repeter", 6, [
+    ["disque", ["+", 480, ["*", ["*", "k", 7], ["cos", "a"]]],
+               ["+", 270, ["*", ["*", "k", 7], ["sin", "a"]]],
+               ["-", 14, ["*", "k", 2]], 16765286],
+    ["poser", "k", ["+", "k", 1]]]]]]
+```
+
+Déclare `a` à −0.3142 pour une pointe en haut et `k` à 0. Garde la caméra hors des volumes. Le dessin par faces peut se tromper pour
 les intersections complexes.
 
 ## Jeux à deux, dialogues et virages

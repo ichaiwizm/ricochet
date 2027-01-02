@@ -120,6 +120,7 @@ export function construire(jeu, suivi = null, commandes = null) {
     valeurs.set(nom, nombre(jeu.variables[nom]));
   }
   let formes = 0;
+  const chemin = [];
   let taille = 0,
     reste,
     dessin,
@@ -128,6 +129,11 @@ export function construire(jeu, suivi = null, commandes = null) {
   function verifierTaille(profondeur) {
     if (++taille > 8192 || profondeur > 32)
       throw Error("Programme trop complexe.");
+  }
+  // Relier chaque dessin à l’endroit du programme qui le produit.
+  function nouvelleForme(nom) {
+    suivi?.sources?.push([nom, chemin.join(".")]);
+    return formes++;
   }
   function compter() {
     if (--reste < 0) throw Error("Budget de calcul dépassé.");
@@ -149,6 +155,17 @@ export function construire(jeu, suivi = null, commandes = null) {
     if (!f || args.length !== f.length)
       throw Error("Expression inconnue ou incomplète.");
     const lire = args.map((a) => expression(a, p + 1));
+    // Le contrôle de Découvrir demande aussi les deux côtés de chaque choix.
+    if (nom === "choix" && suivi?.choix) {
+      const extrait = JSON.stringify(v);
+      const vrai = nouvelleForme("côté vrai de " + extrait), faux = nouvelleForme("côté faux de " + extrait);
+      return () => {
+        compter();
+        const valeurs = lire.map((g) => g());
+        suivi.image.add(valeurs[0] ? vrai : faux);
+        return nombre(f(...valeurs));
+      };
+    }
     return () => {
       compter();
       return nombre(f(...lire.map((g) => g())));
@@ -156,8 +173,10 @@ export function construire(jeu, suivi = null, commandes = null) {
   }
   function bloc(instructions, p) {
     verifierTaille(p);
-    const code = liste(instructions).map((instruction) => {
+    const code = liste(instructions).map((instruction, rang) => {
       verifierTaille(p);
+      chemin.length = p;
+      chemin[p] = rang;
       const [nom, ...args] = liste(instruction, 9);
       const [a, b, c] = args;
       if (nom === "poser" && args.length === 2 && noms.includes(a)) {
@@ -189,7 +208,7 @@ export function construire(jeu, suivi = null, commandes = null) {
         // Le libellé est figé au chargement, sans interpolation ni accès au DOM.
         verifierTexte(a);
         const lire = args.slice(1).map((v) => expression(v, p + 1));
-        const indice = formes++;
+        const indice = nouvelleForme("texte");
         return () => {
           if (++lignes > 24 || dessin.length >= 512) throw Error("Trop de textes ou de formes.");
           suivi?.image.add(indice);
@@ -200,7 +219,7 @@ export function construire(jeu, suivi = null, commandes = null) {
       if (arite !== args.length)
         throw Error("Instruction inconnue ou nombre de paramètres incorrect.");
       const effet = ["son", "score", "resultat"].includes(nom);
-      const indice = effet ? -1 : formes++;
+      const indice = effet ? -1 : nouvelleForme(nom);
       const lire = args.map((v) => expression(v, p + 1));
       return () => {
         const valeurs = lire.map((g) => g());
