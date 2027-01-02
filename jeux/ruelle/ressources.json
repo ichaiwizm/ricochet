@@ -1,9 +1,9 @@
 {
-  "tag": "ruelle-83a21b7a7d3fe144",
-  "nom": "ruelle-83a21b7a7d3fe144.gz",
-  "octets": 97379074,
-  "taille": 99157438,
-  "sha256": "83a21b7a7d3fe14492c51b3e8a72ae3b03ce2573c6500a2c7071734051326148",
+  "tag": "ruelle-1a623e9574073ebb",
+  "nom": "ruelle-1a623e9574073ebb.gz",
+  "octets": 97380370,
+  "taille": 99159735,
+  "sha256": "1a623e9574073ebb6a1d1acfa90cdf7315f62ae30189d595d9be4ad098529689",
   "contenus": [
     [
       "lecteur.mjs",
@@ -12,8 +12,8 @@
     ],
     [
       "lecteur.wasm",
-      302445,
-      "3ebeeb42353b61e70d4d97b7c2b22aed3b32e0d891b1929a00a9d74a225dc7e0"
+      304742,
+      "23aa4506c1fa597c42c5402e6231436b47ebeb8efe4b312d1b5db9f87eba04eb"
     ],
     [
       "monde/ciel.webp",
