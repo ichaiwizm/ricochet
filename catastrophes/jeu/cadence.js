@@ -39,8 +39,10 @@ export function finesse(rendu, densite = () => window.devicePixelRatio || 1) {
   }
   adapter();
   return {
-    mesurer(ms) {
+    /** `calcul` : part de l'image passée dans le jeu, hors dessin. Quand elle domine, un dessin plus flou n'irait pas plus vite. */
+    mesurer(ms, calcul = 0) {
       if (!(ms > 0) || !Number.isFinite(ms)) return;
+      if (ms > 20 && calcul > ms / 2) { longs = 0; return; }
       if (ms > 50) ++longs;
       else longs = 0;
       if (longs >= 4 && cran < crans.length-1) { ++cran; poser(); return; }

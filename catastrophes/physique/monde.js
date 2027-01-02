@@ -26,7 +26,7 @@ let pret;
 
 export async function monde(bus, { reveilles = 1200, chutes = 12, pasMax = 2, iterations = [4, 3, 2] } = {}) {
   await (pret ??= apporter('vendor/rapier.bin').then(o => RAPIER.init(o)));
-  let w, figes = 0, tours = 0, rang = 0, reste = 0, temps = 0, sondage = 0, tremble = null, bouge = false;
+  let w, lourd = false, cout = 0, figes = 0, tours = 0, rang = 0, reste = 0, temps = 0, sondage = 0, tremble = null, bouge = false;
   const fiches = new Map(), statiques = new Set(), champs = new Map(), actifs = [], bouges = [], tas = [];
   const cases = new Map(), proches = [];
   const vent = new V(), secousse = { p: new V(), v: new V(), a: new V() };
@@ -279,7 +279,7 @@ export async function monde(bus, { reveilles = 1200, chutes = 12, pasMax = 2, it
     reste += Math.abs(dt - PAS) < 0.002 ? PAS : Math.max(0, dt);   // l'écran bat à 60 : pas d'image à zéro ou deux pas
     const a0 = performance.now(), debut = tours;
     let n = Math.floor(reste / PAS + 1e-6);
-    if (n > pasMax) { n = pasMax; reste = n * PAS; }   // une image en retard ralentit, elle ne s'emballe pas
+    const permis = lourd ? 1 : pasMax; if (n > permis) { n = permis; reste = n * PAS; }   // une image en retard ralentit, elle ne s'emballe pas
     for (let i = 0; i < n; i++) { pas(); reste -= PAS; }
     reste = Math.max(0, reste); const x = Math.min(1, reste / PAS);
     if (n) { bouges.length = 0; for (const f of fiches.values()) if (f.tour > debut || f.retard) bouges.push(f.rb); }
@@ -291,7 +291,8 @@ export async function monde(bus, { reveilles = 1200, chutes = 12, pasMax = 2, it
       f.retard = m < 1; for (let k = 0; k < 3; k++) p[k] += R[k] * m;
       meler(f.qa, f.q, y, R); meler(q, R, m, q);
     }
-    if (n) { api.mesure.ms = (performance.now() - a0) / n; api.mesure.reveilles = actifs.length; api.mesure.corps = fiches.size; api.mesure.poses = figes; }
+    if (n) { api.mesure.ms = (performance.now() - a0) / n; cout += (api.mesure.ms - cout) * 0.15; lourd = cout > (lourd ? 22 : 25);   // au-delà, deux pas à la fois feraient tomber l’image sous vingt par seconde
+       api.mesure.reveilles = actifs.length; api.mesure.corps = fiches.size; api.mesure.poses = figes; }
     for (const c of coups) if (c.e > 0) { const { f } = c, e = c.e; c.e = 0; c.f = null; if (!f.parti) bus.dire('chute', { p: [...c.p], masse: f.masse, vitesse: c.vitesse, matiere: f.matiere, energie: e, corps: f.rb }); }
   }
   function vider() {
@@ -305,6 +306,8 @@ export async function monde(bus, { reveilles = 1200, chutes = 12, pasMax = 2, it
     /** Limite de corps réveillés, modifiable en cours de partie : monde.reveilles = 700. */
     get reveilles() { return reveilles; }, set reveilles(n) { if (Number.isFinite(n)) reveilles = Math.max(50, Math.round(n)); },
     RAPIER, get w() { return w; }, get t() { return temps; }, bouges, vent, secousse, mesure: { ms: 0, reveilles: 0, corps: 0 }, masse: masseDe,
+    /** Secondes de jeu que cette image peut calculer. Le reste du jeu avance d'autant, pour rester au pas des débris. */
+    permis: dt => Math.min(dt, (lourd ? 1 : pasMax) * PAS),
     corps: def => poser(def, false), statique: def => poser(def, true), retirer, vider, pousser, avancer,
     /** Rend un corps posé au mouvement, à appeler avant de lui donner une vitesse. Sans effet sur un statique ou un corps retiré. */
     reveiller(rb) { const f = rb?.fiche; if (f && fiches.get(rb.handle) === f) reveiller(f); },

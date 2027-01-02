@@ -55,14 +55,16 @@ for (const c of ['ville/mer', 'ville/pont', 'ville/vie', ...FLEAUX.map(n => `fle
 
 /* ---------- Les tours de boucle : une brique qui orne et qui casse se tait, les autres continuent ---------- */
 const tours = [], chronometrer = PHOTO || Q.has('chiffres');
-function chaque(nom, f, { orne = false, pause = false } = {}) { if (f) tours.push({ nom, f, orne, pause, fautes: 0, ms: 0 }); }
+/** `reel` : suit la montre, pas le temps du jeu. C'est le cas de ce qui bouge aussi pendant la pause. */
+function chaque(nom, f, { orne = false, pause = false, reel = pause } = {}) { if (f) tours.push({ nom, f, orne, pause, reel, fautes: 0, ms: 0 }); }
 let T = 0, arret = false;
-function avancer(dt) {
-  if (!arret) T += dt;
+/** `jeu` : temps du jeu, plus court que `dt` quand la machine ne suit plus. Tout ralentit alors ensemble. */
+function avancer(dt, jeu = dt) {
+  if (!arret) T += jeu;
   for (const b of tours) {
     if ((arret && !b.pause) || b.fautes > 2) continue;
     const debut = chronometrer ? performance.now() : 0;
-    try { b.f(dt, T); } catch (e) { b.fautes++; console.error(`${b.nom} :`, e); if (b.fautes > 2 && !b.orne) throw e; }
+    try { b.f(b.reel ? dt : jeu, T); } catch (e) { b.fautes++; console.error(`${b.nom} :`, e); if (b.fautes > 2 && !b.orne) throw e; }
     if (chronometrer) b.ms += (performance.now() - debut - b.ms) * 0.05;
   }
 }
@@ -175,10 +177,10 @@ async function monter() {
   /* L'ordre d'une image : le regard, la cause, la physique, la casse, ce qui suit la casse, le dessin. */
   const avant = new THREE.Vector3(), ici = [0, 0, 0], vers = [0, 0, 0];
   if (!PHOTO) chaque('caméra', regard.avancer, { pause: true });
-  chaque('visée', visee.avancer);
+  chaque('visée', visee.avancer, { reel: true });
   for (const f of fleaux) chaque(f.id, f.avancer, { orne: true });
   chaque('monde', dt => monde.avancer(dt));
-  if (!PHOTO) chaque('foule', foule(monde), { orne: true });
+  if (!PHOTO) chaque('foule', foule(monde), { orne: true, reel: true });
   chaque('secousse', trembler);
   chaque('structure', dt => structure.avancer(dt));
   chaque('dépliage', dt => pli.avancer(dt));
@@ -278,7 +280,7 @@ function tourner(j) {
   // Sous les panneaux internes, finir le mouvement et les éclats déjà engagés.
   // Une vue immobile reste dans la fenêtre jusqu’au prochain changement.
   const vue = new THREE.Matrix4(), projection = new THREE.Matrix4();
-  let avant = 0, compte = 0, enPause = false;
+  let avant = 0, compte = 0, calcul = 0, enPause = false;
   const relever = window.ricochetCadence === true
     ? cadence(detail => dispatchEvent(new CustomEvent('ricochet-cadence', {detail}))) : null;
   const interrompre = () => { avant = 0; enPause = false; relever?.(0, false); };
@@ -290,9 +292,10 @@ function tourner(j) {
     const ms = avant ? t - avant : 16.7; avant = t;
     try {
       const eclats = arret && j.contexte.assemblage.enAttente;
-      avancer(Math.min(0.05, ms / 1000));
+      const dt = Math.min(0.05, ms / 1000), debut = performance.now(), dernier = calcul;
+      avancer(dt, j.contexte.monde.permis(dt)); calcul = performance.now() - debut;
       // Un changement de définition vide la toile. La redessiner dans la même image.
-      if (!arret) net.mesurer(ms);
+      if (!arret) net.mesurer(ms, dernier);
       if (!arret || !enPause || eclats || !vue.equals(camera.matrixWorld) || !projection.equals(camera.projectionMatrix)) {
         rendu.render(scene, camera);
         if (arret) { vue.copy(camera.matrixWorld); projection.copy(camera.projectionMatrix); }
