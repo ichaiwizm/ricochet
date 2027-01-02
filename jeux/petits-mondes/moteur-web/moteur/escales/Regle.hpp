@@ -91,6 +91,9 @@ public:
     virtual void animer(Barque& b,JPAnimationMonde& j,double t) { b.placer(j,t); }
     virtual double horloge(double t) const { return t; }
     virtual float roulement() const { return 1; }
+    // Les meilleurs résultats, à garder d'une visite à l'autre, et le plus grand possible. Zéro : pas encore joué.
+    virtual std::vector<int>* souvenirs() { return nullptr; }
+    virtual int plafond() const { return 0; }
     virtual void placer(JPAnimationMonde&) const {}
     void situer(const JPAnimationMonde&);
     int pointer(const Promenade&,const JPAnimationMonde&,float x,float y,float allonge,bool precis) const;

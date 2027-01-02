@@ -265,6 +265,14 @@ void Decouverte::animer(Barque& b,JPAnimationMonde& j,double t) {
 }
 std::vector<Bruit> Decouverte::entendre() { return regle ? regle->entendre() : std::vector<Bruit>{}; }
 double Decouverte::horloge(double t) const { return regle ? regle->horloge(t) : t; }
+std::vector<int> Decouverte::souvenirs() const {
+    const auto* s=regle?regle->souvenirs():nullptr;
+    return s?*s:std::vector<int>{};
+}
+void Decouverte::rappeler(size_t i,int n) {
+    auto* s=regle?regle->souvenirs():nullptr;
+    if (s && i<s->size() && n>0 && n<=regle->plafond()) (*s)[i]=n;
+}
 float Decouverte::roulement() const { return regle ? regle->roulement() : 1; }
 void Decouverte::placer(JPAnimationMonde& j) const {
     if (!regle) return;

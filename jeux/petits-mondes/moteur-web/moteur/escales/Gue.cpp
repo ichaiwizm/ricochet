@@ -484,6 +484,8 @@ class Gue final : public Regle {
         }
     }
 
+    std::vector<int>* souvenirs() override { return &records; }
+    int plafond() const override { return 36000; }
     void decrire(Phase& e,const Promenade& p) const override {
         const P3 tete=chat.ou+P3{0,0,1.02f};
         if (p.pied) {
@@ -494,6 +496,8 @@ class Gue final : public Regle {
         }
         if (etat==Invitation) {
             e.titre="Après la séance";
+            // Au retour, l'accueil rappelle le meilleur temps de la première séance.
+            if (records[0]) e.titre+="   ·   Record "+dixieme(records[0]);
             e.phrase="Trois sardines, trois chatons, un taxi. Clique pour aider Pelote.";
             e.marquer(tete,Survol,1.25f+.12f*std::sin(temps*3));
             return;

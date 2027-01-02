@@ -287,6 +287,7 @@ async function jouer() {
     if(dt) for(let i=0;i<n;i++) avancer(dt/n);
     sons?.suivre(dt);
     m._oublierBruits();
+    retenir();
   }
   function image(t) {
     if(!actif || fige) return;
@@ -298,6 +299,21 @@ async function jouer() {
     if(vrai) niveau.suivre(vrai);
     requestAnimationFrame(image);
   }
+  // MARK: les meilleurs résultats, gardés par ce navigateur
+  const CLE="ricochet-records", combien=m._nombreSouvenirs();
+  let garde="";
+  const lireRecords=()=>{ try { const r=JSON.parse(localStorage.getItem(CLE)); return r && typeof r==="object" ? r : {}; } catch { return {}; } };
+  const relever=()=>JSON.stringify(Array.from({length:combien}, (_, i)=>m._souvenir(i)));
+  function retenir() {
+    const ici=relever();
+    if(ici===garde) return;
+    garde=ici;
+    // Un navigateur peut refuser sa mémoire : la partie continue sans elle.
+    try { localStorage.setItem(CLE, JSON.stringify({...lireRecords(), [id]:JSON.parse(ici)})); } catch {}
+  }
+  const connus=lireRecords()[id];
+  if(Array.isArray(connus)) connus.slice(0, combien).forEach((n, i)=>{ if(Number.isInteger(n)) m._rappeler(i, n); });
+  garde=relever();
   m._avancer(0, 0, 0, false);
   peindre(); textes(0);
   montrer($("barre"), true);

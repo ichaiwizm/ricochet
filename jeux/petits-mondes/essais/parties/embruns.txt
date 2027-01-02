@@ -24,3 +24,6 @@ photo 30-air3
 clic 0.9 0.5
 pause 400
 photo 31-fausse
+# Un air sans une seule note reste dans le noir et se rejoue.
+pause 15000
+photo 32-sombre

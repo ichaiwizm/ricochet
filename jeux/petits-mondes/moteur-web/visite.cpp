@@ -260,6 +260,10 @@ WEB const char* phrase() { return etat.phrase.c_str(); }
 WEB bool enHaut() { return etat.enHaut; }
 WEB const float* reperes() { return signes.data(); }
 WEB unsigned nombreReperes() { return unsigned(etat.reperes.size()); }
+// Les meilleurs résultats, que la page garde d'une visite à l'autre.
+WEB unsigned nombreSouvenirs() { return unsigned(decouverte.souvenirs().size()); }
+WEB int souvenir(unsigned i) { return decouverte.souvenirs().at(i); }
+WEB void rappeler(unsigned i,int n) { decouverte.rappeler(i,n); }
 WEB bool aPied() { return marche.pied; }
 WEB bool pose() { return marche.part>.95f; }
 

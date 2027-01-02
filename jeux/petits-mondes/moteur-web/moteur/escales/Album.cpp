@@ -237,6 +237,8 @@ class Album final : public Regle {
         depart=heure;
         return true;
     }
+    std::vector<int>* souvenirs() override { return &records; }
+    int plafond() const override { return 3*int(albums.empty()?0:albums[0].size()); }
     void decrire(Phase& e,const Promenade& p) const override {
         constexpr float CADRE=6.5f;
         e.titre="L’album du lac";
@@ -245,6 +247,8 @@ class Album final : public Regle {
             return;
         }
         if (etat==Invitation) {
+            // Au retour, l'accueil rappelle le meilleur album.
+            if (const int n=*std::max_element(records.begin(),records.end())) e.titre+="   ·   "+std::to_string(n)+(n>1?" étoiles sur ":" étoile sur ")+std::to_string(plafond());
             e.phrase="La comète passe trois fois cette nuit. Clique sur elle pour la prendre en photo.";
             e.marquer(centre(astre),Viseur,CADRE*(.86f+.05f*std::sin(temps*3)));
             return;

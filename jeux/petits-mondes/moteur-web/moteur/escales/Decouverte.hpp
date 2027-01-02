@@ -24,6 +24,8 @@ public:
     std::vector<Bruit> entendre();        // depuis l'appel précédent
     double horloge(double) const;
     float roulement() const;
+    std::vector<int> souvenirs() const;
+    void rappeler(size_t,int);
     void placer(JPAnimationMonde&) const;
     bool agir(Promenade&, const JPAnimationMonde&, Barque&, float x, float y, float allonge);
     bool survol(const Promenade&, const JPAnimationMonde&, float x, float y, float allonge) const;

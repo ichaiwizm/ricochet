@@ -1,21 +1,21 @@
 {
-  "tag": "petits-mondes-f250f829398c28aa",
+  "tag": "petits-mondes-b1f31049cdf78859",
   "lots": {
     "commun": {
-      "nom": "petits-mondes-commun-8b3c6176b50e7ef0.gz",
-      "octets": 10626078,
-      "taille": 12658291,
-      "sha256": "8b3c6176b50e7ef064e288410f87f6d112e1a0630074d6793b41cf946198d094",
+      "nom": "petits-mondes-commun-0fd3ef298eb235e6.gz",
+      "octets": 10627062,
+      "taille": 12662357,
+      "sha256": "0fd3ef298eb235e64fad5bd845fd1b964115fd31c961185c450a13952eb54076",
       "contenus": [
         [
           "lecteur.mjs",
-          78002,
-          "c7a4e93f32ce9866292b0b4d225b916a98e73dafc78a5a5df5426e6a9e8f656d"
+          78312,
+          "96de0ca765596bac2db994f67603147356f4b1bd0fef58483cad232814bc1dc7"
         ],
         [
           "lecteur.wasm",
-          793979,
-          "673572a33e44f8cbbbcbf42acca3cd885d869702b56c46ea73ae7527e79c16da"
+          797735,
+          "9988c2baa0dcd6ba329fd0ef8d6d3e31b4052d0264cc019227ed62dff5c06ce2"
         ],
         [
           "mondes/commun/sons/bois-craque-1.wav",

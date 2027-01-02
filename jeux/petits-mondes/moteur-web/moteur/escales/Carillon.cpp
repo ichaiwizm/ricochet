@@ -182,7 +182,9 @@ class Carillon final : public Regle {
                 ++suivante;
             }
             for (auto& a:ages) a+=dt;
-            if (suivante==int(l.size()) && temps_>1.9f+(l.back().quand-l[0].quand)/(vif*1.25f)) { etat=Repos;changer();meilleur=etoiles[numero] && note>etoiles[numero];etoiles[numero]=std::max(etoiles[numero],note); }
+            // Sans une seule note, il n'y a rien à rejouer.
+            const bool muet=!allumees();
+            if (muet?temps_>1.5f:suivante==int(l.size()) && temps_>1.9f+(l.back().quand-l[0].quand)/(vif*1.25f)) { etat=Repos;changer();meilleur=etoiles[numero] && note>etoiles[numero];etoiles[numero]=std::max(etoiles[numero],note); }
         } else for (auto& a:ages) a+=dt;
     }
 
@@ -247,6 +249,8 @@ class Carillon final : public Regle {
             deplacer(j,petales[k],q-P3{b.x,b.y,b.z},a*2,.6f*std::sin(temps*2+float(k)),.4f*std::cos(temps*1.7f+float(k)));
         }
     }
+    std::vector<int>* souvenirs() override { return &etoiles; }
+    int plafond() const override { return 3; }
     void decrire(Phase& e,const Promenade& p) const override {
         if (p.pied) {
             e.titre="Les carillons d’été";
@@ -255,17 +259,20 @@ class Carillon final : public Regle {
         }
         if (etat==Invitation) {
             e.titre="Les carillons d’été";
+            // Au retour, l'accueil rappelle les étoiles déjà gagnées.
+            int gagnees=0;for (int n:etoiles) gagnees+=n;
+            if (gagnees) e.titre+="   ·   "+std::to_string(gagnees)+(gagnees>1?" étoiles sur ":" étoile sur ")+std::to_string(3*airs.size());
             e.phrase="Trois clochettes, trois couleurs, un vent de mer. Clique pour les faire chanter.";
             e.marquer(centre(cloches[1]),Survol,2.2f+.2f*std::sin(temps*3));
             return;
         }
         const string n=std::to_string(allumees())+" / "+std::to_string(sorts.size());
         e.titre=air().nom+"   ·   "+n+" lampions";
-        if (etat==Ecoute) { e.phrase=note?"Écoute… la brise rejoue ton air.":"Écoute… il manque des notes à l’air.";return; }
+        if (etat==Ecoute) { e.phrase=note?"Écoute… la brise rejoue ton air.":allumees()?"Écoute… il manque des notes à l’air.":"Silence… aucune clochette n’a tinté.";return; }
         if (etat==Repos) {
             const int tout=int(sorts.size());
-            e.titre=(meilleur?string("Nouveau record !"):air().nom)+"   ·   "+n+" lampions   ·   "+
-                    std::to_string(parfaites)+(parfaites>1?" notes parfaites":" note parfaite");
+            e.titre=(meilleur?string("Nouveau record !"):air().nom)+"   ·   "+n+" lampions"+
+                    (parfaites?"   ·   "+std::to_string(parfaites)+(parfaites>1?" notes parfaites":" note parfaite"):"");
             // Une carte postale du portique, avec ses étoiles dans la marge.
             e.marquer(photo,Photo,11.f*(.5f+.5f*doux(depuis/.25f)));
             e.marquer(photo,Etoiles,std::clamp((depuis-.5f)/.3f,0.f,float(note)));
