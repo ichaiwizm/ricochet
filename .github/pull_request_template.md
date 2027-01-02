@@ -1,7 +1,7 @@
 ## Changement de Ricochet
 
 Décris le problème et ce que verra la personne qui utilise Ricochet.
-La publication des jeux est en essai privé.
+Pour publier un jeu, passe par [Découvrir](https://github.com/ichaiwizm/ricochet/blob/main/programmes/publier.md), pas par une demande de fusion.
 
 ## Vérification
 

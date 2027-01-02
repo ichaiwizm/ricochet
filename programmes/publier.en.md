@@ -25,7 +25,7 @@ First, confirm that you want to make the file and creator name public and that y
 node programmes/publier.mjs --en my-game.ricochet "Click when the star is in the circle." --droits
 ```
 
-Keep the submission number. Exit code 0 with a game link confirms publication. Code 2 means pending or on hold. Code 1 means rejected, unavailable or an error. Check the status before resubmitting after a connection problem. The --en option requests English messages. Local game validation can still return French details.
+Keep the submission number. If the connection drops before it is shown, run the same command again with `--reprise` and the recovery number printed just before. The game is not sent twice. Exit code 0 with a game link confirms publication. Code 2 means pending or on hold. Code 1 means rejected, unavailable or an error. Check the status before resubmitting after a connection problem. The --en option requests English messages. Local game validation can still return French details.
 
 ```sh
 node programmes/publier.mjs --en etat NUMBER

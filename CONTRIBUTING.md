@@ -17,7 +17,7 @@ en mémoire. Le code de la proposition reste en lecture seule.
 
 ## Traduire un jeu
 
-Catastrophes, le relais des toits, le salon de soin et l’île-cube gardent tous leurs textes
+Catastrophes, le relais des toits, le salon de soin, l’île-cube et la ruelle du port gardent tous leurs textes
 dans un dossier `langues/`, avec un fichier par langue. Pour corriger une phrase, change-la
 dans le fichier de sa langue. Les mots entre accolades, comme `{nom}`, sont remplis par le jeu.
 
@@ -26,6 +26,16 @@ remplace `en` par ce code au début du fichier. Traduis ce qui est à droite des
 Ajoute ensuite le fichier juste avant `langue.js` dans la page du jeu et dans `sortie.html`,
 puis dans `fichiers.json`. Lance `node --test vitrine/langues.test.mjs`, qui nomme les textes
 oubliés. Pour voir le résultat, ajoute `?lang=es` à l’adresse du jeu.
+
+Les autres jeux n’ont que le français et l’anglais, rangés autrement.
+
+- Chut : toutes les phrases dans `jeux/chut/chut/textes.js`.
+- Le marteau : dans `jeux/marteau/marteau/commandes.js` et `main.js`.
+- Le Village et la Maison des marées : les phrases françaises dans `gestes.json` et leur
+  traduction dans `anglais.json`, côte à côte dans `jeux/village/scene/mondes/`. Les mots
+  de la page sont dans `jeux/village/scene/langue.js`.
+- Les petits mondes : un fichier `anglais.json` par monde dans `jeux/petits-mondes/scene/mondes/`.
+- Les promenades : `jeux/promenades/scene/langue.js`.
 
 ## Proposer un jeu
 

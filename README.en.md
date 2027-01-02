@@ -30,7 +30,7 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 | Hush | Ember Pass | Downpour at the Baths | Twin Pearls |
 |---|---|---|---|
-| [![Hush](images/vignettes/chut.webp)](https://ichaiwizm.github.io/ricochet/chut/chut.html) | [![Ember Pass](images/vignettes/col-de-braise.webp)](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html?lang=en) | [![Downpour at the Baths](images/vignettes/averse.webp)](https://ichaiwizm.github.io/ricochet/exemples/averse.html?lang=en) | [![Twin Pearls](images/vignettes/perles-jumelles.webp)](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html?lang=en) |
+| [![Hush](images/vignettes/chut.webp)](https://ichaiwizm.github.io/ricochet/chut/chut.html?lang=en) | [![Ember Pass](images/vignettes/col-de-braise.webp)](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html?lang=en) | [![Downpour at the Baths](images/vignettes/averse.webp)](https://ichaiwizm.github.io/ricochet/exemples/averse.html?lang=en) | [![Twin Pearls](images/vignettes/perles-jumelles.webp)](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html?lang=en) |
 
 ## Make your own game
 
@@ -55,7 +55,7 @@ Nine games and one world on your computer. It is a test version and is not signe
 2. If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.
 3. Click Install, then open Ricochet Public from Start. Setup offers WebView2 if needed.
 
-[If Windows blocks the file or an option is missing, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#catastrophes)
+[If Windows blocks the file or an option is missing, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/?lang=en#catastrophes)
 
 <details>
 <summary>File details</summary>
@@ -78,7 +78,7 @@ SHA-256
 2. If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy & Security. Next to Ricochet Public, click Open or Open Anyway and confirm.
 3. The disk includes both Apple Silicon and Intel builds. Only Apple Silicon has been tested. The walks require Metal.
 
-[If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#catastrophes)
+[If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/?lang=en#catastrophes)
 
 <details>
 <summary>File details</summary>
@@ -122,4 +122,4 @@ For the seven [little worlds](jeux/petits-mondes/), run `node jeux/petits-mondes
 
 </details>
 
-[See both game modes](images/accueil.png) · [Design a challenge](DEFIS.md) · [Game format](programmes/README.md) · [Contributing](CONTRIBUTING.md) · [Credits](ORIGINES.md)
+[See both game modes](images/accueil.png) · [Design a challenge](DEFIS.en.md) · [Game format](programmes/README.en.md) · [Contributing](CONTRIBUTING.en.md) · [Credits, in French](ORIGINES.md)

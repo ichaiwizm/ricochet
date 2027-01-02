@@ -1,5 +1,22 @@
 # Crédits et licences
 
+Chaque jeu garde ses crédits dans son dossier.
+
+| Jeu | Crédits | À citer |
+| --- | --- | --- |
+| Catastrophes | cette page et [les bruitages](catastrophes/CREDITS-SONS.md) | selon chaque bruitage |
+| Chut | [crédits de Chut](jeux/chut/ORIGINES.md) | SADIE II, Apache 2.0 |
+| Le marteau | [crédits du marteau](jeux/marteau/ORIGINES.md) | SADIE II, Apache 2.0 |
+| Le Village et la Maison des marées | [crédits du Village](jeux/village/ORIGINES.md), [bruitages](jeux/village/SONS.md) | 100STYLE, CC BY 4.0 |
+| La ruelle du port | [crédits de la ruelle](jeux/ruelle/ORIGINES.md), [bruitages](jeux/ruelle/SONS.md) | 100STYLE, CC BY 4.0 |
+| Les petits mondes | [crédits des petits mondes](jeux/petits-mondes/ORIGINES.md), [bruitages](jeux/petits-mondes/SONS.md) | base de mouvements de la CMU |
+| Les promenades | [la côte](jeux/promenades/scene/sources/escales/estuaire/ORIGINES.md), [la poste](jeux/promenades/scene/sources/escales/postier/ORIGINES.md), [l’horloge](jeux/promenades/scene/sources/escales/rouages/ORIGINES.md) | voir chaque page |
+| Le relais des toits | [crédits du relais](jeux/relais/ORIGINES.md) | voir la page |
+| Le salon de soin | [crédits du salon](jeux/soin/ORIGINES.md) | voir la page |
+| L’île-cube | [présentation de l’île-cube](jeux/cube/README.md) | Three.js, MIT |
+
+## Catastrophes et le lecteur programmable
+
 Les sources originales de Ricochet, le décor de Catastrophes, ses formes
 calculées, les défis et les exemples du lecteur programmable sont fournis
 sous [licence MIT](LICENSE). La capture montre le jeu en fonctionnement.
