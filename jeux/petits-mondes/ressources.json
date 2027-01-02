@@ -1,11 +1,11 @@
 {
-  "tag": "petits-mondes-bd2afd9fb67d1b50",
+  "tag": "petits-mondes-f250f829398c28aa",
   "lots": {
     "commun": {
-      "nom": "petits-mondes-commun-7c940afe29933a3c.gz",
-      "octets": 10624170,
-      "taille": 12654824,
-      "sha256": "7c940afe29933a3c1c97b489b0fb095eeb98e1e3ffa5bfa9a13df11fd1abc06c",
+      "nom": "petits-mondes-commun-8b3c6176b50e7ef0.gz",
+      "octets": 10626078,
+      "taille": 12658291,
+      "sha256": "8b3c6176b50e7ef064e288410f87f6d112e1a0630074d6793b41cf946198d094",
       "contenus": [
         [
           "lecteur.mjs",
@@ -14,8 +14,8 @@
         ],
         [
           "lecteur.wasm",
-          790512,
-          "f86e5aa5cdb2578ebb880a49ce938da636f970c116625a86ae862097807db399"
+          793979,
+          "673572a33e44f8cbbbcbf42acca3cd885d869702b56c46ea73ae7527e79c16da"
         ],
         [
           "mondes/commun/sons/bois-craque-1.wav",
@@ -534,10 +534,10 @@
       ]
     },
     "embruns": {
-      "nom": "petits-mondes-embruns-131841e058f52779.gz",
-      "octets": 17152220,
-      "taille": 18238550,
-      "sha256": "131841e058f52779dc26ac9d1d1da83649269b173e7f9dbc65939f0fdf3c9302",
+      "nom": "petits-mondes-embruns-575982a49b8e77f6.gz",
+      "octets": 17270045,
+      "taille": 18341698,
+      "sha256": "575982a49b8e77f6f065f1c1edc6bc23e85ce0f18c031db33331a75e02736a92",
       "contenus": [
         [
           "mondes/commun/sons/mer-quai-1.wav",
@@ -556,13 +556,13 @@
         ],
         [
           "mondes/embruns/monde.bin",
-          10244424,
-          "c5d2172f44c8942e225fe3eb7b2506861d1e81ac00eda53a6159dbfba7010d29"
+          10358065,
+          "de864d077787f3a03f45bfee3382aa67da51918830e0840cbe7306291c420466"
         ],
         [
           "mondes/embruns/vignette.jpg",
-          141194,
-          "5e3f9b31b74839af300bbb247e44eccf8c85670216e2be0a68f206ea074e3305"
+          130701,
+          "6f001b7c271d0285e136f971b4350b9413637a8f93fe6321256c3385bcd0456b"
         ]
       ]
     },

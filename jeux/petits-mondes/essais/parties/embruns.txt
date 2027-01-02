@@ -1,16 +1,26 @@
 clic signe
 pause 900
 photo 10-depart
-pause 5500
-photo 11-attend
+pause 900
+photo 11-petale
+pause 4600
+photo 12-attend
 sonner Écoute 60
 pause 1500
-photo 12-ecoute
-pause 9000
-photo 13-fin
+photo 13-ecoute
+pause 14500
+photo 14-fin
+verifier 12 / 12
 clic 0.5 0.6
-pause 1500
+pause 4200
 photo 20-air2
 sonner Écoute 60
-pause 9000
+pause 14500
 photo 21-fin2
+clic 0.3 0.6
+pause 6000
+photo 30-air3
+# Une clochette au hasard sonne quand même, sans allumer de lampion.
+clic 0.9 0.5
+pause 400
+photo 31-fausse

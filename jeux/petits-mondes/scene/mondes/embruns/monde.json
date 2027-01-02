@@ -1,6 +1,6 @@
 {
   "nom": "Les carillons d’été",
-  "dit": "Fais tinter les clochettes quand un pétale les touche.",
+  "dit": "Fais chanter trois clochettes de verre dans le vent de la mer.",
   "entree": "promenade",
   "rendu": "plein-air",
   "format": "maquette",
@@ -19,7 +19,7 @@
   ],
   "accueil": {
     "centre": [
-      0,
+      1.35,
       0,
       2.45
     ],
