@@ -135,6 +135,10 @@ function lier(gl,fragment) {
 export function preparer(toile,m,brut,id,fiche){
   const gl=toile.getContext("webgl2",{alpha:true,antialias:true,premultipliedAlpha:true});
   if(!gl)throw Error("La carte graphique ne permet pas d’ouvrir cette visite en WebGL 2.");
+  // Une valeur plate se lit sur le premier sommet du triangle, comme dans l’application. Sans cet accord,
+  // un navigateur posé sur Metal recopie toutes les formes à chaque image.
+  const plat=gl.getExtension("WEBGL_provoking_vertex");
+  plat?.provokingVertexWEBGL(plat.FIRST_VERTEX_CONVENTION_WEBGL);
   const ombres=lier(gl,masque), couleurs=lier(gl,aplat);
   const plans=new DataView(brut);
   const zone=i=>{
