@@ -1,0 +1,15 @@
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), display-capture=(), usb=(), serial=(), payment=(), clipboard-read=(), clipboard-write=(), fullscreen=(), gamepad=()
+  Cross-Origin-Resource-Policy: same-origin
+  Cache-Control: no-store
+/
+  Content-Security-Policy: frame-ancestors 'none'
+/confidentialite
+  Content-Security-Policy: frame-ancestors 'none'
+/admin/*
+  Content-Security-Policy: frame-ancestors 'none'
+/lecteur
+  Content-Security-Policy: sandbox allow-scripts; frame-ancestors 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'
