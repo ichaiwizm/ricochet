@@ -39,11 +39,11 @@ $("#encore").onclick = () => { recommencer(); toile.focus(); }; E.but = () => jo
 const poser = (s, t) => { const e = $(s); if (e.textContent !== t) e.textContent = t; };
 function afficher() {
   const reste = Math.max(0, L.temps - duree), x = monde.etat[4]; poser("#charge b", String(bilan.bord)); poser("#charge span", d(`à bord, ${L.minimum} à livrer`, `on board, ${L.minimum} to deliver`)); $("#charge").className = bilan.bord < L.minimum ? "perdu" : ""; poser("#temps", min(Math.ceil(reste))); $("#temps").className = reste < 15 ? "presse" : ""; poser("#allure b", String(Math.round(Math.abs(bord.v) * 3.6))); $("#route i").style.left = Math.max(0, Math.min(1, (x - DEPART) / (MARCHE - DEPART))) * 100 + "%";
-  poser("#conseil", fini ? "" : !parti ? d(`Roule jusqu’au marché avec ${E.lettres} ou les flèches`, `Drive to the market with ${E.lettres} or the arrows`) : duree < 9 ? d("Ralentis avant les bosses", "Slow down before the bumps") : rang === 0 && bord.v > 8 && x > TREMPLINS[0][0] - 34 && x < TREMPLINS[0][0] + 6 ? d("Freine avant le tremplin", "Brake before the ramp") : rang === 0 && bord.v > 9 && BOSSES.some(([b]) => x > b - 26 && x < b) ? d("Freine, la route est bosselée", "Brake, bumpy road ahead") : x > MARCHE - 34 ? d("Arrête-toi devant les étals", "Stop in front of the stalls") : "");
+  poser("#conseil", fini ? "" : !parti ? d(`Roule jusqu’au marché avec ${E.lettres} ou les flèches`, `Drive to the market with ${E.lettres} or the arrows`) : duree < 9 ? d("Ralentis avant les bosses", "Slow down before the bumps") : rang === 0 && bord.v > 8 && x > TREMPLINS[0][0] - 34 && x < TREMPLINS[0][0] + 6 ? d("Freine avant le tremplin", "Brake before the ramp") : rang === 0 && bord.v > 9 && BOSSES.some(([b]) => x > b - 26 && x < b) ? d("Freine, la route est bosselée", "Brake, bumpy road ahead") : x > MARCHE - 9 ? d("Arrête-toi ici", "Stop here") : x > MARCHE - 34 ? d("Passe la banderole, puis arrête-toi", "Pass the banner, then stop") : "");
 }
 
 // MARK: le volant
-const touches = new Set, t = (...k) => k.some(x => touches.has(x)) ? 1 : 0; let forcer = null;
+const touches = new Set, t = (...k) => k.some(x => touches.has(x)) ? 1 : 0; let forcer = null, freinage = false;
 addEventListener("keydown", e => {
   if (!joue || pause || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(Arrow|Space)/.test(e.code) && !(e.code === "Space" && document.activeElement?.tagName === "BUTTON")) e.preventDefault(); if (e.repeat) return; touches.add(e.code);
   const l = /^[a-z]$/i.test(e.key) ? e.key.toLowerCase() : { KeyR: "r", KeyC: "c", KeyM: "m" }[e.code]; if (l === "r") recommencer(); if (l === "c") { vue = (vue + 1) % 3; cam.neuve = true; } if (l === "m") { R.son = !R.son; E.noter(); }
@@ -51,7 +51,7 @@ addEventListener("keydown", e => {
 addEventListener("keyup", e => touches.delete(e.code)); addEventListener("blur", () => { touches.clear(); if (joue && !pause && !essai) E.menu(true); }); document.addEventListener("visibilitychange", () => { if (document.hidden && joue && !pause) E.menu(true); });
 addEventListener("ricochet-menu", e => { if (!joue) return; pause = e.detail; touches.clear(); if (pause) son.suspendre(); else { son.reprendre(); toile.focus(); } }); addEventListener("pasteques-reglages", () => son.regler()); addEventListener("contextmenu", e => e.preventDefault());
 function commandes() {
-  if (forcer) return forcer; if (fini) return { gaz: 0, frein: 1, volant: 0, main: 0 }; const a = t("KeyW", "ArrowUp"), b = t("KeyS", "ArrowDown"), recule = b && bord.v < .6;
+  if (forcer) return forcer; if (fini) return { gaz: 0, frein: 1, volant: 0, main: 0 }; const a = t("KeyW", "ArrowUp"), b = t("KeyS", "ArrowDown"), recule = b && !freinage && bord.v < .6; freinage = b && !recule; // Freiner jusqu’à l’arrêt ne fait pas reculer : il faut relâcher, puis rappuyer.
   return { gaz: a && bord.v > -.8 ? 1 : recule && !a ? -.6 : 0, frein: a && bord.v < -.8 || b && !recule ? 1 : !a && !b ? .06 : 0, volant: t("KeyD", "ArrowRight") - t("KeyA", "ArrowLeft"), main: t("Space") };
 }
 
