@@ -55,7 +55,7 @@ function dessiner(){
   carte.querySelector(".feuille").replaceChildren(...[["small",date.toLocaleDateString(langue,{month:"short"}).replace(".","")],["strong",date.getDate()]].map(([b,v])=>{const e=document.createElement(b);e.textContent=v;return e;}));
   const chiffre=temps?.toLocaleString(langue,{minimumFractionDigits:2,maximumFractionDigits:2});
   carte.querySelector("p").textContent=temps
-    ?(anglais?`Your time today: ${chiffre} s. Beat it, or come back tomorrow for a new run.`:`Ton temps du jour : ${chiffre} s. Bats-le, ou reviens demain pour une nouvelle piste.`)
+    ?(anglais?`Your time today: ${chiffre}\u00a0s. Beat it, or come back tomorrow for a new run.`:`Ton temps du jour : ${chiffre}\u00a0s. Bats-le, ou reviens demain pour une nouvelle piste.`)
     :(anglais?"A new ski run every day, the same for everyone.":"Une nouvelle descente à ski chaque jour, la même pour tout le monde.");
   const serie=carte.querySelector(".serie");
   serie.hidden=suite<2;
