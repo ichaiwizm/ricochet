@@ -1,0 +1,20 @@
+{
+ "fichiers": [
+  "atelier.css",
+  "atelier.html",
+  "atelier.mjs",
+  "atelier.paquet",
+  "atelier.wasm",
+  "commandes.js",
+  "couverture.jpg",
+  "epreuves.js",
+  "main.js",
+  "nuances.js",
+  "ouvrier.js",
+  "rendu.js",
+  "sortie.html",
+  "textes.js",
+  "trancher.js",
+  "voie.js"
+ ]
+}

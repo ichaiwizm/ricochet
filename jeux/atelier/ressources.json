@@ -1,0 +1,24 @@
+{
+ "nom": "atelier-d7791f7ec69d4953.gz",
+ "tag": "atelier-d7791f7ec69d4953",
+ "sha256": "d7791f7ec69d495322797b8d6396ea896c52e9364dbe9009fe6898d0e23c7529",
+ "octets": 27967707,
+ "taille": 31157265,
+ "contenus": [
+  [
+   "atelier.mjs",
+   68619,
+   "de221247e85f79b546bb181e6d3d96b8e612536b77775037e9571efee112737d"
+  ],
+  [
+   "atelier.paquet",
+   26785170,
+   "2578c1bf8dd95bb6eca2a73217a98aa714e9cdc5bf3a1033a363a2ba4712918c"
+  ],
+  [
+   "atelier.wasm",
+   4303476,
+   "1c92bba52a290094a94e8e8e64321d814d88028f4754e0e2be67fe36cd668bcb"
+  ]
+ ]
+}

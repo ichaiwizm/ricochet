@@ -1,0 +1,7 @@
+/atelier-*.gz
+/atelier/atelier.mjs
+/atelier/atelier.wasm
+/atelier/*.paquet
+/moteur-web/.sortie/
+/sources/travail/
+__pycache__/

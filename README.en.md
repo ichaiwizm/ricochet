@@ -12,13 +12,13 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 |---|---|---|---|
 | [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) | [![Lantern Run](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html?lang=en) |
 
-| The Tide House | The Hammer | The Convoy | The Spa |
+| The Tide House | The Workshop | The Hammer | The Convoy |
 |---|---|---|---|
-| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Convoy](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
+| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Workshop](images/vignettes/atelier.webp)](https://ichaiwizm.github.io/ricochet/atelier/atelier.html?lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Convoy](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html?lang=en) |
 
-| The Cube Island | The Comet City | Village in the Snow |
-|---|---|---|
-| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Comet City](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html?lang=en) | [![Village in the Snow](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html?lang=en) |
+| The Spa | The Cube Island | The Comet City | Village in the Snow |
+|---|---|---|---|
+| [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) | [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Comet City](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html?lang=en) | [![Village in the Snow](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html?lang=en) |
 
 | Lighthouse Island | Summer Chimes | Freewheel | After the Movie |
 |---|---|---|---|
@@ -111,6 +111,8 @@ To play **The Hammer**, run `node jeux/marteau/jouer.mjs`.
 To play **The Convoy**, a shooting game, run `node jeux/convoi/jouer.mjs`.
 
 To play **Lantern Run**, run `node jeux/lanternes/jouer.mjs`.
+
+To play **The Workshop**, run `node jeux/atelier/jouer.mjs`.
 
 To play **Hush**, a horror game for headphones, run `node jeux/chut/jouer.mjs`.
 

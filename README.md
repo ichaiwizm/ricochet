@@ -12,13 +12,13 @@ Des jeux et des petits mondes en 3D, gratuits, à jouer dans ton navigateur. San
 |---|---|---|---|
 | [![Le relais des toits](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html) | [![La ruelle du port](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html) | [![La descente aux lanternes](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html) |
 
-| La Maison des marées | Le marteau | Le convoi | Le salon de soin |
+| La Maison des marées | L’atelier | Le marteau | Le convoi |
 |---|---|---|---|
-| [![La Maison des marées](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees) | [![Le marteau](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) | [![Le convoi](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html) | [![Le salon de soin](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html) |
+| [![La Maison des marées](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees) | [![L’atelier](images/vignettes/atelier.webp)](https://ichaiwizm.github.io/ricochet/atelier/atelier.html) | [![Le marteau](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) | [![Le convoi](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html) |
 
-| L’île-cube | La ville de la comète | Village sous la neige |
-|---|---|---|
-| [![L’île-cube](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![La ville de la comète](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html) | [![Village sous la neige](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html) |
+| Le salon de soin | L’île-cube | La ville de la comète | Village sous la neige |
+|---|---|---|---|
+| [![Le salon de soin](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![La ville de la comète](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html) | [![Village sous la neige](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html) |
 
 | L’île au phare | Les carillons d’été | La roue libre | Après la séance |
 |---|---|---|---|
@@ -111,6 +111,8 @@ Pour **Le marteau**, lance `node jeux/marteau/jouer.mjs`.
 Pour **Le convoi**, un jeu de tir, lance `node jeux/convoi/jouer.mjs`.
 
 Pour **La descente aux lanternes**, lance `node jeux/lanternes/jouer.mjs`.
+
+Pour **L’atelier**, lance `node jeux/atelier/jouer.mjs`.
 
 Pour **Chut**, un jeu d’horreur au casque, lance `node jeux/chut/jouer.mjs`.
 

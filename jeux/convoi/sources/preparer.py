@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Les objets de la bibliothèque vers le navigateur : maillages allégés et rangés serré, images en WebP.
 
-  preparer.py <actifs> <sortie> [objet...]
+  preparer.py [--regles <regles.json>] <actifs> <sortie> [objet...]
 Demande numpy, pillow, texture2ddecoder et meshoptimizer. Les originaux ne sont que lus.
 
 Pour chaque objet : fiche.json est la fiche d'origine, avec les nouvelles plages, ce que lit la simulation ;
@@ -55,6 +55,7 @@ def tailler(v, r, part):
     return neuf
 
 def main():
+    if sys.argv[1] == "--regles": REGLES.update(json.loads(pathlib.Path(sys.argv[2]).read_text())); del sys.argv[1:3]
     src, but = map(pathlib.Path, sys.argv[1:3]); images = {}
     fait = but / "images.json"
     if fait.exists(): images = json.loads(fait.read_text())

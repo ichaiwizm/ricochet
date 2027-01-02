@@ -31,6 +31,7 @@ Les autres jeux n’ont que le français et l’anglais, rangés autrement.
 
 - Chut : toutes les phrases dans `jeux/chut/chut/textes.js`.
 - La descente aux lanternes : `jeux/lanternes/scene/langue.js`.
+- L’atelier : `jeux/atelier/atelier/textes.js`, et `commandes.js` pour la pause.
 - Le convoi : toutes les phrases dans `jeux/convoi/convoi/textes.js`.
 - Le marteau : dans `jeux/marteau/marteau/commandes.js` et `main.js`.
 - Le Village et la Maison des marées : les phrases françaises dans `gestes.json` et leur

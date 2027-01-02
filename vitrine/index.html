@@ -30,7 +30,7 @@ h3{font-size:20px;letter-spacing:-.035em;line-height:1.2}
 #catastrophes b{grid-area:1/2/span 2;padding:15px 30px;border-radius:40px;background:#c5341f;font-size:20px;line-height:1.2;box-shadow:0 4px 0 #7d2014}
 #catastrophes:is(:hover,:focus-visible) b{background:#a83021}
 /* Les autres jeux */
-#jeux{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px}
+#jeux{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);gap:20px 18px}
 #jeux a{display:flex;flex-direction:column;background:white;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 5px 0 #e7dcc9}
 #jeux img{aspect-ratio:16/9}
 #jeux h3{margin:12px 16px 2px}
@@ -38,9 +38,10 @@ h3{font-size:20px;letter-spacing:-.035em;line-height:1.2}
 #jeux a{position:relative}
 #jeux p{margin:0 16px 15px;font-size:15px;line-height:1.35;color:#4b4f55}
 #jeux a:is(:hover,:focus-visible) h3{color:#a83021;text-decoration:underline;text-decoration-thickness:2px}
-/* La porte vers les jeux publiés : une carte comme les autres, avec quatre vraies images. */
-#jeux .plus{background:#146256;color:white;box-shadow:0 5px 0 #0b4038}
-#jeux .plus img{background:#146256}
+/* La porte vers les jeux publiés : un bandeau sur toute la rangée, avec quatre vraies images.
+   Les cartes suivantes remontent dans les cases qu'il laisse, sur quatre, trois ou deux colonnes. */
+#jeux .plus{grid-column:1/-1;display:grid;grid-template-columns:minmax(210px,1fr) 3fr;align-items:center;background:#146256;color:white;box-shadow:0 5px 0 #0b4038}
+#jeux .plus img{order:1;aspect-ratio:64/9;height:100%;object-fit:cover}
 #jeux .plus p{color:#dff0ea}
 #jeux .plus:is(:hover,:focus-visible) h3{color:white}
 .aussi{margin:16px 0 0;font-size:16px}
@@ -94,6 +95,8 @@ footer{display:grid;gap:8px;font-size:15px}
 }
 @media(max-width:740px){
  #jeux{grid-template-columns:1fr 1fr;gap:14px 12px}
+ #jeux .plus{grid-template-columns:1fr}
+ #jeux .plus img{order:0;aspect-ratio:32/9;height:auto}
  #jeux h3{margin:10px 12px 2px;font-size:17px}
  #jeux p{margin:0 12px 12px;font-size:14px}
  #catastrophes .mots{grid-template-columns:1fr}
@@ -123,9 +126,10 @@ footer{display:grid;gap:8px;font-size:15px}
 <a data-jeu id="relais" href="relais/relais.html"><img loading="lazy" width="640" height="360" src="vignettes/relais.webp" alt=""><h3 data-en="The Rooftop Relay">Le relais des toits</h3><p data-en="Race over the rooftops and relight the lighthouse.">Cours sur les toits et rallume le phare.</p></a>
 <a data-jeu id="village" href="village/visite.html"><img loading="lazy" width="640" height="360" src="vignettes/village.webp" alt=""><h3 data-en="The Tidal Village">Le Village des marées</h3><p data-en="Roam a harbour on foot or by bike until nightfall.">Visite un port à pied ou à vélo, jusqu’à la nuit.</p></a>
 <a data-jeu id="ruelle" href="ruelle/visite.html"><img loading="lazy" width="640" height="360" src="vignettes/ruelle.webp" alt=""><h3 data-en="The Harbour Lane">La ruelle du port</h3><p data-en="Walk Sayo down the stone lane to the water.">Descends la ruelle avec Sayo, jusqu’à l’eau.</p></a>
-<a class="plus" href="https://ricochet-jeux.pages.dev/?lang=fr" data-communaute><img width="640" height="360" src="vignettes/decouvrir.webp" alt=""><h3 data-en="Discover →">Découvrir →</h3><p data-en="Small games published on Ricochet. Yours can be next.">Des petits jeux publiés sur Ricochet. Le tien peut être le prochain.</p></a>
-<a data-jeu id="marees" href="village/marees.html?lieu=marees"><img loading="lazy" width="640" height="360" src="vignettes/marees.webp" alt=""><h3 data-en="The Tide House">La Maison des marées</h3><p data-en="Tidy the keeper’s porch before nightfall.">Remets en ordre la galerie du gardien avant la nuit.</p></a>
 <a data-jeu id="lanternes" href="lanternes/index.html"><img loading="lazy" width="640" height="360" src="vignettes/lanternes.webp" alt=""><h3 data-en="Lantern Run">La descente aux lanternes</h3><p data-en="Ski under every garland and beat the glow to the bottom.">Passe sous chaque guirlande et arrive avant la lueur.</p></a>
+<a class="plus" href="https://ricochet-jeux.pages.dev/?lang=fr" data-communaute><img width="1280" height="180" src="vignettes/decouvrir.webp" alt=""><div><h3 data-en="Discover →">Découvrir →</h3><p data-en="Small games published on Ricochet. Yours can be next.">Des petits jeux publiés sur Ricochet. Le tien peut être le prochain.</p></div></a>
+<a data-jeu id="marees" href="village/marees.html?lieu=marees"><img loading="lazy" width="640" height="360" src="vignettes/marees.webp" alt=""><h3 data-en="The Tide House">La Maison des marées</h3><p data-en="Tidy the keeper’s porch before nightfall.">Remets en ordre la galerie du gardien avant la nuit.</p></a>
+<a data-jeu id="atelier" href="atelier/atelier.html"><img loading="lazy" width="640" height="360" src="vignettes/atelier.webp" alt=""><h3 data-en="The Workshop">L’atelier</h3><p data-en="Slice, smash, burn, blow up. Ten challenges.">Coupe, casse, brûle, fais sauter. Dix défis.</p></a>
 <a data-jeu id="marteau" href="marteau/marteau.html"><img loading="lazy" width="640" height="360" src="vignettes/marteau.webp" alt=""><h3 data-en="The Hammer">Le marteau</h3><p data-en="Nail, pry, split. Every blow answers back.">Plante, arrache, fends. Chaque coup répond.</p></a>
 <a data-jeu id="convoi" href="convoi/convoi.html"><img loading="lazy" width="640" height="360" src="vignettes/convoi.webp" alt=""><h3 data-en="The Convoy">Le convoi</h3><p data-en="A shooting game. Stop the truck and its four soldiers.">Un jeu de tir. Arrête le camion et ses quatre soldats.</p></a>
 <a data-jeu id="soin" href="soin/soin.html"><img loading="lazy" width="640" height="360" src="vignettes/soin.webp" alt=""><h3 data-en="The Spa">Le salon de soin</h3><p data-en="Lather up, then rinse, at your fingertips.">Fais mousser puis rince, au bout des doigts.</p></a>
