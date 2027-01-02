@@ -1,0 +1,66 @@
+name: Jouer les activités de Ricochet sous Windows
+on:
+  push:
+    tags: ["controle-jeux-windows-0"]
+permissions:
+  contents: read
+concurrency: controle-jeux-windows-0
+jobs:
+  jeux:
+    if: >-
+      github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' &&
+      github.triggering_actor == 'ichaiwizm' && github.ref == 'refs/tags/controle-jeux-windows-0' &&
+      github.event.created == true && github.event.deleted == false && github.event.forced == false &&
+      github.run_attempt == 1
+    name: ${{ matrix.nom }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nom: 'fr-1', langue: fr, duree: 30, activites: "jeu/catastrophes monde/comete monde/estuaire" }
+          - { nom: 'fr-2', langue: fr, duree: 30, activites: "jeu/relais-des-toits monde/alpin monde/rouages" }
+          - { nom: 'fr-3', langue: fr, duree: 30, activites: "jeu/soin monde/phare monde/postier" }
+          - { nom: 'fr-4', langue: fr, duree: 30, activites: "jeu/ile-cube monde/embruns monde/village-marees" }
+          - { nom: 'fr-5', langue: fr, duree: 30, activites: "jeu/col-de-braise jeu/marteau monde/remise" }
+          - { nom: 'fr-6', langue: fr, duree: 30, activites: "jeu/averse monde/ruelle monde/traverse" }
+          - { nom: 'fr-7', langue: fr, duree: 30, activites: "jeu/perles-jumelles jeu/chut monde/lisiere" }
+          - { nom: 'en-1', langue: en, duree: 20, activites: "jeu/ile-cube jeu/soin jeu/marteau" }
+          - { nom: 'en-2', langue: en, duree: 20, activites: "jeu/catastrophes jeu/relais-des-toits monde/village-marees" }
+          - { nom: 'en-3', langue: en, duree: 20, activites: "jeu/col-de-braise jeu/averse jeu/perles-jumelles jeu/chut" }
+    steps:
+      - name: Installer comme un joueur et jouer
+        shell: pwsh
+        env:
+          LANGUE: ${{ matrix.langue }}
+          DUREE: ${{ matrix.duree }}
+          ACTIVITES: ${{ matrix.activites }}
+          REPETITION: '1'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $racine = Join-Path $env:RUNNER_TEMP 'ricochet'
+          New-Item -ItemType Directory -Path $racine, (Join-Path $racine 'jeux'), (Join-Path $racine 'images') | Out-Null
+          Set-Location -LiteralPath $racine
+          function Recevoir([string]$Adresse, [string]$Nom, [string]$Empreinte) {
+            curl.exe --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --retry 2 --max-time 360 --output $Nom $Adresse
+            if ($LASTEXITCODE -ne 0) { throw "Échec du téléchargement de $Nom" }
+            if ((Get-FileHash -LiteralPath $Nom -Algorithm SHA256).Hash -ne $Empreinte) { throw "Empreinte incorrecte pour $Nom" }
+          }
+          $sources = "https://raw.githubusercontent.com/ichaiwizm/ricochet/$env:GITHUB_SHA"
+          Recevoir "$sources/jeux/jouer.py" 'jeux/jouer.py' 'cfaaba19b6bfa71e71b6fbccf3a8667c21410b95e4decc2065ac51b9ad18c5b4'
+          Recevoir "$sources/jeux/gestes.py" 'jeux/gestes.py' '9d74071a70943eda20c065d5741e8e910a3b35a059d05de26814b2cd86a23c07'
+          Recevoir "$sources/jeux/gestes.json" 'jeux/gestes.json' '772e470b78390991cdb98b9a41b84103cae8afca79ce9a2795f081e82f547790'
+          Recevoir "$sources/jeux/element.ps1" 'jeux/element.ps1' '32be06715f6f2918e1434bac72e9910f0535d54cc4b2660c24ff0ece36fdf8da'
+          Recevoir "$sources/jeux/lancer.ps1" 'jeux/lancer.ps1' '0aa529d292f17936f1247e05b003b71268b3124b56df7549c1b0a34895127438'
+          Recevoir "$sources/jeux/commandes.py" 'jeux/commandes.py' '03198a3c73285ea62142405580f7a6e3cff6962934b3c8820dad2e69d2c455b9'
+          Recevoir 'https://github.com/ichaiwizm/ricochet/releases/download/essai-distribution-6/Ricochet-Public-6-Windows-x64.exe' 'Ricochet-Public-6-Windows-x64.exe' 'a113baa8a00ee06679b2776fa975026fbd94227cfccab9173480cb4125f163a8'
+          jeux/lancer.ps1 -Installateur "$racine/Ricochet-Public-6-Windows-x64.exe" -Images "$racine/images" -Application '7de73ce7d5b1a8f24e104a4db1bd3dfe7aa31029bd3e588e135a14dc54f67d65' -Commandes '2ac409016c9ec2085e4501c526a5bb0a7eea69352c4282fd29efc7cdccc2624c' -Activites ($env:ACTIVITES -split ' ')
+          exit $LASTEXITCODE
+      - name: Garder les images une journée
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: images-${{ matrix.nom }}
+          path: ${{ runner.temp }}/ricochet/images
+          retention-days: 1
