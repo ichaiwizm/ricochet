@@ -8,13 +8,13 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)** · Five meteors to bring down the red tower. Win a challenge, then send it to a friend with your score to beat.
 
-| The Rooftop Relay | The Tidal Village | The Harbour Lane |
-|---|---|---|
-| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) |
+| The Rooftop Relay | The Tidal Village | The Harbour Lane | Lantern Run |
+|---|---|---|---|
+| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) | [![Lantern Run](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html?lang=en) |
 
-| The Tide House | The Hammer | The Spa |
-|---|---|---|
-| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
+| The Tide House | The Hammer | The Convoy | The Spa |
+|---|---|---|---|
+| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Convoy](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
 
 | The Cube Island | The Comet City | Village in the Snow |
 |---|---|---|
@@ -34,10 +34,10 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 ## Make your own game
 
-Change the idea, then paste this prompt into ChatGPT, Claude or your coding agent. It builds the game, shows it to you and can put it on [Discover](https://ricochet-jeux.pages.dev/?lang=en) once you agree.
+Change the idea, then copy this prompt. In a plain chat like ChatGPT or Claude, you get a page to open and play on your computer. With a coding agent, you get a game you can also publish on [Discover](https://ricochet-jeux.pages.dev/?lang=en).
 
 ```text
-Make an original game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. The result is a single .ricochet file, the one Discover accepts. If part of my idea cannot be published yet, tell me before you start. Play the game to the end, show it to me, then offer to publish it on Discover. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key. In a plain chat with no file access, return one self-contained index.html that runs offline in a browser, with no external dependencies, and tell me it is for playing at home and cannot be sent to Discover.
+Make an original game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. In a plain chat with no file access, return one self-contained index.html that runs offline in a browser, with no external dependencies, and tell me it is for playing at home and cannot be sent to Discover. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. The result is a single .ricochet file, the one Discover accepts. If part of my idea cannot be published yet, tell me before you start. Play the game to the end, show it to me, then offer to publish it on Discover. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key.
 ```
 
 Is your game ready? [Publish it](https://ricochet-jeux.pages.dev/?lang=en#publier) with its .ricochet file, or read the [publishing guide](programmes/publier.en.md).
@@ -107,6 +107,10 @@ For **The Rooftop Relay**, run `node jeux/relais/jouer.mjs` from the same folder
 To open **The Spa**, run `node jeux/soin/jouer.mjs`.
 
 To play **The Hammer**, run `node jeux/marteau/jouer.mjs`.
+
+To play **The Convoy**, a shooting game, run `node jeux/convoi/jouer.mjs`.
+
+To play **Lantern Run**, run `node jeux/lanternes/jouer.mjs`.
 
 To play **Hush**, a horror game for headphones, run `node jeux/chut/jouer.mjs`.
 

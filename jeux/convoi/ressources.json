@@ -1,0 +1,29 @@
+{
+ "nom": "convoi-7d28898735640791.gz",
+ "tag": "convoi-7d28898735640791",
+ "sha256": "7d288987356407914d6db050feede43da2e3c04bb5b6461e06d57fe777665000",
+ "octets": 39061659,
+ "taille": 43299080,
+ "contenus": [
+  [
+   "convoi.mjs",
+   66256,
+   "f27e4272c0736c9d6dbfd3778c0397e32269f77b94dc5ca9e0985ad0ee6ccb62"
+  ],
+  [
+   "convoi.paquet",
+   30212617,
+   "5773ec2c6ff1eb9edffcbda0617dad9ecdd9a26de4ab1a0de12b44c68a86e931"
+  ],
+  [
+   "convoi.wasm",
+   5256633,
+   "aae6314facaa6ea7aec0eaa07b0ac78764be3b1386ffeaffb010d7ab5b6fb353"
+  ],
+  [
+   "grand.paquet",
+   7763574,
+   "bce32746bbd35413411dc14857076e784c2a6ba06c2c8934224db5781d5f8557"
+  ]
+ ]
+}

@@ -30,6 +30,8 @@ oubliés. Pour voir le résultat, ajoute `?lang=es` à l’adresse du jeu.
 Les autres jeux n’ont que le français et l’anglais, rangés autrement.
 
 - Chut : toutes les phrases dans `jeux/chut/chut/textes.js`.
+- La descente aux lanternes : `jeux/lanternes/scene/langue.js`.
+- Le convoi : toutes les phrases dans `jeux/convoi/convoi/textes.js`.
 - Le marteau : dans `jeux/marteau/marteau/commandes.js` et `main.js`.
 - Le Village et la Maison des marées : les phrases françaises dans `gestes.json` et leur
   traduction dans `anglais.json`, côte à côte dans `jeux/village/scene/mondes/`. Les mots

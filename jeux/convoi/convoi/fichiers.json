@@ -1,0 +1,21 @@
+{
+ "fichiers": [
+  "commandes.js",
+  "convoi.css",
+  "convoi.html",
+  "convoi.mjs",
+  "convoi.paquet",
+  "convoi.wasm",
+  "couverture.jpg",
+  "episode/convoi.json",
+  "episode/joueur.json",
+  "grand.paquet",
+  "main.js",
+  "nuances.js",
+  "ouvrier.js",
+  "rendu.js",
+  "sortie.html",
+  "textes.js",
+  "voie.js"
+ ]
+}

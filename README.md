@@ -8,13 +8,13 @@ Des jeux et des petits mondes en 3D, gratuits, à jouer dans ton navigateur. San
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou)** · Cinq météores pour abattre la tour rouge. Réussis un défi, puis envoie-le à un ami avec ton score à battre.
 
-| Le relais des toits | Le Village des marées | La ruelle du port |
-|---|---|---|
-| [![Le relais des toits](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html) | [![La ruelle du port](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html) |
+| Le relais des toits | Le Village des marées | La ruelle du port | La descente aux lanternes |
+|---|---|---|---|
+| [![Le relais des toits](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html) | [![La ruelle du port](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html) | [![La descente aux lanternes](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html) |
 
-| La Maison des marées | Le marteau | Le salon de soin |
-|---|---|---|
-| [![La Maison des marées](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees) | [![Le marteau](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) | [![Le salon de soin](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html) |
+| La Maison des marées | Le marteau | Le convoi | Le salon de soin |
+|---|---|---|---|
+| [![La Maison des marées](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees) | [![Le marteau](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) | [![Le convoi](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html) | [![Le salon de soin](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html) |
 
 | L’île-cube | La ville de la comète | Village sous la neige |
 |---|---|---|
@@ -34,10 +34,10 @@ Des jeux et des petits mondes en 3D, gratuits, à jouer dans ton navigateur. San
 
 ## Crée ton propre jeu
 
-Remplace l’idée, puis colle ce message dans ChatGPT, Claude ou ton agent de code. Il fabrique le jeu, te le montre et peut le mettre dans [Découvrir](https://ricochet-jeux.pages.dev/?lang=fr) avec ton accord.
+Remplace l’idée, puis copie ce message. Dans une simple discussion, avec ChatGPT ou Claude, tu reçois une page à ouvrir pour jouer chez toi. Avec un agent de code, tu reçois un jeu que tu peux aussi publier dans [Découvrir](https://ricochet-jeux.pages.dev/?lang=fr).
 
 ```text
-Crée un jeu original avec un but, des commandes, une victoire et un moyen de rejouer. Mon idée est une course 3D avec dérapages. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le et suis programmes/agent.md du début à la fin. Le résultat est un seul fichier .ricochet, celui que Découvrir accepte. Si une partie de mon idée ne peut pas encore être publiée, dis-le-moi avant de commencer. Joue jusqu’au bout, montre-moi le jeu, puis propose-moi de le publier dans Découvrir. Avant l’envoi, fais-moi confirmer le pseudonyme et mes droits sur toutes les ressources, et rappelle-moi que le jeu, son fichier et ce nom seront publics. Envoie une seule fois, suis le résultat sans renvoyer, donne-moi le lien pour jouer et dis-moi comment mettre à jour ou retirer le jeu. N’affiche jamais ma clé privée. En simple discussion, sans accès aux fichiers, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe, et précise-moi qu’il sert à jouer chez moi et ne peut pas être envoyé à Découvrir.
+Crée un jeu original avec un but, des commandes, une victoire et un moyen de rejouer. Mon idée est une course 3D avec dérapages. En simple discussion, sans accès aux fichiers, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe, et précise-moi qu’il sert à jouer chez moi et ne peut pas être envoyé à Découvrir. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le et suis programmes/agent.md du début à la fin. Le résultat est un seul fichier .ricochet, celui que Découvrir accepte. Si une partie de mon idée ne peut pas encore être publiée, dis-le-moi avant de commencer. Joue jusqu’au bout, montre-moi le jeu, puis propose-moi de le publier dans Découvrir. Avant l’envoi, fais-moi confirmer le pseudonyme et mes droits sur toutes les ressources, et rappelle-moi que le jeu, son fichier et ce nom seront publics. Envoie une seule fois, suis le résultat sans renvoyer, donne-moi le lien pour jouer et dis-moi comment mettre à jour ou retirer le jeu. N’affiche jamais ma clé privée.
 ```
 
 Ton jeu est prêt ? [Publie-le](https://ricochet-jeux.pages.dev/?lang=fr#publier) avec son fichier .ricochet, ou lis le [guide d’envoi](programmes/publier.md).
@@ -107,6 +107,10 @@ Pour **Le relais des toits**, lance `node jeux/relais/jouer.mjs` depuis le même
 Le salon se lance avec `node jeux/soin/jouer.mjs`.
 
 Pour **Le marteau**, lance `node jeux/marteau/jouer.mjs`.
+
+Pour **Le convoi**, un jeu de tir, lance `node jeux/convoi/jouer.mjs`.
+
+Pour **La descente aux lanternes**, lance `node jeux/lanternes/jouer.mjs`.
 
 Pour **Chut**, un jeu d’horreur au casque, lance `node jeux/chut/jouer.mjs`.
 

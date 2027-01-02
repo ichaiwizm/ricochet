@@ -38,7 +38,7 @@ function lancer(g) {
 }
 const oublier = () => { try { localStorage.removeItem(GARDE); } catch {} };
 function garder() { depuis = 0; if (!joue) return; const etat = vue()[10] ? "" : S(M._ch_sauver()); if (!etat) { oublier(); return; } if (etat === dernier) return; dernier = etat; try { localStorage.setItem(GARDE, JSON.stringify({ v: 1, graine, etat })); } catch {} }
-function finir() { joue = false; oublier(); parler({ taire: true }); son?.suspend(); document.exitPointerLock?.(); document.body.classList.remove("joue"); $("#dedans").hidden = true; $("#note").hidden = true; $("#ouverture").hidden = false; ouvrir(); }
+function finir() { joue = false; oublier(); parler({ taire: true }); son?.suspend(); rendre(); document.body.classList.remove("joue"); $("#dedans").hidden = true; $("#note").hidden = true; $("#ouverture").hidden = false; ouvrir(); }
 const vue = () => { const p = M._ch_vue() >> 2; return M.HEAPF32.subarray(p, p + 16); };
 
 // MARK: le son
@@ -59,7 +59,15 @@ let cap = 0, site = 0, douxC = 0, douxS = 0, accroupi = false, agir = false, pas
 const lit = () => dit?.textes.some(t => t[0] === "note");
 function regarder(x, y) { const k = .0021 * R.souris; cap -= x * k; site = Math.max(-1.4, Math.min(1.4, site - y * k)); }
 function tenir() { if (!essai && toile.requestPointerLock && document.pointerLockElement !== toile) { const p = toile.requestPointerLock(); p?.catch?.(() => {}); } }
-document.addEventListener("pointerlockchange", () => { if (!document.pointerLockElement && joue && !pause && document.hasFocus()) E.menu(true); });
+// tenue : le pointeur est pris par la partie en cours. Rendu alors sans qu'on l'ait demandé, c'est Échap ou une vraie perte : la pause s'ouvre.
+// L'annonce arrive parfois en retard, sur une machine lente : un pointeur rendu pour la pause et annoncé après la reprise se reprend, sans rouvrir la pause.
+let tenue = false;
+const rendre = () => { tenue = false; document.exitPointerLock?.(); };
+document.addEventListener("pointerlockchange", () => {
+  if (document.pointerLockElement) { tenue = joue && !pause; if (!tenue) rendre(); return; }
+  const perdue = tenue; tenue = false; if (!joue || pause) return;
+  if (!perdue) tenir(); else if (document.hasFocus()) E.menu(true);
+});
 addEventListener("keydown", e => {
   if (!joue || pause || e.ctrlKey && e.code !== "ControlLeft" || e.metaKey) return; if (/^(Key[WASDEFCH]|Arrow|Space|Shift|Enter)/.test(e.code)) e.preventDefault(); if (e.repeat) return; bas.add(e.code);
   if (e.code === "KeyE" || e.code === "Enter") { if (lit()) passer = true; else agir = true; } if (e.code === "KeyC") accroupi = !accroupi; if (e.code === "KeyH") conseiller(but(dit?.etape), 8);
@@ -70,7 +78,7 @@ $("#note").addEventListener("pointerdown", () => { passer = true; }); addEventLi
 addEventListener("pointermove", e => { if (!joue || pause || lit()) return; if (document.pointerLockElement === toile) regarder(Math.max(-180, Math.min(180, e.movementX)), Math.max(-180, Math.min(180, e.movementY))); else if (glisse) { regarder(2 * (e.clientX - glisse[0]), 2 * (e.clientY - glisse[1])); glisse = [e.clientX, e.clientY]; } });
 addEventListener("ricochet-menu", e => {
   if (!joue) return; pause = e.detail; bas.clear(); clic = agir = passer = false;
-  if (pause) { document.exitPointerLock?.(); document.body.classList.remove("joue"); entendre(0, true); garder(); niveau = R.intensite; setTimeout(() => { if (pause) son?.suspend(); }, 400); }
+  if (pause) { rendre(); document.body.classList.remove("joue"); entendre(0, true); garder(); niveau = R.intensite; setTimeout(() => { if (pause) son?.suspend(); }, 400); }
   else {
     // Changer l'intensité garde l'endroit exact de la partie.
     if (niveau !== R.intensite) { const a = T(S(M._ch_sauver())); M._ch_commencer(graine, R.intensite / 2, a); M._free(a); }

@@ -38,11 +38,9 @@ h3{font-size:20px;letter-spacing:-.035em;line-height:1.2}
 #jeux a{position:relative}
 #jeux p{margin:0 16px 15px;font-size:15px;line-height:1.35;color:#4b4f55}
 #jeux a:is(:hover,:focus-visible) h3{color:#a83021;text-decoration:underline;text-decoration-thickness:2px}
-/* Découvrir termine la dernière ligne, quel que soit le nombre de cartes avant lui. */
-#jeux .plus{grid-column:1/-1;justify-content:center;background:#146256;color:white;padding:4px 10px;box-shadow:0 5px 0 #0b4038}
-@media(min-width:1001px){#jeux .plus:nth-child(4n+2){grid-column:2/-1}#jeux .plus:nth-child(4n+3){grid-column:3/-1}#jeux .plus:nth-child(4n){grid-column:4/-1}}
-@media(min-width:741px) and (max-width:1000px){#jeux .plus:nth-child(3n+2){grid-column:2/-1}#jeux .plus:nth-child(3n){grid-column:3/-1}}
-@media(max-width:740px){#jeux .plus:nth-child(2n){grid-column:2/-1}}
+/* La porte vers les jeux publiés : une carte comme les autres, avec quatre vraies images. */
+#jeux .plus{background:#146256;color:white;box-shadow:0 5px 0 #0b4038}
+#jeux .plus img{background:#146256}
 #jeux .plus p{color:#dff0ea}
 #jeux .plus:is(:hover,:focus-visible) h3{color:white}
 .aussi{margin:16px 0 0;font-size:16px}
@@ -125,8 +123,11 @@ footer{display:grid;gap:8px;font-size:15px}
 <a data-jeu id="relais" href="relais/relais.html"><img loading="lazy" width="640" height="360" src="vignettes/relais.webp" alt=""><h3 data-en="The Rooftop Relay">Le relais des toits</h3><p data-en="Race over the rooftops and relight the lighthouse.">Cours sur les toits et rallume le phare.</p></a>
 <a data-jeu id="village" href="village/visite.html"><img loading="lazy" width="640" height="360" src="vignettes/village.webp" alt=""><h3 data-en="The Tidal Village">Le Village des marées</h3><p data-en="Roam a harbour on foot or by bike until nightfall.">Visite un port à pied ou à vélo, jusqu’à la nuit.</p></a>
 <a data-jeu id="ruelle" href="ruelle/visite.html"><img loading="lazy" width="640" height="360" src="vignettes/ruelle.webp" alt=""><h3 data-en="The Harbour Lane">La ruelle du port</h3><p data-en="Walk Sayo down the stone lane to the water.">Descends la ruelle avec Sayo, jusqu’à l’eau.</p></a>
+<a class="plus" href="https://ricochet-jeux.pages.dev/?lang=fr" data-communaute><img width="640" height="360" src="vignettes/decouvrir.webp" alt=""><h3 data-en="Discover →">Découvrir →</h3><p data-en="Small games published on Ricochet. Yours can be next.">Des petits jeux publiés sur Ricochet. Le tien peut être le prochain.</p></a>
 <a data-jeu id="marees" href="village/marees.html?lieu=marees"><img loading="lazy" width="640" height="360" src="vignettes/marees.webp" alt=""><h3 data-en="The Tide House">La Maison des marées</h3><p data-en="Tidy the keeper’s porch before nightfall.">Remets en ordre la galerie du gardien avant la nuit.</p></a>
+<a data-jeu id="lanternes" href="lanternes/index.html"><img loading="lazy" width="640" height="360" src="vignettes/lanternes.webp" alt=""><h3 data-en="Lantern Run">La descente aux lanternes</h3><p data-en="Ski under every garland and beat the glow to the bottom.">Passe sous chaque guirlande et arrive avant la lueur.</p></a>
 <a data-jeu id="marteau" href="marteau/marteau.html"><img loading="lazy" width="640" height="360" src="vignettes/marteau.webp" alt=""><h3 data-en="The Hammer">Le marteau</h3><p data-en="Nail, pry, split. Every blow answers back.">Plante, arrache, fends. Chaque coup répond.</p></a>
+<a data-jeu id="convoi" href="convoi/convoi.html"><img loading="lazy" width="640" height="360" src="vignettes/convoi.webp" alt=""><h3 data-en="The Convoy">Le convoi</h3><p data-en="A shooting game. Stop the truck and its four soldiers.">Un jeu de tir. Arrête le camion et ses quatre soldats.</p></a>
 <a data-jeu id="soin" href="soin/soin.html"><img loading="lazy" width="640" height="360" src="vignettes/soin.webp" alt=""><h3 data-en="The Spa">Le salon de soin</h3><p data-en="Lather up, then rinse, at your fingertips.">Fais mousser puis rince, au bout des doigts.</p></a>
 <a data-jeu id="cube" href="cube/cube.html"><img loading="lazy" width="640" height="360" src="vignettes/jardins.webp" alt=""><h3 data-en="The Cube Island">L’île-cube</h3><p data-en="Turn the model and follow the stream.">Tourne la maquette et suis le cours de l’eau.</p></a>
 <a data-jeu id="comete" href="petits-mondes/comete.html"><img loading="lazy" width="640" height="360" src="vignettes/comete.webp" alt=""><h3 data-en="The Comet City">La ville de la comète</h3><p data-en="Frame the comet at three moments of its journey.">Cadre la comète à trois instants de sa traversée.</p></a>
@@ -143,12 +144,11 @@ footer{display:grid;gap:8px;font-size:15px}
 <a data-jeu id="col-de-braise" href="exemples/col-de-braise.html"><img loading="lazy" width="640" height="360" src="vignettes/col-de-braise.webp" alt=""><h3 data-en="Ember Pass">Col de braise</h3><p data-en="Drift through the bends and beat the blue car.">Dérape dans les virages et bats la voiture bleue.</p></a>
 <a data-jeu id="averse" href="exemples/averse.html"><img loading="lazy" width="640" height="360" src="vignettes/averse.webp" alt=""><h3 data-en="Downpour at the Baths">L’averse des bains</h3><p data-en="Solve the case of the three umbrellas.">Mène l’enquête pour rendre trois parapluies.</p></a>
 <a data-jeu id="perles-jumelles" href="exemples/perles-jumelles.html"><img loading="lazy" width="640" height="360" src="vignettes/perles-jumelles.webp" alt=""><h3 data-en="Twin Pearls">Perles jumelles</h3><p data-en="Two players, one keyboard.">Joue à deux sur le même clavier.</p></a>
-<a class="plus" href="https://ricochet-jeux.pages.dev/?lang=fr" data-communaute><h3 data-en="Discover →">Découvrir →</h3><p data-en="Games published by players. Yours can be next.">Les jeux publiés par les joueurs. Le tien peut être le prochain.</p></a>
 </section>
 <p class="aussi"><a data-jeu href="cube/cube.html?rendu=trait" data-en="See the island in pen and ink too →">Explorer aussi l’île-cube au trait →</a></p>
 <section id="creation">
 <h2><label for="idee" data-en="Make your own game">Crée ton propre jeu</label></h2>
-<p id="explication" data-en="Write your idea, copy the prompt and paste it into ChatGPT, Claude or your coding agent. It builds the game, plays it with you and can put it on Discover once you agree.">Écris ton idée, copie le message et colle-le dans ChatGPT, Claude ou ton agent de code. Il fabrique le jeu, te le montre et peut le mettre dans Découvrir avec ton accord.</p>
+<p id="explication" data-en="Write your idea and copy the prompt. In a plain chat like ChatGPT or Claude, you get a page to open and play on your computer. With a coding agent, you get a game you can also publish on Discover.">Écris ton idée et copie le message. Dans une simple discussion, avec ChatGPT ou Claude, tu reçois une page à ouvrir pour jouer chez toi. Avec un agent de code, tu reçois un jeu que tu peux aussi publier dans Découvrir.</p>
 <div class="champ">
 <textarea id="idee" maxlength="850" rows="2" placeholder="Une course 3D avec dérapages" aria-describedby="explication"></textarea>
 <button type="button" id="copier" data-en="Copy the prompt">Copier le message</button>

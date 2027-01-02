@@ -30,6 +30,8 @@ see the result, add `?lang=es` to the game address.
 The other games only have French and English, stored differently.
 
 - Hush: every sentence is in `jeux/chut/chut/textes.js`.
+- Lantern Run: `jeux/lanternes/scene/langue.js`.
+- The Convoy: every sentence is in `jeux/convoi/convoi/textes.js`.
 - The Hammer: in `jeux/marteau/marteau/commandes.js` and `main.js`.
 - The Village and the Tide House: French sentences in `gestes.json` and their translation in
   `anglais.json`, side by side in `jeux/village/scene/mondes/`. The words on the page are in

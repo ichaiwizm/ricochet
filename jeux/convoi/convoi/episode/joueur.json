@@ -1,0 +1,10 @@
+{
+  "corps": {"marche": 4.2, "course": 6.4, "accroupi": 2.1, "couche": 0.8, "vise": 0.55, "recule": 0.8, "saut": 0.55, "elan": 11, "freine": 14, "enLAir": 1.6, "glissade": 7.4, "tient": 0.85, "grimpe": 1.5},
+  "armes": [
+    {"objet": "fusil-assaut", "nom": "Fusil d'assaut", "balle": "7,62 × 39 M43", "automatique": true, "cadence": 10, "chargeur": 30, "reserve": 150, "recharge": 2.2, "rechargeVide": 2.8, "sortie": 0.55, "range": 0.35, "viser": 0.24, "grossit": 1.5, "gerbe": 0.8, "hanche": 24, "marche": 18, "enLAir": 45, "chauffe": 1.6, "monte": 6.5, "cote": 3, "revient": 7, "poids": 0.95},
+    {"objet": "fusil-sniper", "nom": "Fusil de sniper", "balle": ".308 Winchester", "cadence": 0.8, "chargeur": 5, "reserve": 30, "recharge": 2.8, "rechargeVide": 3.4, "sortie": 0.8, "range": 0.45, "viser": 0.38, "grossit": 6, "gerbe": 0.15, "hanche": 60, "marche": 30, "enLAir": 80, "monte": 28, "cote": 5, "revient": 5, "poids": 0.88},
+    {"objet": "lance-roquettes", "nom": "Lance-roquettes", "balle": "roquette", "charge": 3000000, "cadence": 0.5, "chargeur": 1, "reserve": 4, "recharge": 3.6, "sortie": 0.9, "range": 0.5, "viser": 0.4, "grossit": 1.4, "gerbe": 3, "hanche": 40, "marche": 20, "enLAir": 60, "monte": 12, "cote": 4, "revient": 5, "poids": 0.8},
+    {"objet": "pistolet", "nom": "Pistolet", "balle": "9 mm", "cadence": 6, "chargeur": 7, "reserve": 42, "recharge": 1.5, "rechargeVide": 1.9, "sortie": 0.3, "range": 0.2, "viser": 0.16, "grossit": 1.2, "gerbe": 2, "hanche": 20, "marche": 12, "enLAir": 35, "chauffe": 4, "monte": 11, "cote": 3, "revient": 9, "poids": 1},
+    {"objet": "fusil-pompe", "nom": "Fusil à pompe", "balle": "chevrotine", "plombs": 9, "cadence": 1.2, "chargeur": 6, "reserve": 30, "uneParUne": true, "recharge": 0.55, "sortie": 0.55, "range": 0.35, "viser": 0.22, "grossit": 1.2, "gerbe": 22, "hanche": 16, "marche": 12, "enLAir": 30, "monte": 34, "cote": 8, "revient": 6, "poids": 0.95}
+  ]
+}

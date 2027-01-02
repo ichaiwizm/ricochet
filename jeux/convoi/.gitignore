@@ -1,0 +1,7 @@
+/convoi-*.gz
+/convoi/convoi.mjs
+/convoi/convoi.wasm
+/convoi/*.paquet
+/moteur-web/.sortie/
+/sources/travail/
+__pycache__/

@@ -35,7 +35,7 @@ async function jouer() {
 
   // MARK: état de la page
   const touches=new Set();
-  let actif=!entrees.ouvert, fige=false, dernier=0, aide=0, prise=null, manche=null, relachePrevu=false;
+  let actif=!entrees.ouvert, fige=false, dernier=0, aide=0, prise=null, manche=null, tenue=false;
   const tactile=()=>matchMedia("(pointer:coarse)").matches && !matchMedia("(any-pointer:fine)").matches;
   const capture=()=>document.pointerLockElement===toile;
   const axe=(plus, moins)=>Number(plus.some(c=>touches.has(c)))-Number(moins.some(c=>touches.has(c)));
@@ -44,7 +44,7 @@ async function jouer() {
     // Un navigateur peut refuser juste après Échap. Glisser reste alors possible.
     try { toile.requestPointerLock()?.catch?.(()=>{}); } catch {}
   }
-  function relacher() { if(capture()) { relachePrevu=true; document.exitPointerLock(); } }
+  function relacher() { tenue=false; if(capture()) document.exitPointerLock(); }
   function lacher() { touches.clear(); prise=null; poserManche(null); dernier=0; }
   function conseiller(s=7) { aide=s; }
 
@@ -118,9 +118,12 @@ async function jouer() {
     if(!entrees.molette(e) && !e.ctrlKey) m._regarder(-k*e.deltaX/innerHeight*.9, -k*e.deltaY/innerHeight*.9);
   }, {passive:false});
   document.addEventListener("pointerlockchange", ()=>{
-    if(capture()) return;
+    // L'annonce arrive parfois en retard sur une machine lente : la prise peut aboutir après la pause.
+    if(capture()) { tenue=actif; if(!tenue) document.exitPointerLock(); return; }
     touches.clear();
-    if(relachePrevu || entrees.ouvert || !document.hasFocus()) { relachePrevu=false; return; }
+    const perdue=tenue;
+    tenue=false;
+    if(!perdue || entrees.ouvert || !document.hasFocus()) return;
     // Le navigateur garde Échap pour lui quand il rend le pointeur : c'est une demande de pause.
     setTimeout(()=>{ if(!entrees.ouvert) entrees.menu(true); }, 60);
   });
@@ -141,7 +144,7 @@ async function jouer() {
     document.addEventListener("fullscreenchange", ()=>ecrire($("plein"), t(document.fullscreenElement ? "barre.fenetre" : "barre.plein")));
   }
   addEventListener("ricochet-menu", e=>{
-    actif=!e.detail; lacher(); sons?.pause(!actif);
+    actif=!e.detail; tenue=false; lacher(); sons?.pause(!actif);
     if(actif) { toile.focus({preventScroll:true}); requestAnimationFrame(image); }
   });
   addEventListener("ricochet-clavier", lacher);

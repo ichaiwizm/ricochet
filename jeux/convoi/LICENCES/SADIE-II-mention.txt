@@ -1,0 +1,4 @@
+Les directions des sons viennent de la base SADIE II, sujet D2, version 2-2.
+Copyright 2018, University of York. Licence Apache 2.0, texte dans SADIE-II.txt.
+Données modifiées pour Ricochet : directions choisies, réponses raccourcies et recalées.
+C. Armstrong, L. Thresh, D. Murphy, G. Kearney, "A Perceptual Evaluation of Individual and Non-Individual HRTFs: A Case Study of the SADIE II Database", Applied Sciences 8(11), 2029, 2018. doi 10.3390/app8112029

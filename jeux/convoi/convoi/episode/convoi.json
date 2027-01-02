@@ -1,0 +1,4 @@
+{
+  "petite": {"vehicules": ["camion"], "soldats": [4], "allure": 9, "halte": 185, "patienceMin": 330, "patienceMax": 450, "blessure": 0.28, "difficulte": 0.6},
+  "entiere": {"vehicules": ["jeep", "camion", "camion"], "soldats": [2, 4, 4], "allure": 9, "halte": 185, "intervalle": 24, "patienceMin": 420, "patienceMax": 560, "blessure": 0.16, "reserve": 120}
+}
