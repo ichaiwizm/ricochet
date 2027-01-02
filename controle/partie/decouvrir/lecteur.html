@@ -1,0 +1,865 @@
+<!doctype html>
+<!-- Lecteur Ricochet
+MIT License
+
+Copyright (c) 2027 Ricochet contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<html lang="fr"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VTt0pSqe5vnSwXHOxGuSUvNsFQPuP+siX5i09gw9kcg='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; img-src 'none'; media-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricochet</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#173547;font:16px/1.35 system-ui;min-height:100dvh;display:grid;place-items:center}
+main{width:min(96vw,max(270px,calc(177.77dvh - 270px)),1400px)}header,footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 0}
+h1,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(20px,3vw,34px);letter-spacing:-.05em}
+canvas{display:block;width:100%;border-radius:16px;touch-action:none}button{font:inherit;border:0;border-radius:24px;padding:10px 16px;background:#dce7e5;color:inherit;cursor:pointer}
+dialog{max-width:min(410px,94vw);border:0;border-radius:22px;padding:24px;color:inherit}dialog::backdrop{background:#10233299}
+dialog p{margin:16px 0}#reprendre{background:#056c60;color:white}output{font-weight:bold;font-variant-numeric:tabular-nums}
+</style>
+<main><header><div><h1></h1><p id="but"></p></div><output></output></header>
+<canvas width="1440" height="810"></canvas>
+<footer><span id="aide"></span><nav><button id="son">Son coupé</button> <button id="pause">Échap · Menu</button></nav></footer>
+</main>
+<dialog><h2></h2><p></p><button id="reprendre">Reprendre</button> <button id="quitter">Quitter</button></dialog>
+<script type="application/json" id="jeu">null</script>
+<script type="module">
+// Exécution déterministe. Seuls des nombres traversent la frontière avec les entrées.
+const operations = new Map(
+  Object.entries({
+    "+": (a, b) => a + b,
+    "-": (a, b) => a - b,
+    "*": (a, b) => a * b,
+    "/": (a, b) => (b === 0 ? 0 : a / b),
+    "%": (a, b) => (b === 0 ? 0 : a % b),
+    min: (a, b) => Math.min(a, b),
+    max: (a, b) => Math.max(a, b),
+    "<": (a, b) => +(a < b),
+    ">": (a, b) => +(a > b),
+    "=": (a, b) => +(a === b),
+    et: (a, b) => +!!(a && b),
+    ou: (a, b) => +!!(a || b),
+    sin: (a) => Math.sin(a),
+    cos: (a) => Math.cos(a),
+    abs: (a) => Math.abs(a),
+    entier: (a) => Math.floor(a),
+    racine: (a) => Math.sqrt(Math.max(a, 0)),
+    choix: (c, a, b) => (c ? a : b),
+  }),
+);
+const nouvellesOperations = new Map([
+  ["angle", (y, x) => Math.atan2(y, x)],
+  ["borne", (n, bas, haut) => Math.max(bas, Math.min(n, haut))],
+  ["distance", (dx, dy) => Math.hypot(dx, dy)],
+]);
+const nouveauxDessins = new Map([["triangle", 7], ["trait", 6]]);
+const sorties = new Map(
+  Object.entries({
+    fond: 1,
+    camera: 7,
+    bloc: 8,
+    balle: 5,
+    disque: 4,
+    rectangle: 5,
+    resultat: 1,
+    son: 2,
+    score: 1,
+  }),
+);
+const entrees = [
+  "gauche",
+  "droite",
+  "haut",
+  "bas",
+  "action",
+  "clic",
+  "px",
+  "py",
+  "temps",
+  "dt",
+];
+const nombre = (n) => {
+  if (!Number.isFinite(n) || Math.abs(n) > 1e8)
+    throw Error("Nombre hors limites.");
+  return n;
+};
+const liste = (v, max = 2048) => {
+  if (!Array.isArray(v) || v.length > max)
+    throw Error("Liste invalide ou trop longue.");
+  return v;
+};
+function verifierObjet(v, cles) {
+  if (
+    !v ||
+    Object.getPrototypeOf(v) !== Object.prototype ||
+    Object.keys(v).sort().join("|") !== cles.slice().sort().join("|") ||
+    !cles.every((k) => Object.hasOwn(v, k))
+  )
+    throw Error("Champs de programme incorrects.");
+}
+export function construire(jeu, suivi = null, commandes = null) {
+  const avance = jeu?.format === 3;
+  const duo = avance && jeu.joueurs === 2;
+  const entreesActives = duo
+    ? [...entrees, "gauche2", "droite2", "haut2", "bas2", "action2"]
+    : entrees;
+  verifierObjet(jeu, [
+    ...(avance ? ["joueurs"] : []),
+    ...(duo ? ["action2"] : []),
+    "format",
+    "titre",
+    "id",
+    "auteur",
+    "version",
+    "but",
+    "action",
+    "variables",
+    "programme",
+  ]);
+  if (
+    (avance ? ![1, 2].includes(jeu.joueurs) : jeu.format !== 2) ||
+    typeof jeu.id !== "string" ||
+    !/^[a-z][a-z0-9-]{0,47}$/.test(jeu.id) ||
+    typeof jeu.version !== "string" ||
+    !/^\d{1,5}\.\d{1,5}\.\d{1,5}$/.test(jeu.version)
+  )
+    throw Error("Format 2 ou 3, identifiant et version requis.");
+  function verifierTexte(s) {
+    if (
+      typeof s !== "string" ||
+      !s.trim() ||
+      s.length > 100 ||
+      (avance && /[\p{Cf}\p{Cs}]/u.test(s)) ||
+      /[<>\x00-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/u.test(s)
+    )
+      throw Error("Texte invalide.");
+  }
+  for (const s of [jeu.titre, jeu.auteur, jeu.but, jeu.action, ...(duo ? [jeu.action2] : [])])
+    verifierTexte(s);
+  const valeurs = new Map(entreesActives.map((k) => [k, 0]));
+  const noms = Object.keys(jeu.variables ?? {});
+  verifierObjet(jeu.variables, noms);
+  if (noms.length > 256) throw Error("Trop de variables.");
+  for (const nom of noms) {
+    if (!/^[a-z][a-z0-9_]{0,23}$/.test(nom) || valeurs.has(nom))
+      throw Error("Nom de variable interdit ou réservé.");
+    valeurs.set(nom, nombre(jeu.variables[nom]));
+  }
+  let formes = 0;
+  let taille = 0,
+    reste,
+    dessin,
+    lignes,
+    effets;
+  function verifierTaille(profondeur) {
+    if (++taille > 8192 || profondeur > 32)
+      throw Error("Programme trop complexe.");
+  }
+  function compter() {
+    if (--reste < 0) throw Error("Budget de calcul dépassé.");
+  }
+  function expression(v, p) {
+    verifierTaille(p);
+    if (typeof v === "number") {
+      nombre(v);
+      return () => v;
+    }
+    if (valeurs.has(v)) {
+      // Seules les références effectivement lues dans une expression comptent.
+      // Un mot dans un dialogue ou le nom d’une couleur ne déclare pas de touche.
+      if (commandes && entreesActives.includes(v)) commandes.add(v);
+      return () => valeurs.get(v);
+    }
+    const [nom, ...args] = liste(v, 4);
+    const f = operations.get(nom) ?? (avance ? nouvellesOperations.get(nom) : undefined);
+    if (!f || args.length !== f.length)
+      throw Error("Expression inconnue ou incomplète.");
+    const lire = args.map((a) => expression(a, p + 1));
+    // Une même forme peut servir à deux scènes, selon une valeur conditionnelle.
+    // Les expressions restent évaluées dans le même ordre que dans le lecteur local.
+    if (suivi && nom === "choix") {
+      const oui = formes++, non = formes++;
+      return () => {
+        compter();
+        const valeurs = lire.map((g) => g());
+        suivi.image.add(valeurs[0] ? oui : non);
+        return nombre(f(...valeurs));
+      };
+    }
+    return () => {
+      compter();
+      return nombre(f(...lire.map((g) => g())));
+    };
+  }
+  function bloc(instructions, p) {
+    verifierTaille(p);
+    const code = liste(instructions).map((instruction) => {
+      verifierTaille(p);
+      const [nom, ...args] = liste(instruction, 9);
+      const [a, b, c] = args;
+      if (nom === "poser" && args.length === 2 && noms.includes(a)) {
+        const lire = expression(b, p + 1);
+        return () => valeurs.set(a, lire());
+      }
+      if (nom === "si" && (args.length === 2 || args.length === 3)) {
+        const test = expression(a, p + 1),
+          oui = bloc(b, p + 1),
+          non = bloc(c === undefined ? [] : c, p + 1);
+        return () => (test() ? oui() : non());
+      }
+      if (
+        nom === "repeter" &&
+        args.length === 2 &&
+        Number.isInteger(a) &&
+        a >= 1 &&
+        a <= 128
+      ) {
+        const suite = bloc(b, p + 1);
+        return () => {
+          for (let i = 0; i < a; i++) {
+            compter();
+            suite();
+          }
+        };
+      }
+      if (avance && nom === "texte" && args.length === 5) {
+        // Le libellé est figé au chargement, sans interpolation ni accès au DOM.
+        verifierTexte(a);
+        const lire = args.slice(1).map((v) => expression(v, p + 1));
+        const indice = formes++;
+        return () => {
+          if (++lignes > 24 || dessin.length >= 512) throw Error("Trop de textes ou de formes.");
+          suivi?.image.add(indice);
+          dessin.push(["texte", a, ...lire.map((g) => g())]);
+        };
+      }
+      const arite = sorties.get(nom) ?? (avance ? nouveauxDessins.get(nom) : undefined);
+      if (arite !== args.length)
+        throw Error("Instruction inconnue ou nombre de paramètres incorrect.");
+      const effet = ["son", "score", "resultat"].includes(nom);
+      const indice = effet ? -1 : formes++;
+      const lire = args.map((v) => expression(v, p + 1));
+      return () => {
+        const valeurs = lire.map((g) => g());
+        if (effet) {
+          effets[nom] = valeurs;
+        } else {
+          if (dessin.length >= 512) throw Error("Trop de formes par image.");
+          suivi?.image.add(indice);
+          dessin.push([nom, ...valeurs]);
+        }
+      };
+    });
+    return () => {
+      for (const instruction of code) {
+        compter();
+        instruction();
+      }
+    };
+  }
+  const avancer = bloc(jeu.programme, 0);
+  if (suivi) {
+    suivi.total = formes;
+    suivi.image = new Set();
+  }
+  return (donnees = {}) => {
+    suivi?.image.clear();
+    reste = 30000;
+    lignes = 0;
+    dessin = [];
+    effets = {};
+    for (const nom of entreesActives) valeurs.set(nom, nombre(donnees[nom] ?? 0));
+    avancer();
+    if (!dessin.some(([type]) => type !== "fond" && type !== "camera"))
+      throw Error("Aucun dessin.");
+    return { dessin, ...effets };
+  };
+}
+
+// Lecteur commun. Les commandes validées décrivent une image entière.
+// Repère direct, Y vertical. La première commande 2D après un volume
+// termine la couche 3D en cours, pour les fonds et les indications.
+function dessinerJeu(canvas, commandes) {
+  const ctx = canvas.getContext("2d");
+  const produit = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const moins = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  const unite = (a) => {
+    const n = Math.hypot(...a);
+    return n > 1e-8 ? a.map((v) => v / n) : [0, 0, -1];
+  };
+  const croix = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const couleur = (c) => "#" + (c & 0xffffff).toString(16).padStart(6, "0");
+  const soleil = unite([-0.54, 0.88, 0.38]);
+  const proche = 0.025;
+  let oeil, droite, haut, avant, focale;
+
+  function camera(x, y, z, tx, ty, tz, champ) {
+    oeil = [x, y, z];
+    avant = unite(moins([tx, ty, tz], oeil));
+    droite = Math.hypot(avant[0], avant[2]) < 1e-7 ? [1, 0, 0] : unite([-avant[2], 0, avant[0]]);
+    haut = croix(droite, avant);
+    focale = 270 / Math.tan((Math.max(1, Math.min(175, champ)) * Math.PI) / 360);
+  }
+  function repere(p) {
+    const v = moins(p, oeil);
+    return [produit(v, droite), produit(v, haut), produit(v, avant)];
+  }
+  function ecran([x, y, z]) {
+    return [480 + (focale * x) / z, 270 - (focale * y) / z];
+  }
+  // Découper avant de diviser, même si la caméra traverse une arête.
+  function decouper(points) {
+    const visibles = [];
+    let a = points[points.length - 1];
+    for (const b of points) {
+      if (a[2] >= proche !== b[2] >= proche) {
+        const t = (proche - a[2]) / (b[2] - a[2]);
+        visibles.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]), proche]);
+      }
+      if (b[2] >= proche) visibles.push(b);
+      a = b;
+    }
+    return visibles;
+  }
+  function chemin(points) {
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (let i = 1; i < points.length; i++) ctx.lineTo(...points[i]);
+    ctx.closePath();
+  }
+  function teinte(c, niveau) {
+    // Une lumière chaude et un ciel plus froid dans les creux.
+    const canal = (v, froid) => Math.round(Math.min(255, v * (niveau + froid * (1 - niveau))));
+    return (
+      "rgb(" +
+      canal((c >> 16) & 255, 0) +
+      "," +
+      canal((c >> 8) & 255, 0.09) +
+      "," +
+      canal(c & 255, 0.22) +
+      ")"
+    );
+  }
+  const faces = [],
+    balles = [];
+  let budgetOmbres = 1024;
+  function bloc(x, y, z, largeur, hauteur, profondeur, c, rotation = 0) {
+    if (largeur <= 0 || hauteur <= 0 || profondeur <= 0) return;
+    const co = Math.cos(rotation),
+      si = Math.sin(rotation);
+    const axes = [
+      [co, 0, -si],
+      [0, 1, 0],
+      [si, 0, co],
+    ];
+    const rayons = [largeur / 2, hauteur / 2, profondeur / 2];
+    const centre = [x, y, z],
+      vue = moins(oeil, centre);
+    for (let i = 0; i < 3; i++) {
+      const projection = produit(axes[i], vue);
+      if (Math.abs(projection) <= rayons[i]) continue;
+      const normale = axes[i].map((v) => v * Math.sign(projection));
+      const milieu = centre.map((v, k) => v + normale[k] * rayons[i]);
+      const j = (i + 1) % 3,
+        l = (i + 2) % 3;
+      const sommets = [
+        [-1, -1],
+        [1, -1],
+        [1, 1],
+        [-1, 1],
+      ].map(([u, v]) => milieu.map((p, k) => p + u * rayons[j] * axes[j][k] + v * rayons[l] * axes[l][k]));
+      const visibles = decouper(sommets.map(repere));
+      if (visibles.length < 3) continue;
+      const points = visibles.map(ecran);
+      const gauche = Math.min(...points.map((p) => p[0])),
+        droite = Math.max(...points.map((p) => p[0]));
+      const bas = Math.max(...points.map((p) => p[1])),
+        haut = Math.min(...points.map((p) => p[1]));
+      if (droite < 0 || gauche > 960 || bas < 0 || haut > 540) continue;
+      const lumiere = 0.65 + 0.12 * normale[1] + 0.35 * produit(normale, soleil);
+      faces.push({
+        sommets,
+        normale,
+        milieu,
+        points,
+        c,
+        lumiere,
+        gauche,
+        droite,
+        haut,
+        bas,
+        axes,
+        rayons,
+        z: visibles.reduce((s, p) => s + p[2], 0) / visibles.length,
+      });
+    }
+  }
+  function balle(x, y, z, r, c) {
+    const milieu = [x, y, z],
+      [u, v, d] = repere(milieu);
+    if (r <= 0 || d < proche) return;
+    // Le contour d'une sphère en perspective est une ellipse hors axe.
+    // Le contour devient ouvert au passage de l’œil dans la sphère.
+    // Les jeux utilisent une caméra extérieure à leurs volumes.
+    if (d <= r) return;
+    const q = Math.max(proche * proche, d * d - r * r);
+    const b = (focale * r) / Math.sqrt(q),
+      a = b * Math.sqrt(1 + (u * u + v * v) / q);
+    const ex = 480 + (focale * u * d) / q,
+      ey = 270 - (focale * v * d) / q;
+    if (ex + a < 0 || ex - a > 960 || ey + a < 0 || ey - a > 540) return;
+    const objet = {
+      milieu,
+      r,
+      c,
+      a,
+      b,
+      ex,
+      ey,
+      angle: Math.atan2(-v, u),
+      gauche: ex - a,
+      droite: ex + a,
+      haut: ey - a,
+      bas: ey + a,
+      z: d,
+    };
+    faces.push(objet);
+    balles.push(objet);
+  }
+  function boule(f) {
+    const lx = produit(soleil, droite),
+      ly = -produit(soleil, haut);
+    const jour = 0.9 - 0.18 * produit(soleil, avant);
+    const x = f.ex + lx * f.b * 0.54,
+      y = f.ey + ly * f.b * 0.54;
+    const g = ctx.createRadialGradient(x, y, 0, f.ex, f.ey, f.a);
+    g.addColorStop(0, teinte(f.c, jour + 0.4));
+    g.addColorStop(0.33, teinte(f.c, jour + 0.16));
+    g.addColorStop(0.88, teinte(f.c, jour - 0.31));
+    g.addColorStop(1, teinte(f.c, jour - 0.23));
+    ctx.beginPath();
+    ctx.ellipse(f.ex, f.ey, f.a, f.b, f.angle, 0, 2 * Math.PI);
+    ctx.fillStyle = g;
+    ctx.fill();
+  }
+  function peindre(f) {
+    chemin(f.points);
+    ctx.fillStyle = teinte(f.c, f.lumiere);
+    ctx.fill();
+    // Joindre les silhouettes sans jour entre deux faces anticrénelées.
+    ctx.strokeStyle = ctx.fillStyle;
+    ctx.stroke();
+    if (f.normale[1] !== 1 || !balles.length || !budgetOmbres) return;
+    ctx.save();
+    ctx.clip();
+    for (const b of balles) {
+      const distance = b.milieu[1] - f.milieu[1];
+      if (distance < 0 || distance > 7 * b.r) continue;
+      const x = b.milieu[0] - (distance * soleil[0]) / soleil[1];
+      const z = b.milieu[2] - (distance * soleil[2]) / soleil[1];
+      const dx = x - f.milieu[0],
+        dz = z - f.milieu[2];
+      if (
+        Math.abs(dx * f.axes[0][0] + dz * f.axes[0][2]) > f.rayons[0] + b.r ||
+        Math.abs(dx * f.axes[2][0] + dz * f.axes[2][2]) > f.rayons[2] + b.r
+      )
+        continue;
+      if (!budgetOmbres) break;
+      budgetOmbres--;
+      const ombre = [];
+      for (let i = 0; i < 20; i++) {
+        const t = (i * Math.PI) / 10;
+        ombre.push(repere([x + Math.cos(t) * b.r, f.milieu[1], z + Math.sin(t) * b.r]));
+      }
+      const polygone = decouper(ombre);
+      if (polygone.length < 3) continue;
+      chemin(polygone.map(ecran));
+      ctx.globalAlpha = 0.25 * (1 - distance / (7 * b.r));
+      ctx.fillStyle = teinte(f.c, 0.35);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // Si les silhouettes se croisent, le centre d'un grand sol peut être
+  // plus proche que la balle posée dessus. Le plan de la face fait foi.
+  function cote(objet, face) {
+    if (!face.normale) return 0;
+    const limite = produit(face.milieu, face.normale);
+    let min, max;
+    if (objet.r) {
+      const centre = produit(objet.milieu, face.normale);
+      min = centre - objet.r;
+      max = centre + objet.r;
+    } else {
+      min = Infinity;
+      max = -Infinity;
+      for (const p of objet.sommets) {
+        const d = produit(p, face.normale);
+        min = Math.min(min, d);
+        max = Math.max(max, d);
+      }
+    }
+    if (min >= limite - 1e-7 && max > limite + 1e-7) return 1;
+    if (max <= limite + 1e-7 && min < limite - 1e-7) return -1;
+    return 0;
+  }
+  function ordre(a, b) {
+    if (a.droite <= b.gauche || a.gauche >= b.droite || a.bas <= b.haut || a.haut >= b.bas) return 0;
+    return cote(a, b) - cote(b, a);
+  }
+  function tracer(face) {
+    if (face.r) boule(face);
+    else peindre(face);
+  }
+  function couche() {
+    if (!faces.length) return;
+    // Les grandes foules gardent le tri par plans sans construire
+    // un graphe quadratique de toutes leurs intersections.
+    if (faces.length > 240) {
+      faces.sort((a, b) => ordre(a, b) || b.z - a.z);
+      faces.forEach(tracer);
+      balles.length = faces.length = 0;
+      return;
+    }
+    faces.sort((a, b) => b.z - a.z);
+    const apres = faces.map(() => []);
+    const avant = new Uint32Array(faces.length);
+    for (let i = 0; i < faces.length; i++) {
+      for (let j = i + 1; j < faces.length; j++) {
+        const sens = ordre(faces[i], faces[j]);
+        if (!sens) continue;
+        const premier = sens < 0 ? i : j,
+          second = sens < 0 ? j : i;
+        apres[premier].push(second);
+        avant[second]++;
+      }
+    }
+    const fait = new Set();
+    while (fait.size < faces.length) {
+      let i = 0;
+      while (i < faces.length && (fait.has(i) || avant[i])) i++;
+      // En cas d'intersection cyclique, revenir à la distance moyenne.
+      if (i === faces.length) {
+        i = 0;
+        while (fait.has(i)) i++;
+      }
+      fait.add(i);
+      tracer(faces[i]);
+      for (const j of apres[i]) if (avant[j]) avant[j]--;
+    }
+    balles.length = faces.length = 0;
+  }
+
+  camera(6, 5, 9, 0, 0, 0, 47);
+  ctx.save();
+  try {
+    ctx.setTransform(canvas.width / 960, 0, 0, canvas.height / 540, 0, 0);
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 0.65;
+    ctx.clearRect(0, 0, 960, 540);
+    for (const [type, ...args] of commandes) {
+      if (type === "bloc") {
+        bloc(...args);
+        continue;
+      }
+      if (type === "balle") {
+        balle(...args);
+        continue;
+      }
+      couche();
+      if (type === "camera") camera(...args);
+      if (type === "fond") {
+        ctx.fillStyle = couleur(args[0]);
+        ctx.fillRect(0, 0, 960, 540);
+      }
+      if (type === "texte") {
+        const [message, x, y, taille, c] = args;
+        ctx.fillStyle = couleur(c);
+        ctx.font = "600 " + Math.max(12, Math.min(64, taille)) + "px system-ui";
+        ctx.textBaseline = "middle";
+        ctx.textAlign = "left";
+        ctx.fillText(message, x, y, Math.max(1, Math.min(960, 960 - x)));
+      }
+      if (type === "triangle" || type === "trait") {
+        const [x, y, u, v, a, b, c] = args;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(u, v);
+        if (type === "triangle") {
+          ctx.lineTo(a, b);
+          ctx.fillStyle = couleur(c);
+          ctx.fill();
+        } else {
+          ctx.save();
+          ctx.lineWidth = Math.max(0.5, Math.min(96, a));
+          ctx.lineCap = "round";
+          ctx.strokeStyle = couleur(b);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+      if (type === "rectangle") {
+        const [x, y, w, h, c] = args;
+        ctx.fillStyle = couleur(c);
+        ctx.fillRect(x - w / 2, y - h / 2, w, h);
+      }
+      if (type === "disque") {
+        const [x, y, r, c] = args;
+        ctx.fillStyle = couleur(c);
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(0, r), 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    couche();
+  } finally {
+    ctx.restore();
+  }
+}
+
+
+const origine = 'https://ricochet-jeux.pages.dev';
+let recu = false;
+if (self !== parent && self.origin === "null") {
+  addEventListener("message", function recevoir(e) {
+    if (recu || e.source !== parent || e.origin !== origine) return;
+    if (!e.data || e.data.format !== 2) return;
+    recu = true;
+    removeEventListener("message", recevoir);
+    document.querySelector("#jeu").textContent = JSON.stringify(e.data);
+    try {
+      jouer();
+      window.focus();
+    } catch {
+      parent.postMessage("erreur", origine);
+    }
+  });
+  parent.postMessage("lecteur", origine);
+}
+function jouer() {
+const el = (nom) => document.querySelector(nom),
+  canvas = el("canvas"),
+  menu = el("dialog");
+const jeu = JSON.parse(el("#jeu").textContent);
+document.title = el("h1").textContent = jeu.titre;
+el("#but").textContent = jeu.but;
+let automate,
+  fini = false,
+  stop = false,
+  temps = 0,
+  avant = 0,
+  id,
+  audio,
+  dernierSon = -1;
+const entreesJeu = { px: 480, py: 270 },
+  pressees = new Set();
+const duo = jeu.format === 3 && jeu.joueurs === 2;
+const axes = duo ? [
+  ["gauche", "KeyA", "KeyQ"], ["droite", "KeyD"], ["haut", "KeyW", "KeyZ"], ["bas", "KeyS"],
+  ["action", "Space"], ["gauche2", "ArrowLeft"], ["droite2", "ArrowRight"],
+  ["haut2", "ArrowUp"], ["bas2", "ArrowDown"], ["action2", "Enter", "NumpadEnter"],
+] : [
+  ["gauche", "KeyA", "KeyQ", "ArrowLeft"],
+  ["droite", "KeyD", "ArrowRight"],
+  ["haut", "KeyW", "KeyZ", "ArrowUp"],
+  ["bas", "KeyS", "ArrowDown"],
+  ["action", "Space"],
+];
+const commandes = new Set();
+const directions = ["haut", "gauche", "bas", "droite"];
+const fleches = ["↑", "←", "↓", "→"];
+let dispositionActive = "";
+function aide(touches = dispositionActive) {
+  dispositionActive = touches;
+  const indications = [];
+  for (const second of duo ? [false, true] : [false]) {
+    const suffixe = second ? "2" : "";
+    const indices = [0, 1, 2, 3].filter(i => commandes.has(directions[i] + suffixe));
+    const actions = [];
+    if (indices.length) {
+      const lettres = clavier => indices.map(i => clavier[i]).join("");
+      const groupe = touches ? lettres(touches) : lettres("ZQSD") + " / " + lettres("WASD");
+      const signes = indices.length === 4 ? "flèches" : lettres(fleches);
+      actions.push(duo ? (second ? signes : groupe) : groupe + " ou " + signes);
+    }
+    const touche = commandes.has("action" + suffixe);
+    const clic = commandes.has("clic");
+    if (touche || (clic && !second)) {
+      const geste = second ? "Entrée" : touche ? "Espace ou clic" : "Clic";
+      actions.push(geste + " pour " + jeu["action" + suffixe]);
+    }
+    if (actions.length) {
+      indications.push((duo ? (second ? "J2 · " : "J1 · ") : "") + actions.join(" · "));
+    }
+  }
+  el("#aide").textContent = indications.join("   /   ");
+  el("dialog p").textContent = [...indications, "R pour recommencer"].join(" · ");
+}
+let lecture = 0;
+async function disposition() {
+  const numero = ++lecture;
+  try {
+    const table = await navigator.keyboard.getLayoutMap();
+    const lettres = ["KeyW", "KeyA", "KeyS", "KeyD"].map(k => table.get(k)).join("").toUpperCase();
+    if (numero === lecture && lettres.length === 4) aide(lettres);
+  } catch {}
+}
+disposition();
+navigator.keyboard?.addEventListener?.("layoutchange", disposition);
+function pauseJeu(titre = "En pause", fin = false) {
+  if (stop || menu.open) return;
+  fini = fin;
+  cancelAnimationFrame(id);
+  pressees.clear();
+  entreesJeu.clic = 0;
+  el("h2").textContent = titre;
+  el("#reprendre").textContent = fin ? "Rejouer" : "Reprendre";
+  menu.showModal();
+}
+function jouerSon([hz, duree]) {
+  if (!audio || temps - dernierSon < 0.18) return;
+  dernierSon = temps;
+  const source = audio.createOscillator(),
+    gain = audio.createGain(),
+    t = audio.currentTime;
+  source.frequency.value = Math.min(1800, Math.max(90, hz));
+  const fin = t + Math.max(0.035, Math.min(0.2, duree));
+  gain.gain.setValueAtTime(0, t);
+  gain.gain.linearRampToValueAtTime(0.035, t + 0.008);
+  gain.gain.exponentialRampToValueAtTime(0.0001, fin);
+  source.connect(gain);
+  gain.connect(audio.destination);
+  source.start();
+  source.stop(fin);
+}
+el("#son").onclick = () => {
+  if (audio) {
+    audio.close();
+    audio = null;
+  } else audio = new AudioContext();
+  el("#son").textContent = audio ? "Son actif" : "Son coupé";
+  el("#son").blur();
+};
+function imageJeu(t) {
+  if (menu.open || stop) return;
+  const dt = avant ? Math.min(0.05, (t - avant) / 1000) : 0;
+  avant = t;
+  temps += dt;
+  for (const [nom, ...codes] of axes)
+    entreesJeu[nom] = +codes.some((c) => pressees.has(c));
+  if (entreesJeu.clic) entreesJeu.action = 1;
+  try {
+    const r = automate({ ...entreesJeu, temps, dt });
+    entreesJeu.clic = 0;
+    dessinerJeu(canvas, r.dessin);
+    if (r.son) jouerSon(r.son);
+    if (r.score) el("output").textContent = String(Math.round(r.score[0]));
+    if (r.resultat?.[0])
+      return pauseJeu(r.resultat[0] > 0 ? "Bravo !" : "Essaie encore", true);
+    id = requestAnimationFrame(imageJeu);
+  } catch (e) {
+    pauseJeu(e.message, true);
+  }
+}
+function debut() {
+  cancelAnimationFrame(id);
+  avant = temps = 0;
+  dernierSon = -1;
+  fini = stop = false;
+  pressees.clear();
+  el("#pause").blur();
+  el("#pause").textContent = "Échap · Menu";
+  el("output").textContent = "";
+  try {
+    commandes.clear();
+    automate = construire(jeu, globalThis.suiviDesFormes, commandes);
+    aide();
+    id = requestAnimationFrame(imageJeu);
+  } catch (e) {
+    pauseJeu(e.message, true);
+  }
+}
+function reprendreJeu() {
+  menu.close();
+  el("#pause").blur();
+  if (fini) return debut();
+  avant = 0;
+  id = requestAnimationFrame(imageJeu);
+}
+menu.oncancel = (e) => {
+  e.preventDefault();
+  if (!fini) reprendreJeu();
+};
+el("#reprendre").onclick = reprendreJeu;
+el("#quitter").onclick = () => {
+  parent.postMessage("quitter", origine);
+  stop = true;
+  menu.close();
+  el("#pause").textContent = "Rejouer";
+  el("output").textContent = "Partie terminée";
+  if (audio) el("#son").click();
+};
+el("#pause").onclick = () => (stop ? debut() : pauseJeu());
+addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.altKey || e.metaKey || stop || menu.open) return;
+  if (e.code === "Escape" && !e.repeat) {
+    e.preventDefault();
+    pauseJeu();
+    return;
+  }
+  if (e.code === "KeyR" && !e.repeat) {
+    debut();
+    return;
+  }
+  if (e.target instanceof HTMLButtonElement && ["Space", "Enter", "NumpadEnter"].includes(e.code)) return;
+  if (axes.some(([, ...codes]) => codes.includes(e.code))) {
+    e.preventDefault();
+    pressees.add(e.code);
+    if (!e.repeat && (e.code === "KeyW" || e.code === "KeyA")) {
+      const nom = e.key.toLowerCase();
+      if ("zqwa".includes(nom) && nom.length === 1) {
+        ++lecture;
+        aide(nom === "z" || nom === "q" ? "ZQSD" : "WASD");
+      }
+    }
+  }
+});
+addEventListener("keyup", (e) => pressees.delete(e.code));
+addEventListener("blur", () => pauseJeu());
+function pointer(e) {
+  const r = canvas.getBoundingClientRect();
+  entreesJeu.px = ((e.clientX - r.left) * 960) / r.width;
+  entreesJeu.py = ((e.clientY - r.top) * 540) / r.height;
+}
+canvas.onpointermove = pointer;
+canvas.onpointerdown = (e) => {
+  if (!menu.open && !stop && e.button === 0) {
+    pointer(e);
+    entreesJeu.clic = 1;
+  }
+};
+debut();
+
+}
+
+</script>
+</html>

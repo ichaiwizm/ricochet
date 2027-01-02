@@ -1,5 +1,7 @@
 # Ricochet  ·  [English](README.en.md)
 
+**Version d’essai, Windows en cours de vérification.**
+
 Renverse une ville en carton dans Catastrophes, cours avec Alma sur les toits ou donne une idée à ton agent pour créer ton propre jeu en 2D ou en 3D.
 
 [![Jouer maintenant](images/jouer.svg)](https://ichaiwizm.github.io/ricochet/)

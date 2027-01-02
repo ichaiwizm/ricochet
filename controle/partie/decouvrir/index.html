@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Découvrir · Ricochet</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/galerie.css">
+  <script type="module" src="/decouvrir.mjs"></script>
+</head>
+<body>
+<main>
+<header>
+  <a class="marque" href="https://ichaiwizm.github.io/ricochet/">Ricochet</a>
+  <nav><a data-en="All games" href="https://ichaiwizm.github.io/ricochet/#jouer">La galerie</a>
+  <a id="langue" href="?lang=en" lang="en">English</a></nav>
+</header>
+<div class="titre">
+  <div><h1 data-en="Discover">Découvrir</h1>
+    <p data-en="Play games made by the Ricochet community.">Essaie les jeux créés par la communauté Ricochet.</p></div>
+  <button class="primaire" id="proposer" type="button" disabled data-en="Publish a game">Publier un jeu</button>
+</div>
+<p id="interruption" class="alerte" role="status" hidden data-en="Submissions are paused. You can still play the games in the gallery.">Les envois sont suspendus. Tu peux toujours jouer aux jeux de la galerie.</p>
+<dialog id="creation" aria-labelledby="titre-envoi">
+ <form id="envoi">
+  <div class="ligne"><h2 id="titre-envoi" data-en="Publish a game">Publier un jeu</h2>
+  <button type="button" data-fermer data-en="Close">Fermer</button></div>
+  <p data-en="Choose your .ricochet file. We create the cover during a short playthrough.">Choisis ton fichier .ricochet. La couverture sera tirée d’une partie.</p>
+  <label for="fichier" data-en="Game file · format 2">Fichier du jeu · format 2</label>
+  <input id="fichier" type="file" accept=".ricochet,application/json" required>
+  <output id="apercu" for="fichier"></output>
+  <label for="description" data-en="What will players do?">Que doit faire le joueur ?</label>
+  <textarea id="description" maxlength="240" rows="3" required></textarea>
+  <p class="notice" data-en="After approval, your game, its file and your creator name will be public. Ricochet rejects sexual, hateful or shocking content, scams, obvious copies, empty or broken games, oversized files and suspicious code.">Après vérification, ton jeu, son fichier et ton nom de créateur seront publics. Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les copies évidentes, les jeux vides ou en panne, les fichiers trop lourds et le code suspect.</p>
+  <label class="cocher"><input id="droits" type="checkbox" required>
+   <span data-en="I own these resources or have permission to share them freely.">Mes ressources m’appartiennent ou sont libres de diffusion.</span>
+  </label>
+  <details><summary data-en="What happens next?">Que se passe-t-il après l’envoi ?</summary>
+   <p data-en="Ricochet checks the rules, text and images. A game goes live only after a successful review. Updates can take a minute or more to reach everyone.">Ricochet vérifie les règles, les textes et les images. Le jeu devient visible après un contrôle favorable. La mise à jour peut prendre une minute ou plus.</p>
+   <p data-en="Up to 256 KiB for the game and its listing, ten submissions per account per hour. This browser keeps your account key. Keep a backup to publish updates from another device.">256 Kio au total avec la fiche. Dix envois par compte et par heure. Ton navigateur garde la clé de ton compte. Conserve une copie pour publier des mises à jour depuis un autre appareil.</p>
+  </details>
+  <p role="alert" id="erreur-envoi"></p>
+  <button class="primaire" id="soumettre" data-en="Send for automatic review">Envoyer et publier après contrôle</button>
+ </form>
+</dialog>
+<nav class="onglets" aria-label="Collection">
+ <button id="tous" aria-pressed="true" data-en="New games">Nouveautés</button>
+ <button id="miens" aria-pressed="false" data-en="My games">Mes jeux</button>
+ <button id="actualiser" data-en="Refresh">Actualiser</button>
+</nav>
+<div id="profil" hidden>
+ <p data-en="This account is stored in this browser. Losing the key means losing access to updates.">Ce compte est enregistré dans ce navigateur. Sans sa clé, tu perds l’accès aux mises à jour.</p>
+ <button id="sauver" data-en="Save my private key">Sauvegarder ma clé privée</button>
+ <button id="restaurer" data-en="Import my key">Importer ma clé</button>
+ <input id="cle" type="file" hidden accept=".txt">
+</div>
+<p role="status" id="etat"></p>
+<div id="liste"></div>
+<button id="suite" data-en="Show more" hidden>Voir la suite</button>
+<dialog id="signaler" aria-labelledby="titre-alerte">
+ <form id="alerte">
+  <h2 id="titre-alerte" data-en="Report a game">Signaler un jeu</h2>
+  <p id="nom-alerte"></p>
+  <label for="raison" data-en="What did you notice?">Que s’est-il passé ?</label>
+  <select id="raison" required>
+    <option value="" data-en="Choose a reason">Choisis une raison</option>
+    <option value="choquant" data-en="Sexual, hateful or shocking content">Contenu sexuel, haineux ou choquant</option>
+    <option value="copie" data-en="Copied work">Œuvre copiée</option>
+    <option value="arnaque" data-en="Scam">Arnaque</option>
+    <option value="danger" data-en="Suspicious behaviour">Comportement suspect</option>
+    <option value="autre" data-en="Something else">Autre souci</option>
+  </select>
+  <p role="alert" id="erreur-alerte"></p>
+  <div class="ligne"><button type="button" data-fermer data-en="Cancel">Annuler</button>
+    <button class="retrait" data-en="Send report">Envoyer le signalement</button></div>
+ </form>
+</dialog>
+<dialog id="partie" aria-labelledby="nom-jeu">
+  <div class="ligne"><h2 id="nom-jeu"></h2>
+   <button id="retour" data-fermer data-en="Back to games">Retour à la galerie</button></div>
+  <div id="cadre"></div>
+</dialog>
+<footer>
+  <a data-en="Create a game" href="https://ichaiwizm.github.io/ricochet/#creation">Créer un jeu</a>
+  <a data-en="About your data" href="/confidentialite">Tes données</a>
+</footer>
+</main></body></html>
