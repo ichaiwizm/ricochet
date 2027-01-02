@@ -1,0 +1,93 @@
+name: Jouer la nouvelle sélection sur Windows et Mac
+on:
+  push:
+    tags: ["controle-collection-5"]
+permissions:
+  contents: read
+concurrency: controle-collection
+jobs:
+  parcourir:
+    if: github.event.created == true && github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm' && github.triggering_actor == 'ichaiwizm' && github.event.deleted == false && github.event.forced == false && github.ref == 'refs/tags/controle-collection-5' && github.run_attempt == 1
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [windows-latest, macos-latest]
+        partie: [mondes, maison]
+    runs-on: ${{ matrix.systeme }}
+    timeout-minutes: 35
+    steps:
+      - name: Installer Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          token: ''
+          package-manager-cache: false
+      - name: Télécharger la révision relue et les ressources vérifiées
+        timeout-minutes: 6
+        id: installation
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 -o jeu.zip "https://github.com/ichaiwizm/ricochet/archive/$GITHUB_SHA.zip"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            pwsh -NoProfile -NonInteractive -Command 'Expand-Archive -LiteralPath jeu.zip -DestinationPath . -ErrorAction Stop'
+          else
+            unzip -q jeu.zip
+          fi
+          mv "ricochet-$GITHUB_SHA" jeu
+          cd jeu
+          node --version
+          npm ci --prefix controle/port --ignore-scripts --no-audit --no-fund
+          node vitrine/preparer.mjs > inventaire.txt
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs';
+          import { createHash } from 'node:crypto';
+          const liste = readFileSync("controle/archives.sha256", "utf8").trimEnd().split(/\r?\n/);
+          for (const ligne of liste) {
+            const [, somme, fichier] = /^([a-f0-9]{64})  ((?:jeux\/[a-z-]+\/)?[a-z-]+-[a-f0-9]{16}\.gz)$/.exec(ligne);
+            if (createHash("sha256").update(readFileSync(fichier)).digest("hex") !== somme) throw Error("Ressource différente");
+            console.log("Archive conforme", somme);
+          }
+          JS
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; import {createHash} from "node:crypto"; const b=readFileSync("inventaire.txt","utf8").split(/\r?\n/).filter(l=>/^[0-9a-f]{64} /.test(l)).join("\n")+"\n";if(createHash("sha256").update(b).digest("hex")!=="cd8b52e01ccde0bea262198bd628a7888a24ebc811018309f8049620a77279ca")throw Error("Inventaire différent de la copie relue"); console.log(b.trim().split("\n").length,"fichiers vérifiés")'
+          node --test programmes/essais.test.mjs programmes/publication.test.mjs vitrine/verifier.test.mjs vitrine/langues.test.mjs jeux/pli/pli.test.mjs catastrophes/jeu/defi-partage.test.mjs jeux/marteau/verification.mjs jeux/village/verification.mjs jeux/chut/verification.mjs jeux/cube/verification.mjs jeux/promenades/verification.mjs jeux/ruelle/verification.mjs jeux/petits-mondes/verification.mjs
+      - name: Petits mondes, finir les sept parties avec le clavier et le son ouvert puis coupé
+        timeout-minutes: 15
+        if: "!cancelled() && steps.installation.outcome == 'success' && matrix.partie == 'mondes'"
+        shell: bash
+        working-directory: jeu/controle/port
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            export CHROME='C:\Program Files\Google\Chrome\Application\chrome.exe'
+          else
+            export CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+          fi
+          export PLAYWRIGHT="$(node -p 'require("node:path").resolve("x.js")')"
+          node ../../jeux/petits-mondes/essais/navigateur.mjs --lent --largeur=640 --hauteur=400 --chrome="$CHROME"
+      - name: Petits mondes, ouvrir chaque carte, mettre en pause et revenir sur la carte
+        timeout-minutes: 12
+        if: "!cancelled() && steps.installation.outcome == 'success' && matrix.partie == 'mondes'"
+        shell: bash
+        working-directory: jeu/controle/port
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            export CHROME='C:\Program Files\Google\Chrome\Application\chrome.exe'
+          else
+            export CHROME='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+          fi
+          COURT=1 LIMITE=180 LENT=1 node mondes.mjs ../../site ../../jeux/petits-mondes
+          LANGUE=en MONDES=comete,traverse LIMITE=180 LENT=1 node mondes.mjs ../../site ../../jeux/petits-mondes
+      - name: Maison des marées, jouer l’histoire et revenir à la galerie
+        timeout-minutes: 18
+        if: "!cancelled() && steps.installation.outcome == 'success' && matrix.partie == 'maison'"
+        shell: bash
+        working-directory: jeu/controle/port
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            node maison.mjs 'C:\Program Files\Google\Chrome\Application\chrome.exe' ../../site ../.. fr images-maison
+          else
+            node maison.mjs '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' ../../site ../.. en images-maison
+          fi

@@ -1,0 +1,82 @@
+# La lanterne, les sandales, le seau, le cahier, la tasse, puis le coussin.
+taille 1280 800
+descendre
+photo arrivee
+aller 0 -5.9
+viser .34 -4.75 1.75
+verbe Prendre la lanterne
+agir
+pause .8
+photo lanterne
+aller 0 -4.2
+photo pont
+aller .2 -2.75
+viser .72 -2.42 1.75
+verbe Reposer
+agir
+pause 1
+photo seuil
+viser -.30 -2.43 1.75
+verbe Prendre les sandales
+agir
+pause .8
+viser -.70 -2.42 1.72
+verbe Reposer
+agir
+pause 1
+photo sandales
+# Contourner la lanterne de pierre par les dalles. Le joueur la voit et suit le même passage.
+aller 0 -3.2
+aller 1.25 -3.17
+aller 1.45 -3.78
+aller 2.5 -3.8
+aller 2.75 -3.35
+aller 3.55 -2.9
+aller 3.6 -.7
+photo avant-seau
+viser 4.08 .30 1.3
+verbe Prendre le seau
+agir
+pause .8
+photo seau
+aller 3.6 2.6
+aller 2.3 3.8
+aller 1.3 3.8
+viser 1.25 3.08 1.72
+verbe Reposer
+agir
+pause 1
+aller .3 3.75
+viser .245 3.054 1.71
+verbe Lire le cahier
+agir
+pause 1
+photo cahier
+page 1
+page 1
+page 1
+page 1
+page 1
+retour
+pause .5
+aller -2.2 3.7
+aller -4.0 1.9
+viser -4.98 1.85 1.25
+photo avant-tasse
+verbe Prendre la tasse
+agir
+pause .8
+photo tasse
+aller -3.6 2.9
+aller -2.2 3.7
+aller .3 3.75
+viser .56 3.10 1.72
+verbe Reposer
+agir
+pause 1
+photo place
+viser -.286 2.938 1.74
+verbe S’asseoir
+agir
+pause 4
+photo fin
