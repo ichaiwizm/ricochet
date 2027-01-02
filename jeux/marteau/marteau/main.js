@@ -68,9 +68,10 @@ function tailler() { const q = Math.min(devicePixelRatio || 1, 2), l = Math.max(
 addEventListener("resize", () => pret && tailler());
 // MARK: l'image
 function boucle(t) {
-  requestAnimationFrame(boucle); const dt = Math.max(0, Math.min(.1, (t - dernier) / 1000)); dernier = t; if (arret || gele) return; avancer(dt);
-  // L'image s'allège si l'ordinateur peine, et reprend sa finesse quand il respire.
+  requestAnimationFrame(boucle); const dt = Math.max(0, Math.min(.1, (t - dernier) / 1000)); dernier = t; if (arret || gele) return;
+  // L'image s'allège si l'ordinateur peine, et reprend sa finesse quand il respire. Avant le dessin : changer la taille l'efface.
   if (!LEGER && dt > 0) { if (dt > .024) { if (++lentes > 30 && echelle > .5) { echelle *= .85; lentes = vites = 0; tailler(); } } else { lentes = Math.max(0, lentes - .5); if (dt < .0175 && ++vites > 900 && echelle < 1) { echelle = Math.min(1, echelle / .85); vites = 0; tailler(); } } }
+  avancer(dt);
 }
 function avancer(dt) {
   temps += dt;
