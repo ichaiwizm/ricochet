@@ -44,12 +44,12 @@ Pour publier avec ChatGPT ou Claude, pars plutôt du [message de Découvrir](htt
 
 ## L’application
 
-Dix-huit jeux et trois mondes sur ton ordinateur, 1,3 Go une fois installés. C’est une version d’essai, pas encore signée : Windows et ton Mac te préviendront à l’ouverture.
+Sur Mac, dix-huit jeux et trois mondes, 1,3 Go une fois installés. Sur Windows, neuf jeux et un monde. C’est une version d’essai, pas encore signée : Windows et ton Mac te préviendront à l’ouverture.
 
-[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
+[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
 
 <details>
-<summary>Ouvrir sur Windows · EXE · 843 Mo</summary>
+<summary>Ouvrir sur Windows · EXE · 59 Mo</summary>
 
 1. Ouvre le fichier .exe téléchargé. Ton navigateur peut te prévenir que l’installateur n’est pas signé.
 2. Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».
@@ -65,7 +65,7 @@ Les promenades demandent Direct3D 11, niveau 11.0.
 SHA-256
 
 ```
-a113baa8a00ee06679b2776fa975026fbd94227cfccab9173480cb4125f163a8
+52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037
 ```
 
 </details>

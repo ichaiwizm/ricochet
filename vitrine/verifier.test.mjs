@@ -57,8 +57,8 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
   assert.equal(cibles.length,2);
   assert.notEqual(cibles[0][2],cibles[1][2]);
   for(const [i,[,url,somme]] of cibles.entries()){
-    const fin=["Windows-x64.exe","macOS.dmg"][i];
-    assert.equal(url,"https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-"+fin);
+    const fin=["5/Ricochet-Public-5-Windows-x64.exe","6/Ricochet-Public-6-macOS.dmg"][i];
+    assert.equal(url,"https://github.com/ichaiwizm/ricochet/releases/download/application-"+fin);
     for(const doc of modeEmploi){
       assert.ok(doc.indexOf(url)>0 && doc.indexOf(url)>doc.indexOf("images/vignettes/perles-jumelles.webp"));
       assert.ok(doc.includes(somme));
