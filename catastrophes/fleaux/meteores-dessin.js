@@ -1,11 +1,12 @@
-/* Le dessin des météores : boules en grands pans de papier froissé (formes/meteores.json), entières ou abîmées par le choc, bandes déchirées, morceaux, ombre au sol.
+/* Le dessin des météores : boules en grands pans de papier froissé (formes/meteores.bin), entières ou abîmées par le choc, bandes déchirées, morceaux, ombre au sol.
    dessin(scene) → { boules: {boule0, boule1, casse0, casse1, petite}, morceaux: [4], bandes, ombres, lampe } ; FACES : le côté abîmé de chaque boule
    Un lot est une InstancedMesh ; l'attribut `chaleur` dit combien l'instance luit du dedans (0 éteinte, 1 en vol). */
 import * as THREE from 'three';
 import { COULEURS, hasard } from '../socle/commun.js';
 import { matiere } from '../style/matiere.js';
+import { formes } from '../arrivee.js';
 
-const FORMES = await (await fetch(new URL('../formes/meteores.json', import.meta.url))).json();
+const FORMES = await formes('formes/meteores.bin');
 const lin = (a, b = a, t = 0) => new THREE.Color(COULEURS[a]).lerp(new THREE.Color(COULEURS[b]), t);
 // Même ordre que forme.py : cœur, orange, rouge, orange clair, bord déchiré. Trois couleurs franches, une par pan.
 const TEINTES = [lin('rouge', 'bitume', 0.28), lin('orange', 'braise', 0.45), lin('rouge', 'braise', 0.06), lin('orange', 'jaune', 0.5), lin('creme', 'orange', 0.22)];

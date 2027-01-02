@@ -1,0 +1,10 @@
+/chut-*.gz
+/chut/maison/*.bin
+/chut/chut.mjs
+/chut/chut.wasm
+/moteur-web/.sortie/
+/.fabrication/
+/fabrication/*/travail/
+/fabrication/*/sorties/
+/fabrication/tenus/tenus.json
+__pycache__/

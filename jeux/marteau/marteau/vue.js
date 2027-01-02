@@ -2,8 +2,9 @@
 import * as T from "three";
 import { communs, habiller } from "./ombres.js";
 import { Tirage } from "./tirage.js";
+import { deplier } from "./pli.js";
 const SEULE_FACE = new Set(["marteau", "etabli", "planche", "billot", "enclume", "rabot"]);
-async function deplier(nom) { const r = await fetch(nom); if (!r.ok) throw Error(nom + " : " + r.status); return new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer(); }
+async function charger(nom, avancer) { const r = await fetch(nom); if (!r.ok) throw Error(nom + " : " + r.status); return (await deplier(r, { avancer })).buffer; }
 export class Vue {
   constructor(toile, finesse) {
     this.finesse = finesse; const r = this.r = new T.WebGLRenderer({ canvas: toile, antialias: false, powerPreference: "high-performance" });
@@ -11,11 +12,12 @@ export class Vue {
     this.scene = new T.Scene; this.cam = new T.PerspectiveCamera(22.62, 1, .03, 12); this.pieces = new Map; this.formes = new Map; this.matieres = new Map; this.marques = new Map; this.formePiece = new Map;
   }
   async ouvrir(avancer) {
-    const [monde, lot, ciel] = await Promise.all([fetch("etabli/vue.json").then(r => r.json()), deplier("etabli/maillages.bin"), deplier("etabli/ciel.bin")]); this.monde = monde;
+    // avancer(quoi, part) : chaque morceau dit la part déjà reçue.
+    const [monde, petites, lot, ciel] = await Promise.all([fetch("etabli/vue.json").then(r => r.json()), fetch("etabli/petites.json").then(r => r.json()), charger("etabli/maillages.bin", x => avancer("maillages", x)), charger("etabli/ciel.bin", x => avancer("ciel", x))]); this.monde = monde;
     this.lumiere(ciel); let place = 0; const d = new Map;
     for (const o of monde.objets) { d.set(o.nom, [o, place]); place += o.octets; }
-    const charge = new T.ImageBitmapLoader(); charge.setOptions({ imageOrientation: "none", premultiplyAlpha: "none", colorSpaceConversion: "none" }); const images = new Map; let n = 0, faites = 0;
-    const image = (nom, couleur) => { if (!images.has(nom)) { ++n; images.set(nom, charge.loadAsync("etabli/" + nom + ".webp").then(b => { const t = new T.Texture(b); t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.colorSpace = couleur ? T.SRGBColorSpace : T.NoColorSpace; t.needsUpdate = true; avancer(++faites / n); return t; })); } return images.get(nom); };
+    const charge = new T.ImageBitmapLoader(); charge.setOptions({ imageOrientation: "none", premultiplyAlpha: "none", colorSpaceConversion: "none" }); const images = new Map, reduites = new Set(petites); let n = 0, faites = 0; this.attendues = []; this.charge = charge;
+    const image = (nom, couleur) => { if (!images.has(nom)) { ++n; images.set(nom, charge.loadAsync("etabli/" + nom + (reduites.has(nom) ? "-petite" : "") + ".webp").then(b => { const t = new T.Texture(b); t.flipY = false; t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; t.colorSpace = couleur ? T.SRGBColorSpace : T.NoColorSpace; t.needsUpdate = true; if (reduites.has(nom)) this.attendues.push([nom, t]); avancer("images", ++faites / n); return t; })); } return images.get(nom); };
     for (const s of monde.ordre) { const [o] = d.get(s); for (const nom of Object.keys(o.matieres)) this.matieres.set(s + "/" + nom, null); }
     await Promise.all([...this.matieres.keys()].map(async cle => {
       const [s, nom] = cle.split("/"), m = d.get(s)[0].matieres[nom], verre = m.genre === "verre", i = m.images && "etabli/" && s + "/" + m.images;
@@ -27,6 +29,16 @@ export class Vue {
     }));
     let id = 0; for (const s of monde.ordre) { const [o, p] = d.get(s); for (const f of this.maillages(o, lot, p)) this.formes.set(id++, { geo: f.geo, lots: [s + "/" + f.matiere], nom: f.nom }); }
     this.livrees = id;
+  }
+  /** Les grandes images remplacent les petites une à une, pendant qu'on joue déjà. Une image absente laisse la petite en place. */
+  async completer() {
+    const file = this.attendues.splice(0), suite = async () => {
+      for (let x; (x = file.shift());) {
+        const b = await this.charge.loadAsync("etabli/" + x[0] + ".webp").catch(() => null); if (!b) continue;
+        await new Promise(requestAnimationFrame); const t = x[1]; t.dispose(); t.image = b; t.needsUpdate = true;
+      }
+    };
+    await Promise.all([suite(), suite(), suite()]); this.complet = true;
   }
   maillages(o, lot, p) {
     const n = o.sommets, H = new Uint16Array(lot, p, n * 12), S = new Int16Array(lot, p, n * 12), O = new Int8Array(lot, p, n * 24), pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), tan = new Float32Array(n * 4), uv = new Float32Array(n * 2), [a, b] = o.p, [c, e] = o.uv;

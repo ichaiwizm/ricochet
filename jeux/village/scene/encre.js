@@ -12,6 +12,10 @@ const LISTES={ombres:0, reflets:1, sec:2, ciel:3, traits:4, eau:5, flaques:6, ve
 export async function preparer(toile, m, fiche, style, avancement=()=>{}) {
   const gl=toile.getContext("webgl2", {alpha:false, antialias:false, depth:false, stencil:false, powerPreference:"high-performance"});
   if(!gl) throw Error("Ce navigateur n’ouvre pas WebGL 2, dont le dessin a besoin.");
+  // Une valeur plate se lit sur le premier sommet du triangle, comme dans l'application. Sans cet accord,
+  // un navigateur posé sur Metal recopie toutes les formes à chaque image, et Safari y épuise la carte graphique.
+  const plat=gl.getExtension("WEBGL_provoking_vertex");
+  plat?.provokingVertexWEBGL(plat.FIRST_VERTEX_CONVENTION_WEBGL);
   const flottant=gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float");
   const parallele=gl.getExtension("KHR_parallel_shader_compile");
   const coteMaximal=gl.getParameter(gl.MAX_TEXTURE_SIZE);

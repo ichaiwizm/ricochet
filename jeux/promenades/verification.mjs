@@ -43,7 +43,7 @@ test("Les trois découvertes et le moteur WebAssembly sont disponibles", async (
     assert.ok(rep.ok);
     assert.match(await rep.text(), /src="\.\/promenade\.js"/);
     const plan = await fetch(base + "/mondes/" + lieu + "/monde.bin");
-    assert.equal(Buffer.from(await plan.arrayBuffer()).subarray(0,7).toString(),"JPZLIB1");
+    assert.equal(Buffer.from(await plan.arrayBuffer()).subarray(0,7).toString(),"JPPLI01");
   }
   const binaire=await fetch(base+"/lecteur.wasm");
   assert.equal(binaire.headers.get("content-type"),"application/wasm");

@@ -8,22 +8,33 @@
                      « i0.5: » compte depuis le premier impact
      &refaire=6      la ville se remonte à cet instant
      &ecran=1        garde l'affichage du jeu par-dessus
+   ?jouer=premier-caillou commence ce défi dès que la ville est prête ; ?defi, &ville et &score viennent d'un ami (jeu/defi-partage.js).
    Toujours : ?graine=1, ?sans=son,vie pour retirer des briques, ?chiffres=1 pour la cadence. */
 import * as THREE from 'three';
 import { cadence, finesse } from './jeu/cadence.js';
 import { bus as nouveauBus, hasard } from './socle/commun.js';
+import DEFIS from './jeu/defis.js';
+import { lire as lireDefi } from './jeu/defi-partage.js';
+import { GROS, apporter, avance } from './arrivee.js';
 
 const Q = new URLSearchParams(location.search), SANS = new Set((Q.get('sans') ?? '').split(',')), PHOTO = Q.has('scene');
 const trois = (texte, defaut) => texte ? texte.split(',').map(Number) : defaut, $ = id => document.getElementById(id);
-const PAS = 1 / 60, graine = +(Q.get('graine') ?? 1), toile = $('toile');
+const IDS = DEFIS.map(d => d.id), recu = lireDefi(location.search, IDS);
+const PAS = 1 / 60, graine = recu?.ville ?? +(Q.get('graine') ?? 1), toile = $('toile');
 
 /* ---------- Le montage, étape par étape ---------- */
+const texte = window.ricochetLangue.t;
 const jauge = document.querySelector('#jauge b'), etape = $('etape');
 let rendre = performance.now();
 /** Laisse la page peindre et bouger entre deux morceaux de travail. */
 const souffler = () => new Promise(f => setTimeout(f, 0));
 async function souffle() { if (performance.now() - rendre > 24) { await souffler(); rendre = performance.now(); } }
-async function annoncer(part, dit) { if (PHOTO && dit && dit !== etape.textContent) console.info(`${(performance.now() / 1000).toFixed(1)} s`, dit); jauge.style.transform = `scaleX(${part})`; if (dit) etape.textContent = dit; await souffler(); }
+/** La barre : six dixièmes pour ce qui arrive du réseau, le reste pour le montage. Elle ne recule jamais. */
+const RESEAU = 0.6; let monte = 0, large = 0;
+function remplir() { const x = RESEAU * avance() + (1 - RESEAU) * monte; if (x > large) jauge.style.transform = `scaleX(${large = Math.min(1, x)})`; }
+for (const nom of GROS) apporter(nom).catch(() => {});   // l'échec se dit au moment du montage
+const suivi = setInterval(remplir, 80);
+async function annoncer(part, dit) { monte = part; if (part >= 1) { clearInterval(suivi); jauge.style.transform = 'scaleX(1)'; } else remplir(); if (PHOTO && dit && dit !== etape.textContent) console.info(`${(performance.now() / 1000).toFixed(1)} s`, dit); if (dit) etape.textContent = dit; await souffler(); }
 
 /** Une brique qui orne peut manquer sans arrêter le jeu. Une brique qui porte la ville, non. */
 const manques = [];
@@ -79,17 +90,17 @@ function foule(monde) {
 }
 
 async function monter() {
-  await annoncer(0.04, 'On sort les ciseaux');
+  await annoncer(0.04, texte('montage.ciseaux'));
   const rendu = new THREE.WebGLRenderer({ canvas: toile, antialias: !PHOTO || Q.has('lisse'), powerPreference: 'high-performance', preserveDrawingBuffer: PHOTO });
-  toile.addEventListener('webglcontextlost', e => { e.preventDefault(); window.__pret = null; panne('La carte graphique a interrompu le dessin. Reviens à la galerie, puis ouvre le jeu à nouveau.'); });
+  toile.addEventListener('webglcontextlost', e => { e.preventDefault(); window.__pret = null; panne(texte('panne.carte')); });
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.15, 900), bus = nouveauBus();
   const net = PHOTO ? null : finesse(rendu);
   const cadrer = () => { rendu.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
   cadrer(); addEventListener('resize', cadrer);
 
   const [mCiel, mAssemblage, mMonde, mStructure, mPlan, mImmeubles, mToit, mSol] = await Promise.all(['./style/ciel.js', './style/assemblage.js', './physique/monde.js', './physique/structure.js', './ville/plan.js', './immeubles/index.js', './immeubles/toit-joueur.js', './ville/sol.js'].map(c => brique(c)));
-  await annoncer(0.1, 'On presse le papier'); (await brique('./style/matiere.js')).preparer();   // le grain du carton se calcule ici, jamais à la première image
-  await annoncer(0.14, 'On accroche le ciel');
+  await annoncer(0.1, texte('montage.papier')); (await brique('./style/matiere.js')).preparer();   // le grain du carton se calcule ici, jamais à la première image
+  await annoncer(0.14, texte('montage.ciel'));
   const ciel = mCiel.ciel(scene, rendu, PHOTO ? { cote: +(Q.get('ombre') ?? 2048) } : {});
   const ville = mPlan.plan(graine), assemblage = mAssemblage.assemblage(scene), monde = await mMonde.monde(bus);
   const structure = mStructure.structure(monde, assemblage, bus);
@@ -98,9 +109,9 @@ async function monter() {
   const entrer = b => { if (b?.objet && !b.objet.parent) scene.add(b.objet); for (const c of b?.collisions ?? []) monde.statique(c); return b; };
 
   /* La ville : le sol, l'eau, le pont, les immeubles un par un, le toit du joueur, puis ce qui roule. */
-  await annoncer(0.22, 'On découpe les rues');
+  await annoncer(0.22, texte('montage.rues'));
   const sol = entrer(await mSol.construire({ graine }, contexte)); ville.sol = sol;
-  await annoncer(0.3, 'On plie la mer');
+  await annoncer(0.3, texte('montage.mer'));
   const mer = await orner('./ville/mer.js', async m => entrer(await m.construire({ niveau: mPlan.NIVEAU_MER }, contexte))); ville.mer = mer;
   const pont = await orner('./ville/pont.js', async m => entrer(await m.construire({}, contexte)));
   const Y = new THREE.Vector3(0, 1, 0), tourne = new THREE.Quaternion(), pose = (p, cap = 0) => ({ p, q: tourne.setFromAxisAngle(Y, cap).toArray() });
@@ -110,18 +121,18 @@ async function monter() {
     const plan = mImmeubles.construireImmeuble(im.genre, im.options); plan.id = `${im.nom ?? plan.id ?? im.genre}-${i}`;
     const immeuble = elever(plan, pose(im.p, im.cap)), hauteur = Math.max(...plan.pieces.map(q => q.p[1]));
     batiments.push({ ...im, id: plan.id, immeuble, hauteur, tenu: () => structure.etat(immeuble).tenu });
-    if (i % 4 === 0) await annoncer(0.36 + 0.34 * i / ville.immeubles.length, 'On monte les immeubles'); else await souffle();
+    if (i % 4 === 0) await annoncer(0.36 + 0.34 * i / ville.immeubles.length, texte('montage.immeubles')); else await souffle();
   }
   for (const b of [sol, mer, pont]) for (const q of b?.plans ?? []) { const im = elever(q.plan, pose(q.p, q.cap)); if (b === pont) pont.suivre?.(im); }
   await repeter(contexte, batiments.find(b => b.nom === 'tour') ?? batiments[0]);
   const t = ville.toit, dalle = t.taille ?? [9, 7];
   const toit = assemblage.ajouter(mToit.construire({ graine, hauteur: t.p[1] - (t.sol ?? 0) }), pose(t.p));
   monde.statique({ boite: [dalle[0], t.p[1] - (t.sol ?? 0), dalle[1]], p: [t.p[0], (t.p[1] + (t.sol ?? 0)) / 2, t.p[2]], q: [0, 0, 0, 1], matiere: 'carton', donnee: { toit: true } });
-  await annoncer(0.72, 'On gare les voitures');
+  await annoncer(0.72, texte('montage.voitures'));
   const vie = await orner('./ville/vie.js', async m => entrer(await m.construire({ graine }, contexte)));
 
   /* Les fléaux et ce qu'ils soulèvent. L'ordre est celui des touches 1 à 5. */
-  await annoncer(0.8, 'On froisse les météores');
+  await annoncer(0.8, texte('montage.meteores'));
   const fleaux = [];
   for (const nom of FLEAUX) { const f = await orner(`./fleaux/${nom}.js`, m => m.fleau(contexte)); if (f) fleaux.push(f); await souffle(); }
   const effets = [];
@@ -130,7 +141,7 @@ async function monter() {
   if (son) { const reveil = () => son.demarrer?.(); reveil(); for (const n of ['pointerdown', 'keydown']) addEventListener(n, reveil, { once: true }); }
 
   /* Le jeu. */
-  await annoncer(0.86, 'On installe le toit');
+  await annoncer(0.86, texte('montage.toit'));
   const [mCamera, mVisee, mRegles, mAffichage, mDepliage, mDefis] = await Promise.all(['camera', 'visee', 'regles', 'affichage', 'depliage', 'defis'].map(n => brique(`./jeu/${n}.js`)));
   const pli = mDepliage.depliage(assemblage), occupe = () => fleaux.some(f => f.actif);
   /** Un coup pendant que la ville se déplie : elle finit de se dresser tout de suite, pour que l'image suive la physique. */
@@ -139,10 +150,10 @@ async function monter() {
     for (const f of fleaux) f.arreter?.();
     structure.vider(); bus.dire('remise'); ciel.ambiance('jour', 1.2); pli.lancer(montes);
   }
-  const regles = mRegles.regles({ bus, defis: mDefis.default, batiments, actifs: occupe, reconstruire });
+  const regles = mRegles.regles({ bus, defis: mDefis.default.map(d => ({ ...d, nom: texte(`defis.${d.id}.nom`), dit: texte(`defis.${d.id}.dit`) })), batiments, actifs: occupe, reconstruire });
   const regard = mCamera.camera({ camera, dom: toile, bus, ville, monde });
   const visee = mVisee.visee({ scene, camera, bus, monde, ville, dom: toile, fleaux, regles, regard });
-  const affichage = PHOTO && !Q.has('ecran') ? null : mAffichage.affichage({ bus, regles, visee, camera: regard, fleaux, son, surPause: x => { arret = x; } });
+  const affichage = PHOTO && !Q.has('ecran') ? null : mAffichage.affichage({ ville: graine, bus, regles, visee, camera: regard, fleaux, son, surPause: x => { arret = x; } });
   if (PHOTO && !affichage) visee.actif(false);
 
   /* Le ciel répond au fléau. Un météore seul tombe en plein jour ; la pluie de météores change la lumière. */
@@ -179,11 +190,13 @@ async function monter() {
   if (affichage) chaque('affichage', dt => affichage.avancer(dt), { pause: true });
 
   /* Première image complète derrière l'attente : tous les programmes sont prêts avant le premier coup. */
-  await annoncer(0.93, 'On allume la lumière');
+  await annoncer(0.93, texte('montage.lumiere'));
   const jeu = { contexte, fleaux, effets, batiments, regles, visee, regard, ciel, son, reconstruire, avancer, tours, manques, pli, montes, mer, pont, vie, sol };
   window.__jeu = jeu;
   await mer?.pret;
-  return { ...jeu, scene, camera, rendu, net, affichage };
+  /** Dans une autre ville, un défi peut manquer de ce qu'il demande. */
+  const impossible = id => !!mRegles.verifier(regles.defis.find(d => d.id === id), ville.immeubles, [...fleaux.map(f => f.id), 'averse']).length;
+  return { ...jeu, scene, camera, rendu, net, affichage, impossible };
 }
 
 /* ---------- Photo : le temps avance à pas fixe, puis une ou plusieurs vues ---------- */
@@ -192,7 +205,7 @@ function photographier({ vie, scene, camera, rendu, regard, fleaux, batiments, c
   const fleau = fleaux.find(f => f.id === nom || f.id + 's' === nom), refaire = +(Q.get('refaire') ?? Infinity);
   if (affichage && Q.get('ecran') !== 'accueil') regles.libre();
   if (nom === 'partie') return enchainer({ vie, scene, camera, rendu, fleaux, batiments, contexte, reconstruire, regles, pli });
-  if (nom !== 'ville' && !fleau) return panne('Ce fléau n’existe pas.', nom);
+  if (nom !== 'ville' && !fleau) return panne(texte('panne.fleau'), nom);
   do avancer(PAS); while (pli.actif);
   const debut = T, pas = jusque => { while (T - debut < jusque - 1e-6) { if (T - debut >= refaire && !pas.fait) { pas.fait = true; reconstruire(); } avancer(PAS); } };
   const vise = trois(Q.get('oeil')), cible = trois(Q.get('cible'), [12, 11, 2]), champ = +(Q.get('champ') ?? camera.fov);
@@ -285,7 +298,7 @@ function tourner(j) {
         if (arret) { vue.copy(camera.matrixWorld); projection.copy(camera.projectionMatrix); }
       }
       enPause = arret;
-    } catch (e) { rendu.setAnimationLoop(null); panne('La ville s’est coincée. Reviens à la galerie, puis ouvre le jeu à nouveau.', e); return; }
+    } catch (e) { rendu.setAnimationLoop(null); panne(texte('panne.coincee'), e); return; }
     relever?.(t, !arret && j.regles.mode !== 'accueil', net.valeur, rendu.domElement);
     if (chiffres && ++compte % 30 === 0) chiffres.textContent = `${ms.toFixed(1)} ms  finesse ${net.valeur.toFixed(2)}\n${rendu.info.render.calls} dessins  ${(rendu.info.render.triangles / 1000).toFixed(0)} k\n${j.contexte.monde.mesure.reveilles} réveillés\n` + tours.filter(b => b.ms > 0.3).map(b => `${b.nom} ${b.ms.toFixed(1)}`).join('\n');
   });
@@ -300,5 +313,7 @@ try {
     avancer(PAS); await j.rendu.compileAsync(j.scene, j.camera); j.rendu.render(j.scene, j.camera);
     await annoncer(1); $('attente').classList.add('finie'); setTimeout(() => { $('attente').hidden = true; }, 800);
     tourner(j); window.__pret = { montage: Math.round(monte), manques };
+    // Un défi reçu se présente d'abord. Le bouton de la galerie, lui, lance le sien tout de suite.
+    if (recu) j.affichage?.accueillir(recu.refus || j.impossible(recu.id) ? { refus: true } : recu); else if (IDS.includes(Q.get('jouer'))) j.regles.defi(Q.get('jouer'));
   }
-} catch (e) { panne('Une pièce de la ville manque ou ne s’emboîte pas. Il faut réinstaller Ricochet.', e); }
+} catch (e) { panne(texte('panne.piece'), e); }

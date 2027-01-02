@@ -1,0 +1,23 @@
+{
+ "fichiers": [
+  "chut.css",
+  "chut.html",
+  "chut.mjs",
+  "chut.wasm",
+  "commandes.js",
+  "couverture.jpg",
+  "gravure.js",
+  "main.js",
+  "maison/lieu.json",
+  "maison/monde.bin",
+  "maison/recit.json",
+  "maison/rodeur.bin",
+  "maison/tenus.bin",
+  "nuanceurs.js",
+  "ouvrier.js",
+  "pli.js",
+  "sortie.html",
+  "textes.js",
+  "voie.js"
+ ]
+}

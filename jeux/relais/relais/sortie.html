@@ -1,1 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>Ricochet</title><h1>Partie terminée</h1><a href="/">Rejouer au Relais des toits</a>
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Ricochet</title><style>body{font:18px system-ui;margin:12vh auto;max-width:24em;padding:0 1em;color:#0a3f5b;background:#fff9ed}a{color:inherit}</style>
+<h1 data-texte="sortie.titre"></h1><p><a href="/" data-texte="sortie.rejouer"></a></p>
+<script src="./langues/fr.js"></script><script src="./langues/en.js"></script><script src="./langues/langue.js"></script>
+<script>{ const lang = new URLSearchParams(location.search).get('lang'); if (lang) for (const a of document.querySelectorAll('a')) a.search += (a.search ? '&' : '?') + 'lang=' + encodeURIComponent(lang); }</script></html>

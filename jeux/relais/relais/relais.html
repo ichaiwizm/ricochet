@@ -3,15 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Le relais des toits</title>
+  <title data-texte="nom">Le relais des toits</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./style.css">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 </head>
 <body>
-  <canvas id="toile" tabindex="0" aria-label="Le relais des toits en trois dimensions"></canvas>
-  <main id="gestes" aria-label="Gestes et commandes"></main>
-  <p id="avis" role="status">Le relais des toits</p>
+  <canvas id="toile" tabindex="0" data-etiquette="scene"></canvas>
+  <main id="gestes" data-etiquette="gestes"></main>
+  <p id="avis" role="status" data-texte="nom"></p>
+  <script src="./langues/fr.js"></script><script src="./langues/en.js"></script><script src="./langues/langue.js"></script>
+  <script src="./commandes.js"></script>
   <script type="module" src="./index.js"></script>
-<script src="./commandes.js"></script></body>
+</body>
 </html>

@@ -1,0 +1,21 @@
+{
+  "nom": "La maison muette",
+  "dit": "Une maison où l’on a fait taire chaque chose",
+  "rendu": "gravure",
+  "format": "maquette",
+  "offre": ["sol", "obstacles"],
+  "mecanique": "ecouter-et-fuir",
+  "ordre": 200,
+  "ambiance": 1,
+  "soleil": [0.62, -0.9],
+  "accueil": {
+    "centre": [-2, 4, 0.6],
+    "recul": 44,
+    "azimut": -100,
+    "hauteur": 24,
+    "plafond": 14,
+    "position": [-2.9, -4.6, -0.34],
+    "cap": 92,
+    "site": 1.5
+  }
+}

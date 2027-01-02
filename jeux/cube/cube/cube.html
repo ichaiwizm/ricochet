@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><title>L'île-cube</title>
+<html lang="fr"><head><meta charset="utf-8"><title data-texte="nom">L’île-cube</title>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#edf2f7;-webkit-user-select:none;user-select:none}
 html[data-rendu=trait],html[data-rendu=trait] body{background:#fbf4e7}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}canvas:active{cursor:grabbing}
 #mot{position:fixed;bottom:clamp(16px,5vh,52px);left:50%;transform:translateX(-50%);box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);pointer-events:none;border-radius:20px;padding:10px 18px;font:600 clamp(13px,1.8vw,16px)/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:center;background:#fffcf4f2;color:#253938;box-shadow:0 2px 14px #2539381c;transition:opacity .25s}
 #mot:empty{display:none}
+#mot.arrive{padding-bottom:20px;min-width:min(260px,70vw)}#mot.arrive:before,#mot.arrive:after{content:'';position:absolute;left:18px;right:18px;bottom:10px;height:4px;border-radius:4px;background:#25393822}#mot.arrive:after{background:#2f7f78;transform:scaleX(var(--part,0));transform-origin:0 50%}
 @media(prefers-reduced-motion:reduce){#mot{transition:none}}
 </style></head><body><canvas id="vue"></canvas><div id="mot" role="status"></div><script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/examples/jsm/controls/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+<script src="./langues/fr.js"></script><script src="./langues/en.js"></script><script src="./langues/langue.js"></script>
 <script src="./commandes.js"></script><script type="module" src="./main.js"></script></body></html>

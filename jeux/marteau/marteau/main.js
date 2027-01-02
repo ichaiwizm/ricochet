@@ -44,6 +44,7 @@ function recommencer() { carnet = new Carnet; libre = false; debut = temps; bits
 // MARK: la simulation répond
 ouvrier.onmessage = ({ data: k }) => {
   if (k.erreur) { $("#attente p").textContent = d("L’établi n’a pas pu s’ouvrir. Recharge la page. ", "The bench could not open. Reload the page. ") + k.erreur; return; }
+  if (k.recu !== undefined) { arriver("simulation", k.recu); return; }
   if (k.neuf) { vue.neuf(); return; }
   enVol = false; if (k.pret) { premier = k; commencer(); return; }
   e = k.etat; verbe = k.verbe; vue.recevoir(k); if (e[0]) net = [e[2], e[3], e[4]]; if (tient()) leveMax = appui ? Math.max(leveMax, e[7]) : leveMax;
@@ -52,10 +53,13 @@ ouvrier.onmessage = ({ data: k }) => {
 };
 ouvrier.onerror = x => ouvrier.onmessage({ data: { erreur: x.message || "ouvrier" } });
 let premier = null, images = false;
+// La barre suit les octets reçus. Chaque morceau compte pour son poids, en Mo.
+const POIDS = { simulation: 8.8, maillages: 4.7, ciel: 1.3, images: 4.4 }, recus = {};
+function arriver(quoi, part) { recus[quoi] = Math.max(recus[quoi] ?? 0, part); let s = 0, n = 0; for (const k in POIDS) { n += POIDS[k]; s += POIDS[k] * (recus[k] ?? 0); } $("#attente progress").value = s / n; }
 function commencer() {
-  if (!premier || !images || pret) return; const o = vue.monde.oeil; regard = new Regard(o.p, o.vers, o.focale); vue.cam.fov = Math.atan(regard.tan) * 360 / Math.PI; vue.recevoir(premier); e = premier.etat; tailler(); pret = true; ecrire(); $("#attente").classList.add("parti"); dernier = performance.now(); requestAnimationFrame(boucle);
+  if (!premier || !images || pret) return; const o = vue.monde.oeil; regard = new Regard(o.p, o.vers, o.focale); vue.cam.fov = Math.atan(regard.tan) * 360 / Math.PI; vue.recevoir(premier); e = premier.etat; tailler(); pret = true; ecrire(); $("#attente").classList.add("parti"); dernier = performance.now(); requestAnimationFrame(boucle); setTimeout(() => vue.completer(), 600);
 }
-vue.ouvrir(x => { $("#attente progress").value = x; }).then(() => { images = true; commencer(); }).catch(x => { $("#attente p").textContent = d("Les images de l’établi manquent. Recharge la page. ", "The bench pictures are missing. Reload the page. ") + x.message; });
+vue.ouvrir(arriver).then(() => { images = true; commencer(); }).catch(x => { $("#attente p").textContent = d("Les images de l’établi manquent. Recharge la page. ", "The bench pictures are missing. Reload the page. ") + x.message; });
 $("#attente p").textContent = d("On range l’établi.", "Setting up the bench."); if (EN) $("#attente h1").textContent = "The Hammer";
 function tailler() { const q = Math.min(devicePixelRatio || 1, 2), l = Math.max(1, toile.clientWidth), h = Math.max(1, toile.clientHeight), part = Math.min(q, Math.sqrt(3.4e6 / (l * h))) * echelle; vue.taille(l, h, part); }
 addEventListener("resize", () => pret && tailler());

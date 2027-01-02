@@ -1,9 +1,9 @@
 {
-  "nom": "catastrophes-d0c43da5134e4381.gz",
-  "tag": "catastrophes-d0c43da5134e4381",
-  "sha256": "d0c43da5134e438179198f9e13d05e5f8e565bfdc2b9146b8474e030bc7fb41a",
-  "octets": 14993567,
-  "taille": 26668946,
+  "nom": "catastrophes-f18673af604a73e2.gz",
+  "tag": "catastrophes-f18673af604a73e2",
+  "sha256": "f18673af604a73e288a1b069ed780cbf06865daa674ace4ceb5836cf4fbc007e",
+  "octets": 14373997,
+  "taille": 21129973,
   "contenus": [
     [
       "formes/bateau-cargo.glb",
@@ -24,11 +24,6 @@
       "formes/bateau-voilier.glb",
       18472,
       "b8c45838fe82077f682b84e2184963a580802ce94fbc1743f3e3ab267428d580"
-    ],
-    [
-      "formes/meteores.json",
-      3214090,
-      "07ebee9e1b71ca828130eede6665de10c5fc9fc90f22a8f7a786997ed88de8f0"
     ],
     [
       "formes/vie-rue.glb",
@@ -147,8 +142,8 @@
     ],
     [
       "vendor/rapier.mjs",
-      4340292,
-      "02dc6a4e2fffc013bab08fbb44fa68f501d8303615e9afe4c7d89ad4eedda0d0"
+      230916,
+      "e04cf348a513dc01161ccff9c0443470424a58a8ff08760c59a14e56f29806b6"
     ],
     [
       "vendor/three.core.js",
@@ -159,6 +154,16 @@
       "vendor/three.module.js",
       675006,
       "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+    ],
+    [
+      "vendor/rapier.bin",
+      1175693,
+      "954f49af978ac0928d6e1c97b85c20d46495e61b40b43c4b04b192ba98e5e0e6"
+    ],
+    [
+      "formes/meteores.bin",
+      608800,
+      "e26b52594bec9e2cd1e2b4ac8f1377d08114f41c4d7c41fa78c946e86ca059db"
     ]
   ]
 }

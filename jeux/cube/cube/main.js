@@ -2,6 +2,7 @@ import * as T from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import * as REEL from './nuanceurs.js';
 import * as TRAIT from './trait.js';
+import { deplier } from './pli.js';
 // Dans Ricochet, l'application choisit le rendu, garde ses propres boutons et reçoit l'état de la scène.
 const Q = new URLSearchParams(location.search), app = window.webkit?.messageHandlers?.ricochet;
 if (Q.has('rendu')) document.documentElement.dataset.rendu = Q.get('rendu');
@@ -48,8 +49,13 @@ function motifs() { const n = 256, c = document.createElement('canvas'); c.width
 
 const NIV = 4.65;
 const lire = async (u, f) => { const r = await fetch(u); if (!r.ok) throw new Error(u); return r[f](); };
+// Les deux gros fichiers disent leur avance. La barre suit les octets reçus.
+const arrivee = new Map();
+const lireLourd = async u => { const r = await fetch(u); if (!r.ok) throw new Error(u); arrivee.set(u, [0, Number(r.headers.get('content-length')) || 1]);
+  return (await deplier(r, { avancer: (part, recu) => { const e = arrivee.get(u); e[0] = Math.min(recu, e[1]); let a = 0, b = 0; for (const [x, y] of arrivee.values()) { a += x; b += y; } mot.style.setProperty('--part', a / b); } })).buffer; };
 async function demarrer() {
-  const [vf, vb, fiche, plan, bin, img] = await Promise.all([auTrait ? null : lire('ville.json', 'json'), auTrait ? null : lire('ville.bin', 'arrayBuffer'), lire('cube.json', 'json'), lire('naissance.json', 'json'), lire('cube.bin', 'arrayBuffer'), auTrait ? null : lire('ciel.webp', 'blob').then(b => createImageBitmap(b, { imageOrientation: 'flipY', colorSpaceConversion: 'none' }))]);
+  if (!fige) { mot.className = 'arrive'; mot.textContent = window.ricochetLangue.t('arrivee'); }
+  const [vf, vb, fiche, plan, bin, img] = await Promise.all([auTrait ? null : lire('ville.json', 'json'), auTrait ? null : lireLourd('ville.bin'), lire('cube.json', 'json'), lire('naissance.json', 'json'), lireLourd('cube.bin'), auTrait ? null : lire('ciel.webp', 'blob').then(b => createImageBitmap(b, { imageOrientation: 'flipY', colorSpaceConversion: 'none' }))]);
   const extrait = (f, d) => k => { const e = f.index[k], C = { int16: Int16Array, int8: Int8Array, uint32: Uint32Array, float32: Float32Array, uint8: Uint8Array }[e.t]; return new C(d, e.o, e.n * e.c); };
   const tab = extrait(fiche, bin), tabV = vf && extrait(vf, vb);
   const rendu = new T.WebGLRenderer({ canvas: toile, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: fige }); rendu.autoClear = false; rendu.sortObjects = false;
@@ -170,7 +176,7 @@ async function demarrer() {
     final.u.uImage.value = R.tout.texture; final.u.uHalo.value = s.texture; vers(final, null); }
   if (fige) { mot.remove(); window.__pret = true; window.__voir = o => { u.uTemps.value = o.t ?? 20; u.uNuit.value = o.nuit ?? 0; batir(o.ne ?? FINI); placerA(o); dessiner(); rendu.getContext().finish(); }; return; }
 
-  mot.textContent = 'Fais glisser l’île pour la tourner. Pince pour zoomer.';
+  mot.className = ''; mot.textContent = window.ricochetLangue.t('consigne');
   const refaire = document.getElementById('refaire'); const calme = matchMedia('(prefers-reduced-motion: reduce)').matches; if (calme) batir(FINI);
   const construire = () => { reg.autoRotate = true; batir(0); }; if (refaire) refaire.onclick = construire;
   const avancer = dt => { if (u.uNe.value >= FINI) return; const t = u.uNe.value + dt; batir(t > FIN ? FINI : t); if (t > FIN) { depuis = avant; cumul = 0; } };
@@ -186,4 +192,4 @@ async function demarrer() {
   window.__scene = { nuit: passer, construire, recentrer: () => { placerA({}); reg.autoRotate = true; }, pause: oui => { if (!oui) avant = depuis = performance.now(), cumul = 0; rendu.setAnimationLoop(oui ? null : image); } };
   rendu.setAnimationLoop(image); window.__pret = true; app?.postMessage({ etat: 'pret' });
 }
-demarrer().catch(e => { console.error(e); app?.postMessage({ etat: 'erreur' }); mot.textContent = "La scène n'a pas pu s'ouvrir sur cet appareil"; });
+demarrer().catch(e => { console.error(e); mot.className = ''; app?.postMessage({ etat: 'erreur' }); mot.textContent = window.ricochetLangue.t('panne'); });

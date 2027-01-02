@@ -1,9 +1,8 @@
-// Pour créer un défi, copie une entrée et change son identifiant, son nom et ses objectifs.
+// Pour créer un défi, copie une entrée, change son identifiant et ses objectifs,
+// puis écris son nom et sa consigne sous le même identifiant dans chaque fichier de langues/.
 export default [
   {
     "id": "premier-caillou",
-    "nom": "Premier caillou",
-    "dit": "Fais tomber la tour rouge.",
     "fleaux": [
       "meteore"
     ],
@@ -29,8 +28,6 @@ export default [
   },
   {
     "id": "trois-toits",
-    "nom": "Trois toits",
-    "dit": "Trois maisons à terre, deux météores.",
     "fleaux": [
       "meteore"
     ],
@@ -57,8 +54,6 @@ export default [
   },
   {
     "id": "sans-la-mairie",
-    "nom": "Pas la mairie",
-    "dit": "L’horloge tombe, la mairie reste debout.",
     "fleaux": [
       "meteore",
       "foudre"
@@ -94,8 +89,6 @@ export default [
   },
   {
     "id": "ligne-de-vent",
-    "nom": "Coup de vent",
-    "dit": "Guide une tornade sur cinq immeubles.",
     "fleaux": [
       "tornade"
     ],
@@ -120,8 +113,6 @@ export default [
   },
   {
     "id": "la-faille",
-    "nom": "La faille",
-    "dit": "Trace une faille : la tour et la ronde tombent.",
     "fleaux": [
       "seisme"
     ],
@@ -152,8 +143,6 @@ export default [
   },
   {
     "id": "dernier-train",
-    "nom": "Dernier train",
-    "dit": "La tour tombe, la gare reste debout.",
     "fleaux": [
       "meteore",
       "tornade",
@@ -193,8 +182,6 @@ export default [
   },
   {
     "id": "maree-haute",
-    "nom": "Marée haute",
-    "dit": "Une vague sur le port, le phare reste debout.",
     "fleaux": [
       "vague"
     ],
@@ -232,8 +219,6 @@ export default [
   },
   {
     "id": "orage-precis",
-    "nom": "Orage précis",
-    "dit": "Abats le château d’eau, garde l’école.",
     "fleaux": [
       "foudre",
       "meteore"
@@ -270,8 +255,6 @@ export default [
   },
   {
     "id": "dominos",
-    "nom": "Dominos",
-    "dit": "Quatre immeubles d’affilée, sans pause.",
     "fleaux": [
       "meteore",
       "averse",
@@ -297,8 +280,6 @@ export default [
   },
   {
     "id": "tout-plier",
-    "nom": "Tout plier",
-    "dit": "La moitié de la ville à terre.",
     "fleaux": [
       "meteore",
       "averse",

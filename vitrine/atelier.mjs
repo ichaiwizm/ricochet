@@ -20,7 +20,7 @@ function actualiser(){
 function afficher(){
   const anglais=langue==="en";
   document.documentElement.lang=langue;
-  document.title=anglais?"Play Ricochet":"Jouer à Ricochet";
+  document.title=anglais?"Ricochet · Play right now in your browser":"Ricochet · Joue tout de suite dans ton navigateur";
   for(const node of document.querySelectorAll("[data-en]")){
     node.dataset.fr??=node.textContent;
     node.textContent=node.dataset[langue];

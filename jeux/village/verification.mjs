@@ -1,3 +1,4 @@
+import { deplier } from "./scene/pli.js";
 import { test, after } from "node:test";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -6,7 +7,6 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import { once } from "node:events";
-import { inflateSync } from "node:zlib";
 import { servir } from "./jouer.mjs";
 import { ressources } from "./ressources.mjs";
 import { Enchainement, solSous } from "./scene/son.js";
@@ -64,7 +64,7 @@ test("Les trajets du village arrivent au bout avec le moteur du navigateur", asy
   const lecteur = join(temporaire, "lecteur.mjs");
   writeFileSync(lecteur, ressources.get("lecteur.mjs"));
   const { default: charger } = await import(pathToFileURL(lecteur));
-  const brut = inflateSync(ressources.get("mondes/village-marees/monde.bin").subarray(16));
+  const brut = await deplier(new Response(ressources.get("mondes/village-marees/monde.bin")));
   for (const nom of ["histoire", "sayo", "logis", "chat", "velo", "lecture-entier", "genzo", "jardin", "montee"]) {
     const m = await charger({ wasmBinary: ressources.get("lecteur.wasm") });
     m.FS.mkdir("/lieu");

@@ -1,0 +1,34 @@
+{
+  "nom": "chut-f28fbd7990beb96c.gz",
+  "tag": "chut-f28fbd7990beb96c",
+  "sha256": "f28fbd7990beb96c230641883bcdd219de5bb2860dc93025643274a46bf34cf9",
+  "octets": 14165656,
+  "taille": 14836319,
+  "contenus": [
+    [
+      "chut.mjs",
+      15076,
+      "513daa030a0300fa21cef6504726ee24de5ab33818e3799e40c001b117d992d7"
+    ],
+    [
+      "chut.wasm",
+      861613,
+      "507f8a1ab040782c00678e044b854338aec18554cac1f89e5a54905244de83da"
+    ],
+    [
+      "maison/monde.bin",
+      7946505,
+      "f519bdb2c905b8491c0011a3b538de3fe70257cfdc2b41e0f94870625092e0a3"
+    ],
+    [
+      "maison/rodeur.bin",
+      3369918,
+      "63c326747dd4077e08ecac319530a22e8fc24c9a44d2cc0275439ce2fa8961c1"
+    ],
+    [
+      "maison/tenus.bin",
+      2643207,
+      "39fe2bd0a9c504c154feaf45687a62afb5733cadc154407b1e2505884aacef95"
+    ]
+  ]
+}

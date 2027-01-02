@@ -15,6 +15,7 @@
 #jeu .consigne { position: absolute; left: 50%; top: 20px; transform: translateX(-50%) rotate(-.5deg); padding: 13px 30px 14px; font-size: 19px; text-align: center; white-space: nowrap; animation: descend .42s steps(6, end); }
 #jeu .coups { position: absolute; left: 50%; top: 82px; height: 42px; transform: translateX(-50%); } #jeu .coups.non { animation: non .3s steps(5, end); }
 #jeu .progres { position: absolute; left: 50%; top: 130px; transform: translateX(-50%) rotate(.4deg); padding: 7px 20px 8px; font-size: 15px; white-space: nowrap; }
+#jeu .partage { display: grid; justify-items: center; gap: 8px; } #jeu .partage .dit { font-size: 15px; text-align: center; } #jeu .partage .dit:empty { display: none; } #jeu .partage input { display: block; box-sizing: border-box; width: min(430px, 76vw); margin: 8px auto 0; padding: 8px 10px; border: 1px solid #b98a5e; background: #fffdf6; color: inherit; font: 14px ui-monospace, monospace; user-select: text; -webkit-user-select: text; }
 #jeu .bilan { font-size: 18px; color: #b23a2b; } #jeu .bilan.fini { color: #47352a; }
 #jeu .aide { position: absolute; left: 50%; bottom: 190px; transform: translateX(-50%) rotate(-1deg); padding: 10px 24px 11px; white-space: nowrap; animation: pose .3s var(--pas); }
 #jeu .protege { position: absolute; left: 0; top: 0; padding: 6px 12px; font-size: 14px; white-space: nowrap; }

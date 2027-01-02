@@ -4,6 +4,8 @@ import * as T from 'three';
 import { TACHES } from './passes.js';
 import { COTE } from './matiere.js';
 
+const { t } = window.ricochetLangue;
+
 export function installerProgression(couches) {
   const etat = document.getElementById('soins');
   const message = document.getElementById('suite');
@@ -35,14 +37,14 @@ export function installerProgression(couches) {
   function indiquer(id = outil) {
     outil = id;
     const fini = nettoyees === total;
-    const instruction = fini ? 'Bravo ! Essaie les autres soins.'
-      : mousse ? (outil === 'eponge' ? 'Essuie la mousse sur les taches.' : 'Prends l’éponge bleue et essuie la mousse.')
-      : outil === 'mousse' ? 'Frotte une tache pour faire mousser.'
-      : outil === 'levres' ? 'Ce pinceau sert aux lèvres. Prends la grosse brosse ronde.'
-      : 'Prends la grosse brosse ronde et frotte une tache.';
+    const instruction = t(fini ? 'guide.fini'
+      : mousse ? (outil === 'eponge' ? 'guide.essuyer' : 'guide.eponge')
+      : outil === 'mousse' ? 'guide.frotter'
+      : outil === 'levres' ? 'guide.levres'
+      : 'guide.brosse');
     if (instruction !== message.textContent) message.textContent = instruction;
     jauge.value = nettoyees;
-    etat.textContent = nettoyees + ' / ' + total + ' taches nettoyées';
+    etat.textContent = t('guide.taches', { fait: nettoyees, total });
   }
   async function mesurer() {
     if (lecture) { encore = true; return; }
@@ -70,7 +72,7 @@ export function installerProgression(couches) {
       indiquer();
     } catch {
       rendu.setRenderTarget(avant);
-      etat.textContent = 'Progression indisponible';
+      etat.textContent = t('guide.indisponible');
       jauge.removeAttribute('value');
     } finally {
       lecture = false;

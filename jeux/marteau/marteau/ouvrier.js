@@ -1,14 +1,12 @@
 // L'établi vit ici, loin de l'image : la simulation et le son d'origine, compilés en WebAssembly.
 import etabli from "./etabli.mjs";
+import { deplier } from "./pli.js";
 let m, c, file = null, occupe = false, voie = null, dus = 0, avance = 0;
 const TAUX = 48000, lire = (p, n) => m.HEAPF32.slice(p / 4, p / 4 + n);
-async function deplier(nom) {
-  const r = await fetch(nom); if (!r.ok) throw Error(nom + " : " + r.status);
-  return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer());
-}
+async function charger(nom) { const r = await fetch(nom); if (!r.ok) throw Error(nom + " : " + r.status); return deplier(r, { avancer: (part, recu) => postMessage({ recu }) }); }
 function texte(s) { const o = new TextEncoder().encode(s + "\0"), p = m._malloc(o.length); m.HEAPU8.set(o, p); return p; }
 async function ouvrir() {
-  const [module, table, lot] = await Promise.all([etabli(), fetch("etabli/simulation.json").then(r => r.json()), deplier("etabli/simulation.bin")]);
+  const [module, table, lot] = await Promise.all([etabli(), fetch("etabli/simulation.json").then(r => r.json()), charger("etabli/simulation.bin")]);
   m = module; m.FS.mkdir("/e"); const vus = new Set(); let i = 0;
   for (const [nom, n] of table) {
     const d = nom.split("/"); if (d.length > 1 && !vus.has(d[0])) { vus.add(d[0]); m.FS.mkdir("/e/" + d[0]); }

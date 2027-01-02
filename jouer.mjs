@@ -13,6 +13,7 @@ const types = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".mjs": "text/javascript; charset=utf-8",
+  ".bin": "application/octet-stream",
   ".css": "text/css",
   ".json": "application/json",
   ".glb": "model/gltf-binary",

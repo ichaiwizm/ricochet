@@ -1,6 +1,9 @@
 import { collection } from './album.js';
 import { course, tournee } from './parcours.js';
 
+// Les mots viennent de langues/, un fichier par langue.
+const {t,nombre}=window.ricochetLangue;
+
 // Ne jamais superposer le menu de la page à celui de Ricochet.
 // Les seuls mots dans l’image sont le geste disponible et le chemin à suivre.
 export function presenter({toile, phases, action, visite}) {
@@ -11,11 +14,11 @@ export function presenter({toile, phases, action, visite}) {
   // change pendant une indication. Une lettre déjà affichée ne sert jamais de clé.
   function libelle(cle) {
     if (!cle || !/^[A-Z]$/.test(cle)) return cle || '';
-    const t = lettre(cle);
-    if (t === cle && (cle === 'W' || cle === 'A') && !clavier()?.lettres?.()) {
+    const l = lettre(cle);
+    if (l === cle && (cle === 'W' || cle === 'A') && !clavier()?.lettres?.()) {
       return cle === 'W' ? 'Z / W' : 'Q / A';
     }
-    return t;
+    return l;
   }
   const lignes = [];
   function boite(classe,parent = cadre) {
@@ -31,10 +34,10 @@ export function presenter({toile, phases, action, visite}) {
     b.append(k,texte);
     function ecrire(label, cle = touche) {
       touche = cle;
-      const t = libelle(cle);
+      const l = libelle(cle);
       if (texte.textContent !== label) texte.textContent = label;
-      if (k.textContent !== t) k.textContent = t;
-      k.hidden = !t;
+      if (k.textContent !== l) k.textContent = l;
+      k.hidden = !l;
     }
     b.addEventListener('pointerdown', e => e.preventDefault());
     b.addEventListener('click', () => {
@@ -59,48 +62,48 @@ export function presenter({toile, phases, action, visite}) {
   const resultat=boite('resultat',bilan);
   const album=collection(boite('album',bilan),tournee);
   const suite=boite('suite',bilan);
-  const suivant=bouton(suite,'rejouer','Repartir','E','principal');
-  const revoir=bouton(suite,'revoir','Observer Alma','');
+  const suivant=bouton(suite,'rejouer','','E','principal');
+  const revoir=bouton(suite,'revoir',t('bilan.observer'),'');
   const table = boite('table');
   const choix = boite('choix',table);
-  const index = phases.map((p,i) => bouton(choix,'instant-'+i,p.titre,''));
+  const index = phases.map((p,i) => bouton(choix,'instant-'+i,t('visite.'+p.titre),''));
   const defilement = boite('defilement',table);
-  const lire = bouton(defilement,'agir','Pause','');
+  const lire = bouton(defilement,'agir',t('visite.pause'),'');
   const piste = document.createElement('input');
   piste.type = 'range'; piste.min = '0'; piste.max = '1000'; piste.step = '1';
-  piste.setAttribute('aria-label','Position dans le geste');
+  piste.setAttribute('aria-label',t('visite.position'));
   piste.addEventListener('input', () => action('chercher',piste.valueAsNumber/1000));
   piste.addEventListener('change', () => toile.focus({preventScroll:true}));
   defilement.append(piste);
-  const instant = bouton(defilement,'appui','Appui','');
-  const vitesse = bouton(defilement,'ralentir','Ralenti','');
+  const instant = bouton(defilement,'appui',t('visite.instantAppui'),'');
+  const vitesse = bouton(defilement,'ralentir',t('visite.ralenti'),'');
   const moins = bouton(defilement,'moins','−','');
-  moins.b.setAttribute('aria-label','Éloigner la vue');
+  moins.b.setAttribute('aria-label',t('visite.eloigner'));
   const plus = bouton(defilement,'plus','+','');
-  plus.b.setAttribute('aria-label','Rapprocher la vue');
-  if (!visite) bouton(defilement,'revoir','Retour au départ','','principal');
+  plus.b.setAttribute('aria-label',t('visite.rapprocher'));
+  if (!visite) bouton(defilement,'revoir',t('visite.retour'),'','principal');
   const maj = () => lignes.forEach(f=>f());
   addEventListener('ricochet-clavier',maj);
-  const secondes=n=>n.toFixed(2).replace('.',',')+' s';
-  const bonus='−'+String(course.bonus).replace('.',',')+' s';
+  const secondes=n=>nombre(n,2)+' s';
+  const bonus='−'+nombre(course.bonus,1)+' s';
   const total=course.timbres.length;
   const mots={
-    depart:['Suis Alma','W'],
+    depart:['','W'],
     poste:['','E'],
-    versGauche:['←  Décale-toi à gauche','A'], versDroite:['Décale-toi à droite  →','D'],
-    ventGauche:['Vent vers la gauche · compense','D'],
-    ventDroite:['Vent vers la droite · compense','A'],
-    avance:['Continue tout droit',''],
-    merci:['Alma  ·  Bien joué !',''],
-    suivre:['Rattrape Alma et livre le courrier',''],
-    attraper:['Attraper le timbre  ·  '+bonus,'E'],
-    saut:['Franchir','Espace','sauter'],
-    pont:['Saute ou prends une passerelle',''],
-    glisse:['Glisser sous la toile','E'],
-    livrer:['Livrer le courrier','E'],
-    elan:['Reprends ton élan',''],
-    tourner:['Retourne-toi vers le phare',''],
-    droite:['Rejoins Alma à droite',''], gauche:['Rejoins Alma à gauche',''],
+    versGauche:[t('course.versGauche'),'A'], versDroite:[t('course.versDroite'),'D'],
+    ventGauche:[t('course.ventGauche'),'D'],
+    ventDroite:[t('course.ventDroite'),'A'],
+    avance:[t('course.avance'),''],
+    merci:[t('course.merci'),''],
+    suivre:['',''],
+    attraper:[t('course.attraper',{bonus}),'E'],
+    saut:[t('course.saut'),t('course.espace'),'sauter'],
+    pont:[t('course.pont'),''],
+    glisse:[t('course.glisse'),'E'],
+    livrer:['','E'],
+    elan:[t('course.elan'),''],
+    tourner:[t('course.tourner'),''],
+    droite:[t('course.droite'),''], gauche:[t('course.gauche'),''],
   };
   function afficher(e) {
     const reprise=e.phase==='reprise', fini=e.phase==='fin';
@@ -112,8 +115,8 @@ export function presenter({toile, phases, action, visite}) {
     but.hidden=e.phase!=='course';
     if(reprise) {
       index.forEach(({b},i)=>b.setAttribute('aria-pressed',String(e.index===i)));
-      lire.ecrire(e.fixe?'Lecture':'Pause');
-      instant.ecrire(e.montre?'Remise':'Appui');
+      lire.ecrire(t(e.fixe?'visite.lecture':'visite.pause'));
+      instant.ecrire(t(e.montre?'visite.instantRemise':'visite.instantAppui'));
       vitesse.b.setAttribute('aria-pressed',String(e.lent));
       if(document.activeElement!==piste) piste.value=Math.round(e.curseur*1000);
       return;
@@ -125,15 +128,15 @@ export function presenter({toile, phases, action, visite}) {
     if(fini) {
       album(e.album,e.etape);
       revoir.b.hidden=!!suivantLieu;
-      suivant.ecrire(suivantLieu?'Continuer · '+suivantLieu.nom:'Refaire la tournée');
-      const medal=e.total<=course.or?'Or':e.total<=course.argent?'Argent':'Bronze';
-      titre.textContent=suivantLieu?lieu.nom+' · livré !':'Tournée terminée · '+medal;
+      suivant.ecrire(suivantLieu?t('bilan.continuer',{etape:suivantLieu.nom}):t('bilan.refaire'));
+      const medaille=t(e.total<=course.or?'bilan.or':e.total<=course.argent?'bilan.argent':'bilan.bronze');
+      titre.textContent=suivantLieu?t('bilan.livre',{etape:lieu.nom}):t('bilan.fini',{medaille});
       const collection=e.album.toString(2).split('1').length-1;
       resultat.textContent=suivantLieu
-        ? secondes(e.score)+' · '+e.pris.size+' / '+total+' timbres\n'+suivantLieu.but
-        : secondes(e.total)+' · '+(e.recordBattu?'Nouveau record !':'Record '+secondes(e.record))+
-          '\n'+e.timbres+(e.timbres>1?' timbres':' timbre')+' cette fois · Album '+collection+' / '+total*tournee.length+
-          '\n'+(e.total>course.argent?'Argent en '+course.argent+' s':e.total>course.or?'Or en '+course.or+' s':collection===12?'Album complet !':'Trouve les timbres manquants');
+        ? secondes(e.score)+' · '+t('bilan.timbres',{n:e.pris.size,total})+'\n'+suivantLieu.but
+        : secondes(e.total)+' · '+(e.recordBattu?t('bilan.nouveau'):t('bilan.record',{temps:secondes(e.record)}))+
+          '\n'+t('bilan.total',{n:e.timbres,album:collection,total:total*tournee.length})+
+          '\n'+(e.total>course.argent?t('bilan.viserArgent',{n:course.argent}):e.total>course.or?t('bilan.viserOr',{n:course.or}):t(collection===12?'bilan.complet':'bilan.manquants'));
     }
     if(!but.hidden) {
       etape.textContent=(e.etape+1)+' / '+tournee.length+'  ·  '+lieu.nom;
@@ -143,10 +146,10 @@ export function presenter({toile, phases, action, visite}) {
       gain.textContent=bonus;
     }
     if(e.info) {
-      mots.depart[0]=lieu.nom+'  ·  '+(e.etape?lieu.but:'Suis Alma');
+      mots.depart[0]=lieu.nom+'  ·  '+(e.etape?lieu.but:t('course.depart'));
       mots.poste=[e.poste?.nom,'E'];
       mots.suivre=[lieu.but,''];
-      mots.livrer=['Livrer '+lieu.colis,'E'];
+      mots.livrer=[t('course.livrer',{colis:lieu.colis}),'E'];
       const [texte,touche,nom]=mots[e.info];
       const b=pisteAide.b;
       b.dataset.action=nom||'agir';

@@ -1,9 +1,9 @@
 {
-  "nom": "cube-bbca4e746f5ddf4f.gz",
-  "tag": "cube-bbca4e746f5ddf4f",
-  "sha256": "bbca4e746f5ddf4f93dbafe88742a473228b49f4d18bb2ead7a368dd5ef01ee0",
-  "octets": 12168709,
-  "taille": 28143585,
+  "nom": "cube-6ed52537b428f55d.gz",
+  "tag": "cube-6ed52537b428f55d",
+  "sha256": "6ed52537b428f55d156f9b5c9e9706b09219498543f82872ba97571dce05a33f",
+  "octets": 8804117,
+  "taille": 9889164,
   "contenus": [
     [
       "vendor/three.module.js",
@@ -12,13 +12,13 @@
     ],
     [
       "cube.bin",
-      16299348,
-      "1ec67edbffbfd1941c5b9be9eeac383428432d243d181835123b598ae0951065"
+      4700272,
+      "cf488c87e757fe89a9718f32427b96599b083a0640941bf8484ea3a6e3a1ce1e"
     ],
     [
       "ville.bin",
-      10460408,
-      "20adc6da879d1becf91de8caa40223680d31de16fe9560c1c6a3dfd72ae5a58e"
+      3805063,
+      "1063bae1492a141ee552e9b7257fb732ba9b15389fd450bc81981d66a37d27a4"
     ],
     [
       "ciel.webp",

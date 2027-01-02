@@ -25,7 +25,7 @@ const hote = etat => {
 
 function echec(erreur) {
   console.error(erreur);
-  avis.textContent = 'Le port n’a pas pu s’ouvrir. Vérifie que le navigateur accepte WebGL 2 ou rouvre le jeu.';
+  avis.textContent = window.ricochetLangue.t('panne');
   avis.hidden = false;
   document.getElementById('gestes').hidden = true;
   if (visite) hote('erreur');

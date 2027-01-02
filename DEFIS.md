@@ -10,9 +10,11 @@ cliquer brièvement plusieurs fois pour lancer de petits météores.
 1. Quitte la partie avec Échap, ferme l’onglet et arrête le serveur avec Ctrl+C.
 2. Ouvre [la liste des défis](catastrophes/jeu/defis.js) dans un éditeur.
    Duplique la première entrée entre accolades, en séparant les entrées par une virgule.
-3. Donne à la copie un nouvel `id`, par exemple `tour-express`, un `nom` et
-   une consigne `dit`. Essaie trois coups au lieu de cinq dans `coups`.
-4. Relance le serveur et choisis le nouveau défi. Vérifie que le jeu s’arrête
+3. Donne à la copie un nouvel `id`, par exemple `tour-express`. Essaie trois
+   coups au lieu de cinq dans `coups`.
+4. Écris son `nom` et sa consigne `dit` sous ce même identifiant, dans la partie
+   `defis` de [fr.js](catastrophes/langues/fr.js) et de [en.js](catastrophes/langues/en.js).
+5. Relance le serveur et choisis le nouveau défi. Vérifie que le jeu s’arrête
    si tu rates tes trois coups, puis recommence et fais tomber la tour.
 
 Le regard initial dépend de `regard`. Si un bâtiment cache ce qu’il faut voir, `oeil`

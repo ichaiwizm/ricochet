@@ -15,16 +15,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe0ea;color:#3a3330;
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/addons/","rapier":"./vendor/rapier.mjs"}}</script></head>
 <body><canvas id="toile"></canvas>
 <div id="attente" role="status"><h1 aria-label="Catastrophes"></h1><div id="jauge"><b></b></div><p id="etape">On sort les ciseaux</p></div>
-<div id="panne" role="alert" hidden><h2>La ville ne se monte pas</h2><p></p></div>
+<div id="panne" role="alert" hidden><h2 data-texte="panne.titre"></h2><p></p></div>
+<script src="./langues/fr.js"></script><script src="./langues/en.js"></script><script src="./langues/langue.js"></script>
 <script>
 // Le titre se découpe avant tout le reste, et la panne se dit même si aucun module ne se charge.
-[...'Catastrophes'].forEach((l, n) => { const i = document.createElement('i'), s = Math.sin(n * 12.9) * 43758.5 % 1; i.textContent = l; i.style.cssText = `--c:${['#c9402f', '#f08a2c', '#3b8fd0', '#74b04c', '#9b6fc0', '#3fb3b5'][n % 6]};--a:${(s * 7).toFixed(1)}deg;--y:${(Math.cos(n * 2.3) * .05).toFixed(3)}em`; document.querySelector('#attente h1').append(i); });
+[...ricochetLangue.t('nom')].forEach((l, n) => { const i = document.createElement('i'), s = Math.sin(n * 12.9) * 43758.5 % 1; i.textContent = l; i.style.cssText = `--c:${['#c9402f', '#f08a2c', '#3b8fd0', '#74b04c', '#9b6fc0', '#3fb3b5'][n % 6]};--a:${(s * 7).toFixed(1)}deg;--y:${(Math.cos(n * 2.3) * .05).toFixed(3)}em`; document.querySelector('#attente h1').append(i); });
 window.panne = (raison, detail) => {
   if (window.__erreur) return;
   window.__erreur = raison + (detail ? '\n' + (detail.stack || detail.message || detail) : ''); console.error(window.__erreur);
   document.querySelector('#panne p').textContent = raison; document.querySelector('#panne').hidden = false; document.querySelector('#attente').hidden = true;
 };
-addEventListener('error', e => { if (e.target !== window && e.target?.tagName === 'SCRIPT') panne('Un fichier du jeu manque. Il faut réinstaller Ricochet.', e.target.src); else if (!window.__pret) panne('Le jeu s’est arrêté pendant le montage.', e.error || e.message); }, true);
-addEventListener('unhandledrejection', e => { if (!window.__pret) panne('Le jeu s’est arrêté pendant le montage.', e.reason); });
+addEventListener('error', e => { if (e.target !== window && e.target?.tagName === 'SCRIPT') panne(ricochetLangue.t('panne.fichier'), e.target.src); else if (!window.__pret) panne(ricochetLangue.t('panne.montage'), e.error || e.message); }, true);
+addEventListener('unhandledrejection', e => { if (!window.__pret) panne(ricochetLangue.t('panne.montage'), e.reason); });
 </script>
 <script type="module" src="./principal.js"></script><script src="./commandes.js"></script></body></html>

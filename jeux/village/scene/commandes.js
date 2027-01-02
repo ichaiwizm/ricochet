@@ -81,6 +81,13 @@
     if (combinaison) return;
     if (echap) {
       if (!e.repeat) menu();
+    } else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      const pas = Math.max(40, liste.clientHeight - 40);
+      if (e.key === 'Home') liste.scrollTop = 0;
+      else if (e.key === 'End') liste.scrollTop = liste.scrollHeight;
+      else liste.scrollTop += { ArrowDown:40, ArrowUp:-40, PageDown:pas, PageUp:-pas }[e.key];
+      indiquerSuite();
     } else if (e.key === 'Tab' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       if (touchesDuMenu.has(code)) {
@@ -126,6 +133,11 @@
       g.textContent = geste; a.textContent = action;
       ligne.append(g, a); liste.append(ligne);
     }
+    if (dialogue.open) indiquerSuite();
+  }
+  function indiquerSuite() {
+    const suite = dialogue.getRootNode().querySelector('#suite');
+    suite.hidden = !(liste.scrollHeight > liste.clientHeight + liste.scrollTop + 1);
   }
   function installer() {
     const hote = document.createElement('div');
@@ -141,8 +153,11 @@
         dialog[open] { display:flex; flex-direction:column; }
         dialog::backdrop { background:#09132877; }
         h1 { font-size:23px; margin:0; font-weight:680; letter-spacing:-.4px; }
-        small { font-size:13px; color:#526078; display:block; font-weight:550; margin-top:3px; }
-        dl { margin:16px 0 20px; overflow:auto; min-height:40px; }
+        header { display:flex; gap:8px; align-items:baseline; justify-content:space-between;
+          font-size:13px; color:#526078; font-weight:550; margin-top:3px; }
+        small { font-size:inherit; }
+        #suite { color:#165da5; white-space:nowrap; }
+        dl { margin:16px 0 20px; overflow:auto; min-height:40px; overscroll-behavior:contain; }
         dl div { display:grid; grid-template-columns:45% 1fr; gap:8px; align-items:center;
           padding:8px 0; border-top:1px solid #e3e7ed; }
         dt { font-weight:620; white-space:pre-wrap; }
@@ -157,12 +172,15 @@
         @media(max-height:600px),(max-width:440px) {
           dialog { padding:18px; font-size:14px; } dl { margin:10px 0 14px; } dl div { padding:5px 0; } }
       </style>
-      <dialog aria-labelledby="titre"><h1 id="titre">En pause</h1><small></small>
+      <dialog aria-labelledby="titre"><h1 id="titre">En pause</h1>
+        <header><small></small><span id="suite" hidden>Plus de commandes ↓</span></header>
         <dl aria-label="Commandes"></dl>
         <footer><button>Reprendre</button><button>Quitter</button></footer>
         <a href="./credits.html" target="_blank" rel="noopener">Crédits</a>
       </dialog>`;
     dialogue = cadre.querySelector('dialog'); liste = cadre.querySelector('dl');
+    liste.addEventListener('scroll', indiquerSuite, {passive:true});
+    if (typeof ResizeObserver === 'function') new ResizeObserver(indiquerSuite).observe(liste);
     cadreTitre = () => { cadre.querySelector('small').textContent = p.nom || document.title; };
     [reprendre, quitter] = cadre.querySelectorAll('button');
     credits = cadre.querySelector('a');
@@ -183,7 +201,8 @@
       document.documentElement.classList.remove('ricochet-clavier');
       document.exitPointerLock?.();
       cadreTitre(); actualiser(); lireClavier();
-      dialogue.showModal(); reprendre.focus({preventScroll:true});
+      dialogue.showModal(); liste.scrollTop = 0; indiquerSuite();
+      reprendre.focus({preventScroll:true});
     } else {
       dialogue.close(); avant?.focus?.({preventScroll:true});
     }

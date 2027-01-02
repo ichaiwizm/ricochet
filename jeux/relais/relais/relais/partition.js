@@ -34,16 +34,17 @@ export const partition = {
     { numero:19, bruit:'reception' },
   ],
   // Le pied et le regard du visiteur s’expriment dans le repère du lieu.
+  // `titre` est une clé de langues/, sous « visite ».
   instants: [
-    {titre:'Le muret', indice:3, de:1.04, a:2.99, instant:2.1068,
+    {titre:'muret', indice:3, de:1.04, a:2.99, instant:2.1068,
       visiteur:[-2.06, 1.03], azimut:-1.55, hauteur:0.2, distance:2.52},
-    {titre:'La montée', indice:3, de:4.03, a:6.16, instant:4.63321,
+    {titre:'montee', indice:3, de:4.03, a:6.16, instant:4.63321,
       visiteur:[-2.69, 10.77], azimut:-1.18, hauteur:0.28, distance:3.05},
-    {titre:'La descente', indice:3, de:8.61, a:11.86, instant:10.22,
+    {titre:'descente', indice:3, de:8.61, a:11.86, instant:10.22,
       visiteur:[-2.82, 24.48], azimut:-1.27, hauteur:0.17, distance:3.10},
-    {titre:'Le saut', indice:3, de:13.12, a:14.94, instant:13.97123,
+    {titre:'saut', indice:3, de:13.12, a:14.94, instant:13.97123,
       visiteur:[-2.61, 34.68], azimut:-1.62, hauteur:0.18, distance:2.83},
-    {titre:'La remise', indice:0, de:0, a:2.44, instant:1.4,
+    {titre:'remise', indice:0, de:0, a:2.44, instant:1.4,
       visiteur:[-1.42, -15.10], azimut:-2.76, hauteur:0.11, distance:1.98},
   ],
 };

@@ -5,34 +5,45 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <link rel="icon" href="data:,">
-<title>Jouer à Ricochet</title>
+<title>Ricochet · Joue tout de suite dans ton navigateur</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#fff9ed;color:#262e39;font:17px/1.45 system-ui,sans-serif}
-main{width:min(1120px,91vw);margin:clamp(22px,6vh,80px) auto}
-header,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h1,h2,p{margin:0}
-h1{font-size:clamp(36px,6vw,72px);line-height:1;letter-spacing:-.07em;font-weight:900}
-h1:after{content:"";display:inline-block;background:#df4834;width:.22em;height:.22em;border-radius:50%;margin-left:.06em}
-section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:26px;margin:32px 0}
-.exemples{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}.exemples h2{font-size:26px}
+main{width:min(1240px,92vw);margin:clamp(14px,2.6vh,40px) auto 56px}
+h1,h2,h3,p{margin:0}
 a{color:inherit;text-underline-offset:.2em}
-.disponible{display:flex;align-items:center;gap:7px;margin:17px 24px 0;color:#155f50;font-size:14px;font-weight:700;line-height:1.3}
-.disponible:before{content:"";height:8px;width:8px;border-radius:50%;background:currentColor}
-.disponible+h2{margin-top:5px}
-section a{display:flex;flex-direction:column;background:white;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 6px 0 #e7dcc9}
-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#cbe1e6}
-h2{font-size:clamp(25px,3vw,34px);letter-spacing:-.045em;margin:16px 24px 4px}
-p{margin:0 24px 24px;flex:1}
-b{margin:0 24px 24px;padding:12px 24px;background:#a83021;color:white;border-radius:40px;align-self:start}
-a+a b{background:#146256}
-a:focus-visible{outline:4px solid #286bb7;outline-offset:6px}
-a:is(:hover,:focus-visible) b{filter:brightness(1.2)}
-footer{font-size:15px}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;font-size:16px}
+img{display:block;width:100%;height:auto;object-fit:cover;background:#cbe1e6}
+header{display:flex;align-items:center;gap:6px 30px;flex-wrap:wrap}
+h1{font-size:clamp(34px,3.6vw,48px);line-height:1;letter-spacing:-.07em;font-weight:900}
+h1:after{content:"";display:inline-block;background:#df4834;width:.22em;height:.22em;border-radius:50%;margin-left:.06em}
+header p{flex:1;min-width:min(100%,300px);font-size:18px;line-height:1.3;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px}
 nav a{font-weight:650}
-#creation{margin:24px 0 34px;border-radius:22px;background:#ffe8b5;padding:clamp(16px,2.4vw,27px);box-shadow:0 6px 0 #f1d29a}
-#creation h2{margin:0;line-height:1.15}
+h2{font-size:clamp(25px,2.6vw,32px);letter-spacing:-.045em;line-height:1.15}
+h3{font-size:20px;letter-spacing:-.035em;line-height:1.2}
+/* Le jeu à lancer d'abord */
+#catastrophes{position:relative;display:block;margin:18px 0 22px;border-radius:26px;overflow:hidden;color:#fff9ed;text-decoration:none;background:#262e39;box-shadow:0 6px 0 #e7dcc9}
+#catastrophes img{height:clamp(270px,46vh,560px);object-position:50% 42%}
+#catastrophes .mots{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 24px;padding:90px clamp(18px,2.4vw,34px) clamp(16px,2vw,28px);background:linear-gradient(#1b212a00,#1b212ad9 58%)}
+#catastrophes h2{font-size:clamp(34px,4.4vw,58px);font-weight:900;letter-spacing:-.06em;line-height:1}
+#catastrophes p{grid-column:1;font-size:18px;line-height:1.35;text-wrap:balance}
+#catastrophes b{grid-area:1/2/span 2;padding:15px 30px;border-radius:40px;background:#c5341f;font-size:20px;line-height:1.2;box-shadow:0 4px 0 #7d2014}
+#catastrophes:is(:hover,:focus-visible) b{background:#a83021}
+/* Les autres jeux */
+#jeux{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 18px}
+#jeux a{display:flex;flex-direction:column;background:white;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 5px 0 #e7dcc9}
+#jeux img{aspect-ratio:16/9}
+#jeux h3{margin:12px 16px 2px}
+#jeux p{margin:0 16px 15px;font-size:15px;line-height:1.35;color:#4b4f55}
+#jeux a:is(:hover,:focus-visible) h3{color:#a83021;text-decoration:underline;text-decoration-thickness:2px}
+#jeux .plus{grid-column:1/-1;background:#146256;color:white;padding:4px 10px;box-shadow:0 5px 0 #0b4038}
+#jeux .plus p{color:#dff0ea}
+#jeux .plus:is(:hover,:focus-visible) h3{color:white}
+.aussi{margin:16px 0 0;font-size:16px}
+a[data-jeu]{scroll-margin:20px}
+a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
+a:focus-visible{outline:4px solid #286bb7;outline-offset:5px}
+#creation{scroll-margin:20px;margin:40px 0;border-radius:22px;background:#ffe8b5;padding:clamp(16px,2.4vw,27px);box-shadow:0 6px 0 #f1d29a}
 #creation p{margin:5px 0 16px;font-size:16px}
 #creation label{display:block}
 #creation .champ{display:flex;gap:10px;align-items:stretch}
@@ -55,23 +66,14 @@ nav a{font-weight:650}
 #partager a:hover{background:#0b4d43}
 nav a[data-communaute]{color:#145c52}
 #resultat:not(:empty){display:block;font-weight:650;color:#144d46;margin-top:12px}
-a[data-jeu]{scroll-margin:20px}
-a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
-@media(max-width:700px){
- #creation .champ{flex-direction:column}
- #creation #idee{min-height:78px}
- #creation .idees button{padding:7px 10px;font-size:14px}
- #creation{margin-top:16px}
- nav{gap:12px;font-size:14px}
-}
-#app{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;gap:12px 18px;margin:24px 0}
-.mention{display:grid;gap:2px;align-self:start;font-size:16px}
-.mention strong{font-size:20px;letter-spacing:-.03em}
-.mention small{font-size:14px;color:#62584a}
+/* L'application, en dernier */
+#app{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;gap:12px 20px;margin:0 0 40px;scroll-margin:20px}
+#app .mention p{margin-top:5px;font-size:16px}
 .systeme{min-width:0}
 .obtenir{display:flex;align-items:center;justify-content:center;gap:10px;background:#262e39;color:#fff9ed;font-weight:650;text-decoration:none;padding:10px 12px;border-radius:48px;line-height:1.2;min-height:48px;font-size:16px}
 .obtenir:hover,.obtenir:focus-visible{background:#146256}
 .obtenir span:first-child{color:#ffe8b5;font-size:21px;line-height:1}
+.signe{margin-top:7px;font-size:14px;text-align:center;color:#62584a}
 .systeme summary{font-size:14px;text-align:center;cursor:pointer;padding:7px 0;text-underline-offset:.2em}
 .systeme summary:hover{text-decoration:underline}
 .systeme details[open]{background:white;padding:8px 14px 14px;border-radius:18px;margin-top:8px;font-size:15px}
@@ -80,40 +82,58 @@ a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
 .systeme li+li{margin-top:8px}
 .somme{margin-top:12px;font-size:13px;font-weight:700}
 .somme code{display:block;overflow-wrap:anywhere;font-weight:400}
-@media(max-width:980px){
+footer{display:grid;gap:8px;font-size:15px}
+@media(max-width:1000px){
+ #jeux{grid-template-columns:repeat(3,1fr)}
  #app{grid-template-columns:1fr 1fr}
- .mention{grid-column:1/-1;display:flex;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+ .mention{grid-column:1/-1}
 }
-@media(max-width:640px){
- #app{grid-template-columns:1fr;gap:8px}
- .mention{margin-bottom:4px}
+@media(max-width:740px){
+ #jeux{grid-template-columns:1fr 1fr;gap:14px 12px}
+ #jeux h3{margin:10px 12px 2px;font-size:17px}
+ #jeux p{margin:0 12px 12px;font-size:14px}
+ #catastrophes .mots{grid-template-columns:1fr}
+ #catastrophes b{grid-area:auto;justify-self:start;margin-top:8px;font-size:18px;padding:13px 24px}
+ #creation .champ{flex-direction:column}
+ #creation #idee{min-height:78px}
+ #creation .idees button{padding:7px 10px;font-size:14px}
+ #app{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference){
+ #jeux a,#catastrophes b{transition:transform .16s}
+ #jeux a:hover{transform:translateY(-3px)}
+ #catastrophes:hover b{transform:scale(1.03)}
 }
 </style>
 <main>
 <header>
 <h1>Ricochet</h1>
-<nav><a href="https://ricochet-jeux.pages.dev/?lang=fr" data-communaute data-en="Discover">Découvrir</a><a href="https://github.com/ichaiwizm/ricochet" data-en="Source code ↗">Code source ↗</a><a href="?lang=en" id="langue" lang="en">English</a></nav>
+<p data-en="Free games and little 3D worlds, right in your browser. No account, nothing to install.">Des jeux et des petits mondes en 3D, gratuits, dans ton navigateur. Sans compte ni installation.</p>
+<nav><a href="#creation" data-en="Make a game">Créer un jeu</a><a href="#app" data-en="Get the app">L’application</a><a href="https://github.com/ichaiwizm/ricochet">GitHub</a><a href="?lang=en" id="langue" lang="en">English</a></nav>
 </header>
-<div id="app">
-<div class="mention"><strong data-en="Test version">Version d’essai</strong> <span data-en="In the app · 9 games and 1 world">Dans l’app · 9 jeux et 1 monde</span><small data-en="The app does not have an official signature yet.">L’app n’a pas encore de signature officielle.</small></div>
-<div class="systeme">
-<a class="obtenir" href="https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe"><span aria-hidden="true">↓</span><span data-en="Download for Windows x64">Télécharger pour Windows x64</span></a>
-<details><summary><span data-en="Open on Windows">Ouvrir sur Windows</span> · <span data-en="EXE · 59 MB">EXE · 59 Mo</span></summary>
-<ol><li data-en="Open the downloaded .exe. Your browser may warn you that the installer is unsigned.">Ouvre le fichier .exe téléchargé. Ton navigateur peut te prévenir que l’installateur n’est pas signé.</li><li data-en="If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.">Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».</li><li data-en="Click Install, then open Ricochet Public from Start. Setup offers WebView2 if needed. The walks require Direct3D 11, feature level 11.0.">Clique sur « Installer », puis ouvre Ricochet Public dans le menu Démarrer. L’installateur propose WebView2 si nécessaire. Les promenades demandent Direct3D 11, niveau 11.0.</li></ol>
-<a href="#jouer"><span data-en="If Windows blocks the file or an option is missing, keep your protections on and play online.">Si Windows bloque le fichier ou si une option manque, garde les protections activées et joue en ligne.</span></a>
-<div class="somme">SHA-256 <code>52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037</code></div></details>
-</div>
-<div class="systeme">
-<a class="obtenir" href="https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg"><span aria-hidden="true">↓</span><span data-en="Download for Mac">Télécharger pour Mac</span></a>
-<details><summary><span data-en="Open on Mac">Ouvrir sur Mac</span> · <span data-en="DMG · 61 MB">DMG · 61 Mo</span></summary>
-<ol><li data-en="On macOS 15 or later, open the .dmg, drag Ricochet Public into Applications, then open the copy.">Sur macOS 15 ou ultérieur, ouvre le .dmg, fais glisser Ricochet Public dans Applications et ouvre la copie.</li><li data-en="If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy &amp; Security. Next to Ricochet Public, click Open or Open Anyway and confirm.">Si Apple indique ne pas pouvoir vérifier l’app, ferme l’alerte et vérifie la provenance du fichier. Si tu lui fais confiance, va dans Réglages Système → Confidentialité et sécurité. À côté de Ricochet Public, clique sur « Ouvrir » ou « Ouvrir quand même », puis confirme.</li><li data-en="The disk includes both Apple Silicon and Intel builds. Only Apple Silicon has been tested. The walks require Metal.">Le disque contient les versions Apple Silicon et Intel. Seule la version Apple Silicon a été essayée. Les promenades demandent Metal.</li></ol>
-<a href="#jouer"><span data-en="If an option is missing or your system detects a threat, keep your protections on and play online.">Si une option manque ou si le système détecte un danger, garde ses protections et joue en ligne.</span></a>
-<div class="somme">SHA-256 <code>b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210</code></div></details>
-</div>
-</div>
-<div id="creation">
-<h2><label for="idee" data-en="Your game idea">Ton idée de jeu</label></h2>
-<p id="explication" data-en="Paste the prompt into ChatGPT, Claude or your agent. An agent that can write files and run commands builds the game, shows it to you and can publish it once you agree. A regular chat gives you an HTML file to open.">Colle le message dans ChatGPT, Claude ou ton agent. Un agent qui peut écrire des fichiers et lancer des commandes crée le jeu, te le montre et peut le publier avec ton accord. Une simple discussion te rend un fichier HTML à ouvrir.</p>
+<a data-jeu id="catastrophes" href="catastrophes/catastrophes.html?jouer=premier-caillou">
+<img width="1600" height="800" src="vignettes/catastrophes.webp" alt="" fetchpriority="high">
+<span class="mots"><h2>Catastrophes</h2><p data-en="Five meteors to bring down the red tower. The whole city is made of cardboard.">Cinq météores pour abattre la tour rouge. Toute la ville est en carton.</p><b data-en="Play now →">Jouer maintenant →</b></span></a>
+<span id="jouer"></span>
+<section id="jeux" aria-label="Les autres jeux" data-label-en="More games">
+<a data-jeu id="relais" href="relais/relais.html"><img loading="lazy" width="640" height="360" src="vignettes/relais.webp" alt=""><h3 data-en="The Rooftop Relay">Le relais des toits</h3><p data-en="Race over the rooftops and relight the lighthouse.">Cours sur les toits et rallume le phare.</p></a>
+<a data-jeu id="village" href="village/visite.html"><img loading="lazy" width="640" height="360" src="vignettes/village.webp" alt=""><h3>Le Village des marées</h3><p data-en="Roam a harbour on foot or by bike until nightfall.">Visite un port à pied ou à vélo, jusqu’à la nuit.</p></a>
+<a data-jeu id="marteau" href="marteau/marteau.html"><img loading="lazy" width="640" height="360" src="vignettes/marteau.webp" alt=""><h3 data-en="The Hammer">Le marteau</h3><p data-en="Nail, pry, split. Every blow answers back.">Plante, arrache, fends. Chaque coup répond.</p></a>
+<a data-jeu id="soin" href="soin/soin.html"><img loading="lazy" width="640" height="360" src="vignettes/soin.webp" alt=""><h3 data-en="The Spa">Le salon de soin</h3><p data-en="Lather up, then rinse, at your fingertips.">Fais mousser puis rince, au bout des doigts.</p></a>
+<a data-jeu id="cube" href="cube/cube.html"><img loading="lazy" width="640" height="360" src="vignettes/jardins.webp" alt=""><h3 data-en="The Cube Island">L’île-cube</h3><p data-en="Turn the model and follow the stream.">Tourne la maquette et suis le cours de l’eau.</p></a>
+<a data-jeu id="estuaire" href="promenades/estuaire.html?lieu=estuaire"><img loading="lazy" width="640" height="360" src="vignettes/estuaire.webp" alt=""><h3>Les îles de verre</h3><p data-en="Refloat the sailboat and win the regatta.">Remets le voilier à flot et gagne la régate.</p></a>
+<a data-jeu id="postier" href="promenades/postier.html?lieu=postier"><img loading="lazy" width="640" height="360" src="vignettes/postier.webp" alt=""><h3>La poste de poche</h3><p data-en="Help Milo deliver a letter with no address.">Aide Milo à livrer une lettre sans adresse.</p></a>
+<a data-jeu id="rouages" href="promenades/rouages.html?lieu=rouages"><img loading="lazy" width="640" height="360" src="vignettes/rouages.webp" alt=""><h3>Le mouvement</h3><p data-en="Remember the stars and wind up the clock.">Retiens l’ordre des étoiles, remonte l’horloge.</p></a>
+<a data-jeu id="chut" href="chut/chut.html"><img loading="lazy" width="640" height="360" src="vignettes/chut.webp" alt=""><h3 data-en="Hush">Chut</h3><p data-en="A horror game for headphones. What walks here is blind.">Un jeu d’horreur au casque. Ce qui marche ici est aveugle.</p></a>
+<a data-jeu id="col-de-braise" href="exemples/col-de-braise.html"><img loading="lazy" width="640" height="360" src="vignettes/col-de-braise.webp" alt=""><h3>Col de braise</h3><p data-en="Drift through the bends and beat the blue car.">Dérape dans les virages et bats la voiture bleue.</p></a>
+<a data-jeu id="averse" href="exemples/averse.html"><img loading="lazy" width="640" height="360" src="vignettes/averse.webp" alt=""><h3>L’averse des bains</h3><p data-en="Solve the case of the three umbrellas.">Mène l’enquête pour rendre trois parapluies.</p></a>
+<a data-jeu id="perles-jumelles" href="exemples/perles-jumelles.html"><img loading="lazy" width="640" height="360" src="vignettes/perles-jumelles.webp" alt=""><h3>Perles jumelles</h3><p data-en="Two players, one keyboard.">Joue à deux sur le même clavier.</p></a>
+<a class="plus" href="https://ricochet-jeux.pages.dev/?lang=fr" data-communaute><h3 data-en="Discover →">Découvrir →</h3><p data-en="Games published by players. Yours can be next.">Les jeux publiés par les joueurs. Le tien peut être le prochain.</p></a>
+</section>
+<p class="aussi"><a data-jeu href="cube/cube.html?rendu=trait" data-en="See the island in pen and ink too →">Explorer aussi l’île-cube au trait →</a></p>
+<section id="creation">
+<h2><label for="idee" data-en="Make your own game">Crée ton propre jeu</label></h2>
+<p id="explication" data-en="Write your idea, copy the prompt and paste it into ChatGPT, Claude or your coding agent. It builds the game, plays it with you and can put it on Discover once you agree.">Écris ton idée, copie le message et colle-le dans ChatGPT, Claude ou ton agent de code. Il fabrique le jeu, te le montre et peut le mettre dans Découvrir avec ton accord.</p>
 <div class="champ">
 <textarea id="idee" maxlength="850" rows="2" placeholder="Une course 3D avec dérapages" aria-describedby="explication"></textarea>
 <button type="button" id="copier" data-en="Copy the prompt">Copier le message</button>
@@ -126,46 +146,28 @@ a[data-jeu]:target{outline:3px solid #146256;outline-offset:4px}
 <output id="resultat" aria-live="polite"></output>
 <details><summary data-en="Read the full prompt">Lire le message complet</summary>
 <textarea id="message" rows="6" readonly aria-label="Message complet" data-label-en="Full prompt"></textarea></details>
-<div id="partager"><span data-en="Have a format 2 .ricochet file?">Tu as un fichier .ricochet au format 2 ?</span>
+<div id="partager"><span data-en="Your game is ready? Send its .ricochet file.">Ton jeu est prêt ? Envoie son fichier .ricochet.</span>
 <a href="https://ricochet-jeux.pages.dev/?lang=fr#publier" data-communaute data-en="Publish my game →">Publier mon jeu →</a></div>
-</div>
+</section>
 <script type="module" src="atelier.mjs"></script>
-<h2 id="jouer" data-en="Play now">Jouer maintenant</h2>
-<section aria-label="Choisir un jeu" data-label-en="Pick a game">
-<a data-jeu id="catastrophes" href="catastrophes/catastrophes.html">
-<img src="accueil.png" alt="">
-<span class="disponible" data-en="In the app">Dans l’app</span><h2>Catastrophes</h2><p data-en="Aim for the red tower. Hold to charge a meteor, then let go and watch the cardboard city fold.">Vise la tour rouge. Charge le météore en maintenant le clic et fais plier la ville en carton.</p><b data-en="Play Catastrophes →">Jouer à Catastrophes →</b></a>
-<a data-jeu id="relais" href="relais/relais.html">
-<img src="relais.jpg" alt="">
-<span class="disponible" data-en="In the app">Dans l’app</span><h2>Le relais des toits</h2><p data-en="Follow Alma over the rooftops. Collect stamps and light the lanterns leading to the lighthouse.">Suis Alma de toit en toit. Ramasse les timbres et rallume les lanternes du phare.</p><b data-en="Start your route →">Partir en tournée →</b></a>
-<a data-jeu id="soin" href="soin/soin.html">
-<img src="soin.png" alt="">
-<span class="disponible" data-en="In the app">Dans l’app</span><h2>Le salon de soin</h2><p data-en="Lather the four spots with the big round brush. Wipe them away with the blue sponge.">Fais mousser les quatre taches avec la grosse brosse ronde et efface-les avec l’éponge bleue.</p><b data-en="Open the salon →">Ouvrir le salon →</b></a>
-<a data-jeu id="cube" href="cube/cube.html">
-<img src="jardins.png" alt="">
-<span class="disponible" data-en="In the app">Dans l’app</span><h2>L’île-cube</h2><p data-en="Turn the model and follow the stream under the gardens.">Tourne la maquette et suis le cours de l’eau, jusque sous les jardins.</p><b data-en="Explore the model →">Explorer la maquette →</b></a>
-<a data-jeu id="marteau" href="marteau/marteau.html">
-<img src="marteau.jpg" alt="">
-<span class="disponible" data-en="In your browser">Dans le navigateur</span><h2 data-en="The Hammer">Le marteau</h2><p data-en="Drive a nail flush, pull it out, split the brick. Wood, tin and glass answer every blow.">Enfonce un clou à ras, arrache-le, fends la brique. Le bois, le fer-blanc et le verre répondent à chaque coup.</p><b data-en="Pick up the hammer →">Prendre le marteau →</b></a>
+<section id="app">
+<div class="mention"><h2 data-en="The app">L’application</h2><p data-en="Nine games and one world on your computer. This is a test version.">Neuf jeux et un monde sur ton ordinateur. C’est une version d’essai.</p></div>
+<div class="systeme">
+<a class="obtenir" href="https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe"><span aria-hidden="true">↓</span><span data-en="Download for Windows x64">Télécharger pour Windows x64</span></a>
+<p class="signe" data-en="EXE · 59 MB · Not signed yet, so Windows will warn you.">EXE · 59 Mo · Pas encore signée, Windows te préviendra.</p>
+<details><summary data-en="How to open it">Comment l’ouvrir</summary>
+<ol><li data-en="Open the downloaded .exe. Your browser may warn you that the installer is unsigned.">Ouvre le fichier .exe téléchargé. Ton navigateur peut te prévenir que l’installateur n’est pas signé.</li><li data-en="If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.">Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».</li><li data-en="Click Install, then open Ricochet Public from Start. Setup offers WebView2 if needed. The walks require Direct3D 11, feature level 11.0.">Clique sur « Installer », puis ouvre Ricochet Public dans le menu Démarrer. L’installateur propose WebView2 si nécessaire. Les promenades demandent Direct3D 11, niveau 11.0.</li></ol>
+<a href="#catastrophes"><span data-en="If Windows blocks the file or an option is missing, keep your protections on and play online.">Si Windows bloque le fichier ou si une option manque, garde les protections activées et joue en ligne.</span></a>
+<div class="somme">SHA-256 <code>52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037</code></div></details>
+</div>
+<div class="systeme">
+<a class="obtenir" href="https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg"><span aria-hidden="true">↓</span><span data-en="Download for Mac">Télécharger pour Mac</span></a>
+<p class="signe" data-en="DMG · 61 MB · Not signed yet, so your Mac will warn you.">DMG · 61 Mo · Pas encore signée, ton Mac te préviendra.</p>
+<details><summary data-en="How to open it">Comment l’ouvrir</summary>
+<ol><li data-en="On macOS 15 or later, open the .dmg, drag Ricochet Public into Applications, then open the copy.">Sur macOS 15 ou ultérieur, ouvre le .dmg, fais glisser Ricochet Public dans Applications et ouvre la copie.</li><li data-en="If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy &amp; Security. Next to Ricochet Public, click Open or Open Anyway and confirm.">Si Apple indique ne pas pouvoir vérifier l’app, ferme l’alerte et vérifie la provenance du fichier. Si tu lui fais confiance, va dans Réglages Système → Confidentialité et sécurité. À côté de Ricochet Public, clique sur « Ouvrir » ou « Ouvrir quand même », puis confirme.</li><li data-en="The disk includes both Apple Silicon and Intel builds. Only Apple Silicon has been tested. The walks require Metal.">Le disque contient les versions Apple Silicon et Intel. Seule la version Apple Silicon a été essayée. Les promenades demandent Metal.</li></ol>
+<a href="#catastrophes"><span data-en="If an option is missing or your system detects a threat, keep your protections on and play online.">Si une option manque ou si le système détecte un danger, garde ses protections et joue en ligne.</span></a>
+<div class="somme">SHA-256 <code>b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210</code></div></details>
+</div>
 </section>
-<p><a data-jeu href="cube/cube.html?rendu=trait" data-en="See the island in pen and ink →">Explorer aussi l’île-cube au trait →</a></p>
-<h2 data-en="A village to visit">Un village à visiter</h2>
-<section aria-label="Village" data-label-en="Village">
-<a data-jeu id="village" href="village/visite.html">
-<img loading="lazy" src="village.jpg" alt="">
-<span class="disponible" data-en="In your browser">Dans le navigateur</span><h2>Le Village des marées</h2><p data-en="A neighbour left his cup across the railway line. Walk or cycle there, open doors and stay until nightfall.">Un voisin a oublié sa tasse de l’autre côté de la voie. Vas-y à pied ou à vélo, pousse les portes et reste jusqu’à la nuit.</p><b data-en="Enter the village →">Entrer dans le village →</b></a>
-</section>
-<h2 data-en="Three walks to play">Trois promenades à jouer</h2>
-<section class="exemples" aria-label="Promenades" data-label-en="Three walks">
-<a data-jeu id="estuaire" href="promenades/promenade.html?lieu=estuaire"><img loading="lazy" src="estuaire.jpg" alt=""><span class="disponible" data-en="In the app">Dans l’app</span><h2>Les îles de verre</h2><p data-en="Refloat the sailboat, pass under the bridge and round six buoys in the regatta.">Remets le voilier à flot, passe sous le pont et défie les six bouées de la régate.</p><b data-en="Take the helm →">Prendre la barre →</b></a>
-<a data-jeu id="postier" href="promenades/promenade.html?lieu=postier"><img loading="lazy" src="postier.jpg" alt=""><span class="disponible" data-en="In the app">Dans l’app</span><h2>La poste de poche</h2><p data-en="Someone dropped a letter with no address. Turn the model around to help Milo deliver it.">Une lettre sans adresse est tombée. Retourne la maquette pour aider Milo à la livrer.</p><b data-en="Follow the clues →">Suivre les indices →</b></a>
-<a data-jeu id="rouages" href="promenades/promenade.html?lieu=rouages"><img loading="lazy" src="rouages.jpg" alt=""><span class="disponible" data-en="In the app">Dans l’app</span><h2>Le mouvement</h2><p data-en="Stars light up one by one. Remember the sequence and wind up the clock.">Les étoiles s’allument une à une. Retiens leur ordre et remonte l’horloge.</p><b data-en="Test your memory →">Jouer de mémoire →</b></a>
-</section>
-<h2 data-en="Three games to remix with your agent">Trois jeux à modifier avec ton agent</h2>
-<section class="exemples" aria-label="Jeux et exemples" data-label-en="Games and examples">
-<a data-jeu id="col-de-braise" href="exemples/col-de-braise.html"><img src="col-de-braise.png" alt=""><span class="disponible" data-en="In the app">Dans l’app</span><h2>Col de braise</h2><p data-en="Cut through the bends and drift on gold to beat the blue car.">Coupe les virages et dérape sur les bandes dorées pour battre la voiture bleue.</p><b data-en="Start the race →">Faire la course →</b></a>
-<a data-jeu id="averse" href="exemples/averse.html"><img src="averse.png" alt=""><span class="disponible" data-en="In the app">Dans l’app</span><h2>L’averse des bains</h2><p data-en="Question three witnesses and return their umbrellas.">Interroge trois témoins et rends à chacun son parapluie.</p><b data-en="Solve the mystery →">Mener l’enquête →</b></a>
-<a data-jeu id="perles-jumelles" href="exemples/perles-jumelles.html"><img src="perles-jumelles.png" alt=""><span class="disponible" data-en="In the app">Dans l’app</span><h2>Perles jumelles</h2><p data-en="Two fish share one keyboard. Press Space or Enter to switch lanes.">Un clavier pour deux poissons. Espace et Entrée pour changer de ligne.</p><b data-en="Play together →">Jouer à deux →</b></a>
-</section>
-<footer><span data-en="Press Esc for controls, pause or a way back here. Most in-game text is in French.">Échap pour les commandes, la pause et le retour à la galerie.</span><span><a href="https://github.com/ichaiwizm/ricochet/blob/main/ORIGINES.md" data-en="City credits">Crédits de la ville</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/relais/ORIGINES.md" data-en="Rooftop credits">Crédits du relais</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/soin/ORIGINES.md" data-en="Salon credits">Crédits du salon</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/cube/README.md" data-en="Garden credits">Crédits des jardins</a> · <a href="https://github.com/ichaiwizm/ricochet/tree/main/jeux/promenades" data-en="Walk credits">Crédits des promenades</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/marteau/ORIGINES.md" data-en="Hammer credits">Crédits du marteau</a> · <a href="village/credits.html" data-en="Village credits">Crédits du village</a> · <a href="licence.txt" data-en="License">Licence</a></span></footer>
+<footer><span data-en="Press Esc for controls, pause or a way back here. The village, the three walks and the three games to remix are in French for now.">Échap pour les commandes, la pause et le retour à la galerie.</span><span><a href="https://github.com/ichaiwizm/ricochet/blob/main/ORIGINES.md" data-en="City credits">Crédits de la ville</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/relais/ORIGINES.md" data-en="Rooftop credits">Crédits du relais</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/soin/ORIGINES.md" data-en="Salon credits">Crédits du salon</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/cube/README.md" data-en="Garden credits">Crédits des jardins</a> · <a href="https://github.com/ichaiwizm/ricochet/tree/main/jeux/promenades" data-en="Walk credits">Crédits des promenades</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/marteau/ORIGINES.md" data-en="Hammer credits">Crédits du marteau</a> · <a href="https://github.com/ichaiwizm/ricochet/blob/main/jeux/chut/ORIGINES.md" data-en="Hush credits">Crédits de Chut</a> · <a href="village/credits.html" data-en="Village credits">Crédits du village</a> · <a href="licence.txt" data-en="License">Licence</a></span></footer>
 </main></html>

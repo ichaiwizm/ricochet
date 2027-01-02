@@ -1,8 +1,9 @@
-// Ce programme accompagne toutes les pages du paquet sur les deux systèmes.
-// Les touches de déplacement gardent leur position, leurs légendes suivent la langue.
+// La pause et la liste des commandes. Les touches de déplacement gardent leur position,
+// leurs légendes suivent le clavier. Les mots viennent de langues/, un fichier par langue.
 ((p, signaler, musique) => {
   'use strict';
   if (top !== self || window.ricochetEntrees) return;
+  const { t } = window.ricochetLangue;
   const positions = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
   const clavier = new Map();
   const touchesDuMenu = new Set();
@@ -80,6 +81,13 @@
     if (combinaison) return;
     if (echap) {
       if (!e.repeat) menu();
+    } else if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End'].includes(e.key)) {
+      e.preventDefault();
+      const pas = Math.max(40, liste.clientHeight - 40);
+      if (e.key === 'Home') liste.scrollTop = 0;
+      else if (e.key === 'End') liste.scrollTop = liste.scrollHeight;
+      else liste.scrollTop += { ArrowDown:40, ArrowUp:-40, PageDown:pas, PageUp:-pas }[e.key];
+      indiquerSuite();
     } else if (e.key === 'Tab' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
       e.preventDefault();
       if (touchesDuMenu.has(code)) (dialogue.getRootNode().activeElement === reprendre ? quitter : reprendre).focus();
@@ -105,126 +113,31 @@
     if (source !== type) { source = type; precision = false; actualiser(); }
   }
   function indications() {
-    const souris = source === 'souris', pave = source === 'pave';
-    const zoom = souris ? 'Molette' : pave ? 'Pincement' : 'Pincement ou molette';
-    const tourner = souris ? 'Glisser au clic droit' : pave ? 'Deux doigts' : 'Deux doigts ou clic droit glissé';
-    const disposition = lettres();
-    const marche = disposition ? positions.map(libelle).join('  ') : 'ZQSD ou WASD';
+    const souris = source === 'souris', pave = source === 'pave', selon = nom => t('pause.' + nom + (souris ? 'Souris' : pave ? 'Pave' : 'Inconnu'));
     const lignes = [], ajouter = (g, a) => lignes.push([g, a]);
-    if (p.page === 'gestes-humains') {
-      const creation = document.documentElement.dataset.activite === 'observation';
-      const visite = creation || document.documentElement.dataset.reprise === 'true';
-      // Le jeu annonce la course qu’il connaît. Une galerie mise à jour peut
-      // encore héberger une partie plus ancienne jusqu’au retour du joueur.
-      if (!visite && document.documentElement.dataset.course === 'relais') {
-        ajouter(marche, 'Se déplacer et courir automatiquement en avançant');
-        ajouter(souris ? 'Glisser la souris' : pave ? 'Deux doigts' : 'Glisser la souris ou deux doigts', 'Regarder');
-        ajouter('Espace', 'Sauter ou franchir');
-        ajouter(libelle('KeyE') + ' ou clic', 'Glisser ou attraper');
-        ajouter('Échap', 'Reprendre');
-        return lignes;
-      }
-      const agir = 'Clic, ' + libelle('KeyE') + ' ou Espace';
-      const regarder = souris ? 'Glisser ou flèches' : pave ? 'Deux doigts ou flèches' : 'Glisser, deux doigts ou flèches';
-      if (visite) {
-        ajouter(regarder, 'Tourner autour du geste');
-        // Ici, la molette seule tourne la vue. Les boutons restent accessibles sur chaque clavier.
-        const distance = clavier.has('Minus') && clavier.has('Equal')
-          ? ' ou touches ' + clavier.get('Minus') + ' et ' + clavier.get('Equal') : '';
-        ajouter('Boutons − et +' + (souris ? ' ou Ctrl + molette' : distance), 'Éloigner ou rapprocher la vue');
-        ajouter(agir, 'Arrêter le geste ou le reprendre');
-        ajouter('Appui ou Remise', 'Voir l’instant du contact');
-        ajouter('Glisser le curseur', 'Arrêter le geste à l’instant choisi');
-        if (!creation) ajouter(libelle('KeyV'), 'Revenir au relais');
-      } else {
-        ajouter(marche, 'Marcher');
-        ajouter('Maj', 'Courir');
-        ajouter(regarder, 'Orienter la vue');
-        if (document.querySelector('#gestes .suite:not([hidden])')) ajouter(agir, 'Revoir le saut');
-        else if (document.querySelector('#gestes .transport:not([hidden])')) ajouter(agir, 'Arrêter ou relancer la course d’Alma');
-        else if (document.querySelector('#gestes .invitation:not([hidden])')) ajouter(agir, 'Prendre ou rendre l’étui face à Alma');
-        ajouter(libelle('KeyV'), 'Revoir le dernier geste');
-      }
-      ajouter('1 à 5 en haut du clavier', 'Revoir un passage');
-      ajouter(libelle('KeyF'), 'Ralenti ou vitesse normale');
-      ajouter(libelle('KeyC'), visite ? 'Recentrer la vue' : 'Retrouver Alma');
-      ajouter(libelle('KeyR'), visite ? 'Reprendre le geste au début' : 'Recommencer le relais');
-      const son = libelle('KeyM');
-      const musiqueDuLieu = creation && musique;
-      ajouter(son === ',' ? 'Virgule' : son, musiqueDuLieu && son === 'M' ? 'Basculer les sons et la musique' : 'Couper ou rétablir les sons');
-      if (musiqueDuLieu) ajouter(son === 'M' ? 'Bouton Musique' : 'M ou bouton Musique', 'Activer ou couper la musique');
-    } else if (p.page === 'carton') {
-      ajouter(marche, 'Se déplacer');
-      ajouter('Maj', 'Accélérer le déplacement');
-      ajouter(tourner, 'Orienter la vue');
-      ajouter('←  ↑  ↓  →', 'Regarder autour de soi');
-      ajouter(souris || pave ? zoom + ' ou + et −' : 'Pincement, molette ou + et −', 'Rapprocher ou éloigner');
-      ajouter(libelle('KeyT') + '  /  ' + libelle('KeyC'), 'Changer de hauteur / Recentrer');
-      const touches = window.__jeu?.visee?.choix?.map(f => f.touche) ?? [];
-      const plage = touches.every((t, i) => Number(t) === i + 1);
-      const chiffres = plage && touches.length > 1 ? '1 à ' + touches.length : touches.join(' · ');
-      const six = clavier.get('Digit6');
-      const maj = six ? six === '-' || six === '−' : disposition === 'ZQSD';
-      const variante = maj ? ' (Maj + 6)' : !six && !disposition ? ' (Maj + 6 si la touche donne −)' : '';
-      ajouter((chiffres || 'Chiffres') + (touches.includes('6') ? variante : ''), 'Choisir un fléau');
-      ajouter('Clic ou appui long', 'Déclencher ou charger');
-      if (window.__jeu?.regles?.mode !== 'accueil') ajouter(libelle('KeyR'), 'Reconstruire la ville');
-      ajouter(libelle('KeyP') + ' ou Espace hors bouton', 'Ouvrir ou fermer les réglages');
-    } else if (p.page === 'descente') {
-      const options = new URLSearchParams(location.search + '&' + (location.hash || '').slice(1));
-      const ski = location.pathname.endsWith('/ski.html') || options.get('run') === 'ski';
-      const libre = options.get('run') === 'libre';
-      const depart = document.querySelector('#start:not([hidden]):not(.gone)');
-      const selection = depart && !depart.classList.contains('load') && document.querySelector('#s_go:not([hidden])');
-      if (location.pathname.endsWith('/atelier.html')) {
-        ajouter('Clic', 'Choisir la route et la planche');
-        ajouter('Glisser sur la planche', 'Faire tourner la planche');
-        ajouter('Tab / Maj + Tab', 'Parcourir les choix');
-        ajouter('Entrée', 'Valider le choix actif');
-        ajouter('Rouler', 'Prendre le départ');
-      } else if (location.pathname.endsWith('/ski.html') || selection) {
-        ajouter('Clic', 'Sélectionner un parcours');
-        ajouter('←  ↑  ↓  →', 'Choisir un tracé');
-        if (selection && !ski) ajouter(libelle('KeyL'), 'Changer l’heure du jour');
-        ajouter('Entrée ou Espace', 'Prendre le départ');
-      } else if (depart) {
-        if (depart.classList.contains('libre')) ajouter('Coucher, Crépuscule ou Nuit', 'Choisir la lumière');
-      } else {
-        const pause = document.querySelector('#hold:not([hidden])');
-        const arrivee = document.querySelector('#end:not(.off)');
-        const demo = document.querySelector('#tip:not(.off)');
-        const retour = ski ? 'Choisir une autre piste' : libre ? 'Revenir à l’atelier' : 'Choisir une autre route';
-        const suspendre = libelle('KeyP'), quitterCourse = libelle('KeyN');
-        if (pause) ajouter(suspendre + ' ou Espace', 'Reprendre la descente');
-        else if (arrivee) ajouter('Entrée ou Espace', 'Repartir');
-        else {
-          ajouter(marche, ski ? 'Skier' : 'Piloter la planche');
-          ajouter('←  →', 'Tourner');
-          ajouter('↑', 'Se baisser pour accélérer');
-          ajouter('↓ ou Espace', 'Déraper et ralentir');
-          if (libre && (options.get('nitro') === '1' || options.get('genre') === 'fusee')) ajouter('Maj', 'Utiliser la nitro');
-          if (navigator.getGamepads?.().some(pad => pad?.connected)) ajouter('Stick gauche', 'Tourner');
-        }
-        if (!pause) ajouter(suspendre, 'Mettre la descente en pause');
-        ajouter(pause || arrivee || demo ? quitterCourse : suspendre + ' puis ' + quitterCourse, retour);
-        ajouter('+ et −', 'Éclaircir ou assombrir');
-        ajouter(libelle('KeyR'), 'Recommencer');
-        if (!pause) ajouter('M', 'Activer ou couper le son');
-      }
-    } else {
-      if (p.neuf) {
-        ajouter('Clic', 'Choisir un outil');
-        ajouter('Glisser', 'Utiliser l’outil sur le visage');
-        ajouter('Survoler le visage', 'Rapprocher la vue');
-      } else {
-        ajouter('Glisser', 'Faire tourner la scène');
-        ajouter(zoom, 'Rapprocher ou éloigner');
-      }
-      ajouter('C', p.neuf ? 'Remettre à neuf' : 'Recentrer');
-      if (p.nuit) ajouter('N', 'Passer du jour à la nuit');
-      if (musique) ajouter('M', 'Activer ou couper la musique');
+    if (document.documentElement.dataset.activite !== 'observation' && document.documentElement.dataset.reprise !== 'true') {
+      ajouter(lettres() ? positions.map(libelle).join('  ') : t('pause.marcheInconnue'), t('pause.courir'));
+      ajouter(selon('regarder'), t('pause.regarder'));
+      ajouter(t('pause.espace'), t('pause.sauter'));
+      ajouter(t('pause.ouClic', { touche: libelle('KeyE') }), t('pause.attraper'));
+      ajouter(t('pause.echap'), t('pause.reprendre'));
+      return lignes;
     }
-    ajouter('Échap', 'Reprendre');
+    ajouter(selon('tourner'), t('pause.tourner'));
+    // Ici, la molette seule tourne la vue. Les boutons restent accessibles sur chaque clavier.
+    ajouter(souris ? t('pause.boutonsZoomSouris') : clavier.has('Minus') && clavier.has('Equal')
+      ? t('pause.boutonsZoomTouches', { moins: clavier.get('Minus'), plus: clavier.get('Equal') }) : t('pause.boutonsZoom'), t('pause.zoomer'));
+    ajouter(t('pause.agir', { touche: libelle('KeyE') }), t('pause.arreter'));
+    ajouter(t('pause.instant'), t('pause.contact'));
+    ajouter(t('pause.curseur'), t('pause.choisir'));
+    if (document.documentElement.dataset.activite !== 'observation') ajouter(libelle('KeyV'), t('pause.revenir'));
+    ajouter(t('pause.passages'), t('pause.passage'));
+    ajouter(libelle('KeyF'), t('pause.vitesse'));
+    ajouter(libelle('KeyC'), t('pause.recentrer'));
+    ajouter(libelle('KeyR'), t('pause.debut'));
+    const son = libelle('KeyM');
+    ajouter(son === ',' ? t('pause.virgule') : son, t('pause.son'));
+    ajouter(t('pause.echap'), t('pause.reprendre'));
     return lignes;
   }
   function actualiser() {
@@ -240,6 +153,11 @@
       g.textContent = geste; a.textContent = action;
       ligne.append(g, a); liste.append(ligne);
     }
+    if (dialogue.open) indiquerSuite();
+  }
+  function indiquerSuite() {
+    const suite = dialogue.getRootNode().querySelector('#suite');
+    suite.hidden = !(liste.scrollHeight > liste.clientHeight + liste.scrollTop + 1);
   }
   function installer() {
     const hote = document.createElement('div');
@@ -255,8 +173,11 @@
         dialog[open] { display:flex; flex-direction:column; }
         dialog::backdrop { background:#09132877; }
         h1 { font-size:23px; margin:0; font-weight:680; letter-spacing:-.4px; }
-        small { font-size:13px; color:#526078; display:block; font-weight:550; margin-top:3px; }
-        dl { margin:16px 0 20px; overflow:auto; min-height:40px; }
+        header { display:flex; gap:8px; align-items:baseline; justify-content:space-between;
+          font-size:13px; color:#526078; font-weight:550; margin-top:3px; }
+        small { font-size:inherit; }
+        #suite { color:#165da5; white-space:nowrap; }
+        dl { margin:16px 0 20px; overflow:auto; min-height:40px; overscroll-behavior:contain; }
         dl div { display:grid; grid-template-columns:45% 1fr; gap:8px; align-items:center;
           padding:8px 0; border-top:1px solid #e3e7ed; }
         dt { font-weight:620; white-space:pre-wrap; }
@@ -270,12 +191,15 @@
         @media(max-height:600px),(max-width:440px) {
           dialog { padding:18px; font-size:14px; } dl { margin:10px 0 14px; } dl div { padding:5px 0; } }
       </style>
-      <dialog aria-labelledby="titre"><h1 id="titre">En pause</h1><small></small>
-        <dl aria-label="Commandes"></dl>
-        <footer><button>Reprendre</button><button>Quitter</button></footer>
+      <dialog aria-labelledby="titre"><h1 id="titre">${t('pause.titre')}</h1>
+        <header><small></small><span id="suite" hidden>${t('pause.suite')}</span></header>
+        <dl aria-label="${t('pause.commandes')}"></dl>
+        <footer><button>${t('pause.reprendre')}</button><button>${t('pause.quitter')}</button></footer>
       </dialog>`;
     dialogue = cadre.querySelector('dialog'); liste = cadre.querySelector('dl');
-    cadre.querySelector('small').textContent = p.nom || document.title;
+    liste.addEventListener('scroll', indiquerSuite, {passive:true});
+    if (typeof ResizeObserver === 'function') new ResizeObserver(indiquerSuite).observe(liste);
+    cadre.querySelector('small').textContent = t('nom');
     [reprendre, quitter] = cadre.querySelectorAll('button');
     reprendre.onclick = () => menu(false);
     quitter.onclick = () => signaler('quitter');
@@ -294,7 +218,8 @@
       document.documentElement.classList.remove('ricochet-clavier');
       document.exitPointerLock?.();
       actualiser(); lireClavier();
-      dialogue.showModal(); reprendre.focus({preventScroll:true});
+      dialogue.showModal(); liste.scrollTop = 0; indiquerSuite();
+      reprendre.focus({preventScroll:true});
     } else {
       dialogue.close(); avant?.focus?.({preventScroll:true});
     }
@@ -331,6 +256,6 @@
   profil(p.lettres, p.pointage, p); lireClavier();
 })
 
-({page:"gestes-humains",nom:"Le relais des toits"}, signal=>{
-  if(signal==="quitter")location.replace(location.pathname.startsWith("/ricochet/") ? "../" : "./sortie.html");
+({page:"gestes-humains"}, signal=>{
+  if(signal==="quitter")location.replace(location.pathname.startsWith("/ricochet/") ? "../" : "./sortie.html" + location.search);
 },false);

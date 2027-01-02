@@ -1,14 +1,38 @@
 # Ricochet  ·  [Français](README.md)
 
-Knock down a cardboard city in Catastrophes, race across the rooftops with Alma, or give your coding agent an idea for a new 2D or 3D game.
+Free games and little 3D worlds to play right in your browser. No account, nothing to install.
 
-[![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/)
+[![Play now](images/jouer.en.svg)](https://ichaiwizm.github.io/ricochet/?lang=en)
 
-[Discover community games](https://ricochet-jeux.pages.dev/?lang=en) · [Publish your game](https://ricochet-jeux.pages.dev/?lang=en#publier) · [Agent guide](programmes/publier.en.md)
+[![A meteor hits the cardboard tower](images/tour.gif)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)
 
-**Test version · 9 games and 1 world**
+**[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)** · Five meteors to bring down the red tower. Win a challenge, then send it to a friend with your score to beat.
 
-The app does not have an official signature yet.
+| The Rooftop Relay | Le Village des marées | The Hammer | The Spa |
+|---|---|---|---|
+| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
+
+| The Cube Island | Les îles de verre | La poste de poche | Le mouvement |
+|---|---|---|---|
+| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
+
+| Hush | Col de braise | L’averse des bains | Perles jumelles |
+|---|---|---|---|
+| [![Hush](images/vignettes/chut.webp)](https://ichaiwizm.github.io/ricochet/chut/chut.html) | [![Col de braise](images/vignettes/col-de-braise.webp)](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html?lang=en) | [![L’averse des bains](images/vignettes/averse.webp)](https://ichaiwizm.github.io/ricochet/exemples/averse.html?lang=en) | [![Perles jumelles](images/vignettes/perles-jumelles.webp)](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html?lang=en) |
+
+## Make your own game
+
+Change the idea, then paste this prompt into ChatGPT, Claude or your coding agent. It builds the game, shows it to you and can put it on [Discover](https://ricochet-jeux.pages.dev/?lang=en) once you agree.
+
+```text
+Make an original game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. The result is a single .ricochet file, the one Discover accepts. If part of my idea cannot be published yet, tell me before you start. Play the game to the end, show it to me, then offer to publish it on Discover. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key. In a plain chat with no file access, return one self-contained index.html that runs offline in a browser, with no external dependencies, and tell me it is for playing at home and cannot be sent to Discover.
+```
+
+Is your game ready? [Publish it](https://ricochet-jeux.pages.dev/?lang=en#publier) with its .ricochet file, or read the [publishing guide](programmes/publier.en.md).
+
+## The app
+
+Nine games and one world on your computer. It is a test version and is not signed yet, so Windows or your Mac will warn you when you open it.
 
 [![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-macOS.dmg)
 
@@ -19,7 +43,7 @@ The app does not have an official signature yet.
 2. If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.
 3. Click Install, then open Ricochet Public from Start. Setup offers WebView2 if needed.
 
-[If Windows blocks the file or an option is missing, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
+[If Windows blocks the file or an option is missing, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#catastrophes)
 
 <details>
 <summary>File details</summary>
@@ -42,7 +66,7 @@ SHA-256
 2. If Apple cannot verify the app, dismiss the alert and check where the file came from. If you trust it, open System Settings → Privacy & Security. Next to Ricochet Public, click Open or Open Anyway and confirm.
 3. The disk includes both Apple Silicon and Intel builds. Only Apple Silicon has been tested. The walks require Metal.
 
-[If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#jouer)
+[If an option is missing or your system detects a threat, keep your protections on and play online.](https://ichaiwizm.github.io/ricochet/#catastrophes)
 
 <details>
 <summary>File details</summary>
@@ -56,30 +80,6 @@ b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 </details>
 </details>
 
-![A meteor hits the cardboard tower](images/tour.gif)
-
-| Catastrophes | Le relais des toits | Le salon de soin | L’île-cube | The Hammer |
-|---|---|---|---|---|
-| [![Catastrophes](images/accueil.png)](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html) | [![Le relais des toits](images/relais.jpg)](https://ichaiwizm.github.io/ricochet/relais/relais.html) | [![Le salon de soin](images/soin.png)](https://ichaiwizm.github.io/ricochet/soin/soin.html) | [![L’île-cube](images/jardins.png)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![The Hammer](images/marteau.jpg)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) |
-
-| Les îles de verre | La poste de poche | Le mouvement |
-|---|---|---|
-| [![Les îles de verre](images/estuaire.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=estuaire) | [![La poste de poche](images/postier.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=postier) | [![Le mouvement](images/rouages.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=rouages) |
-
-## Le Village des marées
-
-[![Le Village des marées](images/village.jpg)](https://ichaiwizm.github.io/ricochet/village/visite.html)
-
-A neighbour left his cup across the railway line. Walk or cycle through the harbour, open doors, read notebooks and stay until nightfall. Dialogue is in French. [Enter the village →](https://ichaiwizm.github.io/ricochet/village/visite.html)
-
-[Drift down the pass](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html) · [Find the umbrellas](https://ichaiwizm.github.io/ricochet/exemples/averse.html) · [Play together](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html)
-
-## Paste this into your coding agent
-
-```text
-Make an original game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. Make a format 2 .ricochet file, the only format that can be published today, and tell me before you start if my idea needs another one. Play the game to the end, show it to me, then offer to publish it on Discover. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key. In a plain chat with no file access, return one self-contained index.html that runs offline in a browser, with no external dependencies.
-```
-
 <details>
 <summary>Run locally on Mac or Windows</summary>
 
@@ -88,15 +88,17 @@ Make an original game with a clear goal, controls, a win and a restart. My idea 
 2. On Windows, open the folder containing `jouer.mjs`, type `cmd` in the address bar and press Enter. On Mac, right-click that folder in Finder and choose **Services → New Terminal at Folder**.
 3. Run `node jouer.mjs`. If your browser stays closed, open the address shown in the terminal. Game assets download on first launch.
 
-Choose **Défis → Premier caillou**. Aim at the red tower and hold until the red bar fills, then release. Press Escape for controls. The games are in French. After playing, stop the server with Ctrl+C in the terminal.
+Choose **Challenges → First stone**. Aim at the red tower and hold until the red bar fills, then release. Press Escape for controls. These games follow your browser’s language, in English or French; the village and the three walks are in French for now. After playing, stop the server with Ctrl+C in the terminal.
 
-For **Le relais des toits**, run `node jeux/relais/jouer.mjs` from the same folder.
+For **The Rooftop Relay**, run `node jeux/relais/jouer.mjs` from the same folder.
 
-To open the salon, run `node jeux/soin/jouer.mjs`.
+To open **The Spa**, run `node jeux/soin/jouer.mjs`.
 
 To play **The Hammer**, run `node jeux/marteau/jouer.mjs`.
 
-To explore the gardens, run `node jeux/cube/jouer.mjs`.
+To play **Hush**, a horror game for headphones, run `node jeux/chut/jouer.mjs`.
+
+To explore **The Cube Island**, run `node jeux/cube/jouer.mjs`.
 
 To [play the three walks](jeux/promenades/), run `node jeux/promenades/jouer.mjs estuaire`. Replace `estuaire` with `postier` or `rouages` to switch worlds.
 

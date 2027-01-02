@@ -14,6 +14,6 @@ export function cranDeZoom({ key, code }) {
 export function choix(fleaux) {
   const l = [...fleaux]; l.forEach((f, i) => { f.touche ??= String(i + 1); });
   const m = l.find(f => f.id === 'meteore');
-  if (m?.pluie) l.push({ id: AVERSE, nom: 'Pluie de météores', touche: '6', large: true, portee: f => 12 + 10 * f, lancer: x => m.pluie(x), get actif() { return m.actif; } });
+  if (m?.pluie) l.push({ id: AVERSE, touche: '6', large: true, portee: f => 12 + 10 * f, lancer: x => m.pluie(x), get actif() { return m.actif; } });
   return l;
 }

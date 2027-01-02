@@ -1,4 +1,5 @@
 import charger from "./lecteur.mjs";
+import { deplier } from "./pli.js";
 
 async function obtenir(chemin) {
   const reponse=await fetch(chemin);
@@ -11,30 +12,14 @@ export async function ouvrir(id,progression) {
     charger(), obtenir(chemin+"monde.json").then(r=>r.text()),
     obtenir(chemin+"decouverte.json").then(r=>r.text()),obtenir(chemin+"monde.bin")
   ]);
-  const taille=Number(monde.headers.get("content-length"));
-  const flux=monde.body.getReader(), paquets=[];
-  let lu=0;
-  while(true){
-    const {value,done}=await flux.read();
-    if(done)break;
-    paquets.push(value); lu+=value.length;
-    progression(lu,taille);
-  }
-  const archive=new Blob(paquets);
-  const entete=await archive.slice(0,16).arrayBuffer();
-  const tailleBrute=Number(new DataView(entete).getBigUint64(8,true));
-  if(new TextDecoder().decode(entete.slice(0,7))!=="JPZLIB1"||tailleBrute>48*1024*1024)
-    throw Error("Fichier de maquette incorrect.");
-  const decompresse=archive.slice(16).stream().pipeThrough(new DecompressionStream("deflate"));
-  const brut=await new Response(decompresse).arrayBuffer();
-  if(brut.byteLength!==tailleBrute)throw Error("Maquette incomplète.");
+  const brut=await deplier(monde,{avancer:(part,lu,taille)=>progression(lu,taille),plafond:48*1024*1024});
   m.FS.writeFile("/monde.json",fiche);
   m.FS.writeFile("/decouverte.json",regle);
-  const base=m._reserver(tailleBrute);
+  const base=m._reserver(brut.length);
   if(!base)throw Error("Mémoire insuffisante pour cette maquette.");
-  m.HEAPU8.set(new Uint8Array(brut),base);
+  m.HEAPU8.set(brut,base);
   if(!m._demarrer())throw Error("Impossible de démarrer la découverte.");
-  return {m,fiche:JSON.parse(fiche),brut};
+  return {m,fiche:JSON.parse(fiche),brut:brut.buffer};
 }
 
 export function indications(m) {

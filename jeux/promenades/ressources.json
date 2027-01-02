@@ -1,9 +1,9 @@
 {
-  "tag": "promenades-8476c0078cd3c304",
-  "nom": "promenades-8476c0078cd3c304.gz",
-  "octets": 21050660,
-  "taille": 27304459,
-  "sha256": "8476c0078cd3c304f630a9e024a8ba9901708ec544fcac07111c476fb9960e65",
+  "tag": "promenades-aa29ababea78e94b",
+  "nom": "promenades-aa29ababea78e94b.gz",
+  "octets": 15357370,
+  "taille": 17774616,
+  "sha256": "aa29ababea78e94b07e7eee45c8a7f4e285c09da318fc2e5f1a16665a781a22e",
   "contenus": [
     [
       "lecteur.mjs",
@@ -202,8 +202,8 @@
     ],
     [
       "mondes/estuaire/monde.bin",
-      3896861,
-      "9494fb5670e7cb0ea30ded3599332d691bc3f68a8479db572a94c73ac15ca104"
+      1750481,
+      "8ce09657de8f3f29493b09c26e50a0233f54efc92e732c2230bd8e7b7968afdf"
     ],
     [
       "mondes/estuaire/vignette.jpg",
@@ -212,8 +212,8 @@
     ],
     [
       "mondes/postier/monde.bin",
-      8033781,
-      "5c7b18c24dbf355934c30ba383fdc52401fbcd3f5c587ffd251382398c4a184d"
+      3225649,
+      "405ae1ef7dfce6b75484a0f6903dc6730843affb5224f499a7fb1999c371216e"
     ],
     [
       "mondes/postier/vignette.jpg",
@@ -222,8 +222,8 @@
     ],
     [
       "mondes/rouages/monde.bin",
-      4075710,
-      "8996d7fb1406bd46677f977fbb8f48ad39175725e7d7ac5ef19e872160b6e21a"
+      1500379,
+      "b33f673c7e6dc63446c1d6f29fb66d8d275a0f30c49c4b7d146f0af39e74f203"
     ],
     [
       "mondes/rouages/vignette.jpg",

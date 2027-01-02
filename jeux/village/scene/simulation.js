@@ -1,5 +1,6 @@
 // Charger un lieu : son module, ses fiches, puis sa maquette dépliée directement dans la mémoire du module.
 import charger from "./lecteur.mjs";
+import {deplier} from "./pli.js";
 
 async function obtenir(chemin) {
   const reponse=await fetch(chemin);
@@ -22,43 +23,12 @@ export async function ouvrir(id, avancement=()=>{}) {
   if(gestes) m.FS.writeFile("/lieu/gestes.json", gestes);
   if(fiche.effets?.fenetres) m.FS.writeFile("/lieu/fenetres.json", await obtenir(chemin+"fenetres.json").then(r=>r.text()));
 
-  const total=Number(monde.headers.get("content-length"));
-  const flux=monde.body.getReader();
-  let tete=new Uint8Array(0), recu=0;
-  while(tete.length<16) {
-    const {value, done}=await flux.read();
-    if(done) throw Error("La maquette est incomplète.");
-    const suite=new Uint8Array(tete.length+value.length);
-    suite.set(tete); suite.set(value, tete.length);
-    tete=suite;
-  }
-  recu=tete.length;
-  const brute=Number(new DataView(tete.buffer).getBigUint64(8, true));
-  if(new TextDecoder().decode(tete.slice(0,7))!=="JPZLIB1") throw Error("La maquette n’a pas le format attendu.");
-  const base=m._reserver(brute);
-  if(!base) throw Error("Cette maquette demande trop de mémoire.");
-  let premier=tete.slice(16);
-  const comprime=new ReadableStream({
-    async pull(sortie) {
-      if(premier) { sortie.enqueue(premier); premier=null; return; }
-      const {value, done}=await flux.read();
-      if(done) { sortie.close(); return; }
-      recu+=value.length;
-      avancement(Math.min(1, recu/(total||recu)));
-      sortie.enqueue(value);
-    },
-    cancel:raison=>flux.cancel(raison)
-  });
-  const brut=comprime.pipeThrough(new DecompressionStream("deflate")).getReader();
-  let ecrit=0;
-  while(true) {
-    const {value, done}=await brut.read();
-    if(done) break;
-    if(ecrit+value.length>brute) throw Error("La maquette est plus grande qu’annoncé.");
-    m.HEAPU8.set(value, base+ecrit);
-    ecrit+=value.length;
-  }
-  if(ecrit!==brute) throw Error("La maquette est incomplète.");
+  // La maquette se déplie pendant qu'elle arrive, directement à sa place dans la mémoire du module.
+  await deplier(monde, {avancer:avancement, place:taille=>{
+    const base=m._reserver(taille);
+    if(!base) throw Error("Cette maquette demande trop de mémoire.");
+    return m.HEAPU8.subarray(base, base+taille);
+  }});
   if(!m._demarrer((style.palette?.bassin?.[0]??0)>0)) throw Error("Ce lieu ne s’ouvre pas : "+m.UTF8ToString(m._refus())+".");
   return {m, fiche, style};
 }

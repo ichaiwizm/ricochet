@@ -4,6 +4,7 @@
    def = { boite | tube | points | sommets+indices (statique) | parties: [{boite|tube|points, p, q, masse}], p, q, masse?, matiere,
            vitesse?, rotation?, donnee?, rapide? (projectile, suivi en continu), bloc? (morceau d'immeuble : l'appui ne freine pas sa bascule), miette? (force ou interdit le groupe des miettes) } */
 import RAPIER from '../vendor/rapier.mjs';
+import { apporter } from '../arrivee.js';
 import { GRAVITE } from '../socle/commun.js';
 import { DENSITE, prise, freiner, tourner, aireVue, masseDe } from './air.js';
 
@@ -24,7 +25,7 @@ const copier = (d, s) => { for (let k = 0; k < s.length; k++) d[k] = s[k]; };
 let pret;
 
 export async function monde(bus, { reveilles = 1200, chutes = 12, pasMax = 2, iterations = [4, 3, 2] } = {}) {
-  await (pret ??= RAPIER.init());
+  await (pret ??= apporter('vendor/rapier.bin').then(o => RAPIER.init(o)));
   let w, figes = 0, tours = 0, rang = 0, reste = 0, temps = 0, sondage = 0, tremble = null, bouge = false;
   const fiches = new Map(), statiques = new Set(), champs = new Map(), actifs = [], bouges = [], tas = [];
   const cases = new Map(), proches = [];

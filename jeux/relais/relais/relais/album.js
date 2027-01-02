@@ -48,20 +48,21 @@ export function collection(cadre,quartiers) {
     toile.width=144;toile.height=160;
     const g=toile.getContext('2d');g.scale(2,2);
     dessiner(g,j,n);
+    const numero={etape:lieu.nom,n:n+1};
     toile.title=lieu.nom+' · '+(n+1);
     cadre.append(toile);
-    return toile;
+    return {toile,numero};
   }));
   let precedent;
   return (album,etape)=>{
     const cle=album*quartiers.length+etape;
     if(cle===precedent)return;
     precedent=cle;
-    cases.forEach((c,i)=>{
+    cases.forEach(({toile:c,numero},i)=>{
       const obtenu=!!(album&(1<<i));
       c.hidden=etape<quartiers.length-1 && Math.floor(i/3)!==etape;
       c.className=obtenu?'obtenu':'manque';
-      c.setAttribute('aria-label',c.title+(obtenu?' · dans l’album':' · à trouver'));
+      c.setAttribute('aria-label',window.ricochetLangue.t(obtenu?'bilan.obtenu':'bilan.manque',numero));
     });
   };
 }
