@@ -66,6 +66,12 @@ b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 |---|---|---|
 | [![Les îles de verre](images/estuaire.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=estuaire) | [![La poste de poche](images/postier.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=postier) | [![Le mouvement](images/rouages.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=rouages) |
 
+## Le Village des marées
+
+[![Le Village des marées](images/village.jpg)](https://ichaiwizm.github.io/ricochet/village/visite.html)
+
+Un voisin a oublié sa tasse de l’autre côté de la voie. Traverse le port à pied ou à vélo, pousse les portes, lis les carnets et reste jusqu’à la nuit. [Entrer dans le village →](https://ichaiwizm.github.io/ricochet/village/visite.html)
+
 [Déraper en montagne](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html) · [Retrouver les parapluies](https://ichaiwizm.github.io/ricochet/exemples/averse.html) · [Jouer à deux](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html)
 
 ## Un message à donner à ton agent
@@ -93,6 +99,8 @@ Pour **Le marteau**, lance `node jeux/marteau/jouer.mjs`.
 Pour explorer les jardins, lance `node jeux/cube/jouer.mjs`.
 
 Pour les [trois promenades](jeux/promenades/), lance `node jeux/promenades/jouer.mjs estuaire`. Remplace `estuaire` par `postier` ou `rouages` pour changer de monde.
+
+Pour le [Village des marées](jeux/village/), lance `node jeux/village/jouer.mjs`.
 
 </details>
 

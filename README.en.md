@@ -66,6 +66,12 @@ b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 |---|---|---|
 | [![Les îles de verre](images/estuaire.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=estuaire) | [![La poste de poche](images/postier.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=postier) | [![Le mouvement](images/rouages.jpg)](https://ichaiwizm.github.io/ricochet/promenades/promenade.html?lieu=rouages) |
 
+## Le Village des marées
+
+[![Le Village des marées](images/village.jpg)](https://ichaiwizm.github.io/ricochet/village/visite.html)
+
+A neighbour left his cup across the railway line. Walk or cycle through the harbour, open doors, read notebooks and stay until nightfall. Dialogue is in French. [Enter the village →](https://ichaiwizm.github.io/ricochet/village/visite.html)
+
 [Drift down the pass](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html) · [Find the umbrellas](https://ichaiwizm.github.io/ricochet/exemples/averse.html) · [Play together](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html)
 
 ## Paste this into your coding agent
@@ -93,6 +99,8 @@ To play **The Hammer**, run `node jeux/marteau/jouer.mjs`.
 To explore the gardens, run `node jeux/cube/jouer.mjs`.
 
 To [play the three walks](jeux/promenades/), run `node jeux/promenades/jouer.mjs estuaire`. Replace `estuaire` with `postier` or `rouages` to switch worlds.
+
+To visit the [tidal village](jeux/village/), run `node jeux/village/jouer.mjs`.
 
 </details>
 
