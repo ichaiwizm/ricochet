@@ -19,7 +19,9 @@ function echec(e) {
   attente.hidden=false; attente.classList.remove("fini");
   ecrire(attente.querySelector("strong"), "La visite n’a pas pu commencer");
   attente.querySelector("progress").hidden=true;
-  ecrire(attente.querySelector(".etat"), e?.message || "Recharge la page.");
+  for(const n of ["promesse", "mains"]) montrer($(n), false);
+  // Une coupure du réseau n’a qu’un message du navigateur, en anglais.
+  ecrire(attente.querySelector(".etat"), !(e instanceof TypeError) && e?.message || "Recharge la page.");
   const a=attente.querySelector("a");
   if(!location.pathname.startsWith("/ricochet/")) a.href="./sortie.html";
   a.hidden=false;
@@ -118,7 +120,7 @@ async function jouer() {
       dit("Tab", capture() ? "Libérer le pointeur" : "Reprendre le contrôle de la vue");
     }
     if(sons) dit(libelle("KeyM"), sons.actif ? "Couper le son" : "Activer le son");
-    if(finie) dit(libelle("KeyR"), "Rejouer l’histoire");
+    if(finie) dit(libelle("KeyR"), "Rejouer l’histoire, après Reprendre");
     dit(libelle("KeyH"), "Revoir le but et les touches");
     dit("Échap", "Reprendre");
     return l;

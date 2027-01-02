@@ -82,6 +82,7 @@
     "souris pour regarder · ": "mouse to look · ",
     " ou clic pour agir": " or click to act",
     "Rejouer l’histoire": "Play the story again",
+    "Rejouer l’histoire, après Reprendre": "Play the story again, after Resume",
     "Fin de l’histoire · ": "The story is over · ",
     " pour la rejouer · ": " to play it again · ",
     "tu peux rester te promener": "you can stay and wander",
