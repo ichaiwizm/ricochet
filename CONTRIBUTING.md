@@ -5,6 +5,11 @@ Pour changer le lecteur ou les outils, crée une branche dans ta copie. Lance
 pavé tactile. Vérifie la pause et la sortie. Si tu modifies le dessin, joins des
 captures avant et après. Indique les éléments repris et leur licence.
 
+Sous Windows, le navigateur traduit les programmes de dessin pour Direct3D. Dans un vecteur, écris
+`0.` et non `0` : `node --test vitrine/nuanceurs.test.mjs` repère le mélange qu’il refuse. À chaque
+mise à jour de `main`, `controle/windows/ouvrir.mjs` ouvre tous les jeux dans Edge, avec le moteur
+normal de la machine. Ne lui impose jamais un autre moteur : la panne resterait cachée.
+
 Ouvre une demande de fusion vers la branche principale. Le responsable compare
 les changements et examine leur provenance avant de décider. Les contrôles
 automatiques ne fusionnent rien et ne déploient rien.

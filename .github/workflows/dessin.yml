@@ -1,0 +1,52 @@
+name: Ouvrir chaque jeu sous Windows avec son moteur de dessin normal
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: dessin-windows
+jobs:
+  ouvrir:
+    if: github.repository == 'ichaiwizm/ricochet' && github.actor == 'ichaiwizm'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - groupe: jardins
+            pages: cube/cube.html cube/cube.html?rendu=trait relais/relais.html soin/soin.html exemples/averse.html exemples/col-de-braise.html exemples/perles-jumelles.html
+          - groupe: histoires
+            pages: village/visite.html village/marees.html?lieu=marees renard/visite.html ruelle/visite.html
+          - groupe: maisons
+            pages: promenades/estuaire.html?lieu=estuaire promenades/postier.html?lieu=postier promenades/rouages.html?lieu=rouages chut/chut.html marteau/marteau.html catastrophes/catastrophes.html
+          - groupe: mondes
+            pages: petits-mondes/alpin.html petits-mondes/comete.html petits-mondes/embruns.html petits-mondes/lisiere.html petits-mondes/phare.html petits-mondes/remise.html petits-mondes/traverse.html
+          - groupe: routes
+            pages: convoi/convoi.html atelier/atelier.html pasteques/pasteques.html lanternes/index.html lanternes/index.html?jour
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - name: Installer Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22'
+          token: ''
+          package-manager-cache: false
+      - name: Assembler le site de cette révision
+        timeout-minutes: 6
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 2 -o jeu.zip "https://github.com/ichaiwizm/ricochet/archive/$GITHUB_SHA.zip"
+          pwsh -NoProfile -NonInteractive -Command 'Expand-Archive -LiteralPath jeu.zip -DestinationPath . -ErrorAction Stop'
+          mv "ricochet-$GITHUB_SHA" jeu
+          cd jeu
+          npm ci --prefix controle/windows --ignore-scripts --no-audit --no-fund
+          node --test vitrine/nuanceurs.test.mjs
+          node vitrine/preparer.mjs | tail -1
+      - name: Ouvrir les jeux dans Edge
+        timeout-minutes: 30
+        shell: bash
+        working-directory: jeu
+        env:
+          PAGES: ${{ matrix.pages }}
+        run: node controle/windows/ouvrir.mjs site vues $PAGES
