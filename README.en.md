@@ -8,17 +8,21 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)** · Five meteors to bring down the red tower. Win a challenge, then send it to a friend with your score to beat.
 
-| The Rooftop Relay | The Tidal Village | The Harbour Lane | The Sulking Fox | Lantern Run |
-|---|---|---|---|---|
-| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) | [![The Sulking Fox](images/vignettes/renard.webp)](https://ichaiwizm.github.io/ricochet/renard/visite.html?lang=en) | [![Lantern Run](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html?lang=en) |
+| The Rooftop Relay | The Tidal Village | The Harbour Lane | The Sulking Fox |
+|---|---|---|---|
+| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) | [![The Sulking Fox](images/vignettes/renard.webp)](https://ichaiwizm.github.io/ricochet/renard/visite.html?lang=en) |
 
-| The Tide House | The Workshop | The Hammer | The Convoy | The Spa |
-|---|---|---|---|---|
-| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Workshop](images/vignettes/atelier.webp)](https://ichaiwizm.github.io/ricochet/atelier/atelier.html?lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Convoy](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
+| Melon Run | Lantern Run | The Tide House | The Workshop |
+|---|---|---|---|
+| [![Melon Run](images/vignettes/pasteques.webp)](https://ichaiwizm.github.io/ricochet/pasteques/pasteques.html?lang=en) | [![Lantern Run](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html?lang=en) | [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Workshop](images/vignettes/atelier.webp)](https://ichaiwizm.github.io/ricochet/atelier/atelier.html?lang=en) |
 
-| The Cube Island | The Comet City | Village in the Snow | Lighthouse Island | Summer Chimes |
-|---|---|---|---|---|
-| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Comet City](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html?lang=en) | [![Village in the Snow](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html?lang=en) | [![Lighthouse Island](images/vignettes/phare.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/phare.html?lang=en) | [![Summer Chimes](images/vignettes/embruns.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/embruns.html?lang=en) |
+| The Hammer | The Convoy | The Spa | The Cube Island |
+|---|---|---|---|
+| [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Convoy](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) | [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) |
+
+| The Comet City | Village in the Snow | Lighthouse Island | Summer Chimes |
+|---|---|---|---|
+| [![The Comet City](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html?lang=en) | [![Village in the Snow](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html?lang=en) | [![Lighthouse Island](images/vignettes/phare.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/phare.html?lang=en) | [![Summer Chimes](images/vignettes/embruns.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/embruns.html?lang=en) |
 
 | Freewheel | After the Movie | The Great Red Stag | The Glass Islands | The Pocket Post Office |
 |---|---|---|---|---|
@@ -109,6 +113,8 @@ To play **The Convoy**, a shooting game, run `node jeux/convoi/jouer.mjs`.
 To play **Lantern Run**, run `node jeux/lanternes/jouer.mjs`.
 
 To play **The Sulking Fox**, run `node jeux/renard/jouer.mjs`.
+
+To play **Melon Run**, run `node jeux/pasteques/jouer.mjs`.
 
 To play **The Workshop**, run `node jeux/atelier/jouer.mjs`.
 

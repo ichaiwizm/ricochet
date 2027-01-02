@@ -12,6 +12,7 @@ export const PAGES={
   ruelle:{chemin:"ruelle/visite.html",titre:"La ruelle du port · The Harbour Lane",phrase:"Descends la ruelle avec Sayo, jusqu’à l’eau. Walk Sayo down the stone lane to the water."},
   renard:{chemin:"renard/visite.html",titre:"Le renard qui boude · The Sulking Fox",phrase:"Il pleut tant que le renard boude. À toi de le consoler. It rains as long as the fox sulks. Cheer him up."},
   lanternes:{chemin:"lanternes/index.html",titre:"La descente aux lanternes · Lantern Run",phrase:"Passe sous chaque guirlande et arrive en bas avant la lueur. Ski under every garland and beat the glow to the bottom."},
+  pasteques:{chemin:"pasteques/pasteques.html",titre:"La route aux pastèques · Melon Run",phrase:"Livre un camion de pastèques au marché sans tout perdre en route. Get a truckload of melons to market before you lose them all."},
   atelier:{chemin:"atelier/atelier.html",titre:"L’atelier · The Workshop",phrase:"Coupe, casse, brûle, fais sauter. Dix défis sur une table. Slice, smash, burn, blow up. Ten challenges on one table."},
   marteau:{chemin:"marteau/marteau.html",titre:"Le marteau · The Hammer",phrase:"Plante, arrache, fends. Nail, pry, split. Every blow answers back."},
   convoi:{chemin:"convoi/convoi.html",titre:"Le convoi · The Convoy",phrase:"Un jeu de tir. Arrête le camion et ses quatre soldats. A shooting game. Stop the truck and its four soldiers."},

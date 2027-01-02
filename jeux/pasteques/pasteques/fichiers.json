@@ -1,0 +1,19 @@
+{
+ "fichiers": [
+  "commandes.js",
+  "couverture.jpg",
+  "main.js",
+  "monde.js",
+  "nuances.js",
+  "pasteques.css",
+  "pasteques.html",
+  "pasteques.mjs",
+  "pasteques.paquet",
+  "pasteques.wasm",
+  "rendu.js",
+  "son.js",
+  "sortie.html",
+  "trajet.js",
+  "vallee.paquet"
+ ]
+}

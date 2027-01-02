@@ -1,0 +1,29 @@
+{
+ "nom": "pasteques-fa4e6136d8df29d4.gz",
+ "tag": "pasteques-fa4e6136d8df29d4",
+ "sha256": "fa4e6136d8df29d41aaad3e39d244bd817e14f8a5706a73c99f4628c0533c44b",
+ "octets": 18177164,
+ "taille": 19682526,
+ "contenus": [
+  [
+   "pasteques.mjs",
+   11162,
+   "dd5f13c61b1cd378747dc8ceec8b70ea0b8b0bbef1bbab20cb1624655b83c9a9"
+  ],
+  [
+   "pasteques.paquet",
+   15039029,
+   "342946f60d79109abe0cad59515524a1b816f13ba5ea26480d4403de7c336018"
+  ],
+  [
+   "pasteques.wasm",
+   1346273,
+   "32dbc6a5b9257dc6688e86e5d3178ffe7b2130127d8ab1bd8d77215e688ed3ab"
+  ],
+  [
+   "vallee.paquet",
+   3286062,
+   "3fc89dda134552b2aeae60b4b7973d26750458dd0ff22973a42796e15b7efafc"
+  ]
+ ]
+}

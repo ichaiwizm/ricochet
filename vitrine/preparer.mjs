@@ -16,6 +16,7 @@ import { ressources as mondes } from '../jeux/petits-mondes/ressources.mjs';
 import { ressources as vallee } from '../jeux/convoi/ressources.mjs';
 import { ressources as table } from '../jeux/atelier/ressources.mjs';
 import { ressources as renard } from '../jeux/renard/ressources.mjs';
+import { ressources as route } from '../jeux/pasteques/ressources.mjs';
 import { createHash } from 'node:crypto';
 const racine = new URL('../', import.meta.url);
 const sortie = new URL('site/', racine);
@@ -32,12 +33,12 @@ function copier(nom, contenu) {
   console.log(ligne);
 }
 const lire = nom => readFileSync(new URL(nom, racine));
-for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais','jeux/relais/relais',toits],['soin','jeux/soin/soin',soin],['cube','jeux/cube/cube',jardins],['promenades','jeux/promenades/scene',promenades],['marteau','jeux/marteau/marteau',etabli],['village','jeux/village/scene',village],['ruelle','jeux/ruelle/scene',ruelle],['chut','jeux/chut/chut',maison],['petits-mondes','jeux/petits-mondes/scene',mondes],['convoi','jeux/convoi/convoi',vallee],['lanternes','jeux/lanternes/scene',new Map()],['atelier','jeux/atelier/atelier',table],['renard','jeux/renard/scene',renard]]) {
+for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais','jeux/relais/relais',toits],['soin','jeux/soin/soin',soin],['cube','jeux/cube/cube',jardins],['promenades','jeux/promenades/scene',promenades],['marteau','jeux/marteau/marteau',etabli],['village','jeux/village/scene',village],['ruelle','jeux/ruelle/scene',ruelle],['chut','jeux/chut/chut',maison],['petits-mondes','jeux/petits-mondes/scene',mondes],['convoi','jeux/convoi/convoi',vallee],['lanternes','jeux/lanternes/scene',new Map()],['atelier','jeux/atelier/atelier',table],['renard','jeux/renard/scene',renard],['pasteques','jeux/pasteques/pasteques',route]]) {
   const {fichiers} = JSON.parse(lire(chemin+'/fichiers.json'));
   for (const nom of fichiers) {
     if (nom === 'sortie.html') continue;
     const original=lot.get(nom) ?? lire(chemin+'/'+nom);
-    const principale={catastrophes:'catastrophes.html',relais:'relais.html',soin:'soin.html',cube:'cube.html',promenades:'promenade.html',marteau:'marteau.html',village:'visite.html',ruelle:'visite.html',chut:'chut.html','petits-mondes':'visite.html',convoi:'convoi.html',lanternes:'index.html',atelier:'atelier.html',renard:'visite.html'}[jeu];
+    const principale={catastrophes:'catastrophes.html',relais:'relais.html',soin:'soin.html',cube:'cube.html',promenades:'promenade.html',marteau:'marteau.html',village:'visite.html',ruelle:'visite.html',chut:'chut.html','petits-mondes':'visite.html',convoi:'convoi.html',lanternes:'index.html',atelier:'atelier.html',renard:'visite.html',pasteques:'pasteques.html'}[jeu];
     if(nom===principale){
       // Catastrophes choisit ses briques en marchant : toutes celles de l'inventaire partent d'avance.
       const plus=jeu==='catastrophes'?fichiers.filter(f=>/^(?!langues|vendor|commandes).*\.js$/.test(f)):[];
@@ -88,11 +89,15 @@ for (const licence of ["Jolt","meshoptimizer","SADIE-II","SADIE-II-mention","Ems
   const fichier="LICENCES/"+licence+".txt";
   copier("atelier/"+fichier,lire("jeux/atelier/"+fichier));
 }
+for (const licence of ["Jolt","meshoptimizer","Emscripten","libcxx","libcxxabi","compiler-rt","libunwind","musl"]) {
+  const fichier="LICENCES/"+licence+".txt";
+  copier("pasteques/"+fichier,lire("jeux/pasteques/"+fichier));
+}
 copier('sons.txt', lire('catastrophes/CREDITS-SONS.md'));
 for(const nom of ['col-de-braise','averse','perles-jumelles']){
   const jeu = interpreter(lire('programmes/exemples/'+nom+'-3.ricochet'));
   copier('exemples/'+nom+'.html', partager(retour(lecteur(jeu),nom,true),nom));
   copier(nom+'.png',lire('images/'+nom+'.png'));
 }
-if (inventaire.digest('hex') !== 'cb20f68a57f37340d4762cb047a64499c9e64e2aa98df51e082d371ea5c117d7')
+if (inventaire.digest('hex') !== '1712f69da0f9a67133dbbc73b10095ba6fc24e294ba59ef809ed96fce7b2531d')
   throw Error('Le site diffère de la version relue.');

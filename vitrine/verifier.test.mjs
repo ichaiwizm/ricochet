@@ -37,10 +37,10 @@ test("Le retour requiert un menu unique et n’altère pas le lecteur autonome",
   assert.equal(lecteur(jeu),fichier);
   assert.throws(()=>retour(fichier+fichier,"averse",true));
 });
-test("Les vingt-sept accès de la galerie ont chacun un menu",()=>{
+test("Les vingt-neuf accès de la galerie ont chacun un menu",()=>{
   const accueil=lire("vitrine/index.html");
-  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,28);
-  for(const dossier of ["catastrophes","jeux/cube/cube","jeux/relais/relais","jeux/soin/soin","jeux/promenades/scene","jeux/marteau/marteau","jeux/village/scene","jeux/ruelle/scene","jeux/chut/chut","jeux/petits-mondes/scene","jeux/convoi/convoi","jeux/lanternes/scene","jeux/atelier/atelier","jeux/renard/scene"]){
+  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,29);
+  for(const dossier of ["catastrophes","jeux/cube/cube","jeux/relais/relais","jeux/soin/soin","jeux/promenades/scene","jeux/marteau/marteau","jeux/village/scene","jeux/ruelle/scene","jeux/chut/chut","jeux/petits-mondes/scene","jeux/convoi/convoi","jeux/lanternes/scene","jeux/atelier/atelier","jeux/renard/scene","jeux/pasteques/pasteques"]){
     const edition=retour(lire(dossier+"/commandes.js"),"test");
     assert.equal(edition.match(/Retour à la galerie/g)?.length,1);
   }
@@ -76,7 +76,7 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
 
 test("La page montre les jeux, puis la création, puis l’application", () => {
   const page=lire("vitrine/index.html"), cartes=[...page.matchAll(/<a data-jeu id="([a-z-]+)" href="([^"]+)"/g)];
-  assert.equal(cartes.length,27);
+  assert.equal(cartes.length,28);
   assert.deepEqual(cartes[1].slice(1),["jour","lanternes/index.html?jour"]);
   assert.deepEqual(cartes[0].slice(1),["catastrophes","catastrophes/catastrophes.html?jouer=premier-caillou"]);
   assert.ok(lire("catastrophes/jeu/defis.js").includes('"premier-caillou"'));
@@ -128,7 +128,7 @@ test("Le guide de l’agent va de l’installation au retrait sans montrer de cl
   assert.ok(!/[A-Za-z0-9_-]{43}/.test(guide));
 });
 test("Tout ce qu’un lot contient est servi, rien ne manque à l’ouverture",()=>{
-  for(const [dossier,liste] of [["","catastrophes"],["jeux/relais/","jeux/relais/relais"],["jeux/soin/","jeux/soin/soin"],["jeux/cube/","jeux/cube/cube"],["jeux/promenades/","jeux/promenades/scene"],["jeux/marteau/","jeux/marteau/marteau"],["jeux/village/","jeux/village/scene"],["jeux/ruelle/","jeux/ruelle/scene"],["jeux/chut/","jeux/chut/chut"],["jeux/petits-mondes/","jeux/petits-mondes/scene"],["jeux/convoi/","jeux/convoi/convoi"],["jeux/atelier/","jeux/atelier/atelier"],["jeux/renard/","jeux/renard/scene"]]){
+  for(const [dossier,liste] of [["","catastrophes"],["jeux/relais/","jeux/relais/relais"],["jeux/soin/","jeux/soin/soin"],["jeux/cube/","jeux/cube/cube"],["jeux/promenades/","jeux/promenades/scene"],["jeux/marteau/","jeux/marteau/marteau"],["jeux/village/","jeux/village/scene"],["jeux/ruelle/","jeux/ruelle/scene"],["jeux/chut/","jeux/chut/chut"],["jeux/petits-mondes/","jeux/petits-mondes/scene"],["jeux/convoi/","jeux/convoi/convoi"],["jeux/atelier/","jeux/atelier/atelier"],["jeux/renard/","jeux/renard/scene"],["jeux/pasteques/","jeux/pasteques/pasteques"]]){
     const servis=new Set(JSON.parse(lire(liste+"/fichiers.json")).fichiers);
     const plan=JSON.parse(lire(dossier+"ressources.json"));
     for(const [nom] of plan.contenus??Object.values(plan.lots).flatMap(l=>l.contenus))assert.ok(servis.has(nom),liste+"/"+nom);

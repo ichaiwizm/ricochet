@@ -1,0 +1,5 @@
+/pasteques-*.gz
+/pasteques/pasteques.mjs
+/pasteques/pasteques.wasm
+/pasteques/*.paquet
+/moteur-web/.sortie/
