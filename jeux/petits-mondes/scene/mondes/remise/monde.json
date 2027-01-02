@@ -1,0 +1,38 @@
+{
+  "nom": "La roue libre",
+  "dit": "Répare un vélo, gonfle ses pneus et rouvre l’atelier.",
+  "entree": "promenade",
+  "rendu": "gouache",
+  "format": "maquette",
+  "offre": [
+    "sol",
+    "obstacles",
+    "decouverte",
+    "sons"
+  ],
+  "mecanique": "explorer",
+  "ordre": 90,
+  "ambiance": 1,
+  "soleil": [
+    -1.28,
+    -0.85
+  ],
+  "accueil": {
+    "centre": [
+      0,
+      0,
+      1.91
+    ],
+    "recul": 29,
+    "azimut": -68,
+    "hauteur": 19,
+    "plafond": 24,
+    "position": [
+      1.36,
+      -6.8,
+      -0.12
+    ],
+    "cap": 105,
+    "site": 4
+  }
+}

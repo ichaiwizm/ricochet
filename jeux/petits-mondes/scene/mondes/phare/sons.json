@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "ambiances": [
+    {"son": "mer-galets", "variante": 1, "ou": [-17.5, -5, 0.1]},
+    {"son": "mer-galets", "variante": 2, "ou": [-8, -11.4, 0.1]},
+    {"son": "mer-galets", "variante": 1, "ou": [2.5, -11.4, 0.1]},
+    {"son": "mer-galets", "variante": 2, "ou": [8.5, -16, 0.1]},
+    {"son": "mer-galets", "variante": 1, "ou": [14.5, -7.5, 0.1]},
+    {"son": "mer-galets", "variante": 2, "ou": [21.5, -0.5, 0.1]},
+    {"son": "mer-galets", "variante": 1, "ou": [22.6, 12.5, 0.1]},
+    {"son": "mer-galets", "variante": 2, "ou": [-18.2, 1, 0.1]},
+    {"son": "mer-large", "variante": 1, "ou": [-42, -26, 0]},
+    {"son": "mer-large", "variante": 2, "ou": [8, -50, 0]},
+    {"son": "mer-large", "variante": 1, "ou": [50, -14, 0]},
+    {"son": "mer-large", "variante": 2, "ou": [46, 34, 0]}
+  ],
+  "hasards": [
+    {"son": "goeland", "attente": [8, 40], "suit": ["faune/vol0", "faune/vol1", "faune/vol2"]}
+  ],
+  "pas": {
+    "foulee": [0.72, 1.15],
+    "sols": [
+      {"son": "pas-ponton", "x": [11.8, 15.8], "y": [3.4, 7.6], "z": [1.15, 1.25]},
+      {"son": "pas-flaque", "x": [-20.9, -18.9], "y": [3.6, 6.5], "z": [0.9, 1.1]},
+      {"son": "pas-ponton", "matieres": ["bois"]},
+      {"son": "pas-flaque", "matieres": ["eau"]},
+      {"son": "pas-mousse", "matieres": ["feuillage"]},
+      {"son": "pas-terre", "matieres": ["terre"]},
+      {"son": "pas-pierre", "gain": -13}
+    ]
+  },
+  "gestes": [
+    {"quand": "plonge", "son": "clapot", "portee": 220, "gain": 12},
+    {"quand": "plonge", "son": "clapot", "portee": 220, "gain": 12, "retard": 1.7},
+    {"quand": "tombe", "son": "bois-craque", "portee": 220, "gain": 9},
+    {"quand": "juste", "son": "clapot", "portee": 220, "gain": 6},
+    {"quand": "termine", "son": "goeland", "portee": 260},
+    {"quand": "termine", "son": "goeland", "portee": 260, "retard": 1.1}
+  ]
+}

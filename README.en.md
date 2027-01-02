@@ -16,9 +16,17 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 |---|---|---|
 | [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
 
-| The Cube Island | The Glass Islands | The Pocket Post Office | The Movement |
+| The Cube Island | The Comet City | Village in the Snow |
+|---|---|---|
+| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Comet City](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html?lang=en) | [![Village in the Snow](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html?lang=en) |
+
+| Lighthouse Island | Summer Chimes | Freewheel | After the Movie |
 |---|---|---|---|
-| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Glass Islands](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![The Pocket Post Office](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![The Movement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
+| [![Lighthouse Island](images/vignettes/phare.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/phare.html?lang=en) | [![Summer Chimes](images/vignettes/embruns.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/embruns.html?lang=en) | [![Freewheel](images/vignettes/remise.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/remise.html?lang=en) | [![After the Movie](images/vignettes/traverse.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/traverse.html?lang=en) |
+
+| The Great Red Stag | The Glass Islands | The Pocket Post Office | The Movement |
+|---|---|---|---|
+| [![The Great Red Stag](images/vignettes/lisiere.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/lisiere.html?lang=en) | [![The Glass Islands](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![The Pocket Post Office](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![The Movement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
 
 | Hush | Ember Pass | Downpour at the Baths | Twin Pearls |
 |---|---|---|---|
@@ -109,6 +117,8 @@ To [play the three walks](jeux/promenades/), run `node jeux/promenades/jouer.mjs
 To visit the [tidal village](jeux/village/), run `node jeux/village/jouer.mjs`.
 
 To walk [the harbour lane](jeux/ruelle/), run `node jeux/ruelle/jouer.mjs`.
+
+For the seven [little worlds](jeux/petits-mondes/), run `node jeux/petits-mondes/jouer.mjs comete`. Replace `comete` with `alpin`, `phare`, `embruns`, `remise`, `traverse` or `lisiere` to change worlds.
 
 </details>
 

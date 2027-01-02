@@ -1,0 +1,18 @@
+{
+  "nom": "La ville de la comète",
+  "dit": "Cadre la comète à trois instants de sa traversée.",
+  "entree": "promenade",
+  "rubriques": ["mondes", "creations"],
+  "rendu": "encre",
+  "format": "maquette",
+  "offre": ["sol", "obstacles", "sons", "decouverte"],
+  "mecanique": "explorer",
+  "ordre": 20,
+  "ambiance": 3,
+  "effets": {"pieds": [0.7, 0.7, 0.5], "fenetres": [0.8, 0.6, 0.5]},
+  "accueil": {
+    "centre": [0, 0, 11], "recul": 188,
+    "position": [-14.4, 11.4, 11.5], "cap": -73, "site": 1.5,
+    "instant": 52
+  }
+}

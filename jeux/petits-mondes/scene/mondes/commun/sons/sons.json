@@ -1,0 +1,1154 @@
+{
+  "version": 1,
+  "sons": {
+    "clapot": {
+      "titre": "Un clapot",
+      "boucle": false,
+      "pascals": 0.09072,
+      "portee": 12,
+      "variantes": [
+        {
+          "fichier": "clapot-1.wav",
+          "sha256": "27a54f055b2980d082c3b4b910d046257aae1c15c6e6d252bb6af3ea2f6c55c3",
+          "licence": "CC0 1.0",
+          "auteur": "tec studios",
+          "source": "https://freesound.org/s/88168/"
+        },
+        {
+          "fichier": "clapot-2.wav",
+          "sha256": "a3c15df68677f1db63a0ee86e3baad4cc2bde921d4eaaa1ad8878f61df918310",
+          "licence": "CC0 1.0",
+          "auteur": "tec studios",
+          "source": "https://freesound.org/s/88168/"
+        },
+        {
+          "fichier": "clapot-3.wav",
+          "sha256": "6a27ef3ec9e92ca0da407f27374f666984658b5ac7be3845aced4d8039ad6ec7",
+          "licence": "CC0 1.0",
+          "auteur": "tec studios",
+          "source": "https://freesound.org/s/88168/"
+        },
+        {
+          "fichier": "clapot-4.wav",
+          "sha256": "14820d7e26e9d141da5caf30012242b98916972f3c185e2f820c916b7e63d0f7",
+          "licence": "CC0 1.0",
+          "auteur": "Eelke",
+          "source": "https://freesound.org/s/279047/"
+        },
+        {
+          "fichier": "clapot-5.wav",
+          "sha256": "a2d449a7486611943cf9214b5155dedccdc67b55f6f7fff50b9a411234c32ba5",
+          "licence": "CC0 1.0",
+          "auteur": "Eelke",
+          "source": "https://freesound.org/s/279047/"
+        },
+        {
+          "fichier": "clapot-6.wav",
+          "sha256": "a7688b1d404ed77a14b3c505c8b65562ebf74fb3993a9c52d882749b7f0ffb60",
+          "licence": "CC0 1.0",
+          "auteur": "Eelke",
+          "source": "https://freesound.org/s/279047/"
+        }
+      ]
+    },
+    "tissu-glisse": {
+      "titre": "Le vêtement glisse",
+      "boucle": false,
+      "pascals": 0.02813,
+      "portee": 4,
+      "variantes": [
+        {
+          "fichier": "tissu-glisse-1.wav",
+          "sha256": "528de4540e85d7339f1376327347e8ad542a2ae3ea4d8b5a4c21e65901139ae8",
+          "licence": "CC0 1.0",
+          "auteur": "adcbicycle",
+          "source": "https://freesound.org/s/13849/"
+        },
+        {
+          "fichier": "tissu-glisse-2.wav",
+          "sha256": "bd92c819d9a9e2cd450bf09f8bc2ae65ee83253681dc9e009099f7fc0a0c1dc5",
+          "licence": "CC0 1.0",
+          "auteur": "adcbicycle",
+          "source": "https://freesound.org/s/13849/"
+        },
+        {
+          "fichier": "tissu-glisse-3.wav",
+          "sha256": "f8e0aacf5968d362df8533e4d77bab663902611990d29e7fc7c0cecbabf54581",
+          "licence": "CC0 1.0",
+          "auteur": "adcbicycle",
+          "source": "https://freesound.org/s/14186/"
+        }
+      ]
+    },
+    "page": {
+      "titre": "Une page tourne",
+      "boucle": false,
+      "pascals": 0.12524,
+      "portee": 5,
+      "variantes": [
+        {
+          "fichier": "page-1.wav",
+          "sha256": "c4146b88b4291ab429c58c5423eddf20a10b8655312451ffb3b5546545aa6e1a",
+          "licence": "Domaine public",
+          "auteur": "planish",
+          "source": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg"
+        },
+        {
+          "fichier": "page-2.wav",
+          "sha256": "7e1f39fe7c5827867426394ed4736d2978990dd9e066d92b92786d719bcc4a2c",
+          "licence": "Domaine public",
+          "auteur": "cori",
+          "source": "https://commons.wikimedia.org/wiki/File:Old_book.ogg"
+        },
+        {
+          "fichier": "page-3.wav",
+          "sha256": "0c88fe15090f98d4ab35aa0f704b473c59619722469b213e2d04ca4da90affd7",
+          "licence": "Domaine public",
+          "auteur": "cori",
+          "source": "https://commons.wikimedia.org/wiki/File:Old_book.ogg"
+        },
+        {
+          "fichier": "page-4.wav",
+          "sha256": "e8f70707ffaf9511ca3e956111ad76074eab9874a005fd08aafd1081880dcea3",
+          "licence": "Domaine public",
+          "auteur": "cori",
+          "source": "https://commons.wikimedia.org/wiki/File:Old_book.ogg"
+        },
+        {
+          "fichier": "page-5.wav",
+          "sha256": "a4502e6a46e8f20c95ef064c83765ec881bcb6c7808177c67f68102c257583ad",
+          "licence": "Domaine public",
+          "auteur": "cori",
+          "source": "https://commons.wikimedia.org/wiki/File:Old_book.ogg"
+        }
+      ]
+    },
+    "livre-pose": {
+      "titre": "Le livre retrouve le bois",
+      "boucle": false,
+      "pascals": 0.16657,
+      "portee": 6,
+      "variantes": [
+        {
+          "fichier": "livre-pose-1.wav",
+          "sha256": "3592f846ddd95793f24e785af224230afc8f11d2b28cd627951664947d3ed52a",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/Designers-Choice-Collection-Objects"
+        }
+      ]
+    },
+    "bois-craque": {
+      "titre": "Le bois travaille",
+      "boucle": false,
+      "pascals": 0.06189,
+      "portee": 8,
+      "variantes": [
+        {
+          "fichier": "bois-craque-1.wav",
+          "sha256": "c1821b0f83d95f29233d0bce782de536db74cb7ceb93414829c191e6b80c54af",
+          "licence": "CC0 1.0",
+          "auteur": "rightpurdy",
+          "source": "https://freesound.org/s/159645/"
+        },
+        {
+          "fichier": "bois-craque-2.wav",
+          "sha256": "9542da3bf59138f52cf490ea60c2021739bdf8230148d1c38838a1b70f091542",
+          "licence": "CC0 1.0",
+          "auteur": "rightpurdy",
+          "source": "https://freesound.org/s/159645/"
+        },
+        {
+          "fichier": "bois-craque-3.wav",
+          "sha256": "a1d09e177ee9e92708b4666502fb19b406447f2151958c8f50ea20123dbff0c3",
+          "licence": "CC0 1.0",
+          "auteur": "rightpurdy",
+          "source": "https://freesound.org/s/159645/"
+        },
+        {
+          "fichier": "bois-craque-4.wav",
+          "sha256": "34e53783c20d71ffdc21c61a98ade2318bd8f4098e647f6eb1d37351fcf31801",
+          "licence": "CC0 1.0",
+          "auteur": "rightpurdy",
+          "source": "https://freesound.org/s/159645/"
+        },
+        {
+          "fichier": "bois-craque-5.wav",
+          "sha256": "2830c221b461a0da6dcece7391bde34872d9c76d6dd7da8656338f1212a7d7b2",
+          "licence": "CC0 1.0",
+          "auteur": "rightpurdy",
+          "source": "https://freesound.org/s/159645/"
+        },
+        {
+          "fichier": "bois-craque-6.wav",
+          "sha256": "1d81b8bd4371f9810531d30188e252c7a6549da6d61637ebde79331176f1bfee",
+          "licence": "CC0 1.0",
+          "auteur": "adcbicycle",
+          "source": "https://freesound.org/s/13840/"
+        }
+      ]
+    },
+    "pas-bois": {
+      "titre": "Un pas de chausson sur le plancher",
+      "boucle": false,
+      "pascals": 0.33426,
+      "portee": 8,
+      "variantes": [
+        {
+          "fichier": "pas-bois-1.wav",
+          "sha256": "e34b05af7beca51792b652e6fa0c7a1dff494038adaf89e38a89c62f75a310ca",
+          "licence": "CC0 1.0",
+          "auteur": "singingmonk02",
+          "source": "https://freesound.org/s/388518/"
+        },
+        {
+          "fichier": "pas-bois-2.wav",
+          "sha256": "50ddd7c0f6f407e67da7609b3a67e9002ddecddd011fcb687f0aff6458b56ec0",
+          "licence": "CC0 1.0",
+          "auteur": "singingmonk02",
+          "source": "https://freesound.org/s/388518/"
+        },
+        {
+          "fichier": "pas-bois-3.wav",
+          "sha256": "a91c274486c1974ed00ab3451d44494440489a5481d24219c07fe7ec39972f65",
+          "licence": "CC0 1.0",
+          "auteur": "singingmonk02",
+          "source": "https://freesound.org/s/388518/"
+        },
+        {
+          "fichier": "pas-bois-4.wav",
+          "sha256": "5e94cab0d89031e538e5fc472a07d7720af18f62149843375ced7505fa6d26da",
+          "licence": "CC0 1.0",
+          "auteur": "singingmonk02",
+          "source": "https://freesound.org/s/388518/"
+        },
+        {
+          "fichier": "pas-bois-5.wav",
+          "sha256": "6d2e772e9731cfd44e1f2cc0b799328a19fcaf35a7c394bef8a4ec95cf7fb183",
+          "licence": "CC0 1.0",
+          "auteur": "singingmonk02",
+          "source": "https://freesound.org/s/388518/"
+        },
+        {
+          "fichier": "pas-bois-6.wav",
+          "sha256": "694ae220057ae0360d97671baf757e2182cacb49fe9dc6045da1d0c0773b41e7",
+          "licence": "CC0 1.0",
+          "auteur": "singingmonk02",
+          "source": "https://freesound.org/s/388518/"
+        },
+        {
+          "fichier": "pas-bois-7.wav",
+          "sha256": "5ddb0031826e60208e2385f9370e68c11ceb9b60c7cede0871fde96103aeea31",
+          "licence": "CC0 1.0",
+          "auteur": "singingmonk02",
+          "source": "https://freesound.org/s/388518/"
+        }
+      ]
+    },
+    "pas-ponton": {
+      "titre": "Un pas sur les planches du ponton",
+      "boucle": false,
+      "pascals": 0.16972,
+      "portee": 16,
+      "variantes": [
+        {
+          "fichier": "pas-ponton-1.wav",
+          "sha256": "e251883aa790e34b93c86f050830e1728ff94ffcb070cc0f525f351888e0eb16",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-2.wav",
+          "sha256": "abd306183c2905a954ed9aa5643d9f1031461375d16710e6d5f5e0d469cf97e0",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-3.wav",
+          "sha256": "25dcc7e84dd1f343bf3cffab8dfd8902c2ed3aad49c7121cfb8ba9f892f0fcdd",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-4.wav",
+          "sha256": "bc8cf59afe0f2f7d151628a6be41b7cf74580598294ac19945e7ea9084bea2cf",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-5.wav",
+          "sha256": "edb5f3760cc8052edc0b1834a65a0476486ca9b0c73734cf3b82b93e8e2136aa",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-6.wav",
+          "sha256": "d87ac8f64ac7a1284a065e30b1ccafd50a6544bc2a22d81127bfd5d885fa5196",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-7.wav",
+          "sha256": "cdd04894598735a7136e3916ac1d7ed6aead063b79daf128bf031d64c5a0d12f",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-8.wav",
+          "sha256": "98a8742f4fdc2182e6a535bf45a71f79867adb63d0c60b2b188dfc4756e4527a",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-ponton-9.wav",
+          "sha256": "472b0baf1d04eb0af3ff4115bb899118212de08230714f53377c035790fe4a02",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        }
+      ]
+    },
+    "pas-pierre": {
+      "titre": "Un pas sur la pierre",
+      "boucle": false,
+      "pascals": 1.33989,
+      "portee": 12,
+      "variantes": [
+        {
+          "fichier": "pas-pierre-1.wav",
+          "sha256": "aae6230908d824b13c2a8abef352e5c6892d0bcfdf5a0aea0a31210c2a12c420",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-2.wav",
+          "sha256": "9f39148626d7899b9a9ca74120d8d645218a5bb1c307b6aa8e653cf9991bd3c8",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-3.wav",
+          "sha256": "24cb6a11165c41b5bef44a463dfa8eab1c1dfc309ca06959689cd09126e99f24",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-4.wav",
+          "sha256": "88598256741df6a0f56e7dcbc4bd1ceb87a7838806356e92aa379974ad69b80b",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        },
+        {
+          "fichier": "pas-pierre-5.wav",
+          "sha256": "2094b374728948932b43209b37610ac6f2626933f5da609d8a9bc3c9ec8fc18b",
+          "licence": "CC0 1.0",
+          "auteur": "callumgrgbrrgbrvb",
+          "source": "https://freesound.org/s/431902/"
+        }
+      ]
+    },
+    "pas-mousse": {
+      "titre": "Un pas sur la mousse",
+      "boucle": false,
+      "pascals": 0.07324,
+      "portee": 6,
+      "variantes": [
+        {
+          "fichier": "pas-mousse-1.wav",
+          "sha256": "6ea3f5fc2110002c6c6247075ffa3354a46ff18ed8f878ed7a4eaae55a9cd3f6",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-2.wav",
+          "sha256": "6fe82b1bb880934c84b3ea3fa3b5b2385c005ac70a06188bab59e424ca6eab63",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-3.wav",
+          "sha256": "0f1057367e0b74d499f5e415f0f884c3a4fc0057112b0aa610a0f22d8a6665b3",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-4.wav",
+          "sha256": "a6e75b4693e5b9d1be03ac5e5dab7c9777ab429783d35f1fe5b124aa785eb455",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-5.wav",
+          "sha256": "f4df2aeab12d4c4b7303ecc707d2ea0e253e0bc08eb6d227443606c809a12556",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-6.wav",
+          "sha256": "4fd740128825dfcf9e8a25378335058faa06bd95c82dbf3a69f97fcb22ecb32b",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-7.wav",
+          "sha256": "2b800fd17ebb85385718560466ee672d1893c0c6eeae1fade2b1077684add956",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        },
+        {
+          "fichier": "pas-mousse-8.wav",
+          "sha256": "b41abb9f7c11e90afa25cd6e734ff9c4c39cdc0251e4e9edb95272e8d3f110e0",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/designers-choice-complete"
+        }
+      ]
+    },
+    "pluie-rue": {
+      "titre": "La pluie dans la rue",
+      "boucle": true,
+      "pascals": 0.32328,
+      "portee": 25,
+      "variantes": [
+        {
+          "fichier": "pluie-rue-1.wav",
+          "sha256": "430fd44416f63a6ceb65e99f911d93fe7b9646e9e9b6e041ae358be70ffd0bfa",
+          "licence": "CC0 1.0",
+          "auteur": "Anthousai",
+          "source": "https://freesound.org/s/398741/"
+        },
+        {
+          "fichier": "pluie-rue-2.wav",
+          "sha256": "9e4a9184468d18345b08f104340069a451cbbd25d37450ab0f52d9cdae0cbb48",
+          "licence": "CC0 1.0",
+          "auteur": "Cheeseness",
+          "source": "https://freesound.org/s/415236/"
+        }
+      ]
+    },
+    "pluie-gouttiere": {
+      "titre": "L'eau du toit coule le long du mur",
+      "boucle": true,
+      "pascals": 0.4064,
+      "portee": 14,
+      "variantes": [
+        {
+          "fichier": "pluie-gouttiere-1.wav",
+          "sha256": "c492b193b7e62a5acb639dd46baf7bd6d1c0ba062aa89060ce481a070236ff99",
+          "licence": "CC0 1.0",
+          "auteur": "LanooskiProductions",
+          "source": "https://freesound.org/s/394792/"
+        }
+      ]
+    },
+    "pas-mouille": {
+      "titre": "Un pas sur la pierre mouillée",
+      "boucle": false,
+      "pascals": 0.31854,
+      "portee": 9,
+      "variantes": [
+        {
+          "fichier": "pas-mouille-1.wav",
+          "sha256": "bb33ca54782433f6613bb5d5228369fa9b381fcd2f0aa99a9cbd799b68c69ced",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        },
+        {
+          "fichier": "pas-mouille-2.wav",
+          "sha256": "0d020b2225272ffa06e10306cdb4f79e17b3b40f24bdcf38c9260b735fbacd34",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        },
+        {
+          "fichier": "pas-mouille-3.wav",
+          "sha256": "18a8791e81654c667e8879058f0969f3801439b7b45b92f4a3fa2d816e455b37",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        },
+        {
+          "fichier": "pas-mouille-4.wav",
+          "sha256": "ee91590a021d4696ba2642934b9a63f5f2599c6de8c6103f6d3dcb8b0bfa53bb",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        },
+        {
+          "fichier": "pas-mouille-5.wav",
+          "sha256": "c2475af010b887c41ce1b5e13bf892e2563bf3004be92a8cc950c5a2ef2b0bde",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        },
+        {
+          "fichier": "pas-mouille-6.wav",
+          "sha256": "9e4e6baa648837aa92af47b2ddf8625ad535555a8781b85753d98155323e9012",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        },
+        {
+          "fichier": "pas-mouille-7.wav",
+          "sha256": "f1bb0ec9d464cba1acdc13ddf3e7bf1bd875b5b582d1a935553765103719e3e4",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        },
+        {
+          "fichier": "pas-mouille-8.wav",
+          "sha256": "a382aefd5c535e55932f633c19f9dc993262f950e57c83b1da6c489f55e40195",
+          "licence": "CC0 1.0",
+          "auteur": "WarcakeStudios",
+          "source": "https://freesound.org/s/173596/"
+        }
+      ]
+    },
+    "pas-flaque": {
+      "titre": "Un pas dans une flaque",
+      "boucle": false,
+      "pascals": 0.37064,
+      "portee": 9,
+      "variantes": [
+        {
+          "fichier": "pas-flaque-1.wav",
+          "sha256": "9d281869ca24dcb91ea64d605b0ed720029c173a0b3cdd1a5938e89f96ee1308",
+          "licence": "CC0 1.0",
+          "auteur": "hintringer",
+          "source": "https://freesound.org/s/249911/"
+        },
+        {
+          "fichier": "pas-flaque-2.wav",
+          "sha256": "371b30479667808bfa085cd2a5b4f24fee3c149d2d90c590d1c6d6fe7ef6f75c",
+          "licence": "CC0 1.0",
+          "auteur": "hintringer",
+          "source": "https://freesound.org/s/249911/"
+        },
+        {
+          "fichier": "pas-flaque-3.wav",
+          "sha256": "8f91476e5d0e9e508fe805bd972d9317ba2f238d900d32bb83b435c1e6548482",
+          "licence": "CC0 1.0",
+          "auteur": "hintringer",
+          "source": "https://freesound.org/s/249911/"
+        },
+        {
+          "fichier": "pas-flaque-4.wav",
+          "sha256": "a2020bbe6bd328d5220271f99feda5a4bc77679efb8b7b5d6bb8a6365470e588",
+          "licence": "CC0 1.0",
+          "auteur": "hintringer",
+          "source": "https://freesound.org/s/249911/"
+        },
+        {
+          "fichier": "pas-flaque-5.wav",
+          "sha256": "c5964eb919cd93777f7e832bced1085a4ead6348f71ae0783037abe1939ae0d8",
+          "licence": "CC0 1.0",
+          "auteur": "hintringer",
+          "source": "https://freesound.org/s/249911/"
+        },
+        {
+          "fichier": "pas-flaque-6.wav",
+          "sha256": "fa9c99ef8976ddd327ed264c542104b48fcc28fb20ea2dd80f0870fe9d0dbc87",
+          "licence": "CC0 1.0",
+          "auteur": "hintringer",
+          "source": "https://freesound.org/s/249911/"
+        }
+      ]
+    },
+    "pas-terre": {
+      "titre": "Un pas sur la terre et le gravier",
+      "boucle": false,
+      "pascals": 0.101,
+      "portee": 8,
+      "variantes": [
+        {
+          "fichier": "pas-terre-1.wav",
+          "sha256": "b6bfa36623553e5faec46a4b8e004fe8336cfbdb8ac2edf6661fb53d6d64e9f6",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-2.wav",
+          "sha256": "3654bc006f7fd101cffce188f9ce10afdbe41854aa7dbe76fa482f05b8c1a0e7",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-3.wav",
+          "sha256": "33363a8a2de1a886a4a7b5e52aeb26240bc910e61ac802925eaef6ab644a01f1",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-4.wav",
+          "sha256": "2ae3d7c702a8fa337b07fe90f16cd97dda57c748e6d72178458b97ba311dd233",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-5.wav",
+          "sha256": "328909a793f0fcac783b21b16bf25fb040b941ac31bd851762f11440ec4873b9",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        },
+        {
+          "fichier": "pas-terre-6.wav",
+          "sha256": "e4c218d02b62026c85d6c410ad75afa89d6c8b1b721330fbfb5ecda25528853e",
+          "licence": "CC0 1.0",
+          "auteur": "monte32",
+          "source": "https://freesound.org/s/353799/"
+        }
+      ]
+    },
+    "pas-neige": {
+      "titre": "Un pas dans la neige",
+      "boucle": false,
+      "pascals": 0.2627,
+      "portee": 12,
+      "variantes": [
+        {
+          "fichier": "pas-neige-1.wav",
+          "sha256": "22dd8975cf93bbf24482654f99f4205b144298cfeca6db67607419006625ef1f",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        },
+        {
+          "fichier": "pas-neige-2.wav",
+          "sha256": "bdfe190a66e3aae56aa4fff53cc4e93073308df91f8a637d954685904bb4b87b",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        },
+        {
+          "fichier": "pas-neige-3.wav",
+          "sha256": "226a08d68fdc9ec427a9807461351a953b3657927ad973cc01a444390e893d41",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        },
+        {
+          "fichier": "pas-neige-4.wav",
+          "sha256": "aff1a02a63113b14c9be0fc71156d3bd1d861c9a210aa97e41b2628873c19281",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        },
+        {
+          "fichier": "pas-neige-5.wav",
+          "sha256": "39d4a63ace3324010cd8eeec2f995c7a21e5e2c4171ca10723bf4c21977017a8",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        },
+        {
+          "fichier": "pas-neige-6.wav",
+          "sha256": "d7d774c4f97862de20c5c99c28b7d3448406e328c79f5d690fab83e22174cbca",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        },
+        {
+          "fichier": "pas-neige-7.wav",
+          "sha256": "09c8b0da94082643e65b5435a53f2e4cccfbf07fdb698f77e632d2727b5b9e39",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        },
+        {
+          "fichier": "pas-neige-8.wav",
+          "sha256": "d6ceaad3ab0c8b7e184a9679b667a3461dd93d1bda0a4c904764de3b4bc8fbc1",
+          "licence": "CC0 1.0",
+          "auteur": "MarcMatthewsMusic",
+          "source": "https://freesound.org/s/420552/"
+        }
+      ]
+    },
+    "train-coup": {
+      "titre": "Un coup de vapeur",
+      "boucle": false,
+      "pascals": 1.8742,
+      "portee": 70,
+      "variantes": [
+        {
+          "fichier": "train-coup-1.wav",
+          "sha256": "d82d89880df8221f267cae29cb9234212735ced66dcc7067ea304e46c67eaa59",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-2.wav",
+          "sha256": "b1bc39d3062ab2617d2d9d5f9232e65abe3bbc1a997466f6407ca851e853cd91",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-3.wav",
+          "sha256": "dc120867890582dff055b1ea3f122e326d3ce9cd6c36625bd85059a66ccbbbef",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-4.wav",
+          "sha256": "a76581aa85613ff773f88e8e4935c3921922f0e61b8a488d02939c67e5d722fb",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-5.wav",
+          "sha256": "2856c2491d80b3ecf2f2346fdfe45156ae7abd4ee460d5eefe0d9c758fae9ac3",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-6.wav",
+          "sha256": "cdf46fd7d1deff84b56e9878fea87c77d20e278638b4b60cd21322039496e627",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-7.wav",
+          "sha256": "4e000d24e523e23ec6952ae8c6658dbbcc15a3c8d30eb12840a216cbef841926",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-8.wav",
+          "sha256": "97c83b6930633d6abbed88a016ea6ead4a110edfab6f4e2db83279c3553d943e",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-9.wav",
+          "sha256": "3d40b36c2b88eeaee18c86da9cc8c12a0404768b575f0588dfa4dec4596018f3",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        },
+        {
+          "fichier": "train-coup-10.wav",
+          "sha256": "b2f7c53ad0596a68d8837e705aaf2238f7a818b87a376ad05fcef402d57be600",
+          "licence": "CC0 1.0",
+          "auteur": "BenNevis",
+          "source": "https://freesound.org/s/203175/"
+        }
+      ]
+    },
+    "train-roule": {
+      "titre": "Les wagons sur les rails",
+      "boucle": true,
+      "pascals": 1.11954,
+      "portee": 60,
+      "variantes": [
+        {
+          "fichier": "train-roule-1.wav",
+          "sha256": "b11ceec33463a2c8041f5542c66e73cc2b9a4573fdc05ae72f86ee9ff4ca7e04",
+          "licence": "CC0 1.0",
+          "auteur": "RensvdMeijs",
+          "source": "https://freesound.org/s/402074/"
+        }
+      ]
+    },
+    "train-sifflet": {
+      "titre": "Le sifflet de la locomotive",
+      "boucle": false,
+      "pascals": 6.29008,
+      "portee": 300,
+      "variantes": [
+        {
+          "fichier": "train-sifflet-1.wav",
+          "sha256": "077790ba14c21bda3a6790a0047e3d6c149462f051c778132b97f8fb1231123d",
+          "licence": "CC0 1.0",
+          "auteur": "Bidone",
+          "source": "https://freesound.org/s/71778/"
+        },
+        {
+          "fichier": "train-sifflet-2.wav",
+          "sha256": "c31249a5d1f2cf21a826fca160e32adef12e68ec62dc0e0c3f76e53f938ebf9c",
+          "licence": "CC0 1.0",
+          "auteur": "Bidone",
+          "source": "https://freesound.org/s/71778/"
+        }
+      ]
+    },
+    "carillon-verre": {
+      "titre": "La clochette de verre",
+      "boucle": false,
+      "pascals": 0.19353,
+      "portee": 18,
+      "variantes": [
+        {
+          "fichier": "carillon-verre-1.wav",
+          "sha256": "7c5fee2e6138f07d5c12ff2ad6f2bc15a67d1a0410f7cc354f3132ba9502591c",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+        },
+        {
+          "fichier": "carillon-verre-2.wav",
+          "sha256": "3a2d7f6ae82b01929d2f6fb4454d0adbab99c516578af8c509b35a364b307204",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+        },
+        {
+          "fichier": "carillon-verre-3.wav",
+          "sha256": "7035f01bf29bc86529099056c23378183ab822f8e1e861ad2501cbec21166ef4",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+        },
+        {
+          "fichier": "carillon-verre-4.wav",
+          "sha256": "76038585c362bb6c915187b5af8187dd70af56564ee2debe9234c276019192ed",
+          "licence": "CC0 1.0",
+          "auteur": "Nicholas A. Judy",
+          "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+        }
+      ]
+    },
+    "goeland": {
+      "titre": "Un goéland crie",
+      "boucle": false,
+      "pascals": 1.56449,
+      "portee": 160,
+      "variantes": [
+        {
+          "fichier": "goeland-1.wav",
+          "sha256": "cad894815cb7950b48b513f67cddc0dd0a7dd66bf3b6359994a5a998f028f835",
+          "licence": "CC0 1.0",
+          "auteur": "Snapper4298",
+          "source": "https://freesound.org/s/166703/"
+        },
+        {
+          "fichier": "goeland-2.wav",
+          "sha256": "2f889d7f44b8e8f3a2bb50faadfbee831d098ccd9a9badcdd177873a1587b7db",
+          "licence": "CC0 1.0",
+          "auteur": "Snapper4298",
+          "source": "https://freesound.org/s/166703/"
+        },
+        {
+          "fichier": "goeland-3.wav",
+          "sha256": "7dad80451f622609387981ac3e590d47a27c36395aa66c08702be0c85ce983d1",
+          "licence": "CC0 1.0",
+          "auteur": "Snapper4298",
+          "source": "https://freesound.org/s/166703/"
+        }
+      ]
+    },
+    "mer-quai": {
+      "titre": "L'eau contre le quai",
+      "boucle": true,
+      "pascals": 0.1619,
+      "portee": 25,
+      "variantes": [
+        {
+          "fichier": "mer-quai-1.wav",
+          "sha256": "112715ba762c09bdd888939b78c73e9c2e5112dd8d7eb3e88c744b30ef755c46",
+          "licence": "Domaine public",
+          "auteur": "thomasmartinnutt",
+          "source": "https://archive.org/details/aporee_52727_60239"
+        },
+        {
+          "fichier": "mer-quai-2.wav",
+          "sha256": "c76bd31a4cf8294ce4c4a23417476269330ba6ed528cdbdbfb01156379eb70f9",
+          "licence": "Domaine public",
+          "auteur": "thomasmartinnutt",
+          "source": "https://archive.org/details/aporee_52727_60239"
+        },
+        {
+          "fichier": "mer-quai-3.wav",
+          "sha256": "6561ede9c31f0ac8488d90fe4b76fae6dfc535e1fffb83bbe70964e759460414",
+          "licence": "CC0 1.0",
+          "auteur": "freesoundjon01",
+          "source": "https://freesound.org/s/323781/"
+        }
+      ]
+    },
+    "mer-large": {
+      "titre": "La mer au large",
+      "boucle": true,
+      "pascals": 0.77217,
+      "portee": 120,
+      "variantes": [
+        {
+          "fichier": "mer-large-1.wav",
+          "sha256": "05892f8e9be877d620450a14a1a14f25ce84c604c11c91cf70b48b92ded1833c",
+          "licence": "Domaine public",
+          "auteur": "Satoshi Sugiyama",
+          "source": "https://archive.org/details/aporee_59490_68292"
+        },
+        {
+          "fichier": "mer-large-2.wav",
+          "sha256": "35fb071fdf96bab584a130958f7221b07053b2d46c677330608b19c37649aff0",
+          "licence": "Domaine public",
+          "auteur": "Satoshi Sugiyama",
+          "source": "https://archive.org/details/aporee_59490_68292"
+        }
+      ]
+    },
+    "mer-galets": {
+      "titre": "La vague qui retire les galets",
+      "boucle": true,
+      "pascals": 0.63596,
+      "portee": 40,
+      "variantes": [
+        {
+          "fichier": "mer-galets-1.wav",
+          "sha256": "38df8ad2acadbd6de358f7ce3357bf2de1314b2b837b4b594d9979f9fd074b9b",
+          "licence": "Domaine public",
+          "auteur": "thomasmartinnutt",
+          "source": "https://archive.org/details/aporee_70108_81661"
+        },
+        {
+          "fichier": "mer-galets-2.wav",
+          "sha256": "7e8e4b12395235120291dd3b3f28d697823f1a223fe80cecca5bdbd186b5f042",
+          "licence": "Domaine public",
+          "auteur": "thomasmartinnutt",
+          "source": "https://archive.org/details/aporee_70108_81661"
+        }
+      ]
+    },
+    "vent-plantes": {
+      "titre": "Le vent dans les feuilles",
+      "boucle": true,
+      "pascals": 0.0438,
+      "portee": 14,
+      "variantes": [
+        {
+          "fichier": "vent-plantes-1.wav",
+          "sha256": "9789aa1d368c7e19231429cabb978e9b6b5bef6a4197135fa89367c33eea2464",
+          "licence": "CC0 1.0",
+          "auteur": "Iamgiorgio",
+          "source": "https://freesound.org/s/371719/"
+        },
+        {
+          "fichier": "vent-plantes-2.wav",
+          "sha256": "612850d946fa47a11a4a25383fcc5634fd7500753ad4c460bbd13662694a6bbc",
+          "licence": "CC0 1.0",
+          "auteur": "Iamgiorgio",
+          "source": "https://freesound.org/s/371719/"
+        }
+      ]
+    },
+    "velo-sonnette": {
+      "titre": "Une sonnette de vélo",
+      "boucle": false,
+      "pascals": 0.76503,
+      "portee": 70,
+      "variantes": [
+        {
+          "fichier": "velo-sonnette-1.wav",
+          "sha256": "6e19353a603a12606c1f08f490dedea9716418179cc830d002d5888278e80ca4",
+          "licence": "CC0 1.0",
+          "auteur": "RutgerMuller",
+          "source": "https://freesound.org/s/364806/"
+        },
+        {
+          "fichier": "velo-sonnette-2.wav",
+          "sha256": "badce53b901a68221afb6419fe870b07020ef5a5a8769bb2b3afc11b6d32adb1",
+          "licence": "CC0 1.0",
+          "auteur": "RutgerMuller",
+          "source": "https://freesound.org/s/364806/"
+        },
+        {
+          "fichier": "velo-sonnette-3.wav",
+          "sha256": "acca583b8997a36d001b0aa23973fda73e93e477d0b0098845cbb45e5f17378e",
+          "licence": "CC0 1.0",
+          "auteur": "RutgerMuller",
+          "source": "https://freesound.org/s/364806/"
+        },
+        {
+          "fichier": "velo-sonnette-4.wav",
+          "sha256": "500e3d71bf905084847ce66ba1ae383c8d5a9e9da2e15190321cf89f4868df25",
+          "licence": "CC0 1.0",
+          "auteur": "RutgerMuller",
+          "source": "https://freesound.org/s/364806/"
+        }
+      ]
+    },
+    "cuillere": {
+      "titre": "La cuillère dans la tasse",
+      "boucle": false,
+      "pascals": 0.32269,
+      "portee": 6,
+      "variantes": [
+        {
+          "fichier": "cuillere-1.wav",
+          "sha256": "add4e38609ff7a772fb51f09328c649868ed2fc618248568ecd78f8f7f0f8563",
+          "licence": "CC0 1.0",
+          "auteur": "Glitchedtones",
+          "source": "https://freesound.org/s/322393/"
+        },
+        {
+          "fichier": "cuillere-2.wav",
+          "sha256": "6af3a8f21b9bcf1350ff22b70f39a73cc79950d2ea157e9e023383e99525ddab",
+          "licence": "CC0 1.0",
+          "auteur": "Glitchedtones",
+          "source": "https://freesound.org/s/322393/"
+        },
+        {
+          "fichier": "cuillere-3.wav",
+          "sha256": "0f4dfd0cf48862c3260446a56f03c3260ceb14c68699a2c25bdefbbc0775619d",
+          "licence": "CC0 1.0",
+          "auteur": "Glitchedtones",
+          "source": "https://freesound.org/s/322393/"
+        },
+        {
+          "fichier": "cuillere-4.wav",
+          "sha256": "b4fdc1acb2d966d7a5f416425cc313e8fc792c497bf0b10caebdb5e2e0fab539",
+          "licence": "CC0 1.0",
+          "auteur": "Holly6674",
+          "source": "https://freesound.org/s/366205/"
+        }
+      ]
+    },
+    "train-loin": {
+      "titre": "Le train de la côte, au loin",
+      "boucle": false,
+      "pascals": 5.71206,
+      "portee": 400,
+      "variantes": [
+        {
+          "fichier": "train-loin-1.wav",
+          "sha256": "69fc29890542b321baf2d89ac3796d1debabe51e9b70e240bce3057832a9b72c",
+          "licence": "Domaine public",
+          "auteur": "thomasmartinnutt",
+          "source": "https://archive.org/details/aporee_61716_70995"
+        },
+        {
+          "fichier": "train-loin-2.wav",
+          "sha256": "8e9d2df3eb86a37cda27cc63db052f63e0b236db4d228df0dcdbf9a4f148b8ee",
+          "licence": "Domaine public",
+          "auteur": "thomasmartinnutt",
+          "source": "https://archive.org/details/aporee_61716_70995"
+        },
+        {
+          "fichier": "train-loin-3.wav",
+          "sha256": "3a47d1342617573cb18bfb3316de620b69f7731a978dfd1ca28638dfd8cd0346",
+          "licence": "CC0 1.0",
+          "auteur": "simgo",
+          "source": "https://freesound.org/s/380681/"
+        }
+      ]
+    },
+    "chat-miaule": {
+      "titre": "La chatte miaule",
+      "boucle": false,
+      "pascals": 0.19128,
+      "portee": 18,
+      "variantes": [
+        {
+          "fichier": "chat-miaule-1.wav",
+          "sha256": "94b43061a86bf40669cdaa30481dcd74293ce530643ce48e0225064bf888a132",
+          "licence": "CC0 1.0",
+          "auteur": "Department64",
+          "source": "https://freesound.org/s/64005/"
+        },
+        {
+          "fichier": "chat-miaule-2.wav",
+          "sha256": "b77104d3ec1934f240220108acea4c39dc2d24915af75643842657f922814ad0",
+          "licence": "CC0 1.0",
+          "auteur": "Department64",
+          "source": "https://freesound.org/s/64006/"
+        },
+        {
+          "fichier": "chat-miaule-3.wav",
+          "sha256": "1e8c3b4dcdc8edb3bff909415276038a149cc14eb77f7d44ed7ecebdb6ced38c",
+          "licence": "CC0 1.0",
+          "auteur": "Department64",
+          "source": "https://freesound.org/s/64008/"
+        },
+        {
+          "fichier": "chat-miaule-4.wav",
+          "sha256": "30e22116704ff992578234dc5998403bef2311b842e82ffcb8a9a5ad47a3f2a3",
+          "licence": "CC0 1.0",
+          "auteur": "Department64",
+          "source": "https://freesound.org/s/64009/"
+        },
+        {
+          "fichier": "chat-miaule-5.wav",
+          "sha256": "5aa631a00f373e14c892564a037379f3611c6d0af8fc68b5844a2e4ba0c8c7bd",
+          "licence": "CC0 1.0",
+          "auteur": "Department64",
+          "source": "https://freesound.org/s/64010/"
+        },
+        {
+          "fichier": "chat-miaule-6.wav",
+          "sha256": "d48e11d45b3cbc0025a2fc9e8574a0a28af4443b5ffd2e35b5344beeec7f1f39",
+          "licence": "CC0 1.0",
+          "auteur": "Department64",
+          "source": "https://freesound.org/s/64015/"
+        }
+      ]
+    },
+    "chat-roucoule": {
+      "titre": "La chatte salue d'un roulement",
+      "boucle": false,
+      "pascals": 0.12024,
+      "portee": 8,
+      "variantes": [
+        {
+          "fichier": "chat-roucoule-1.wav",
+          "sha256": "449417f9a20fabacd69a036b586d6b7890f5fdd918624c2b81386de0d16acaba",
+          "licence": "CC0 1.0",
+          "auteur": "jsbarrett",
+          "source": "https://freesound.org/s/200336/"
+        },
+        {
+          "fichier": "chat-roucoule-2.wav",
+          "sha256": "2f542795923853e16dc0e1cbf35723aded41e64d78035dded4c2237104c9b9f0",
+          "licence": "CC0 1.0",
+          "auteur": "jsbarrett",
+          "source": "https://freesound.org/s/200336/"
+        },
+        {
+          "fichier": "chat-roucoule-3.wav",
+          "sha256": "dceaf1488ed630d0e92c084bc1cf20521361624437974b95d7c00b93a8668d4c",
+          "licence": "CC0 1.0",
+          "auteur": "jsbarrett",
+          "source": "https://freesound.org/s/200336/"
+        },
+        {
+          "fichier": "chat-roucoule-4.wav",
+          "sha256": "5f72fd40cb581e92385e898cdc925784b8f6ce6c6b69832a58e97b3851f6d5e7",
+          "licence": "CC0 1.0",
+          "auteur": "jsbarrett",
+          "source": "https://freesound.org/s/200336/"
+        }
+      ]
+    }
+  }
+}

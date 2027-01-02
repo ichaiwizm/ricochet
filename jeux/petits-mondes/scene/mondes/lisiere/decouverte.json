@@ -1,0 +1,80 @@
+{
+ "version": 1,
+ "genre": "regard",
+ "points": {
+  "corps": {"objet":"lisiere/cerf", "centre":[0.15, -0.33, 1.25], "rayon":0.75},
+  "tete": {"objet":"lisiere/tete", "centre":[1.35, -0.17, 2.0], "rayon":0.3, "mobile":true},
+  "renardeau": {"objet":"lisiere/renardeau", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "renardeau-bond": {"objet":"lisiere/renardeau-bond", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "lievre": {"objet":"lisiere/lievre", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "lievre-bond": {"objet":"lisiere/lievre-bond", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "ecureuil": {"objet":"lisiere/ecureuil", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "ecureuil-bond": {"objet":"lisiere/ecureuil-bond", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "herisson": {"objet":"lisiere/herisson", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "chouette": {"objet":"lisiere/chouette", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "chouette-vol": {"objet":"lisiere/chouette-vol", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "mesange": {"objet":"lisiere/mesange", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "mesange-vol": {"objet":"lisiere/mesange-vol", "centre":[0, 0, -2.3], "rayon":0.15, "mobile":true},
+  "cache-0": {"centre":[1.9, -1.35, 0.1], "rayon":0.3},
+  "cache-1": {"centre":[-2.45, 3.05, 0.63], "rayon":0.3},
+  "cache-2": {"centre":[-1.6, 3.3, 2.95], "rayon":0.3},
+  "cache-3": {"centre":[-1.9, -1.35, 0.13], "rayon":0.3},
+  "cache-4": {"centre":[3.3, 2.2, 3.0], "rayon":0.3},
+  "cache-5": {"centre":[-3.45, 3.05, 0.96], "rayon":0.3},
+  "cache-6": {"centre":[-3.66, 3.5, 2.8], "rayon":0.3},
+  "cache-7": {"centre":[-3.3, 1.2, 0.18], "rayon":0.3},
+  "cache-8": {"centre":[3.5, 3.3, 2.2], "rayon":0.3},
+  "cache-9": {"centre":[2.7, 2.75, 0.3], "rayon":0.3},
+  "cache-10": {"centre":[-3.3, 3.0, 0.95], "rayon":0.3},
+  "cache-11": {"centre":[1.6, 2.2, 0.1], "rayon":0.3},
+  "cache-12": {"centre":[3.0, 1.6, 0.18], "rayon":0.3},
+  "cache-13": {"centre":[-0.25, 0.25, 2.45], "rayon":0.3},
+  "cache-14": {"centre":[-3.25, 6.9, 0.3], "rayon":0.3},
+  "cache-15": {"centre":[-1.2, -1.6, 0.1], "rayon":0.3},
+  "cache-16": {"centre":[2.9, 3.0, 3.25], "rayon":0.3},
+  "cache-17": {"centre":[-0.85, 0.25, 1.78], "rayon":0.3}
+ },
+ "partie": {
+  "tete": "tete",
+  "corps": "corps",
+  "neutre": -24,
+  "droite": -118,
+  "gauche": 62,
+  "cadre": {"centre":[0, 0, 1.506], "angle":-83.1, "hauteur":1.1, "recul":9.6},
+  "reunion": {"centre":[0.5, -0.2, 1.42], "angle":-79, "hauteur":2, "recul":8.9},
+  "betes": [
+   {"cle":"renardeau", "repos":"renardeau", "bond":"renardeau-bond", "place":[1.75, -0.75, 0], "cap":-150, "saut":0.3, "allure":2.6},
+   {"cle":"lievre", "repos":"lievre", "bond":"lievre-bond", "place":[2.25, -0.1, 0], "cap":-165, "saut":0.34, "allure":3},
+   {"cle":"herisson", "repos":"herisson", "place":[1.2, -1.2, 0], "cap":-35, "saut":0.06, "allure":1.7},
+   {"cle":"ecureuil", "repos":"ecureuil", "bond":"ecureuil-bond", "place":[-0.78, 0, 1.56], "cap":-60, "saut":0.3, "allure":2.8},
+   {"cle":"chouette", "repos":"chouette", "bond":"chouette-vol", "place":[0.62, 0, 1.63], "cap":-65, "saut":0.9, "allure":2.6},
+   {"cle":"mesange", "repos":"mesange", "bond":"mesange-vol", "place":[-0.046, 0, 2.46], "cap":-70, "saut":0.7, "allure":2.8}
+  ],
+  "matins": [
+   {"nom": "Le matin de rosée", "leurres": ["cache-6", "cache-7", "cache-8", "cache-9", "cache-11", "cache-13", "cache-15", "cache-17"], "caches": [
+    {"bete":"herisson", "point":"cache-0", "terre":[1.9, -1.35, -0.45], "sortie":[1.9, -1.35, 0], "cap":-150, "conseil":"Tout près, à droite, au ras des herbes.", "detour":[]},
+    {"bete":"renardeau", "point":"cache-1", "terre":[-2.45, 3.05, -0.12], "sortie":[-2.45, 3.05, 0.38], "cap":-50, "conseil":"À gauche, derrière le tronc couché.", "detour":[[-1.2, 1.5, 0], [1.9, 0.9, 0]]},
+    {"bete":"chouette", "point":"cache-2", "terre":[-1.6, 4.2, 2.75], "sortie":[-1.6, 3.3, 2.75], "cap":-70, "conseil":"Là-haut, derrière un arbre, au-dessus de la cavalière.", "detour":[]},
+    {"bete":"lievre", "point":"cache-3", "terre":[-1.9, -1.35, -0.75], "sortie":[-1.9, -1.35, -0.15], "cap":10, "conseil":"Au premier plan, à gauche, dans les fougères.", "detour":[[0.3, -1.5, 0]]},
+    {"bete":"mesange", "point":"cache-4", "terre":[3.3, 2.9, 2.9], "sortie":[3.3, 2.2, 2.9], "cap":-120, "conseil":"En haut, à droite, derrière le gros tronc.", "detour":[]},
+    {"bete":"ecureuil", "point":"cache-5", "terre":[-3.45, 3.05, 0.28], "sortie":[-3.45, 3.05, 0.78], "cap":-60, "conseil":"Encore le tronc couché, mais côté racines.", "detour":[[-1.7, 1.1, 0]]}
+   ]},
+   {"nom": "Le matin de brume", "leurres": ["cache-0", "cache-1", "cache-2", "cache-3", "cache-4", "cache-13", "cache-15", "cache-17"], "caches": [
+    {"bete":"ecureuil", "point":"cache-6", "terre":[-4.0, 3.65, 2.6], "sortie":[-3.66, 3.5, 2.62], "cap":-60, "conseil":"Dans les arbres de gauche, à hauteur des branches.", "detour":[]},
+    {"bete":"lievre", "point":"cache-7", "terre":[-3.3, 1.2, -0.75], "sortie":[-3.3, 1.2, -0.1], "cap":-30, "conseil":"À gauche, dans les herbes, devant le tronc couché.", "detour":[[-1.9, -1.1, 0], [0.3, -1.4, 0]]},
+    {"bete":"chouette", "point":"cache-8", "terre":[3.5, 4.2, 2.0], "sortie":[3.5, 3.3, 2.0], "cap":-110, "conseil":"À droite, à mi-hauteur, derrière un arbre.", "detour":[]},
+    {"bete":"renardeau", "point":"cache-9", "terre":[2.7, 2.75, -0.65], "sortie":[2.7, 2.75, 0.05], "cap":-130, "conseil":"À droite, au pied de l’arbre.", "detour":[]},
+    {"bete":"mesange", "point":"cache-10", "terre":[-3.3, 3.0, 0.45], "sortie":[-3.3, 3.0, 0.85], "cap":-60, "conseil":"Elle s’est posée sur le tronc couché.", "detour":[]},
+    {"bete":"herisson", "point":"cache-11", "terre":[1.6, 2.2, -0.45], "sortie":[1.6, 2.2, 0], "cap":-110, "conseil":"Derrière Aubier, sous sa tête.", "detour":[[2.3, 0.8, 0]]}
+   ]},
+   {"nom": "Le grand matin", "leurres": ["cache-0", "cache-2", "cache-3", "cache-5", "cache-6", "cache-7", "cache-8", "cache-11"], "caches": [
+    {"bete":"lievre", "point":"cache-12", "terre":[3.0, 1.6, -0.7], "sortie":[3.0, 1.6, -0.1], "cap":-120, "conseil":"À droite, dans les herbes, un peu derrière Aubier.", "detour":[]},
+    {"bete":"mesange", "point":"cache-13", "terre":[-0.25, 0.25, 2.0], "sortie":[-0.25, 0.25, 2.35], "cap":-70, "conseil":"Tout contre la cavalière. Regarde son épaule.", "detour":[]},
+    {"bete":"renardeau", "point":"cache-14", "terre":[-3.7, 7.0, 0.05], "sortie":[-3.25, 6.9, 0.05], "cap":-70, "conseil":"Loin à gauche, entre les troncs du fond.", "detour":[[-0.6, 3.2, 0], [1.9, 0.9, 0]]},
+    {"bete":"herisson", "point":"cache-15", "terre":[-1.2, -1.6, -0.45], "sortie":[-1.2, -1.6, 0], "cap":-20, "conseil":"Au premier plan, à gauche, au ras des herbes.", "detour":[]},
+    {"bete":"chouette", "point":"cache-16", "terre":[2.9, 3.9, 3.05], "sortie":[2.9, 3.0, 3.05], "cap":-110, "conseil":"En haut, à droite, derrière un arbre.", "detour":[]},
+    {"bete":"ecureuil", "point":"cache-17", "terre":[-0.85, 0.42, 1.15], "sortie":[-0.85, 0.25, 1.6], "cap":-80, "conseil":"Il est sur Aubier ! Regarde au-dessus de sa queue.", "detour":[]}
+   ]}
+  ]
+ }
+}

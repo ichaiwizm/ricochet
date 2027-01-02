@@ -1,0 +1,50 @@
+clic signe
+pause 1300
+photo 10-depart
+viser -3.15 -1.6 0.06
+pause 800
+photo 11-plaque
+traverser -1.75 -0.2 0 -1.4
+photo 12-sardine
+traverser -1.75 -0.2 0 1.6
+traverser 1.75 0.2 3.15 1.8
+photo 13-caniveau
+traverser 1.75 3.2 0 4.6
+traverser -1.75 3.4 0 4.6
+photo 14-trois
+traverser 1.75 6.2 3.15 7.6
+viser 4.66 8.35 0.13
+pause 900
+photo 20-cafe
+viser 3.15 7.6 0.06
+pause 700
+traverser 1.75 6.2 0 4.6
+traverser -1.75 3.4 0 1.6
+traverser -1.75 -0.2 -3.15 -1.6
+viser -4.55 -1.4 0.13
+pause 1300
+photo 21-petit
+viser -3.15 -1.6 0.06
+pause 1300
+photo 22-suit
+traverser -1.75 -0.2 0 1.6
+photo 23-voie
+traverser -1.75 3.4 0 4.6
+traverser 1.75 6.2 3.15 7.6
+viser 4.66 8.35 0.13
+pause 2600
+photo 30-fin
+pause 2500
+photo 31-rejouer
+clic signe
+pause 2000
+viser -3.15 -1.6 0.06
+pause 600
+viser -1.75 -0.2 0.06
+attendre taxi 14
+photo 40-alerte
+attendre Splash 3
+pause 250
+photo 41-splash
+pause 800
+photo 42-secoue

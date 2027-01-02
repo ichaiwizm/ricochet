@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "ambiances": [
+    {"son": "pluie-rue", "variante": 1, "ou": [-1.5, -11, 0.3]},
+    {"son": "pluie-rue", "variante": 2, "ou": [1.5, -4, 0.3]},
+    {"son": "pluie-rue", "variante": 1, "ou": [-1.5, 3, 0.3]},
+    {"son": "pluie-rue", "variante": 2, "ou": [1.5, 10, 0.3]},
+    {"son": "pluie-rue", "variante": 1, "ou": [0, 18, 0.3]},
+    {"son": "pluie-gouttiere", "ou": [-5, -5.4, 0.3]},
+    {"son": "pluie-gouttiere", "ou": [4.9, -5.6, 0.3]},
+    {"son": "pluie-gouttiere", "ou": [4.9, 3, 0.3]},
+    {"son": "pluie-gouttiere", "ou": [-5, 4.8, 0.3]},
+    {"son": "pluie-gouttiere", "ou": [5, 12.2, 0.3]}
+  ],
+  "pas": {
+    "foulee": [0.72, 1.15],
+    "sols": [
+      {"son": "pas-flaque", "matieres": ["eau"]}
+    ],
+    "ailleurs": "pas-mouille"
+  },
+  "gestes": [
+    {"quand": "appelle", "son": "chat-miaule", "portee": 40},
+    {"quand": "saute", "son": "pas-mouille", "portee": 40},
+    {"quand": "ramasse", "son": "chat-roucoule", "portee": 40, "retard": 0.15},
+    {"quand": "plonge", "son": "pas-flaque", "portee": 40},
+    {"quand": "plonge", "son": "clapot", "portee": 40, "retard": 0.05},
+    {"quand": "plonge", "son": "chat-miaule", "portee": 40, "retard": 0.7},
+    {"quand": "rejoint", "son": "chat-miaule", "portee": 40, "retard": 0.2},
+    {"quand": "termine", "son": "chat-roucoule", "portee": 40, "retard": 0.3},
+    {"quand": "termine", "son": "chat-miaule", "portee": 40, "retard": 1.3}
+  ]
+}

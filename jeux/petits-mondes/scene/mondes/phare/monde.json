@@ -1,0 +1,21 @@
+{
+  "nom": "L’île au phare",
+  "dit": "Dirige la lampe du phare, trouve la baleine et ramène un canot.",
+  "entree": "promenade",
+  "rendu": "veillee",
+  "format": "maquette",
+  "offre": ["sol", "obstacles", "sons", "decouverte"],
+  "mecanique": "explorer",
+  "ordre": 40,
+  "ambiance": 1,
+  "effets": {
+    "pieds": [0.8, 0.8, 0.5],
+    "eau": [0.7, 0.6, 0.5],
+    "ecume": [0.8, 0.5, 0.5],
+    "reflet": [0.6, 0.6, 0.4]
+  },
+  "accueil": {
+    "centre": [0, 0, 2.5], "recul": 172, "plafond": 26,
+    "position": [14, -20, 1.2], "cap": 140, "site": 6
+  }
+}

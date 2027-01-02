@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "genre": "reparation",
+  "points": {
+    "velo":{"objet":"remise/facteur", "centre":[2.62,-1.56,0.62], "rayon":0.75, "mobile":true, "exact":true},
+    "roue":{"objet":"remise/roue-avant", "centre":[3.19,-1.61,0.345], "rayon":0.42, "mobile":true, "exact":true},
+    "cle":{"objet":"remise/grande-cle", "centre":[5.671,0.517,1.225], "rayon":0.4, "mobile":true, "exact":true},
+    "aiguille":{"objet":"remise/aiguille", "centre":[4.5,-1.96,1.336], "rayon":0.2, "mobile":true},
+    "aiguille-dos": {"objet":"remise/aiguille-dos", "centre":[4.7,-1.28,1.336], "rayon":0.2, "mobile":true},
+    "secteur":{"objet":"remise/secteur", "centre":[4.5,-1.94,1.336], "rayon":0.2, "mobile":true},
+    "embleme":{"objet":"remise/embleme", "centre":[-3.871,-1.29,3.925], "rayon":0.85, "mobile":true, "exact":true},
+    "ecriteau":{"objet":"remise/ecriteau", "centre":[2.165,-0.36,2.15], "rayon":0.6, "mobile":true},
+    "lumiere":{"objet":"remise/lumiere", "centre":[0,-1.3,4.5], "rayon":0.5, "mobile":true},
+    "tuyau-repos": {"objet":"remise/tuyau-repos", "centre":[4,-1.6,0.8], "rayon":0.3, "mobile":true},
+    "tuyau-avant": {"objet":"remise/tuyau-avant", "centre":[3.8,-1.9,0.6], "rayon":0.3, "mobile":true},
+    "tuyau-arriere": {"objet":"remise/tuyau-arriere", "centre":[3.4,-1.9,0.6], "rayon":0.3, "mobile":true},
+    "borne":{"objet":"remise/gonfleur", "centre":[4.62,-1.62,1.2], "rayon":0.6, "exact":true},
+    "pneus": {"objet": "remise/pneus", "rang": 0, "centre": [-4.483,-0.846,0.4], "rayon": 0.45, "exact": true},
+    "panneau-0": {"objet":"remise/panneau-0", "centre":[2.165,0,0.4], "rayon":0.3, "mobile":true},
+    "planche-0": {"objet":"remise/planche-0", "centre":[-2.1,-0.3,1.6], "rayon":0.3, "mobile":true},
+    "panneau-1": {"objet":"remise/panneau-1", "centre":[2.165,0,0.904], "rayon":0.3, "mobile":true},
+    "planche-1": {"objet":"remise/planche-1", "centre":[-2.1,-0.3,1.6], "rayon":0.3, "mobile":true},
+    "panneau-2": {"objet":"remise/panneau-2", "centre":[2.165,0,1.408], "rayon":0.3, "mobile":true},
+    "planche-2": {"objet":"remise/planche-2", "centre":[-2.1,-0.3,1.6], "rayon":0.3, "mobile":true},
+    "panneau-3": {"objet":"remise/panneau-3", "centre":[2.165,0,1.912], "rayon":0.3, "mobile":true},
+    "planche-3": {"objet":"remise/planche-3", "centre":[-2.1,-0.3,1.6], "rayon":0.3, "mobile":true},
+    "panneau-4": {"objet":"remise/panneau-4", "centre":[2.165,0,2.416], "rayon":0.3, "mobile":true},
+    "planche-4": {"objet":"remise/planche-4", "centre":[-2.1,-0.3,1.6], "rayon":0.3, "mobile":true}
+  },
+  "partie": {
+    "clou":[-4.7,2.48,1.15],
+    "route":[[-5.02,2.48,0.345], [-5.26,1.5,0.345], [-5.32,-0.3,0.345], [-5.05,-1.55,0.345], [-4.0,-2.0,0.345], [-1.5,-2.02,0.345], [1.4,-2.12,0.345], [2.7,-2.1,0.345]],
+    "cache":[-4.6,4,0.9],
+    "pose_cle":[3.72,-2.16,0.03],
+    "devanture":{"centre":[0,-0.4,1.75], "angle":-79, "hauteur":13, "recul":25},
+    "manometre":{"centre":[3.72,-1.6,0.88], "angle":-98, "hauteur":9, "recul":10},
+    "pneus": [
+      {"bars":2.5, "debit":0.95, "avant":true},
+      {"bars":3.5, "debit":1.35}
+    ],
+    "defi": [
+      {"bars":1.5, "debit":1.4},
+      {"bars":4.5, "debit":1.9, "avant":true},
+      {"bars":3, "debit":2.1},
+      {"bars":5, "debit":2.5, "avant":true},
+      {"bars":2, "debit":2.5}
+    ]
+  }
+}

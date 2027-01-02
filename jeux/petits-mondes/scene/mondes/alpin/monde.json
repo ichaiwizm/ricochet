@@ -1,0 +1,16 @@
+{
+  "nom": "Village sous la neige",
+  "dit": "Prends les commandes du train et freine à temps dans la neige.",
+  "entree": "promenade",
+  "rendu": "encre",
+  "format": "maquette",
+  "offre": ["sol", "obstacles", "sons", "decouverte"],
+  "mecanique": "explorer",
+  "ordre": 30,
+  "ambiance": 2,
+  "effets": {"pieds": [0.7, 0.7, 0.5], "fenetres": [0.9, 0.7, 0.5], "trait": [0.5, 0.4, 0.5]},
+  "accueil": {
+    "centre": [0, 0, 2.2], "recul": 160,
+    "position": [8.85, -17, 1.2], "cap": 130, "site": 11
+  }
+}

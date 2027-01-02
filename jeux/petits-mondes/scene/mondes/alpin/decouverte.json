@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "genre": "conduite",
+  "points": {
+    "motrice-droit": {"objet":"train/motrice-droit", "centre":[0,0,1.45], "rayon":2.5},
+    "bielle-droit": {"objet":"train/bielle-droit", "centre":[0,0,1.45], "rayon":2.5},
+    "motrice-gauche": {"objet":"train/motrice-gauche", "centre":[0,0,1.45], "rayon":2.5},
+    "bielle-gauche": {"objet":"train/bielle-gauche", "centre":[0,0,1.45], "rayon":2.5},
+    "machine": {"objet":"train/machine", "centre":[0,0,1.45], "rayon":3.3},
+    "machine-essieu-1": {"objet":"train/machine-essieu-1", "centre":[0,0,1.45], "rayon":2.5},
+    "machine-essieu-2": {"objet":"train/machine-essieu-2", "centre":[0,0,1.45], "rayon":2.5},
+    "machine-essieu-3": {"objet":"train/machine-essieu-3", "centre":[0,0,1.45], "rayon":2.5},
+    "tender": {"objet":"train/tender", "centre":[0,0,1.45], "rayon":2.5},
+    "tender-essieu-1": {"objet":"train/tender-essieu-1", "centre":[0,0,1.45], "rayon":2.5},
+    "tender-essieu-2": {"objet":"train/tender-essieu-2", "centre":[0,0,1.45], "rayon":2.5},
+    "aurore": {"objet":"train/aurore", "centre":[0,0,1.45], "rayon":2.5},
+    "aurore-essieu-1": {"objet":"train/aurore-essieu-1", "centre":[0,0,1.45], "rayon":2.5},
+    "aurore-essieu-2": {"objet":"train/aurore-essieu-2", "centre":[0,0,1.45], "rayon":2.5},
+    "gentiane": {"objet":"train/gentiane", "centre":[0,0,1.45], "rayon":2.5},
+    "gentiane-essieu-1": {"objet":"train/gentiane-essieu-1", "centre":[0,0,1.45], "rayon":2.5},
+    "gentiane-essieu-2": {"objet":"train/gentiane-essieu-2", "centre":[0,0,1.45], "rayon":2.5},
+    "miel": {"objet":"train/miel", "centre":[0,0,1.45], "rayon":2.5},
+    "miel-essieu-1": {"objet":"train/miel-essieu-1", "centre":[0,0,1.45], "rayon":2.5},
+    "miel-essieu-2": {"objet":"train/miel-essieu-2", "centre":[0,0,1.45], "rayon":2.5},
+    "fourgon": {"objet":"train/fourgon", "centre":[0,0,1.45], "rayon":2.5},
+    "fourgon-essieu-1": {"objet":"train/fourgon-essieu-1", "centre":[0,0,1.45], "rayon":2.5},
+    "fourgon-essieu-2": {"objet":"train/fourgon-essieu-2", "centre":[0,0,1.45], "rayon":2.5}
+  },
+  "partie": {
+    "machine":"machine",
+    "voie":92.549,
+    "departs":[
+      {"nom":"Le viaduc", "tour":0.299, "vitesse":2.25, "frein":0.92, "marge":1.55, "centre":[10,-2,6], "angle":-28, "hauteur":29, "recul":91},
+      {"nom":"Les Aiguilles", "tour":0.444, "vitesse":2.55, "frein":0.68, "marge":1.36, "centre":[11,7,6], "angle":21, "hauteur":29, "recul":94},
+      {"nom":"La gare", "tour":0.098, "vitesse":3.55, "frein":1.18, "marge":1.32, "centre":[-2.5,0,5.5], "angle":-38, "hauteur":36, "recul":96}
+    ],
+    "arrivee": {"centre":[-2,-5.2,5.1], "angle":-5, "hauteur":19, "recul":46}
+  }
+}

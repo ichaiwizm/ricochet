@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "ambiances": [
+    {"son": "vent-plantes", "variante": 1, "ou": [-4.5, 5.5, 3.5], "gain": -3},
+    {"son": "vent-plantes", "variante": 2, "ou": [4.5, 5, 3.5], "gain": -3}
+  ],
+  "pas": {
+    "foulee": [0.72, 1.15],
+    "sols": [
+      {"son": "pas-terre", "matieres": ["terre"]},
+      {"son": "pas-mousse"}
+    ]
+  },
+  "gestes": [
+    {"quand": "appelle", "son": "tissu-glisse", "accord": 1.35, "gain": 2, "portee": 30},
+    {"quand": "part", "son": "pas-mousse", "accord": 1.3, "gain": 1, "portee": 30},
+    {"quand": "juste", "son": "carillon-verre", "variante": 1, "accord": 0.9009, "gain": -2, "portee": 30},
+    {"quand": "rejoint", "son": "pas-mousse", "accord": 1.35, "gain": 0, "portee": 30},
+    {"quand": "tombe", "son": "bois-craque", "accord": 1.2, "gain": -2, "portee": 30},
+    {"quand": "termine", "son": "carillon-verre", "variante": 2, "accord": 1.0, "gain": -1, "portee": 30}
+  ]
+}

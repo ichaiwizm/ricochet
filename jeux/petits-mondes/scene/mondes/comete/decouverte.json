@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "genre": "album",
+  "points": {
+    "fil": {"objet":"ciel/deux_fils", "centre":[0,0,0], "rayon":4.3},
+    "portique": {"centre":[-14.75,15.7,25], "rayon":5},
+    "erable": {"centre":[-9,16,28], "rayon":5},
+    "barque": {"centre":[8.1,-17.7,4], "rayon":5},
+    "reservoir": {"centre":[11,10,30], "rayon":5},
+    "cedre": {"centre":[-22.4,17.4,28], "rayon":5},
+    "pont": {"centre":[18,-13,3], "rayon":5}
+  },
+  "partie": {
+    "astre": "fil",
+    "albums": [
+      [
+        {"nom":"La colline rose", "dessus":"portique", "instant":59, "centre":[-5,4,18], "recul":142},
+        {"nom":"Le grand érable", "dessus":"erable", "instant":130, "centre":[-4,5,19], "recul":125},
+        {"nom":"La barque au reflet", "dessus":"barque", "instant":141, "centre":[4,-5,12], "recul":140}
+      ],
+      [
+        {"nom":"Le réservoir au crépuscule", "dessus":"reservoir", "instant":50, "centre":[6,4,20], "recul":140},
+        {"nom":"Le cèdre étoilé", "dessus":"cedre", "instant":128, "centre":[-6,7,19], "recul":125},
+        {"nom":"Le pont avant l’aube", "dessus":"pont", "instant":148, "centre":[4,-4,12], "recul":145}
+      ]
+    ]
+  }
+}

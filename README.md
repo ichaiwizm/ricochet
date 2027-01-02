@@ -16,9 +16,17 @@ Des jeux et des petits mondes en 3D, gratuits, à jouer dans ton navigateur. San
 |---|---|---|
 | [![La Maison des marées](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees) | [![Le marteau](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html) | [![Le salon de soin](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html) |
 
-| L’île-cube | Les îles de verre | La poste de poche | Le mouvement |
+| L’île-cube | La ville de la comète | Village sous la neige |
+|---|---|---|
+| [![L’île-cube](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![La ville de la comète](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html) | [![Village sous la neige](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html) |
+
+| L’île au phare | Les carillons d’été | La roue libre | Après la séance |
 |---|---|---|---|
-| [![L’île-cube](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html) | [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages) |
+| [![L’île au phare](images/vignettes/phare.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/phare.html) | [![Les carillons d’été](images/vignettes/embruns.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/embruns.html) | [![La roue libre](images/vignettes/remise.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/remise.html) | [![Après la séance](images/vignettes/traverse.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/traverse.html) |
+
+| Le grand roux | Les îles de verre | La poste de poche | Le mouvement |
+|---|---|---|---|
+| [![Le grand roux](images/vignettes/lisiere.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/lisiere.html) | [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages) |
 
 | Chut | Col de braise | L’averse des bains | Perles jumelles |
 |---|---|---|---|
@@ -109,6 +117,8 @@ Pour les [trois promenades](jeux/promenades/), lance `node jeux/promenades/jouer
 Pour le [Village des marées](jeux/village/), lance `node jeux/village/jouer.mjs`.
 
 Pour la [ruelle du port](jeux/ruelle/), lance `node jeux/ruelle/jouer.mjs`.
+
+Pour les sept [petits mondes](jeux/petits-mondes/), lance `node jeux/petits-mondes/jouer.mjs comete`. Remplace `comete` par `alpin`, `phare`, `embruns`, `remise`, `traverse` ou `lisiere` pour changer de monde.
 
 </details>
 

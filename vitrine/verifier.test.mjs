@@ -37,10 +37,10 @@ test("Le retour requiert un menu unique et n’altère pas le lecteur autonome",
   assert.equal(lecteur(jeu),fichier);
   assert.throws(()=>retour(fichier+fichier,"averse",true));
 });
-test("Les seize accès de la galerie ont chacun un menu",()=>{
+test("Les vingt-trois accès de la galerie ont chacun un menu",()=>{
   const accueil=lire("vitrine/index.html");
-  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,16);
-  for(const dossier of ["catastrophes","jeux/cube/cube","jeux/relais/relais","jeux/soin/soin","jeux/promenades/scene","jeux/marteau/marteau","jeux/village/scene","jeux/ruelle/scene","jeux/chut/chut"]){
+  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,23);
+  for(const dossier of ["catastrophes","jeux/cube/cube","jeux/relais/relais","jeux/soin/soin","jeux/promenades/scene","jeux/marteau/marteau","jeux/village/scene","jeux/ruelle/scene","jeux/chut/chut","jeux/petits-mondes/scene"]){
     const edition=retour(lire(dossier+"/commandes.js"),"test");
     assert.equal(edition.match(/Retour à la galerie/g)?.length,1);
   }
@@ -76,7 +76,7 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
 
 test("La page montre les jeux, puis la création, puis l’application", () => {
   const page=lire("vitrine/index.html"), cartes=[...page.matchAll(/<a data-jeu id="([a-z-]+)" href="([^"]+)"/g)];
-  assert.equal(cartes.length,15);
+  assert.equal(cartes.length,22);
   assert.deepEqual(cartes[0].slice(1),["catastrophes","catastrophes/catastrophes.html?jouer=premier-caillou"]);
   assert.ok(lire("catastrophes/jeu/defis.js").includes('"premier-caillou"'));
   const place=x=>{ const i=page.indexOf(x,page.indexOf("<main>")); assert.ok(i>0,x); return i; };
@@ -126,8 +126,9 @@ test("Le guide de l’agent va de l’installation au retrait sans montrer de cl
   assert.ok(!/[A-Za-z0-9_-]{43}/.test(guide));
 });
 test("Tout ce qu’un lot contient est servi, rien ne manque à l’ouverture",()=>{
-  for(const [dossier,liste] of [["","catastrophes"],["jeux/relais/","jeux/relais/relais"],["jeux/soin/","jeux/soin/soin"],["jeux/cube/","jeux/cube/cube"],["jeux/promenades/","jeux/promenades/scene"],["jeux/marteau/","jeux/marteau/marteau"],["jeux/village/","jeux/village/scene"],["jeux/ruelle/","jeux/ruelle/scene"],["jeux/chut/","jeux/chut/chut"]]){
+  for(const [dossier,liste] of [["","catastrophes"],["jeux/relais/","jeux/relais/relais"],["jeux/soin/","jeux/soin/soin"],["jeux/cube/","jeux/cube/cube"],["jeux/promenades/","jeux/promenades/scene"],["jeux/marteau/","jeux/marteau/marteau"],["jeux/village/","jeux/village/scene"],["jeux/ruelle/","jeux/ruelle/scene"],["jeux/chut/","jeux/chut/chut"],["jeux/petits-mondes/","jeux/petits-mondes/scene"]]){
     const servis=new Set(JSON.parse(lire(liste+"/fichiers.json")).fichiers);
-    for(const [nom] of JSON.parse(lire(dossier+"ressources.json")).contenus)assert.ok(servis.has(nom),liste+"/"+nom);
+    const plan=JSON.parse(lire(dossier+"ressources.json"));
+    for(const [nom] of plan.contenus??Object.values(plan.lots).flatMap(l=>l.contenus))assert.ok(servis.has(nom),liste+"/"+nom);
   }
 });

@@ -1,0 +1,30 @@
+{
+  "nom": "Pastel de sous-bois",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette"
+  ],
+  "palette": {
+    "encre": "353033",
+    "papier": "F7EACF",
+    "ombre": "8C8B99",
+    "lumiere": "FFF0CE",
+    "horizon": "F6E6BC",
+    "zenith": "7CAFD0",
+    "dessin": [
+      0.14,
+      0.91,
+      0.17
+    ],
+    "matiere": [
+      0.48,
+      0.89,
+      0.02
+    ],
+    "air": [
+      0.68,
+      0,
+      0
+    ]
+  }
+}

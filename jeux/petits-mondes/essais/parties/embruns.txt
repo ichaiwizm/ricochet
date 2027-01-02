@@ -1,0 +1,16 @@
+clic signe
+pause 900
+photo 10-depart
+pause 5500
+photo 11-attend
+sonner Écoute 60
+pause 1500
+photo 12-ecoute
+pause 9000
+photo 13-fin
+clic 0.5 0.6
+pause 1500
+photo 20-air2
+sonner Écoute 60
+pause 9000
+photo 21-fin2

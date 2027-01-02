@@ -1,0 +1,9 @@
+{"mondes": [
+  {"id": "comete", "noms": ["La ville de la comète", "The Comet City"]},
+  {"id": "alpin", "noms": ["Village sous la neige", "Village in the Snow"]},
+  {"id": "phare", "noms": ["L’île au phare", "Lighthouse Island"]},
+  {"id": "embruns", "large": 1.35, "noms": ["Les carillons d’été", "Summer Chimes"]},
+  {"id": "remise", "large": 1.15, "noms": ["La roue libre", "Freewheel"]},
+  {"id": "traverse", "noms": ["Après la séance", "After the Movie"]},
+  {"id": "lisiere", "large": 1.3, "noms": ["Le grand roux", "The Great Red Stag"]}
+]}

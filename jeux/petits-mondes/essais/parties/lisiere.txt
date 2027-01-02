@@ -1,0 +1,88 @@
+photo 09-accueil
+clic signe
+pause 800
+photo 10-fuite
+pause 3100
+photo 11-regard
+viser 1.9 -1.35 0.1 cache
+pause 1250
+photo 12-saut1
+pause 1100
+photo 13-renardeau
+pause 250
+viser -2.45 3.05 0.63 cache
+pause 1250
+photo 12-saut2
+pause 1100
+photo 13-chouette
+pause 250
+viser -1.6 3.3 2.95 cache
+pause 1250
+pause 1100
+photo 13-lievre
+pause 250
+viser -1.9 -1.35 0.13 cache
+pause 1250
+photo 12-saut4
+pause 1100
+photo 13-mesange
+pause 250
+viser 3.3 2.2 3.0 cache
+pause 1250
+pause 1100
+photo 13-ecureuil
+pause 250
+viser -3.45 3.05 0.96 cache
+pause 700
+photo 20-dernier
+pause 1700
+photo 21-fete
+pause 2600
+photo 22-fin
+clic 0.42 0.52
+pause 3900
+viser 1.2 -1.8 0.1 rien
+pause 300
+photo 30-erreur
+pause 3000
+photo 31-ecureuil
+viser -3.66 3.5 2.8 cache
+pause 15000
+photo 31-lievre
+viser -3.3 1.2 0.18 cache
+pause 3000
+photo 31-chouette
+viser 3.5 3.3 2.2 cache
+pause 3000
+photo 31-renardeau
+viser 2.7 2.75 0.3 cache
+pause 3000
+photo 31-mesange
+viser -3.3 3.0 0.95 cache
+pause 3000
+photo 31-herisson
+viser 1.6 2.2 0.1 cache
+pause 5200
+photo 40-fin2
+clic 0.42 0.52
+pause 2400
+pause 3000
+photo 41-lievre
+viser 3.0 1.6 0.18 cache
+pause 3000
+photo 41-mesange
+viser -0.25 0.25 2.45 cache
+pause 3000
+photo 41-renardeau
+viser -3.25 6.9 0.3 cache
+pause 3000
+photo 41-herisson
+viser -1.2 -1.6 0.1 cache
+pause 3000
+photo 41-chouette
+viser 2.9 3.0 3.25 cache
+pause 3000
+photo 41-ecureuil
+viser -0.85 0.25 1.78 cache
+pause 5200
+photo 50-fin3

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "ambiances": [
+    {"son": "vent-plantes", "variante": 1, "ou": [-6.5, 2, 4], "gain": -5},
+    {"son": "vent-plantes", "variante": 2, "ou": [6.5, 2, 4], "gain": -5}
+  ],
+  "hasards": [
+    {"son": "train-loin", "attente": [25, 70], "ou": [[-60, 90, 2], [60, 90, 2]], "gain": -6}
+  ],
+  "pas": {
+    "foulee": [0.72, 1.15],
+    "sols": [
+      {"son": "pas-bois", "matieres": ["bois"]},
+      {"son": "pas-mousse", "matieres": ["feuillage"]},
+      {"son": "pas-pierre", "gain": -13}
+    ]
+  },
+  "gestes": [
+    {"quand": "serre", "son": "cuillere", "portee": 30, "retard": 0.35},
+    {"quand": "serre", "son": "cuillere", "portee": 30, "retard": 0.8},
+    {"quand": "serre", "son": "cuillere", "portee": 30, "retard": 1.25},
+    {"quand": "tombe", "son": "livre-pose", "portee": 30, "gain": 6},
+    {"quand": "juste", "son": "velo-sonnette", "gain": -6},
+    {"quand": "termine", "son": "velo-sonnette", "retard": 0.4}
+  ]
+}

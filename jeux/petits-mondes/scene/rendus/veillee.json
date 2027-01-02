@@ -1,0 +1,18 @@
+{
+  "nom": "Veillée",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette"
+  ],
+  "palette": {
+    "encre": "1F1B3A",
+    "papier": "46509A",
+    "ombre": "747CBC",
+    "lumiere": "FFD3A6",
+    "horizon": "F2A58C",
+    "zenith": "46558F",
+    "dessin": [0.84, 0.42, 0.3],
+    "matiere": [0.55, 0.6, 0.12],
+    "air": [0.3, 0.5, 0]
+  }
+}

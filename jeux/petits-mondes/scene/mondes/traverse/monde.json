@@ -1,0 +1,35 @@
+{
+  "nom": "Après la séance",
+  "dit": "Guide Pelote et son chaton au sec, entre les flaques et le taxi.",
+  "entree": "promenade",
+  "rendu": "nocturne",
+  "format": "maquette",
+  "offre": [
+    "sol",
+    "obstacles",
+    "sons",
+    "decouverte"
+  ],
+  "mecanique": "explorer",
+  "ordre": 100,
+  "ambiance": 0,
+  "accueil": {
+    "centre": [
+      -1.3,
+      0.8,
+      2.9
+    ],
+    "recul": 16,
+    "azimut": -75,
+    "hauteur": 17,
+    "plafond": 24,
+    "position": [
+      0.64,
+      -9.873,
+      0
+    ],
+    "cap": 105,
+    "site": 6,
+    "champ": 50.5
+  }
+}

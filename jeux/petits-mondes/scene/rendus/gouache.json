@@ -1,0 +1,30 @@
+{
+  "nom": "Gouache de quartier",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette"
+  ],
+  "palette": {
+    "encre": "39223C",
+    "papier": "FCE4C1",
+    "ombre": "836888",
+    "lumiere": "FFF0C8",
+    "horizon": "FFE0AC",
+    "zenith": "609DC8",
+    "dessin": [
+      0.65,
+      0.16,
+      0.23
+    ],
+    "matiere": [
+      0.53,
+      0.39,
+      0.19
+    ],
+    "air": [
+      0.32,
+      0,
+      0
+    ]
+  }
+}

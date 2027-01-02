@@ -1,0 +1,35 @@
+{
+  "nom": "Nocturne humide",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette"
+  ],
+  "palette": {
+    "encre": "13182B",
+    "papier": "A7A3AF",
+    "ombre": "616785",
+    "lumiere": "F4CAA6",
+    "horizon": "FFBC8A",
+    "zenith": "485579",
+    "dessin": [
+      0.11,
+      0.76,
+      0.22
+    ],
+    "matiere": [
+      0.72,
+      0.35,
+      0
+    ],
+    "air": [
+      0.33,
+      0.81,
+      0
+    ],
+    "lointain": [
+      0,
+      0.93,
+      0.91
+    ]
+  }
+}

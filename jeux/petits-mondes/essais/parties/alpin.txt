@@ -1,0 +1,16 @@
+clic signe
+pause 1500
+photo 10-depart
+pause 2500
+photo 11-approche
+freiner Terminus 110
+pause 900
+photo 20-terminus
+pause 2500
+photo 21-village
+clic 0.5 0.6
+pause 3500
+photo 22-verglas
+freiner Terminus 120
+pause 1200
+photo 31-terminus2

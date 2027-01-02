@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "genre": "carillon",
+  "points": {
+    "cloche-0": {"objet": "embruns/cloche-0", "centre":[-5.488, -0.825, 2.254], "rayon":0.16, "mobile": true},
+    "cloche-1": {"objet": "embruns/cloche-1", "centre":[-5.173, -0.825, 2.175], "rayon":0.16, "mobile": true},
+    "cloche-2": {"objet": "embruns/cloche-2", "centre":[-4.858, -0.825, 2.232], "rayon":0.16, "mobile": true},
+    "papier-0": {"objet": "embruns/tanzaku-0", "centre":[-5.488, -0.825, 2.109], "rayon":0.14, "mobile": true},
+    "papier-1": {"objet": "embruns/tanzaku-1", "centre":[-5.173, -0.825, 2.03], "rayon":0.14, "mobile": true},
+    "papier-2": {"objet": "embruns/tanzaku-2", "centre":[-4.858, -0.825, 2.087], "rayon":0.14, "mobile": true},
+    "ampoule-0": {"objet": "embruns/ampoule-0", "centre":[-5.7, -0.608, 2.388], "rayon":0.06, "mobile": true},
+    "ampoule-1": {"objet": "embruns/ampoule-1", "centre":[-5.385, -0.598, 2.341], "rayon":0.06, "mobile": true},
+    "ampoule-2": {"objet": "embruns/ampoule-2", "centre":[-5.07, -0.593, 2.316], "rayon":0.06, "mobile": true},
+    "ampoule-3": {"objet": "embruns/ampoule-3", "centre":[-4.755, -0.592, 2.312], "rayon":0.06, "mobile": true},
+    "ampoule-4": {"objet": "embruns/ampoule-4", "centre":[-4.44, -0.596, 2.33], "rayon":0.06, "mobile": true},
+    "ampoule-5": {"objet": "embruns/ampoule-5", "centre":[-4.125, -0.604, 2.37], "rayon":0.06, "mobile": true},
+    "ampoule-6": {"objet": "embruns/ampoule-6", "centre":[-3.81, -0.608, 2.388], "rayon":0.06, "mobile": true},
+    "ampoule-7": {"objet": "embruns/ampoule-7", "centre":[-3.495, -0.598, 2.341], "rayon":0.06, "mobile": true},
+    "ampoule-8": {"objet": "embruns/ampoule-8", "centre":[-3.18, -0.593, 2.316], "rayon":0.06, "mobile": true},
+    "ampoule-9": {"objet": "embruns/ampoule-9", "centre":[-2.865, -0.592, 2.312], "rayon":0.06, "mobile": true},
+    "ampoule-10": {"objet": "embruns/ampoule-10", "centre":[-2.55, -0.596, 2.33], "rayon":0.06, "mobile": true},
+    "ampoule-11": {"objet": "embruns/ampoule-11", "centre":[-2.235, -0.604, 2.37], "rayon":0.06, "mobile": true},
+    "petale-0": {"objet": "embruns/petale-0", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-1": {"objet": "embruns/petale-1", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-2": {"objet": "embruns/petale-2", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-3": {"objet": "embruns/petale-3", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-4": {"objet": "embruns/petale-4", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-5": {"objet": "embruns/petale-5", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-6": {"objet": "embruns/petale-6", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-7": {"objet": "embruns/petale-7", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true},
+    "petale-8": {"objet": "embruns/petale-8", "centre":[-5.17, -0.82, -2.4], "rayon":0.06, "mobile": true}
+  },
+  "partie": {
+    "cloches": ["cloche-0", "cloche-1", "cloche-2"],
+    "languettes": ["papier-0", "papier-1", "papier-2"],
+    "petales": ["petale-0", "petale-1", "petale-2", "petale-3", "petale-4", "petale-5", "petale-6", "petale-7", "petale-8"],
+    "ampoules": ["ampoule-0", "ampoule-1", "ampoule-2", "ampoule-3", "ampoule-4", "ampoule-5", "ampoule-6", "ampoule-7", "ampoule-8", "ampoule-9", "ampoule-10", "ampoule-11"],
+    "brise": [[-8.4, 0.9, 3.0], [-6.6, -1.35, 2.75]],
+    "cadre": {"centre": [-4.6, 0.2, 2.35], "angle": -120.6, "hauteur": -13.2, "recul": 2.62},
+    "airs": [
+      {"nom": "La brise du matin", "notes": [[0.0, 0], [1.24, 1], [2.48, 2], [4.34, 2], [5.58, 1], [6.82, 0], [8.68, 1], [9.92, 2], [11.16, 1], [12.4, 0], [13.64, 1], [14.88, 0]]},
+      {"nom": "Le goûter au port", "notes": [[0.0, 2], [1.0, 2], [1.75, 1], [3.0, 2], [4.0, 2], [4.75, 1], [6.0, 0], [7.0, 1], [7.75, 2], [8.5, 1], [9.5, 0], [10.5, 0]]},
+      {"nom": "Le vent du soir", "notes": [[0.0, 0], [0.66, 1], [1.32, 2], [2.2, 2], [2.64, 1], [3.08, 2], [4.18, 0], [4.84, 1], [5.5, 2], [6.38, 1], [6.82, 0], [7.48, 1]]}
+    ]
+  }
+}

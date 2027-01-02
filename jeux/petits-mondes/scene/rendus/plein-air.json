@@ -1,0 +1,30 @@
+{
+  "nom": "Plein air",
+  "bibliotheque": "Encre",
+  "formats": [
+    "maquette"
+  ],
+  "palette": {
+    "encre": "252F3C",
+    "papier": "ACCEDD",
+    "ombre": "797C9F",
+    "lumiere": "FFE2BB",
+    "horizon": "F7CDAE",
+    "zenith": "367CA8",
+    "dessin": [
+      0.31,
+      0.65,
+      0.29
+    ],
+    "matiere": [
+      0.71,
+      0.56,
+      0.11
+    ],
+    "air": [
+      0.52,
+      0,
+      0
+    ]
+  }
+}

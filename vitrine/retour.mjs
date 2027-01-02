@@ -12,6 +12,8 @@ function versLaGalerie(bouton,jeu) {
       jeu=["estuaire","postier","rouages"].includes(lieu)?lieu:"postier";
     }
     if(jeu==="village" && new URLSearchParams(location.search).get("lieu")==="marees")jeu="marees";
+    // Chaque petit monde a sa page, et sa carte porte le même nom.
+    if(jeu==="petits-mondes")jeu=new URLSearchParams(location.search).get("monde")??location.pathname.split("/").pop().replace(/\.html$/,"");
     retour.hash=jeu;
     location.replace(retour);
   };

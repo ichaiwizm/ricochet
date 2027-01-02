@@ -1,0 +1,60 @@
+clic signe
+pause 900
+photo 10-depart
+pause 7200
+photo 11-conseil
+appui 0.3 0.7
+glisser 0.36 0.7
+pause 30
+glisser 0.43 0.7
+pause 30
+glisser 0.49 0.7
+lever 0.49 0.7
+pause 6500
+photo 12-cote
+clic signe
+pause 500
+photo 13-chute
+pause 1500
+photo 14-roule
+pause 14500
+photo 15-cle
+clic signe
+pause 600
+photo 16-clevole
+pause 1600
+photo 17-serrage
+pause 3200
+photo 20-borne
+gonfler 3.2
+pause 700
+photo 21-fuite
+gonfler 2.5
+pause 700
+photo 22-vert
+gonfler 3.5
+pause 3600
+photo 30-enseigne
+clic signe
+pause 900
+photo 31-elan1
+clic signe
+pause 900
+photo 32-elan2
+clic signe
+pause 1500
+photo 33-elan3
+pause 2600
+photo 34-ouvert
+pause 4500
+photo 35-suite
+clic signe
+gonfler 1.5
+pause 300
+photo 40-defi
+gonfler 4.5
+gonfler 3
+gonfler 5
+gonfler 2
+pause 3500
+photo 41-resultat

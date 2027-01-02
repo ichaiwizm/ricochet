@@ -1,0 +1,92 @@
+clic signe
+pause 2200
+photo 10-depart
+viser 20.4 -10.5 0 mer
+pause 1300
+photo 11-rayon
+pause 3500
+photo 12-recherche
+suivre 2 30
+pause 300
+photo 13-trouvee
+suivre ponton 60
+pause 700
+photo 20-appel
+viser -6.5 -22.2 0 eau
+pause 1500
+photo 21-route
+pause 2100
+viser 1.2 -22.3 0 eau
+pause 1500
+pause 2100
+viser 8 -22.4 0 eau
+pause 1500
+photo 23-route
+pause 2100
+viser 14 -22.5 0 eau
+pause 1500
+pause 2100
+viser 19.9 -22 0 eau
+pause 1500
+photo 25-route
+pause 2100
+viser 20.5 -17.5 0 eau
+pause 1500
+pause 2100
+viser 20 -13 0 eau
+pause 1500
+photo 27-route
+pause 2100
+viser 15.5 -12.3 0 eau
+pause 1500
+pause 2100
+viser 10.6 -12.2 0 eau
+pause 1500
+photo 29-route
+pause 2100
+viser 10.6 -12.2 0 eau
+pause 2500
+photo 40-quai
+pause 2200
+photo 41-fin
+pause 4500
+photo 42-rejouer
+clic signe
+pause 2500
+photo 43-houle
+suivre mouillage 70
+pause 700
+photo 44-appel
+viser -13.7 -15.5 0 eau
+pause 3000
+viser -13.7 -20 0 eau
+pause 3000
+photo 50-houle
+viser -9 -22.3 0 eau
+pause 3000
+viser -5 -22.6 0 eau
+pause 3000
+viser 1.4 -22.4 0 eau
+pause 3000
+photo 51-houle
+viser 8 -22.8 0 eau
+pause 3000
+viser 14 -22.9 0 eau
+pause 3000
+viser 18 -22.9 0 eau
+pause 3000
+photo 52-houle
+viser 20.3 -21.5 0 eau
+pause 3000
+viser 20.5 -17.5 0 eau
+pause 3000
+viser 20.2 -13 0 eau
+pause 3000
+photo 53-houle
+viser 15.5 -12.3 0 eau
+pause 3000
+viser 10.6 -12.2 0 eau
+pause 3000
+viser 10.6 -12.2 0 eau
+pause 3000
+photo 60-fin
