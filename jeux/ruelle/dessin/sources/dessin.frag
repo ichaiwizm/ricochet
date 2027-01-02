@@ -86,7 +86,7 @@ vec3 eclairer(vec3 p,vec3 n,vec3 col,int m,vec4 et,vec3 ao,float pix){
         // Personnage : deux tons, et l'ombre d'un toit tombe avec la même bascule.
         float f=smoothstep(.035,.065,brut); if(f>0.) f*=smoothstep(.20,.80,ombreHabitant(p,n));      // l'ombre d'un toit s'adoucit sur une main de large, l'ombre propre reste franche ; dos au soleil, rien à lire
         vec3 plat=mix(jour(p,vec3(0.,0.,.35)),jour(p,normalize(n+vec3(0,0,.4))),.35)*mix(.88,1.,ao.y);
-        plat=mix(plat,vec3(lum(plat))*vec3(1.05,.99,.97),.80*astre.w);              // à l'ombre, un personnage reste clair et presque neutre
+        plat=mix(plat,vec3(lum(plat))*vec3(1.07,.99,.94),.90*astre.w)*mix(1.,mix(2.3,1.,f),astre.w);   // à l'ombre, un personnage reste clair et sa peau garde son sang
         // En plein soleil, un demi-ton : ce qui se détourne un peu de la lumière garde son volume.
         float demi=smoothstep(.50,.58,brut);
         c=col*(plat*mix(1.25,2.3,astre.w)+astre.rgb*.60*f*mix(vec3(.50,.43,.52),vec3(1.),demi));

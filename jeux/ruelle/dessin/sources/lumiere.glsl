@@ -50,7 +50,7 @@ vec3 jour(vec3 p,vec3 n){
             a=mix(a,s,dedans);
         }
     }
-    return a;
+    return a*mix(vec3(1.),vec3(.90,1.05,1.),astre.w);   // de jour, l'ombre prend le bleu-vert de la mer, pas le mauve
 }
 // La nuit tombée, ce qu'on allume. Toutes les fenêtres ne le sont pas, et la lumière ne tient pas droite dans une pièce.
 float nuit(){return smoothstep(.6,1.,rebond.w);}
