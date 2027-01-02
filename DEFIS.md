@@ -15,7 +15,9 @@ cliquer brièvement plusieurs fois pour lancer de petits météores.
 4. Relance le serveur et choisis le nouveau défi. Vérifie que le jeu s’arrête
    si tu rates tes trois coups, puis recommence et fais tomber la tour.
 
-Le regard initial dépend de `regard`. Toutes les conditions de `but` doivent
+Le regard initial dépend de `regard`. Si un bâtiment cache ce qu’il faut voir, `oeil`
+fait partir d’un autre point que le toit, avec ses deux coordonnées sur le plan.
+Toutes les conditions de `but` doivent
 être remplies pour gagner. Les bâtiments dans `garde` doivent rester debout.
 Une victoire donne une étoile et chacune des deux conditions dans `etoiles`
 peut en ajouter une. Observe **Pas la mairie** pour combiner ces règles.

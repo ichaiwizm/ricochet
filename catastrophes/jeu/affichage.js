@@ -6,12 +6,25 @@ import { coupe, dechire, decoupe, etoile, feuille, largeur, lettres, ondule, vig
 
 const NOMS = { meteore: 'Météore', tornade: 'Tornade', seisme: 'Tremblement de terre', foudre: 'Foudre', vague: 'Vague' };
 const FONDS = { meteore: C.ciel, averse: C.violet, tornade: C.vert, seisme: C.jaune, foudre: C.bleuFonce, vague: C.corail };
-const MOTS = { tour: 'La tour', mairie: 'La mairie', ecole: 'L’école', gare: 'La gare', phare: 'Le phare', maison: 'Une maison', horloge: 'L’horloge' };
+const MOTS = { tour: 'La tour', mairie: 'La mairie', ecole: 'L’école', gare: 'La gare', phare: 'Le phare', maison: 'Une maison', horloge: 'L’horloge', ronde: 'La tour ronde', 'chateau-eau': 'Le château d’eau' };
 const GAI = [C.rouge, C.jaune, C.bleu, C.orange, C.vert, C.violet, C.corail, C.turquoise];
 const nombre = n => n === 1 ? '1 coup' : `${n} coups`;
 function voeu(f) {
   if (f.coups) return `En ${nombre(f.coups)}`; if (f.chaine) return `${f.chaine} d’affilée`; if (f.score) return `${f.score} points`; if (f.ruine) return `${Math.round(f.ruine * 100)} % de la ville`;
   if (f.debout) { const n = [f.debout.nom ?? f.debout.genre].flat(); return `${n.map((x, i) => { const m = f.debout.genre ? 'Les maisons' : MOTS[x] ?? x; return i ? m[0].toLowerCase() + m.slice(1) : m; }).join(' et ')} debout`; } return '';
+}
+
+/** Un but en cours, en chiffres. Le pourcentage s'arrondit vers le bas, pour ne jamais annoncer un but avant qu'il soit atteint. */
+function etat(p) {
+  const cent = x => Math.floor(x * 100 + 1e-6);
+  if (p.genre === 'part') { const m = MOTS[p.nom] ?? 'L’immeuble'; return p.fini ? `${m} est à terre` : `${m} : ${cent(p.fait)} % à terre, il en faut ${Math.round(p.sur * 100)} %`; }
+  if (p.genre === 'nombre') {
+    const un = p.cible.genre === 'maison' ? 'maison' : 'immeuble';
+    return `${p.fait} ${un}${p.fait > 1 ? 's' : ''} à terre sur ${p.sur}${p.cible.quartier === 'port' ? ' au port' : ''}`;
+  }
+  if (p.genre === 'chaine') return `Plus longue suite : ${p.fait} sur ${p.sur}`;
+  if (p.genre === 'ruine') return `${cent(p.fait)} % de la ville à terre, il en faut ${Math.round(p.sur * 100)} %`;
+  return `${p.fait} points sur ${p.sur}`;
 }
 
 export function affichage({ racine = document.body, bus, regles, visee, camera, son, surPause = () => {} }) {
@@ -46,10 +59,47 @@ export function affichage({ racine = document.body, bus, regles, visee, camera, 
 
   const consigne = mettre(decoupe('div', 'consigne', (c, l, h) => dechire(c, 0, 0, l, h, C.creme, hasard(23)))), phrase = consigne.appendChild(document.createElement('span'));
   const coups = mettre(decoupe('div', 'coups', (c, l) => { const d = regles.enCours; if (!d) return; for (let i = 0; i < d.coups; i++) { const r = hasard(i + 3), x = i * 38 + 19, p = []; for (let n = 0; n < 9; n++) { const a = n / 9 * 6.283, q = 13 * r.entre(0.88, 1.1); p.push([x + Math.cos(a) * q, 20 + Math.sin(a) * q]); } const reste = i < regles.reste; feuille(c, p, reste ? C.orange : '#cdb799', reste ? { epais: 2, ombre: 4 } : { epais: 0, ombre: 0 }); if (reste) { feuille(c, [p[0], p[2], [x - 2, 22]], C.rouge, { epais: 0, ombre: 0 }); feuille(c, [p[4], p[6], [x + 1, 17]], C.jaune, { epais: 0, ombre: 0 }); } } }));
+  // Où en est le but, sous les coups qui restent. Le papier se redécoupe seulement quand le texte change de longueur.
+  const progres = mettre(decoupe('div', 'progres', (c, l, h) => dechire(c, 0, 0, l, h, C.blanc, hasard(47)))), progresTexte = progres.appendChild(document.createElement('span'));
+  function suivre() {
+    const t = regles.progres.map(etat).join('  ·  ');
+    if (t !== progresTexte.textContent) progresTexte.textContent = t;
+    cacher(progres, !t || !!ouverte);
+  }
   coups.addEventListener('animationend', () => coups.classList.remove('non'));
   const aide = mettre(decoupe('div', 'aide', (c, l, h) => dechire(c, 0, 0, l, h, C.blanc, hasard(31)))), aideTexte = aide.appendChild(document.createElement('span')); aide.hidden = true;
 
   // Planches : défis, fin, pause. Une seule à la fois.
+  aide.setAttribute('role', 'status');
+  // Une petite étiquette en papier suit le toit à protéger sans prendre le clic.
+  const gardes = [];
+  function signalerProteges(batiments) {
+    for (const g of gardes) { g.b = null; g.carte.hidden = true; }
+    batiments.forEach((b, i) => {
+      if (!gardes[i]) {
+        const carte = mettre(papier('div', 'protege', C.creme, 37 + i));
+        gardes.push({ carte, nom: carte.appendChild(document.createElement('span')) });
+      }
+      const g = gardes[i];
+      g.b = b;
+      g.nom.textContent = MOTS[b.nom] ? 'Garde ' + MOTS[b.nom].toLowerCase() : 'À protéger';
+      g.carte.hidden = true;
+    });
+  }
+  function situer() {
+    for (const g of gardes) {
+      const { b, carte } = g;
+      if (!b) continue;
+      const p = !regles.perdu && camera?.projeter?.(b.p[0], b.p[1] + b.hauteur, b.p[2]);
+      cacher(carte, !p || p[0] < .08 || p[0] > .92 || p[1] < .12);
+      if (carte.hidden) continue;
+      const x = Math.round(p[0] * innerWidth), y = Math.round(p[1] * innerHeight);
+      if (g.x === x && g.y === y) continue;
+      g.x = x; g.y = y;
+      carte.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) translate(-50%,-100%) translateY(-12px) rotate(-1deg)';
+    }
+  }
+
   const voile = mettre(document.createElement('div')); voile.className = 'voile'; voile.hidden = true; let planche = null;
   const neuve = (couleur, graine) => decoupe('section', 'planche', (c, l, h) => { feuille(c, coupe(0, 0, l, h - 8, hasard(graine), 5), couleur, { epais: 5, ombre: 14 }); ondule(c, 4, h - 8, l - 8, 9); });
   const ecrit = (texte, h, couleurs) => { const e = decoupe('div', '', c => lettres(c, texte, 0, 0, h, couleurs, { epais: 2, ombre: 3.5 }), { role: 'heading', 'aria-label': texte }); e.style.cssText = `width:${Math.ceil(largeur(texte, h))}px;height:${h}px`; return e; };
@@ -67,7 +117,7 @@ export function affichage({ racine = document.body, bus, regles, visee, camera, 
       if (f.gagne) {
         s.append(decoupe('div', 'etoiles', c => { for (let k = 0; k < 3; k++) etoile(c, 55 + k * 110, k === 1 ? 52 : 64, 50, k < f.etoiles, k + 6); }, { 'aria-label': `${f.etoiles} étoiles sur 3` }), ecrit(String(f.score), 30, [C.rouge, C.bleu, C.orange]));
         const v = document.createElement('div'); v.className = 'voeux'; d.etoiles.forEach((e, i) => v.append(texte(`${f.tenues[i] ? '★' : '☆'}  ${voeu(e)}`, f.tenues[i] ? '' : 'non'))); s.append(v);
-      } else s.append(texte(f.raison.touche ? `${MOTS[f.raison.touche] ?? 'Un immeuble à garder'} n’a pas tenu.` : 'Plus de coups.'));
+      } else s.append(texte(f.raison.touche ? `${MOTS[f.raison.touche] ?? 'Un immeuble à garder'} n’a pas tenu.` : 'Plus de coups.'), ...regles.progres.map(p => texte(etat(p), p.fini ? 'bilan fini' : 'bilan')));
       const encore = mot('Encore', f.gagne ? C.orange : C.rouge, () => { fermer(); regles.recommencer(); }, 54); s.append(rang(mot('Défis', C.bleu, () => ouvrir('defis'), 54), encore, ...(f.gagne ? [mot('Suivant', C.rouge, () => { fermer(); regles.suivant(); }, 54)] : []))); return s;
     },
     pause() {
@@ -79,27 +129,80 @@ export function affichage({ racine = document.body, bus, regles, visee, camera, 
   try { const r = JSON.parse(localStorage.getItem('catastrophes-reglages')); if (r) { volume = r.volume ?? volume; if (r.recul !== undefined) camera?.recul(r.recul); } } catch { /* réglages de départ */ } son?.volume?.(volume);
   const garder = () => { try { localStorage.setItem('catastrophes-reglages', JSON.stringify({ volume, recul: camera?.recul() })); } catch { /* rien à garder */ } };
   function suspendre(x) { if (x === arrete) return; arrete = x; son?.pause?.(x); surPause(x); }
-  function ouvrir(nom) { planche?.remove(); ouverte = nom; planche = PLANCHES[nom](); voile.append(planche); voile.hidden = false; visee.actif(false); camera?.actif(false); if (nom !== 'fin') suspendre(true); placer(); }
+  function ouvrir(nom) {
+    planche?.remove(); ouverte = nom; planche = PLANCHES[nom]();
+    if (nom === 'fin') {
+      // Un geste de tir commencé avant ou pendant l’apparition du résultat
+      // ne choisit pas le bouton qui vient de se glisser sous le pointeur.
+      const pret = performance.now() + 500;
+      let intention = false;
+      planche.addEventListener('pointerdown', () => { intention = performance.now() >= pret; }, true);
+      planche.addEventListener('click', e => {
+        if (e.detail && !intention) { e.preventDefault(); e.stopImmediatePropagation(); }
+        intention = false;
+      }, true);
+    }
+    voile.append(planche); voile.hidden = false; visee.actif(false); camera?.actif(false);
+    if (nom !== 'fin') suspendre(true);
+    placer();
+  }
   function fermer() { planche?.remove(); planche = ouverte = null; voile.hidden = true; visee.actif(true); camera?.actif(true); suspendre(false); placer(); }
   function pause(x) { if (x) { if (!ouverte) ouvrir('pause'); } else if (ouverte === 'pause' || (ouverte === 'defis' && !regles.fin)) fermer(); }
   voile.addEventListener('click', e => { if (e.target === voile) pause(false); });
 
   function placer() {
-    const m = regles.mode, d = regles.enCours, a = m === 'accueil'; cacher(titre, !a || !!ouverte); cacher(accueil, !a || !!ouverte); cacher(score, a); cacher(retour, a); cacher(refaire, a); cacher(rangee, !!ouverte); cacher(outils, !!ouverte); cacher(consigne, !d || !!ouverte); cacher(coups, !d || !!ouverte); if (ouverte) cacher(aide, true);
+    signalerProteges(ouverte ? [] : regles.proteges);
+    const m = regles.mode, d = regles.enCours, a = m === 'accueil'; cacher(titre, !a || !!ouverte); cacher(accueil, !a || !!ouverte); cacher(score, a); cacher(retour, a); cacher(refaire, a); cacher(rangee, !!ouverte); cacher(outils, !!ouverte); cacher(consigne, !d || !!ouverte); cacher(coups, !d || !!ouverte); suivre(); if (ouverte) cacher(aide, true);
     for (const [id, b] of cartes) b.classList.toggle('hors', !!d && !d.fleaux.includes(id)); if (d) { phrase.textContent = d.dit; coups.style.width = `${d.coups * 38}px`; coups.redessiner(); }
   }
   sur.push(regles.ecouter((quoi, x) => {
-    if (quoi === 'mode') { cible = vu = 0; score.redessiner(); suiteReste = 0; if (x.defi) { camera?.revenir(); if (regles.regard) camera?.regarder(regles.regard); choisir(x.defi.fleaux.includes(visee.choisi) ? visee.choisi : x.defi.fleaux[0]); placer(); choisir(visee.choisi); } placer(); }
-    else if (quoi === 'score') cible = regles.score; else if (quoi === 'chaine') { suite = x.chaine; suiteReste = 2.4; chaine.hidden = true; chaine.redessiner(); requestAnimationFrame(() => { chaine.hidden = false; }); }
+    if (quoi === 'mode') { cible = vu = 0; score.redessiner(); suite = suiteReste = 0; chaine.hidden = aide.hidden = true; if (camera?.partir?.(x.defi?.oeil, regles.regard) && !x.defi) camera.revenir(); if (x.defi) { camera?.revenir(); if (regles.regard) camera?.regarder(regles.regard); choisir(x.defi.fleaux.includes(visee.choisi) ? visee.choisi : x.defi.fleaux[0]); placer(); choisir(visee.choisi); } placer(); }
+    else if (quoi === 'score') cible = regles.score; else if (quoi === 'chaine') { suite = x.chaine; suiteReste = 2.4; chaine.hidden = true; chaine.redessiner(); requestAnimationFrame(() => { if (suiteReste > 0) chaine.hidden = false; }); }
     else if (quoi === 'coup') { coups.redessiner(); lances++; } else if (quoi === 'fin') ouvrir('fin');
   }), bus.sur('refus', () => { coups.classList.remove('non'); void coups.offsetWidth; coups.classList.add('non'); }), bus.sur('camera', () => vue.redessiner()));
 
   // Une aide ne vient que si le geste n'a pas été trouvé tout seul, et une seule fois.
   let lances = 0, temps = 0, montree = null, resteAide = 0, tic = 0;
-  const AIDES = [{ get dit() { return (window.ricochetEntrees?.lettres() || 'ZQSD / WASD') + ' pour te déplacer · Échap pour les commandes'; }, quand: () => !lances && temps > 0.6, fait: () => !!camera?.gestes }, { dit: 'Clique sur la ville', quand: () => !lances && temps > 2.5, fait: () => lances || visee.tient }, { dit: 'Reste appuyé, ça frappe plus fort', quand: () => lances >= 3, fait: () => visee.retenus }, { get dit() { return window.ricochetEntrees?.souris ? 'Glisse au clic droit pour tourner' : 'Deux doigts ou les flèches pour tourner'; }, quand: () => lances >= 2 && temps > 14, fait: () => camera?.gestes }, { get dit() { return window.ricochetEntrees?.souris ? 'Tourne la molette pour approcher et monter' : 'Écarte ou pince pour approcher et monter'; }, quand: () => lances >= 5 && temps > 35, fait: () => camera?.surLeToit === false }];
+  function premierGeste() {
+    const geste = fleaux.find(f => f.id === visee.choisi)?.geste;
+    if (geste === 'guide') return 'Garde le clic et guide la tornade';
+    if (geste === 'trace') return 'Glisse sur la ville pour tracer la faille';
+    return 'Vise la ville, maintiens le clic puis relâche';
+  }
+  const AIDES = [
+    { get dit() { return premierGeste(); }, quand: () => !lances && temps > .6, fait: () => lances || visee.tient },
+    { get dit() { return (window.ricochetEntrees?.lettres() || 'ZQSD / WASD') + ' pour te déplacer · Échap pour les commandes'; },
+      quand: () => temps > 2.5, fait: () => !!camera?.gestes },
+    { dit: 'Maintiens le clic pour remplir la jauge de force', quand: () => lances >= 3 && !visee.tient && visee.choisi !== 'tornade', fait: () => visee.retenus },
+    { get dit() { return window.ricochetEntrees?.souris ? 'Glisse au clic droit pour tourner' : 'Deux doigts ou les flèches pour tourner'; },
+      quand: () => lances >= 2 && temps > 14, fait: () => camera?.gestes },
+    { get dit() { return window.ricochetEntrees?.souris ? 'Tourne la molette pour approcher et monter' : 'Écarte ou pince pour approcher et monter'; },
+      quand: () => lances >= 5 && temps > 35, fait: () => camera?.surLeToit === false }
+  ];
+  function annoncer(message) {
+    if (message && aideTexte.textContent !== message) aideTexte.textContent = message;
+    cacher(aide, !message);
+  }
   function aider(dt) {
-    temps += dt; if (montree) { if (aideTexte.textContent !== montree.dit) aideTexte.textContent = montree.dit; resteAide -= dt; if (resteAide < 0 || montree.fait()) { montree = null; aide.hidden = true; } return; }
-    for (const a of AIDES) if (!a.vue && a.fait()) a.vue = true; else if (!a.vue && a.quand()) { a.vue = true; montree = a; resteAide = 7; aideTexte.textContent = a.dit; aide.hidden = false; break; }
+    temps += dt;
+    if (regles.enCours) {
+      // La chute continue après le dernier lancer. Ne pas annoncer la victoire avant la simulation.
+      if (regles.perdu) return annoncer((MOTS[regles.perdu] ?? 'Le bâtiment') + ' n’a pas tenu');
+      if (!regles.reste) return annoncer('Dernier coup · La ville se stabilise…');
+      // Tous les buts sont là : dire qu'on attend la fin des chutes, pour ne pas relancer et perdre une étoile.
+      if (regles.progres.every(p => p.fini)) return annoncer('La ville se stabilise…');
+      const nom = regles.entame;
+      if (nom && !visee.tient) return annoncer((MOTS[nom] ?? 'Le bâtiment') + ' tient encore. Vise la base.');
+    }
+    if (montree && ((resteAide -= dt) <= 0 || montree.fait())) montree = null;
+    if (!montree) {
+      for (const a of AIDES) {
+        if (a.vue) continue;
+        if (a.fait()) a.vue = true;
+        else if (a.quand()) { a.vue = true; montree = a; resteAide = 7; break; }
+      }
+    }
+    annoncer(montree?.dit);
   }
   ecoute(window, 'keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || e.isComposing || cranDeZoom(e)) return;
@@ -137,7 +240,7 @@ export function affichage({ racine = document.body, bus, regles, visee, camera, 
       if (arrete) return; const f = visee.force; cacher(jauge, f <= 0.3); if (f > 0.3) plein.style.width = `${Math.round((f - 0.3) / 0.7 * 292)}px`;
       if (suiteReste > 0 && (suiteReste -= dt) <= 0) chaine.hidden = true;
       if ((tic += dt) > 0.07 && vu !== cible) { tic = 0; const e = cible - vu; vu += Math.abs(e) <= 5 ? e : Math.round(e * 0.35 / 5) * 5 || Math.sign(e) * 5; score.redessiner(); }
-      if (!ouverte) aider(dt);
+      if (!ouverte) { situer(); suivre(); aider(dt); }
     },
     fermer() { for (const f of sur) f(); J.remove(); },
   };

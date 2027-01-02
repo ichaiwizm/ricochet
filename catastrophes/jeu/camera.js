@@ -18,7 +18,7 @@ export function camera({ camera: oeil, dom, bus, monde, ville = {}, reglages = {
   const sol = (x, z) => ville.hauteur?.(x, z) ?? 0;
   const versRegard = p => { const x = p[0] - toit.x, y = p[1] - toit.y, z = p[2] - toit.z; return [Math.atan2(x, -z), Math.atan2(y, Math.hypot(x, z))]; };
   let [cap, tangage] = versRegard(regard), plongee = R.plongeeDepart, champ = champDepart, distance = R.hautDepart;
-  const centre = new THREE.Vector3(...R.centre);
+  const centre = new THREE.Vector3(...R.centre), ecran = new THREE.Vector3();
   let vol = 0, volVers = 0, trop = 0, recul = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : R.recul, gestes = 0;
   let suit = null;                                                    // regard amené vers un point, coupé par le premier geste
   const choc = { x: 0, v: 0, a: 0, va: 0 }, tremble = { force: 0, vers: 0 };
@@ -28,7 +28,7 @@ export function camera({ camera: oeil, dom, bus, monde, ville = {}, reglages = {
   const direction = (s, c, p) => s.set(Math.sin(c) * Math.cos(p), Math.sin(p), -Math.cos(c) * Math.cos(p));
 
   const geste = () => { suit = null; gestes++; };
-  let survol = false, sonde;
+  let survol = false, sonde, depart = null;
   function deplacer(dt) {
     const appui = (...codes) => Number(codes.some(c => touches.has(c)));
     const avant = appui('KeyW') - appui('KeyS');
@@ -80,7 +80,7 @@ export function camera({ camera: oeil, dom, bus, monde, ville = {}, reglages = {
     champ = c; if (trop > 0.22) monter();
   }
   function monter() { if (volVers) return; volVers = 1; trop = 0; distance = R.hautDepart; plongee = R.plongeeDepart; centre.set(...R.centre); bus?.dire('camera', { place: 'ciel' }); }
-  function descendre() { if (!volVers) return; volVers = 0; champ = champDepart; tangage = versRegard(regard)[1]; bus?.dire('camera', { place: 'toit' }); }
+  function descendre() { if (!volVers) return; volVers = 0; champ = champDepart; tangage = versRegard(depart?.vers ?? regard)[1]; bus?.dire('camera', { place: 'toit' }); }
   const changer = () => volVers ? descendre() : monter();
 
   const ferme = [], sur = (c, n, f, o) => { c.addEventListener(n, f, o); ferme.push(() => c.removeEventListener(n, f, o)); };
@@ -141,8 +141,10 @@ export function camera({ camera: oeil, dom, bus, monde, ville = {}, reglages = {
   });
   for (const nom of ['blur', 'ricochet-pause', 'ricochet-clavier']) sur(window, nom, relacher);
   function revenir() {
-    relacher(); survol = false; toit.set(...debout); descendre();
-    champ = champDepart; [cap, tangage] = versRegard(regard); geste();
+    relacher(); survol = !!depart; toit.set(...debout);
+    if (depart) { toit.x = depart.x; toit.z = depart.z; }
+    descendre();
+    champ = champDepart; [cap, tangage] = versRegard(depart?.vers ?? regard); geste();
   }
 
   if (bus) ferme.push(
@@ -184,9 +186,21 @@ export function camera({ camera: oeil, dom, bus, monde, ville = {}, reglages = {
   avancer(0);
   return {
     avancer, monter, descendre, changer, tourner, zoomer, pointeur,
+    /** Coordonnées dans le cadre visible, indépendantes de la densité de dessin. */
+    projeter(x, y, z) {
+      ecran.set(x, y, z).project(oeil);
+      if (!(Math.abs(ecran.x) <= 1 && Math.abs(ecran.y) <= 1 && Math.abs(ecran.z) <= 1)) return null;
+      return [(1 + ecran.x) / 2, (1 - ecran.y) / 2];
+    },
     /** Tourne doucement la tête vers un point, depuis le toit. */
     regarder(p) { if (volVers) return; const [c, a] = versRegard(p), d = ((c - cap + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI; suit = [d, borne(a, ...R.tangage) - tangage]; champ = champDepart; },
     revenir,
+    /** Change le point de départ : [x, z] et ce qu'on y regarde. Sans argument, c'est le toit. `revenir` y ramène. Dit si on quitte un départ propre à un défi. */
+    partir(ou, vers) {
+      const avant = depart;
+      depart = ou ? { x: borne(ou[0], R.bords[0], R.bords[1]), z: borne(ou[1], R.bords[2], R.bords[3]), vers: vers ?? regard } : null;
+      return !!avant;
+    },
     recul(x) { if (x !== undefined) recul = borne(x, 0, 1); return recul; },
     actif(x) { actif = x; if (!x) relacher(); },
     get surLeToit() { return !volVers; }, get gestes() { return gestes; },

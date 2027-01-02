@@ -47,6 +47,31 @@ export function regles({ bus, defis = [], batiments = [], actifs = () => false, 
     if (f.ruine !== undefined) return Math.min(1, part() / f.ruine);
     return 0;
   }
+  /** Le même avancement en quantités lisibles : ce qui est fait, et ce que le but demande. */
+  function progres(f) {
+    const fini = avance(f) >= 1;
+    if (f.tombe?.nom && (f.combien ?? 1) === 1) {
+      const b = choisis(f.tombe)[0];
+      return { genre: 'part', nom: b?.nom, fait: fini ? 1 : b?.tenu ? 1 - b.reste : 0, sur: 1 - TOMBE, fini };
+    }
+    if (f.tombe) return { genre: 'nombre', cible: f.tombe, fait: choisis(f.tombe).filter(aTerre).length, sur: f.combien ?? 1, fini };
+    if (f.chaine !== undefined) return { genre: 'chaine', fait: meilleure, sur: f.chaine, fini };
+    if (f.ruine !== undefined) return { genre: 'ruine', fait: part(), sur: f.ruine, fini };
+    if (f.score !== undefined) return { genre: 'score', fait: score, sur: f.score, fini };
+    return null;
+  }
+  const proteges = () => (defi?.garde ?? []).flatMap(g => choisis(g.debout));
+  // Une façade ou un toit détaché ne suffisent pas à abattre tout l’édifice.
+  // Le conseil n’apparaît que si la structure a effectivement perdu de la matière.
+  function entame() {
+    if (!defi || !coups || fin || perdu || choc < 1.2 || choc > 5.2) return null;
+    for (const fait of defi.but) {
+      if (!fait.tombe?.nom) continue;
+      const b = choisis(fait.tombe).find(x => x.reste < 1 && !aTerre(x));
+      if (b) return b.nom;
+    }
+    return null;
+  }
   const atteint = () => defi.but.every(f => avance(f) >= 1);
   function finir(gagne) {
     const tenues = gagne ? defi.etoiles.map(f => avance(f) >= 1) : [false, false], etoiles = gagne ? 1 + tenues.filter(Boolean).length : 0, avant = notes.defis[defi.id] ?? { etoiles: 0, score: 0 };
@@ -73,7 +98,7 @@ export function regles({ bus, defis = [], batiments = [], actifs = () => false, 
     for (const b of villes) b.reste = b.tenu ? b.tenu() : b.reste;
     if (aire > 0.4) { gagner(aire * 8, dernier, 'casse'); aire = 0; }
     if (mode !== 'defi') return;
-    perdu ??= (defi.garde ?? []).flatMap(g => choisis(g.debout)).find(b => !intact(b)) ?? null;
+    perdu ??= proteges().find(b => !intact(b)) ?? null;
     if (perdu) { if ((vu += 0.2) > 1.6) finir(false); return; }   // le temps de voir pourquoi
     const pose = calme > CALME && !actifs() && attente > 1.2, las = attente > PATIENCE && !actifs();
     if (!coups || !(pose || las) || choc < CHUTE) return;   // une tour met de 4 à 7 s à tomber, et peut toucher ce qu'on garde
@@ -92,6 +117,11 @@ export function regles({ bus, defis = [], batiments = [], actifs = () => false, 
     /** Où regarder au début d'un défi. */
     get regard() { const b = defi?.regard && choisis(defi.regard)[0]; return b ? [b.p[0], 13 + Math.min(0, (b.hauteur ?? 6) / 2 - 6), b.p[2]] : null; },
     notes: id => notes.defis[id] ?? { etoiles: 0, score: 0 }, defis,
+    /** Où en est chaque but du défi en cours. */
+    get progres() { return defi ? defi.but.map(progres).filter(Boolean) : []; },
+    get proteges() { return proteges(); },
+    get perdu() { return perdu?.nom; },
+    get entame() { return entame(); },
     get mode() { return mode; }, get enCours() { return defi; }, get score() { return score; }, get coups() { return coups; }, get reste() { return defi ? defi.coups - coups : Infinity; }, get fin() { return fin; }, get record() { return notes.libre; }, get ruine() { return part(); },
     fermer() { garderLibre(); for (const f of libere) f(); },
   };

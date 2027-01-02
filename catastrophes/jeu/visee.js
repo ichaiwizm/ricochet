@@ -78,6 +78,7 @@ export function visee({ scene, camera, bus, monde, ville = {}, dom, fleaux: pres
   }
   function appuyer(e) {
     if (e.button || !actif || !choisi) return;
+    if (regles && !regles.peutLancer(choisi.id)) { bus?.dire('refus', { id: choisi.id }); return; }
     lire(e); chercher(); dom.setPointerCapture?.(e.pointerId); tient = true; tenu = 0; depart.copy(point);
     if (choisi.geste === 'guide') tient = partir(undefined, 0.6);
   }
@@ -92,7 +93,7 @@ export function visee({ scene, camera, bus, monde, ville = {}, dom, fleaux: pres
   const ferme = [], sur = (c, n, f) => { c.addEventListener(n, f); ferme.push(() => c.removeEventListener(n, f)); };
   sur(dom, 'pointermove', lire); sur(dom, 'pointerdown', appuyer); sur(dom, 'pointerup', lacher); sur(dom, 'pointercancel', annuler); sur(dom, 'contextmenu', e => e.preventDefault());
   sur(dom, 'pointerleave', () => { if (!tient) present = false; }); sur(window, 'blur', annuler);
-  if (bus) ferme.push(bus.sur('impact', ({ p: i }) => { if (i) for (const g of reperes) if (g.visible && !g.large && Math.hypot(g.position.x - i[0], g.position.z - i[2]) < g.rayon + 2) g.reste = Math.min(g.reste, 0.15); }), bus.sur('fleau', ({ id, phase }) => { if (id === 'meteore' && phase === 'fin') for (const g of reperes) if (g.large) g.reste = Math.min(g.reste, 0.15); }), bus.sur('remise', () => { for (const g of reperes) g.visible = false; }));
+  if (bus) ferme.push(bus.sur('impact', ({ p: i }) => { if (i) for (const g of reperes) if (g.visible && !g.large && Math.hypot(g.position.x - i[0], g.position.z - i[2]) < g.rayon + 2) g.reste = Math.min(g.reste, 0.15); }), bus.sur('fleau', ({ id, phase }) => { if (id === 'meteore' && phase === 'fin') for (const g of reperes) if (g.large) g.reste = Math.min(g.reste, 0.15); }), bus.sur('remise', () => { annuler(); for (const g of reperes) g.visible = false; }));
 
   function choisir(id) { const f = fleaux.find(x => x.id === id); if (!f || f === choisi) return; annuler(); choisi = f; filet.teindre(TEINTES[id] ?? COULEURS.orange); charge.teindre(TEINTES[id] ?? COULEURS.orange); }
   if (choisi) { const c = choisi; choisi = null; choisir(c.id); }

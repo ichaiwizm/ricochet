@@ -199,6 +199,10 @@ export default [
       "vague"
     ],
     "coups": 3,
+    "oeil": [
+      4,
+      -6
+    ],
     "regard": {
       "nom": "phare"
     },
