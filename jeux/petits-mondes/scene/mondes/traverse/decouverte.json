@@ -54,6 +54,11 @@
     "portee": 2.75,
     "voie": {"ecart": 1.85, "nord": 27, "sud": -9},
     "vitesses":[6.5, 8.5, 9.5, 12],
+    "seances": [
+      {"sardines": [5, 4, 12], "temps": 48, "allure": 1},
+      {"sardines": [1, 10, 8], "temps": 45, "allure": 1.15},
+      {"sardines": [2, 9, 13], "temps": 42, "allure": 1.3}
+    ],
     "plaques":[
       {"point": "plaque-0", "voie": 0},
       {"point": "plaque-1", "voie": 0},

@@ -15,13 +15,13 @@
   "ambiance": 0,
   "accueil": {
     "centre": [
-      -1.3,
-      0.8,
-      2.9
+      -2.9,
+      0.3,
+      0.9
     ],
-    "recul": 16,
-    "azimut": -75,
-    "hauteur": 17,
+    "recul": 9.2,
+    "azimut": -60,
+    "hauteur": 19,
     "plafond": 24,
     "position": [
       0.64,

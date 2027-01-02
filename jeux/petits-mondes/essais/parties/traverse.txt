@@ -2,49 +2,45 @@ clic signe
 pause 1300
 photo 10-depart
 viser -3.15 -1.6 0.06
-pause 800
+pause 500
 photo 11-plaque
-traverser -1.75 -0.2 0 -1.4
+envoyer 0 -1.4 -1.75 -0.2 1_/_3 40
 photo 12-sardine
-traverser -1.75 -0.2 0 1.6
-traverser 1.75 0.2 3.15 1.8
-photo 13-caniveau
-traverser 1.75 3.2 0 4.6
-traverser -1.75 3.4 0 4.6
+envoyer -1.75 3.4 -1.75 3.4 2_/_3 40
+viser 0 4.6 0.06
+pause 500
+envoyer 3.15 1.8 1.75 3.2 3_/_3 40
 photo 14-trois
-traverser 1.75 6.2 3.15 7.6
 viser 4.66 8.35 0.13
-pause 900
+attendre dernier 6
+pause 400
 photo 20-cafe
-viser 3.15 7.6 0.06
-pause 700
-traverser 1.75 6.2 0 4.6
-traverser -1.75 3.4 0 1.6
-traverser -1.75 -0.2 -3.15 -1.6
-viser -4.55 -1.4 0.13
-pause 1300
-photo 21-petit
-viser -3.15 -1.6 0.06
-pause 1300
-photo 22-suit
-traverser -1.75 -0.2 0 1.6
-photo 23-voie
-traverser -1.75 3.4 0 4.6
-traverser 1.75 6.2 3.15 7.6
-viser 4.66 8.35 0.13
-pause 2600
+gagner 0 4.6 1.75 6.2
+photo 21-retour
+gagner -3.15 2.0 -1.75 3.4
+envoyer -4.55 -1.4 1.75 8 Tous_les_deux 20
+pause 900
+photo 22-petit
+viser -3.15 2.0 0.06
+pause 1600
+gagner 0 1.6 -1.75 -0.2
+photo 23-suit
+gagner 3.15 4.8 1.75 3.2
+envoyer 4.66 8.35 -1.75 3.2 bain|goutte 30
+pause 900
 photo 30-fin
-pause 2500
-photo 31-rejouer
-clic signe
-pause 2000
+pause 2200
+photo 31-etoiles
+pause 1200
+photo 32-suite
+clic .5 .5
+pause 1300
+photo 40-deuxieme
 viser -3.15 -1.6 0.06
 pause 600
 viser -1.75 -0.2 0.06
-attendre taxi 14
-photo 40-alerte
+attendre taxi_arrive 14
+photo 41-alerte
 attendre Splash 3
 pause 250
-photo 41-splash
-pause 800
-photo 42-secoue
+photo 42-splash

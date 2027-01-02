@@ -17,7 +17,7 @@ export async function partie(m, texte, hote) {
   const clic=async(x=.5, y=.5)=>{ await hote.clic(x, y); await attendre(.05); };
   const dernier=()=>regle().reperes.at(-1) ?? refuser("aucun repère");
   const jusque=async(vrai, limite, quoi)=>{ const t=temps; while(!vrai()) { if(temps-t>limite) refuser(quoi); await attendre(PAS); } };
-  const dit=mot=>{ const r=regle(); return r.titre.includes(mot) || r.phrase.includes(mot); };
+  const dit=mots=>{ const r=regle(); return mots.split("|").some(mot=>r.titre.includes(mot) || r.phrase.includes(mot)); };
   function projeter(x, y, z) {
     const v=m.HEAPF64.slice(m._position()/8, m._position()/8+7), d=[x-v[0], y-v[1], z-v[2]];
     const f=v.slice(3, 6);
@@ -114,17 +114,37 @@ export async function partie(m, texte, hote) {
         await jusque(()=>taxiLoin(p[0], p[1]), 40, "le taxi ne laisse jamais passer");
         for(let k=0;k<p.length;k+=2) { await clic(...projeter(p[k], p[k+1], .06)); await attendre(.43); }
         await attendre(.8);
-        if(!dit("Splash") && !dit("trempé")) return;
+        if(!dit("Splash|trempé")) return;
         await attendre(2.5);
       }
       refuser("cinq bains de suite");
+    },
+    // D'un refuge au suivant, quand la voie à couper est libre.
+    async gagner(x, y, ux, uy) {
+      for(let essai=0;essai<9;essai++) {
+        await jusque(()=>taxiLoin(Number(ux), Number(uy)), 40, "le taxi ne laisse jamais passer");
+        await clic(...projeter(Number(x), Number(y), .06)); await attendre(1.5);
+        if(!dit("Splash|trempé")) return;
+        await attendre(2);
+      }
+      refuser("neuf bains de suite");
+    },
+    // Un seul clic au loin, quand le taxi laisse le temps d'arriver. Un bain ramène au départ, on recommence.
+    async envoyer(x, y, ux, uy, mot, s) {
+      const t=temps;
+      while(!dit(mot)) {
+        if(temps-t>Number(s)) refuser("jamais arrivée");
+        await attendre(PAS);
+        if(!taxiLoin(Number(ux), Number(uy)) || dit("Splash|trempé")) continue;
+        await clic(...projeter(Number(x), Number(y), .06)); await attendre(1.2);
+      }
     }
   };
   let etapes=0;
   for(const brute of texte.split("\n")) {
     numero++; ligne=brute.split("#")[0].trim();
     if(!ligne) continue;
-    const [verbe, ...a]=ligne.split(/\s+/);
+    const [verbe, ...a]=ligne.split(/\s+/).map(mot=>mot.replaceAll("_", " "));
     if(!Object.hasOwn(verbes, verbe)) refuser("verbe inconnu");
     await verbes[verbe](...a);
     etapes++;

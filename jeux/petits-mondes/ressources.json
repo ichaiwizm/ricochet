@@ -1,21 +1,21 @@
 {
-  "tag": "petits-mondes-bcf639284b710032",
+  "tag": "petits-mondes-bd2afd9fb67d1b50",
   "lots": {
     "commun": {
-      "nom": "petits-mondes-commun-fa16d65dff492f0e.gz",
-      "octets": 10618291,
-      "taille": 12635729,
-      "sha256": "fa16d65dff492f0eac60bda4ed4c6d14f5c45ae302bf7b533644329e01c0282e",
+      "nom": "petits-mondes-commun-7c940afe29933a3c.gz",
+      "octets": 10624170,
+      "taille": 12654824,
+      "sha256": "7c940afe29933a3c1c97b489b0fb095eeb98e1e3ffa5bfa9a13df11fd1abc06c",
       "contenus": [
         [
           "lecteur.mjs",
           78002,
-          "de85ee2493c303cbea39629a43c6ee685b27e8672d7d293323db74efac606a2c"
+          "c7a4e93f32ce9866292b0b4d225b916a98e73dafc78a5a5df5426e6a9e8f656d"
         ],
         [
           "lecteur.wasm",
-          771417,
-          "a8273e8e38144131643869eaf9e07d27029c796d86d2afcefc651d47a839acc1"
+          790512,
+          "f86e5aa5cdb2578ebb880a49ce938da636f970c116625a86ae862097807db399"
         ],
         [
           "mondes/commun/sons/bois-craque-1.wav",
@@ -645,10 +645,10 @@
       ]
     },
     "traverse": {
-      "nom": "petits-mondes-traverse-a2206944812adbd6.gz",
-      "octets": 6775003,
-      "taille": 7439782,
-      "sha256": "a2206944812adbd649fc684829399ecd144f92cd6b9786c7607f337db1939954",
+      "nom": "petits-mondes-traverse-581c0784b26bf58f.gz",
+      "octets": 6767671,
+      "taille": 7431793,
+      "sha256": "581c0784b26bf58f3177bde1ac9237628edb1db906b80b874c20620569182694",
       "contenus": [
         [
           "mondes/commun/sons/chat-miaule-1.wav",
@@ -757,13 +757,13 @@
         ],
         [
           "mondes/traverse/monde.bin",
-          2318445,
-          "7a629af8f54646b52f6bb9655afb3ff9c57c9e8c1a460c0040aea37048f2e60c"
+          2327732,
+          "6ba4d2878dda14eb3e4f0a70c4a4443b5dd29ddc1cf30aac4e0038699c1f0e9a"
         ],
         [
           "mondes/traverse/vignette.jpg",
-          130007,
-          "a2a499d5f577a8966f99b121960960f74552720c50f2898b26b0ee8805627a1e"
+          112731,
+          "0de7e2e7b3ceefd4455e06534612e5bf24d3c10aba06ea28cc0eeddcc2a14782"
         ]
       ]
     },
