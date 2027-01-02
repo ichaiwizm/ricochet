@@ -36,7 +36,7 @@ Remplace l’idée, puis copie ce message. Dans une simple discussion, avec Chat
 Crée un jeu original avec un but, des commandes, une victoire et un moyen de rejouer. Mon idée est une course 3D avec dérapages. En simple discussion, sans accès aux fichiers, rends un seul fichier index.html autonome à ouvrir hors ligne dans un navigateur, sans dépendance externe, et précise-moi qu’il sert à jouer chez moi et ne peut pas être envoyé à Découvrir. Si tu peux écrire des fichiers et lancer des commandes, télécharge https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip dans un nouveau dossier, décompresse-le et suis programmes/agent.md du début à la fin. Le résultat est un seul fichier .ricochet, celui que Découvrir accepte. Si une partie de mon idée ne peut pas encore être publiée, dis-le-moi avant de commencer. Joue jusqu’au bout, montre-moi le jeu, puis propose-moi de le publier dans Découvrir. Avant l’envoi, fais-moi confirmer le pseudonyme et mes droits sur toutes les ressources, et rappelle-moi que le jeu, son fichier et ce nom seront publics. Envoie une seule fois, suis le résultat sans renvoyer, donne-moi le lien pour jouer et dis-moi comment mettre à jour ou retirer le jeu. N’affiche jamais ma clé privée.
 ```
 
-Ton jeu est prêt ? [Publie-le](https://ricochet-jeux.pages.dev/?lang=fr#publier) avec son fichier .ricochet, ou lis le [guide d’envoi](programmes/publier.md).
+Pour publier avec ChatGPT ou Claude, pars plutôt du [message de Découvrir](https://ricochet-jeux.pages.dev/?lang=fr#publier). Dépose le fichier reçu, joue ta partie, puis publie. Un fichier .ricochet se dépose au même endroit. Tu peux aussi lire le [guide d’envoi](programmes/publier.md).
 
 ## L’application
 

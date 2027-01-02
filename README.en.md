@@ -36,7 +36,7 @@ Change the idea, then copy this prompt. In a plain chat like ChatGPT or Claude, 
 Make an original game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. In a plain chat with no file access, return one self-contained index.html that runs offline in a browser, with no external dependencies, and tell me it is for playing at home and cannot be sent to Discover. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. The result is a single .ricochet file, the one Discover accepts. If part of my idea cannot be published yet, tell me before you start. Play the game to the end, show it to me, then offer to publish it on Discover. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key.
 ```
 
-Is your game ready? [Publish it](https://ricochet-jeux.pages.dev/?lang=en#publier) with its .ricochet file, or read the [publishing guide](programmes/publier.en.md).
+To publish with ChatGPT or Claude, start from the [prompt on Discover](https://ricochet-jeux.pages.dev/?lang=en#publier) instead. Drop in the file you get, play a round, then publish. A .ricochet file goes in the same place. You can also read the [publishing guide](programmes/publier.en.md).
 
 ## The app
 

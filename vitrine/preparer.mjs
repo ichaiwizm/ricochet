@@ -58,7 +58,7 @@ for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais
   }
 }
 copier('index.html',partager(lire('vitrine/index.html').toString(),'accueil'));
-for(const page of ['atelier.mjs','message.mjs'])copier(page,lire('vitrine/'+page));
+for(const page of ['atelier.mjs','message.mjs','du-jour.mjs'])copier(page,lire('vitrine/'+page));
 for(const nom of Object.keys(PAGES).filter(n=>n!=='accueil')){
   copier('vignettes/'+(nom==='cube'?'jardins':nom)+'.webp',lire('images/vignettes/'+(nom==='cube'?'jardins':nom)+'.webp'));
   copier('partage/'+nom+'.jpg',lire('images/partage/'+nom+'.jpg'));
@@ -94,5 +94,5 @@ for(const nom of ['col-de-braise','averse','perles-jumelles']){
   copier('exemples/'+nom+'.html', partager(retour(lecteur(jeu),nom,true),nom));
   copier(nom+'.png',lire('images/'+nom+'.png'));
 }
-if (inventaire.digest('hex') !== '32f9e5829e9f73292276f42619b3a604dc375bd8768dddef950359b15670af1e')
+if (inventaire.digest('hex') !== '92000e0a4f901692703db1debf9d847f5da643ba091494bf62c2330f86f590c7')
   throw Error('Le site diffère de la version relue.');

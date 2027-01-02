@@ -39,7 +39,7 @@ test("Le retour requiert un menu unique et n’altère pas le lecteur autonome",
 });
 test("Les vingt-sept accès de la galerie ont chacun un menu",()=>{
   const accueil=lire("vitrine/index.html");
-  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,27);
+  assert.equal(accueil.match(/<a data-jeu\b/g)?.length,28);
   for(const dossier of ["catastrophes","jeux/cube/cube","jeux/relais/relais","jeux/soin/soin","jeux/promenades/scene","jeux/marteau/marteau","jeux/village/scene","jeux/ruelle/scene","jeux/chut/chut","jeux/petits-mondes/scene","jeux/convoi/convoi","jeux/lanternes/scene","jeux/atelier/atelier","jeux/renard/scene"]){
     const edition=retour(lire(dossier+"/commandes.js"),"test");
     assert.equal(edition.match(/Retour à la galerie/g)?.length,1);
@@ -76,7 +76,8 @@ test("Les téléchargements et leurs empreintes sont identiques dans les deux la
 
 test("La page montre les jeux, puis la création, puis l’application", () => {
   const page=lire("vitrine/index.html"), cartes=[...page.matchAll(/<a data-jeu id="([a-z-]+)" href="([^"]+)"/g)];
-  assert.equal(cartes.length,26);
+  assert.equal(cartes.length,27);
+  assert.deepEqual(cartes[1].slice(1),["jour","lanternes/index.html?jour"]);
   assert.deepEqual(cartes[0].slice(1),["catastrophes","catastrophes/catastrophes.html?jouer=premier-caillou"]);
   assert.ok(lire("catastrophes/jeu/defis.js").includes('"premier-caillou"'));
   const place=x=>{ const i=page.indexOf(x,page.indexOf("<main>")); assert.ok(i>0,x); return i; };
@@ -87,7 +88,8 @@ test("La page montre les jeux, puis la création, puis l’application", () => {
 });
 test("Chaque jeu a son aperçu quand on partage son lien",()=>{
   const page=lire("vitrine/index.html"), cartes=[...page.matchAll(/<a data-jeu id="([a-z-]+)" href="([^"?]+)/g)];
-  for(const [,id,href] of cartes){
+  for(const [,carte,href] of cartes){
+    const id=carte==="jour" ? "lanternes" : carte; // Le ricochet du jour ouvre La descente aux lanternes.
     assert.ok(PAGES[id].chemin.startsWith(href),id);
     const tete=partager('<meta charset="utf-8">',id);
     assert.match(tete,/og:title/);
