@@ -1,6 +1,10 @@
 {
   "version": 1,
   "gestes": [
-    {"quand": "tourne", "son": "page"}
+    {"quand": "tourne", "son": "page"},
+    {"quand": "declic", "son": "bois-craque", "accord": 1.35, "gain": -4},
+    {"quand": "etoile1", "son": "carillon-verre", "variante": 1, "accord": 0.9, "gain": -3},
+    {"quand": "etoile2", "son": "carillon-verre", "variante": 1, "accord": 1.01, "gain": -3},
+    {"quand": "etoile3", "son": "carillon-verre", "variante": 1, "accord": 1.2, "gain": -2}
   ]
 }

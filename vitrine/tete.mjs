@@ -17,7 +17,7 @@ export const PAGES={
   convoi:{chemin:"convoi/convoi.html",titre:"Le convoi · The Convoy",phrase:"Un jeu de tir. Arrête le camion et ses quatre soldats. A shooting game. Stop the truck and its four soldiers."},
   soin:{chemin:"soin/soin.html",titre:"Le salon de soin · The Spa",phrase:"Fais mousser puis rince, au bout des doigts. Lather up, then rinse, at your fingertips."},
   cube:{chemin:"cube/cube.html",titre:"L’île-cube · The Cube Island",phrase:"Tourne la maquette et suis le cours de l’eau. Turn the model and follow the stream."},
-  comete:{chemin:"petits-mondes/comete.html",titre:"La ville de la comète · The Comet City",phrase:"Cadre la comète à trois instants de sa traversée. Frame the comet at three moments of its journey."},
+  comete:{chemin:"petits-mondes/comete.html",titre:"La ville de la comète · The Comet City",phrase:"Photographie la comète à chacun de ses trois passages. Catch the comet on each of its three passes."},
   alpin:{chemin:"petits-mondes/alpin.html",titre:"Village sous la neige · Village in the Snow",phrase:"Prends le train en main et freine à temps. Drive the little train and brake in time."},
   phare:{chemin:"petits-mondes/phare.html",titre:"L’île au phare · Lighthouse Island",phrase:"Trouve la baleine et ramène un canot au port. Find the whale and bring a rowboat home."},
   embruns:{chemin:"petits-mondes/embruns.html",titre:"Les carillons d’été · Summer Chimes",phrase:"Fais tinter les clochettes au passage des pétales. Ring each bell the moment a petal touches it."},

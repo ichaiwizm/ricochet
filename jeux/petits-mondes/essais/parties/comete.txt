@@ -1,62 +1,77 @@
+pause 500
+photo 10-accueil
 clic signe
 pause 700
-photo 10-depart
-pause 1100
-photo 11-vue1
+photo 11-tourne
+pause 2200
 appui 0.5 0.6
-glisser 0.44 0.58
+glisser 0.46 0.59
 pause 30
-glisser 0.38 0.56
-lever 0.38 0.56
-pause 700
+glisser 0.42 0.58
+lever 0.42 0.58
+pause 300
 photo 12-glisse
 cadrer
-photo 13-cadre1
+photo 13-cadre
 aspect 9
-pause 900
-photo 14-prise1
+pause 1500
+photo 14-photo
+verifier étoile
 clic 0.5 0.6
-pause 1700
+pause 4000
 photo 20-vue2
 cadrer
-photo 21-cadre2
+photo 21-cadre
+pause 1150
 aspect 9
-pause 900
+pause 1500
+photo 22-photo
 clic 0.5 0.6
-pause 1700
+pause 4500
 photo 30-vue3
 cadrer
-photo 31-cadre3
+photo 31-cadre
 aspect 9
-pause 1200
-photo 32-complet
+pause 1500
+photo 32-photo
 clic 0.5 0.6
-pause 1700
-photo 33-page1
+pause 2200
+photo 33-album
+verifier Album complet
+pause 4500
+photo 34-album-suite
 clic 0.5 0.6
 pause 1500
-clic 0.5 0.6
-pause 1500
-photo 35-page3
-clic 0.5 0.6
-pause 1700
-photo 40-album2
+verifier Seconde chance
 cadrer
-photo 41-cadre
 aspect 9
-pause 1300
+pause 1500
+photo 35-seconde-chance
+clic 0.5 0.6
+pause 2200
+verifier nouveaux ciels
+photo 36-fin
+clic 0.5 0.6
+pause 4500
+photo 40-vue1
+cadrer
+aspect 9
+pause 1500
 photo 41-photo
 clic 0.5 0.6
-pause 1700
+pause 4000
+photo 42-vue2
 cadrer
-photo 42-cadre
 aspect 9
-pause 1300
-photo 42-photo
-clic 0.5 0.6
-pause 1700
-cadrer
-photo 43-cadre
-aspect 9
-pause 1300
+pause 1500
 photo 43-photo
+clic 0.5 0.6
+pause 3500
+photo 44-vue3
+cadrer
+aspect 9
+pause 1500
+photo 45-photo
+clic 0.5 0.6
+pause 2200
+photo 46-album

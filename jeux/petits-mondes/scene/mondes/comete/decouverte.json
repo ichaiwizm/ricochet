@@ -2,26 +2,176 @@
   "version": 1,
   "genre": "album",
   "points": {
-    "fil": {"objet":"ciel/deux_fils", "centre":[0,0,0], "rayon":4.3},
-    "portique": {"centre":[-14.75,15.7,25], "rayon":5},
-    "erable": {"centre":[-9,16,28], "rayon":5},
-    "barque": {"centre":[8.1,-17.7,4], "rayon":5},
-    "reservoir": {"centre":[11,10,30], "rayon":5},
-    "cedre": {"centre":[-22.4,17.4,28], "rayon":5},
-    "pont": {"centre":[18,-13,3], "rayon":5}
+    "fil": {
+      "objet": "ciel/deux_fils",
+      "centre": [0, 0, 0],
+      "rayon": 4.3
+    },
+    "portique": {
+      "centre": [-12, 15, 37],
+      "rayon": 5
+    },
+    "erable": {
+      "centre": [-9, 14, 38],
+      "rayon": 5
+    },
+    "barque": {
+      "centre": [7, -15, 15],
+      "rayon": 5
+    },
+    "reservoir": {
+      "centre": [11, 10, 37],
+      "rayon": 5
+    },
+    "cedre": {
+      "centre": [-20, 16, 38],
+      "rayon": 5
+    },
+    "pont": {
+      "centre": [15, -12, 17],
+      "rayon": 5
+    },
+    "eclat-01": {
+      "objet": "ciel/etincelle_01",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-02": {
+      "objet": "ciel/etincelle_02",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-03": {
+      "objet": "ciel/etincelle_03",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-04": {
+      "objet": "ciel/etincelle_04",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-05": {
+      "objet": "ciel/etincelle_05",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-06": {
+      "objet": "ciel/etincelle_06",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-07": {
+      "objet": "ciel/etincelle_07",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-08": {
+      "objet": "ciel/etincelle_08",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-09": {
+      "objet": "ciel/etincelle_09",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-10": {
+      "objet": "ciel/etincelle_10",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-11": {
+      "objet": "ciel/etincelle_11",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    },
+    "eclat-12": {
+      "objet": "ciel/etincelle_12",
+      "centre": [0, 0, 0],
+      "rayon": 1
+    }
   },
   "partie": {
     "astre": "fil",
+    "eclats": [
+      "eclat-01",
+      "eclat-02",
+      "eclat-03",
+      "eclat-04",
+      "eclat-05",
+      "eclat-06",
+      "eclat-07",
+      "eclat-08",
+      "eclat-09",
+      "eclat-10",
+      "eclat-11",
+      "eclat-12"
+    ],
     "albums": [
       [
-        {"nom":"La colline rose", "dessus":"portique", "instant":59, "centre":[-5,4,18], "recul":142},
-        {"nom":"Le grand érable", "dessus":"erable", "instant":130, "centre":[-4,5,19], "recul":125},
-        {"nom":"La barque au reflet", "dessus":"barque", "instant":141, "centre":[4,-5,12], "recul":140}
+        {
+          "nom": "La colline rose",
+          "dessus": "portique",
+          "instant": 64,
+          "centre": [-3, 4, 28],
+          "recul": 150,
+          "azimut": -45,
+          "hauteur": 20,
+          "allure": -2.2
+        },
+        {
+          "nom": "Le grand érable",
+          "dessus": "erable",
+          "instant": 112,
+          "centre": [-3, 4, 28],
+          "recul": 140,
+          "azimut": -80,
+          "hauteur": 19,
+          "allure": -2.8
+        },
+        {
+          "nom": "La barque au reflet",
+          "dessus": "barque",
+          "instant": 126,
+          "centre": [3, -5, 15],
+          "recul": 140,
+          "azimut": -62,
+          "hauteur": 22,
+          "allure": 3.3
+        }
       ],
       [
-        {"nom":"Le réservoir au crépuscule", "dessus":"reservoir", "instant":50, "centre":[6,4,20], "recul":140},
-        {"nom":"Le cèdre étoilé", "dessus":"cedre", "instant":128, "centre":[-6,7,19], "recul":125},
-        {"nom":"Le pont avant l’aube", "dessus":"pont", "instant":148, "centre":[4,-4,12], "recul":145}
+        {
+          "nom": "Le réservoir au crépuscule",
+          "dessus": "reservoir",
+          "instant": 72,
+          "centre": [4, 3, 28],
+          "recul": 145,
+          "azimut": -25,
+          "hauteur": 20,
+          "allure": 2.6
+        },
+        {
+          "nom": "Le cèdre étoilé",
+          "dessus": "cedre",
+          "instant": 104,
+          "centre": [-5, 5, 28],
+          "recul": 140,
+          "azimut": -60,
+          "hauteur": 19,
+          "allure": -3.2
+        },
+        {
+          "nom": "Le pont avant l’aube",
+          "dessus": "pont",
+          "instant": 130,
+          "centre": [4, -4, 15],
+          "recul": 140,
+          "azimut": -38,
+          "hauteur": 22,
+          "allure": -3.8
+        }
       ]
     ]
   }

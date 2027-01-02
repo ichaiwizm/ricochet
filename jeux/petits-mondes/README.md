@@ -4,7 +4,7 @@ Sept maquettes à tenir entre les mains. Chacune a un but, qui tient en quelques
 
 | Monde | Le but |
 | --- | --- |
-| La ville de la comète | Retrouver trois vues et composer l’album de la nuit. |
+| La ville de la comète | Suivre la comète, la photographier au bon moment et gagner neuf étoiles. |
 | Village sous la neige | Conduire la rame de la Sept jusqu’au terminus. |
 | L’île au phare | Trouver la baleine dans le faisceau, puis lui ouvrir la route du port. |
 | Les carillons d’été | Jouer un air avec le vent et les clochettes. |

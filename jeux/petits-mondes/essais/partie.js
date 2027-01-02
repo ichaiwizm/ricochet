@@ -68,7 +68,19 @@ export async function partie(m, texte, hote) {
         if(r) { await clic(r.x, r.y); await attendre(1.3); } else await attendre(.15);
       }
     },
-    async cadrer() { const t=temps; while(!regle().phrase.includes("saisir")) { if(temps-t>20) refuser("vue jamais cadrée"); await clic(); await attendre(.85); } },
+// Un clic envoie le cadre à la rencontre de la comète. Dès qu'elle y entre, la main la ramène au centre.
+    async cadrer() {
+      const t=temps; let corrige=0;
+      while(!dit("Maintenant")) {
+        if(temps-t>30) refuser("comète jamais cadrée");
+        if(dit("Glisse") || dit("Clique une fois")) { await clic(); corrige=temps+1.6; }
+        else if((dit("Elle entre") || dit("Presque")) && temps>corrige) {
+          const cadre=regle().reperes.find(r=>r.aspect===9), [x, y]=projeter(...objet("ciel/deux_fils"));
+          if(cadre) { const u=.5-(x-cadre.x)/1.93, v=.6-(y-cadre.y)/1.7; await hote.appui(.5, .6); await hote.glisser(u, v); await attendre(PAS); await hote.lever(u, v); corrige=temps+.3; }
+        }
+        await attendre(PAS);
+      }
+    },
     async freiner(mot, s) {
       const t=temps;
       while(!regle().titre.includes(mot)) {

@@ -5,7 +5,7 @@
 // Un repère suit un point réel du décor. Coordonnées rapportées à la vue.
 // Le dessin des repères ne fait pas partie des photos brutes de la maquette.
 namespace escales {
-enum Aspect { Etincelle = 1, Juste, Erreur, Arrivee, Piste, Survol, Trajet, Viseur, Cadre, Photo };
+enum Aspect { Etincelle = 1, Juste, Erreur, Arrivee, Piste, Survol, Trajet, Viseur, Cadre, Photo, Etoiles };
 struct Repere {
     float x, y, taille;
     int aspect;

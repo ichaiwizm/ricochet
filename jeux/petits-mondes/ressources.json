@@ -1,21 +1,21 @@
 {
-  "tag": "petits-mondes-0314fba87f8ffd7b",
+  "tag": "petits-mondes-bcf639284b710032",
   "lots": {
     "commun": {
-      "nom": "petits-mondes-commun-c71f162bd725f784.gz",
-      "octets": 10614300,
-      "taille": 12627073,
-      "sha256": "c71f162bd725f7840a1d7d19fa8132c1de30b4b94200b83aec52a2ebd7b0f8e9",
+      "nom": "petits-mondes-commun-fa16d65dff492f0e.gz",
+      "octets": 10618291,
+      "taille": 12635729,
+      "sha256": "fa16d65dff492f0eac60bda4ed4c6d14f5c45ae302bf7b533644329e01c0282e",
       "contenus": [
         [
           "lecteur.mjs",
           78002,
-          "c7a4e93f32ce9866292b0b4d225b916a98e73dafc78a5a5df5426e6a9e8f656d"
+          "de85ee2493c303cbea39629a43c6ee685b27e8672d7d293323db74efac606a2c"
         ],
         [
           "lecteur.wasm",
-          762761,
-          "29ca22bf99a003bb9a89a9c15b51610374c60784aa85d8dea8e5f44f0ca6b6ca"
+          771417,
+          "a8273e8e38144131643869eaf9e07d27029c796d86d2afcefc651d47a839acc1"
         ],
         [
           "mondes/commun/sons/bois-craque-1.wav",
@@ -325,10 +325,10 @@
       ]
     },
     "comete": {
-      "nom": "petits-mondes-comete-caf26f87a65f7158.gz",
-      "octets": 36706400,
-      "taille": 37645225,
-      "sha256": "caf26f87a65f71588ddd1f2ce48ce95721e58e728c9760819dfe8c1ac3ee7a65",
+      "nom": "petits-mondes-comete-74bb32a471ce3b19.gz",
+      "octets": 36598810,
+      "taille": 37536164,
+      "sha256": "74bb32a471ce3b19c6c238d41f8aa56eee1da90af3f0f5fba386c0dbc03d8da5",
       "contenus": [
         [
           "mondes/comete/monde.bin",
@@ -337,8 +337,8 @@
         ],
         [
           "mondes/comete/vignette.jpg",
-          207264,
-          "7e31bce476880e77f643019f8f8f8975bf19528130838aed9730b63afa74a1b1"
+          98203,
+          "e212a16e2c069135232b4a2ec4dd3fbd55182f5e47d6d754fe973b9177930278"
         ],
         [
           "mondes/commun/sons/page-1.wav",

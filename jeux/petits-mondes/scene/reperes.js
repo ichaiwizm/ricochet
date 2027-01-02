@@ -1,11 +1,11 @@
 // Les repères d'une règle, dessinés par-dessus l'image aux mêmes formes que dans l'application.
-const [ETINCELLE, JUSTE, ERREUR, ARRIVEE, PISTE, SURVOL, TRAJET, VISEUR, CADRE, PHOTO]=[1,2,3,4,5,6,7,8,9,10];
+const [ETINCELLE, JUSTE, ERREUR, ARRIVEE, PISTE, SURVOL, TRAJET, VISEUR, CADRE, PHOTO, ETOILES]=[1,2,3,4,5,6,7,8,9,10,11];
 const OMBRE="rgba(20,29,39,.675)", NACRE="rgb(255,255,238)", OR=[255,198,66], VERT=[86,236,206], ROUGE=[255,109,91];
 const teinte=(c, a=1)=>`rgba(${c},${a})`;
 
 /// `signes` : x, y, taille, aspect, relié, cinq nombres par repère, en parts de l'image.
 export function reperes(g, signes, l, h) {
-  let avant=null;
+  let avant=null, carton=null;
   for(let i=0;i<signes.length;i+=5) {
     const x=signes[i]*l, y=signes[i+1]*h, taille=signes[i+2], aspect=signes[i+3];
     const c=aspect===ERREUR ? ROUGE : aspect===JUSTE ? VERT : OR;
@@ -25,6 +25,27 @@ export function reperes(g, signes, l, h) {
       g.beginPath(); g.rect(0, 0, l, h); g.rect(...q); g.fillStyle="rgba(13,18,33,.72)"; g.fill("evenodd");
       g.beginPath(); g.rect(...q); g.rect(...p); g.fillStyle="rgb(250,245,232)"; g.fill("evenodd");
       g.strokeStyle="rgba(20,28,38,.235)"; g.lineWidth=1; g.strokeRect(...p);
+      carton=[x, y+1.098*r, .085*r];
+      continue;
+    }
+    if(aspect===ETOILES) {
+      // Trois étoiles dans la marge du carton : une place vide se voit, une étoile gagnée y tombe.
+      if(carton) for(const k of [0, 1, 2]) {
+        const [cx, cy, e]=carton, pris=Math.min(1, Math.max(0, taille-k));
+        const branche=(t, couleur)=>{ g.beginPath(); for(let j=0;j<10;j++) { const a=Math.PI*(j/5-.5), b=t*(j%2 ? .45 : 1); g[j ? "lineTo" : "moveTo"](cx+(k-1)*2.9*e+b*Math.cos(a), cy+b*Math.sin(a)); } g.closePath(); g.lineJoin="round"; g.fillStyle=couleur; g.fill(); };
+        branche(e, "rgba(96,84,70,.2)");
+        if(pris) { branche(e*(2-pris), teinte([244,166,35], pris)); }
+      }
+      continue;
+    }
+    if((aspect===VISEUR || aspect===CADRE) && taille>3) {
+      // Le cadre de l'appareil photo, aux proportions du tirage, avec son centre.
+      r=Math.min(r, .125*h, .2*l);
+      const ton=teinte(aspect===CADRE ? VERT : c), a=1.4*r, b=.3*r, m=.09*r;
+      for(const [couleur, large] of [[OMBRE, 5.5], [ton, 3]]) {
+        for(const u of [-1, 1]) for(const v of [-1, 1]) tracer(couleur, large, ()=>{ g.moveTo(x+u*(a-b), y+v*r); g.lineTo(x+u*a, y+v*r); g.lineTo(x+u*a, y+v*(r-b)); });
+        tracer(couleur, large-1, ()=>{ for(const [u, v] of [[1,0],[-1,0],[0,1],[0,-1]]) { g.moveTo(x+u*m*2.6, y+v*m*2.6); g.lineTo(x+u*m*1.4, y+v*m*1.4); } });
+      }
       continue;
     }
     if(aspect===VISEUR || aspect===CADRE) {
