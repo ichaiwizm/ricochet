@@ -182,7 +182,8 @@ async function demarrer() {
   const avancer = dt => { if (u.uNe.value >= FINI) return; const t = u.uNe.value + dt; batir(t > FIN ? FINI : t); if (t > FIN) { depuis = avant; cumul = 0; } };
   let nuit = 0; const heure = document.getElementById('heure'), passer = n => { nuit = n ? 1 : 0; document.documentElement.classList.toggle('nuit', !!nuit); if (heure) heure.textContent = nuit ? 'Jour' : 'Nuit'; }; if (heure) heure.onclick = () => passer(!nuit);
   let avant = performance.now(), cumul = 0, nbi = 0, depuis = avant; const debut = avant;
-  const image = m => { if (m - avant > 1000) { depuis = m; cumul = 0; } const dt = Math.min(.05, Math.max(0, m - avant) / 1000); avant = m; u.uTemps.value += dt; u.uNuit.value += (nuit - u.uNuit.value) * Math.min(1, dt * 2.2); reg.update(dt); avancer(dt); final.u.uVoile.value = Math.min(1, (m - debut) / 500); dessiner();
+  const image = m => { if (m - avant > 1000) { depuis = m; cumul = 0; } const reel = Math.max(0, m - avant) / 1000, dt = Math.min(.05, reel); avant = m; u.uTemps.value += dt; u.uNuit.value += (nuit - u.uNuit.value) * Math.min(1, dt * 2.2); reg.update(dt); avancer(reel > .2 ? Math.min(1.5, reel) : dt);   // très lent : l’île se construit au temps réel
+     final.u.uVoile.value = Math.min(1, (m - debut) / 500); dessiner();
     cumul++; if (m - depuis > 1500) { const ips = cumul * 1000 / (m - depuis); cumul = 0; depuis = m; if (document.visibilityState === 'visible' && m - debut > 3000 && u.uNe.value >= FINI) { const n = ips < 40 ? Math.max(.45, ech * .84) : ips > 57 && nbi < 3 && ech < 1 ? Math.min(1, ech * 1.1) : ech; if (Math.abs(n - ech) > .02) { if (n > ech) nbi++; ech = n; cadrer(false); } } } };
   // le pincement du pavé tactile, tel que Safari et l'application le donnent
   let pince = 0; toile.addEventListener('gesturestart', e => { e.preventDefault(); manipuler(); pince = cam.position.distanceTo(reg.target); app?.postMessage({ etat: 'geste' }); });
