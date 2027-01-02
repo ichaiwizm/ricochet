@@ -14,10 +14,11 @@
 <div id="repere" aria-hidden="true"><i></i><span></span></div>
 <p id="annonce" role="status"></p><p id="consigne"></p>
 <section id="accueil">
-  <h1 data-mot="La descente aux lanternes"></h1>
+  <p id="date"></p>
+  <h1 id="titre" data-mot="La descente aux lanternes"></h1>
   <p id="but" data-mot="Passe sous chaque guirlande pour allumer ses lanternes, et arrive en bas avant la lueur."></p>
   <div id="touches"><span><kbd id="k-g"></kbd><kbd id="k-d"></kbd><em data-mot="tourner"></em></span><span><kbd id="k-z"></kbd><em data-mot="se baisser, plus vite"></em></span><span><kbd id="k-s"></kbd><em data-mot="freiner"></em></span><span><kbd class="large" data-mot="Espace"></kbd><em data-mot="sauter"></em></span></div>
-  <button id="partir" data-mot="Descendre"></button>
+  <div id="choix"><button id="partir" data-mot="Descendre"></button><button id="autre"></button></div>
 </section>
 <section id="fin">
   <h2 id="fin-titre"></h2>
@@ -25,6 +26,7 @@
   <div id="fin-recompense"><i id="fin-medaille"></i><p><strong id="fin-medaille-mot"></strong><span id="fin-suite"></span></p></div>
   <p id="fin-lanternes"></p>
   <button id="rejouer" data-mot="Redescendre"></button>
+  <div id="defi"><button id="defier" data-mot="Défier un ami"></button><input id="defier-lien" readonly hidden data-nom="Lien du défi"><p id="defier-mot" role="status"></p></div>
 </section>
 <nav><button id="son"></button><button id="pause" data-mot="Pause"></button></nav>
 <p id="attente" data-mot="La neige se pose…"></p>

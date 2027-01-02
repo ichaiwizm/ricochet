@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Jouer une descente entière dans un vrai Chrome, sans fenêtre et sans bruit.
-// node essais/navigateur.mjs [--images=dossier] [--chrome=chemin] [--langue=en] [--largeur=1280] [--hauteur=800] [--lent] [--mains]
+// node essais/navigateur.mjs [--images=dossier] [--chrome=chemin] [--langue=en] [--largeur=1280] [--hauteur=800] [--lent] [--mains] [--jour=2027-01-02]
 // Demande Node 22 et playwright-core. --lent avance image par image, pour une machine sans carte graphique.
+// --jour joue la piste de ce jour-là au lieu du grand parcours.
 // --mains joue toute la descente avec les touches du clavier et le retard d’une main, sans pilote.
 import {mkdirSync, readFileSync} from "node:fs"; import {once} from "node:events"; import {createRequire} from "node:module"; import {join} from "node:path"; import {servir} from "../jouer.mjs";
 const choix=Object.fromEntries(process.argv.slice(2).map(a=>{ const [n, ...v]=a.replace(/^--/, "").split("="); return [n, v.join("=") || true]; })), {chromium}=createRequire(process.env.PLAYWRIGHT ?? import.meta.url)("playwright-core");
@@ -14,7 +15,7 @@ if(choix.images) mkdirSync(choix.images, {recursive:true});
 await page.exposeFunction("ricochetPhoto", n=>page.screenshot({path:join(choix.images, n+".jpg"), type:"jpeg", quality:86, timeout:120000}));
 const s=()=>page.evaluate(()=>({etat:ricochetEssai.etat, x:ricochetEssai.s.x, z:ricochetEssai.s.z, temps:ricochetEssai.s.temps, carre:ricochetEssai.s.carre}));
 try {
-  await page.goto(base+"/?essai"); await page.waitForFunction(()=>document.body.classList.contains("pret"), null, {timeout:90000}); const ouverture=(Date.now()-depart)/1000;
+  await page.goto(base+"/?essai"+(choix.jour ? "&jour="+choix.jour : "")); await page.waitForFunction(()=>document.body.classList.contains("pret"), null, {timeout:90000}); const ouverture=(Date.now()-depart)/1000;
   await page.evaluate(lent=>{ ricochetEssai.avecSon=true; if(lent) { ricochetEssai.manuel=true; ricochetEssai.finesse(.5); } }, !!choix.lent); const avancer=t=>choix.lent ? page.evaluate(t=>{ const r=ricochetEssai.rendu, d=r.render; r.render=()=>{}; ricochetEssai.passer(t); r.render=d; }, t) : page.waitForTimeout(t*1000);
   // Partir au clic : le bouton est au bord, la souris attend d'être repassée par le milieu. Le mot du son dit vrai.
   const L=Number(choix.largeur ?? 1280), H=Number(choix.hauteur ?? 800), b=await page.locator("#partir").boundingBox(), bx=b.x+b.width/2, by=b.y+b.height/2;
@@ -46,7 +47,7 @@ try {
   }
   else { await page.reload(); await page.waitForFunction(()=>document.body.classList.contains("pret")); await page.evaluate(readFileSync(new URL("page.js", import.meta.url), "utf8")); r=await page.evaluate(x=>ricochetDescente({images:x}), !!choix.images); }
   await page.click("#rejouer"); await page.waitForFunction(()=>ricochetEssai.etat==="jeu", null, {timeout:60000});
-  const absents=await page.evaluate(()=>[...ricochetLangue.absents]); attendu(!absents.length, "mots sans anglais : "+absents.join(", ")); attendu(!plaintes.length, "la page se plaint : "+plaintes.slice(0, 4).join(" | ")); attendu(!dehors.length, "demande au dehors : "+dehors[0]); attendu(choix.mains || r.passees===21, "portes manquées par le pilote");
+  const absents=await page.evaluate(()=>[...ricochetLangue.absents]); attendu(!absents.length, "mots sans anglais : "+absents.join(", ")); attendu(!plaintes.length, "la page se plaint : "+plaintes.slice(0, 4).join(" | ")); attendu(!dehors.length, "demande au dehors : "+dehors[0]); attendu(choix.mains || r.passees===await page.evaluate(()=>document.getElementById("rangs").children.length), "portes manquées par le pilote");
   console.log(`Ouvert en ${ouverture.toFixed(1)} s. ${JSON.stringify(r)}\n${lignes.join("\n")}`);
 } catch(e) { process.exitCode=1; console.log(e.message, plaintes.slice(0, 4).join(" | ")); }
 console.log(`Durée du banc : ${Math.round((Date.now()-depart)/1000)} s.`); await navigateur.close(); serveur.close();

@@ -1,4 +1,5 @@
 // La piste : un relief calculé, le même pour la glisse, l'image et les essais. Mètres, y vers le haut, la descente va vers -z.
+import {JOUR, graine} from "./jour.js";
 const melange=(a, b, t)=>a+(b-a)*t, borne=(x, a, b)=>Math.max(a, Math.min(b, x));
 export const doux=(a, b, x)=>{ const t=borne((x-a)/(b-a), 0, 1); return t*t*(3-2*t); };
 
@@ -11,21 +12,42 @@ export function bruit(x, y) {
 export function hasard(graine) { let g=graine; return ()=>{ g=g+0x6D2B79F5|0; let t=Math.imul(g^g>>>15, 1|g); t=t+Math.imul(t^t>>>7, 61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
 // Le tracé : distance, écart sur le côté, demi-largeur, pente en degrés.
-const TRACE=[
+const GRAND=[
   [-60,0,13,4],[0,0,10,5],[30,0,10,15],[75,4,12,20],[125,20,13,21],[180,-10,13,19],[235,-26,13,13],[280,-8,12,18],
   [330,22,12,24],[385,38,12,23],[440,14,13,15],[490,-16,13,12],[540,-38,12,21],[600,-22,11,25],[650,12,11,22],[700,26,13,13],
   [750,10,13,18],[805,-22,12,26],[860,-34,12,24],[915,-8,13,17],[965,18,13,20],[1015,10,14,16],[1060,0,15,10],[1110,0,17,3],[1160,0,20,-4],[1260,0,22,-6]
 ];
+const TREMPLINS_GRAND=[[226,2.3,15,6,0],[452,2.8,17,6.5,0],[706,3.4,18,7,0],[905,2.7,16,6,0]];
+const PORTES_GRAND=[[62,1,8],[108,5,8],[152,0,7.5],[198,-4,7.5],[268,-2,8],[304,2,7.5],[352,4,7.5],[402,2,7.5],[436,-1,8],[500,-4,7.5],[546,-3,7],[592,2,7],[636,4,7],[688,1,8],[758,-1,8],[796,-4,7],[842,-3,7],[888,2,7.5],[946,3,7.5],[992,1,7.5],[1036,-2,8]];
+/// Le parcours du jour : la même montagne, mais tout ce qui descend du replat jusqu'au chalet se tire de la date.
+const REPLAT=500;
+function dessiner(r) {
+  const haut=GRAND.filter(l=>l[0]<=490), bas=GRAND.filter(l=>l[0]>=1060), L=[], S=[], n=10, pas=(1060-490)/(n+1), sauts=r()<.45 ? [2+(r()*2|0), 6+(r()*2|0)] : [1+(r()*2|0), 4+(r()*2|0), 7+(r()*2|0)];
+  let x=haut.at(-1)[1], sens=r()<.5 ? -1 : 1, reste=1+r()*2|0, dx=0;
+  for(let i=0;i<n;i++) {
+    if(reste--<=0 || Math.abs(x+sens*20)>46) { sens=-sens; reste=1+r()*2.4|0; }
+    const saut=sauts.includes(i), suite=sauts.includes(i-1);
+    dx=.38*dx+sens*(saut || suite ? 7+8*r() : 12+16*r()); x+=dx;
+    L.push([490+pas*(i+1), x, 11.6+1.6*r(), saut ? 13+2*r() : suite || sauts.includes(i-2) ? 21+4*r() : 15+9*r()]);
+  }
+  // Même dénivelé que le grand parcours : la vallée et le chalet restent à leur place.
+  const juste=17.9-L.reduce((a, l)=>a+l[3], 0)/n; for(const l of L) l[3]+=juste;
+  for(const i of sauts) S.push([Math.round(L[i][0]+4), 2.2+1.0*r(), 15+3*r(), 6+r(), 0]);
+  const P=[[REPLAT+56, r()*4-2, 8]]; for(const [d] of S) { if(d-17-P.at(-1)[0]>28) P.push([d-17, r()*2-1, 8]); P.push([d+48, r()*3-1.5, 8]); } P.push([1036, r()*3-1.5, 8]);
+  const portes=[]; P.forEach((p, k)=>{ portes.push(p); const q=P[k+1]; if(!q || S.some(([d])=>d>p[0] && d<q[0])) return; const m=Math.round((q[0]-p[0])/48)-1; let c=r()<.5 ? -1 : 1; for(let i=1;i<=m;i++, c=-c) portes.push([p[0]+(q[0]-p[0])*i/(m+1)+r()*6-3, c*(1+2.6*r()), 7.2+.6*r()]); });
+  return {trace:[...haut, ...L, ...bas.map(l=>[l[0], x+l[1], l[2], l[3]])], tremplins:[...TREMPLINS_GRAND.filter(t=>t[0]<REPLAT-20), ...S], portes, sapins:r()*1e6|0};
+}
+const DESSIN=JOUR ? dessiner(hasard(graine(JOUR))) : {trace:GRAND, tremplins:TREMPLINS_GRAND, portes:PORTES_GRAND, sapins:41}, TRACE=DESSIN.trace;
 function courbe(k, d) {
   let i=1; while(i<TRACE.length-2 && TRACE[i+1][0]<=d) i++;
   const [a, b, c, e]=[TRACE[i-1], TRACE[i], TRACE[i+1], TRACE[Math.min(i+2, TRACE.length-1)]], l=c[0]-b[0], t=borne((d-b[0])/l, 0, 1);
   const m=(c[k]-a[k])/(c[0]-a[0])*l, n=(e[k]-b[k])/((e[0]-b[0])||1)*l, t2=t*t, t3=t2*t;
   return (2*t3-3*t2+1)*b[k]+(t3-2*t2+t)*m+(3*t2-2*t3)*c[k]+(t3-t2)*n;
 }
-export const DEPART=6, ARRIVEE=1092, FIN=1240, DEBUT=-60;
+export const DEPART=JOUR ? REPLAT : 6, ARRIVEE=1092, FIN=1240, DEBUT=-60;
 const PAS=.5, N=(FIN-DEBUT)/PAS+3, CENTRE=new Float32Array(N), LARGE=new Float32Array(N), NIVEAU=new Float32Array(N), DEVERS=new Float32Array(N);
 // Les tremplins : où, hauteur, longueur de l'élan, demi-largeur, décalage.
-export const TREMPLINS=[[226,2.3,15,6,0],[452,2.8,17,6.5,0],[706,3.4,18,7,0],[905,2.7,16,6,0]];
+export const TREMPLINS=DESSIN.tremplins;
 {
   let y=0;
   for(let i=0;i<N;i++) {
@@ -61,15 +83,14 @@ export function normale(x, z, e=.35, r=[0,1,0]) {
 export const poudre=(x, z)=>doux(-.3, 3.5, Math.abs(x-centre(-z))-demiLargeur(-z));
 
 // Les portes : deux lanternes, et l'écart entre elles. Le côté suit les virages, à l'intérieur de la trajectoire.
-const PORTES=[[62,1,8],[108,5,8],[152,0,7.5],[198,-4,7.5],[268,-2,8],[304,2,7.5],[352,4,7.5],[402,2,7.5],[436,-1,8],[500,-4,7.5],[546,-3,7],[592,2,7],[636,4,7],[688,1,8],[758,-1,8],[796,-4,7],[842,-3,7],[888,2,7.5],[946,3,7.5],[992,1,7.5],[1036,-2,8]];
-export const portes=PORTES.map(([d, ecart, large])=>{
+export const portes=DESSIN.portes.map(([d, ecart, large])=>{
   const x=centre(d)+ecart, t=(centre(d+4)-centre(d-4))/8;
   return {d, x, large, cap:Math.atan(t*.55), y:hauteur(x, -d)};
 });
 
 // Les sapins : serrés loin de la piste, absents des trajectoires et de l'ouverture sur la vallée.
 export const sapins=(()=>{
-  const r=hasard(41), l=[];
+  const r=hasard(DESSIN.sapins), l=[];
   for(let d=-50;d<1215;d+=3.1) for(const cote of [-1, 1]) for(let k=0;k<3;k++) {
     const s=3.5+r()**1.5*70, dd=d+r()*3.1, x=centre(dd)+cote*(demiLargeur(dd)+s), b=bruit(x*.03+50, dd*.025);
     if(r()>.12+.55*doux(-.25, .5, b)*(cote<0 ? .8 : 1)) continue;

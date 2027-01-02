@@ -7,6 +7,11 @@
   const MOTS={
     "La descente aux lanternes":"Lantern Run", "Passe sous chaque guirlande pour allumer ses lanternes, et arrive en bas avant la lueur.":"Ski under every garland to light its lanterns, and reach the bottom before the glow.",
     "tourner":"turn", "se baisser, plus vite":"tuck, go faster", "freiner":"brake", "sauter":"jump", "Espace":"Space", "Descendre":"Go", "Redescendre":"Run again", "Pause":"Pause", "La neige se pose…":"The snow is settling…", "ARRIVÉE":"FINISH",
+    "Le ricochet du jour":"Today’s Run", "Le grand parcours":"The full run", "Défier un ami":"Challenge a friend", "Lien du défi":"Challenge link", "Défi gagné":"Challenge won", "Le défi tient encore":"The challenge still stands",
+    "Une piste courte, la même pour tout le monde, et une autre demain. Allume les lanternes et devance la lueur.":"One short run, the same for everyone, and a new one tomorrow. Light the lanterns and beat the glow.",
+    "Un ami est descendu en {t}. Sa lueur part avec toi : arrive avant elle.":"A friend skied this in {t}. Their glow starts with you: get there first.",
+    "Ce lien est abîmé, le passage de ton ami n’a pas pu s’ouvrir. Voici quand même la piste de ce jour-là.":"This link is damaged, so your friend’s run could not open. Here is that day’s slope anyway.",
+    "Lien copié, avec ton passage de {t}":"Link copied, with your {t} run", "Copie ce lien, il porte ton passage de {t}":"Copy this link, it carries your {t} run",
     "Son coupé":"Sound off", "Son actif":"Sound on", "Lanterne manquée · +2 s":"Lantern missed · +2 s", "{t} s en l’air":"{t} s of air",
     "Tu es arrivé avant la lueur":"You beat the glow", "La lueur est arrivée avant toi":"The glow got there first", "Ton meilleur passage":"Your best run", "Ton meilleur passage tient encore":"Your best run still stands",
     "Lanterne d’or":"Gold lantern", "Lanterne d’argent":"Silver lantern", "Lanterne de bronze":"Bronze lantern", "Pas encore de médaille":"No medal yet", "L’or est à {t}":"Gold is {t}", "L’argent est à {t}":"Silver is {t}", "Le bronze est à {t}":"Bronze is {t}", "La plus haute récompense":"The highest award", "{t} s d’avance":"{t} s ahead", "{t} s devant la lueur":"{t} s ahead of the glow", "{t} s derrière la lueur":"{t} s behind the glow", "{t} s de retard":"{t} s behind", "{a} lanternes sur {n}":"{a} of {n} lanterns",

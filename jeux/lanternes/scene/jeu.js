@@ -2,13 +2,13 @@
 import * as T from "./vendor/three.module.js";
 import {skieur, avancer, pilote, doigt, PAS} from "./glisse.js";
 import {hauteur, normale, centre, portes, ARRIVEE, DEPART} from "./piste.js";
+import {JOUR, defi, coder, decoder, lien, changer, copier} from "./jour.js";
 import {SOLEIL, commun} from "./lumiere.js";
 import {terrain, traces, gerbes, cristaux, filets} from "./neige.js";
 import {ciel, montagnes, village, foret, allee, bords, retour, ombreDuSaut, arrivee, halos} from "./decor.js";
 import {allumeur} from "./corps.js";
 import {sons} from "./son.js";
 const $=id=>document.getElementById(id), {dire, anglais}=window.ricochetLangue, essai=new URLSearchParams(location.search).has("essai"), borne=(x, a, b)=>Math.max(a, Math.min(b, x)), N=portes.length;
-const MEDAILLES=[[68, "or"], [76, "argent"], [88, "bronze"]], CLE="ricochet-lanternes-1";
 const chrono=t=>{ const c=Math.max(0, Math.round(t*100)); return `${c/6000|0}:${String((c/100|0)%60).padStart(2, "0")}${anglais ? "." : ","}${String(c%100).padStart(2, "0")}`; };
 const ecart=(x, a="{t} s d’avance", r="{t} s de retard")=>dire(x<=0 ? a : r, {t:Math.abs(x).toFixed(1).replace(".", anglais ? "." : ",")});
 
@@ -22,8 +22,13 @@ const pixels=[gerbe, cristal, lueurs, vil, lanternes.children.at(-1), but.childr
 
 // Le fantôme du premier passage : un allumeur tranquille, joué d'avance.
 function rejouer(soin) { const s=skieur(), l=[]; s.parti=true; for(let i=0;i<20000 && !s.fini;i++) { if(i%6===0) l.push(Math.round(s.x*100), Math.round(-s.z*100)); avancer(s, pilote(s, soin)); s.evenements.length=0; } return {temps:s.temps, trace:l}; }
+// Chaque jour a sa piste : ses médailles se règlent sur ce qu’un bon passage y demande.
+const MEDAILLES=JOUR ? (t=>[[1.075, "or"], [1.2, "argent"], [1.39, "bronze"]].map(([k, m])=>[Math.ceil(t*k*2)/2, m]))(rejouer(.7).temps) : [[68, "or"], [76, "argent"], [88, "bronze"]];
+const CLE=JOUR ? "ricochet-lanternes-jour-1" : "ricochet-lanternes-1", BORNES={centre, depart:DEPART, arrivee:ARRIVEE}, jours=()=>{ const x=JSON.parse(localStorage.getItem(CLE)); return x && typeof x==="object" ? x : {}; };
+const recu=JOUR && defi!==null ? decoder(defi, BORNES) : null;
 let meilleur=null, rival=rejouer(.05); rival.premier=true; rival.lent=1.16; rival.temps*=rival.lent; rival.devant=1.6;       // un tour tranquille, à la portée d’une première descente
-try { const x=JSON.parse(localStorage.getItem(CLE)); if(x?.temps>20 && Array.isArray(x.trace)) { meilleur=x; rival=x; } } catch { /* Le navigateur peut refuser de garder une marque. */ }
+try { const x=JOUR ? decoder(jours()[JOUR], BORNES) : JSON.parse(localStorage.getItem(CLE)); if(x?.temps>20 && Array.isArray(x.trace)) { meilleur=x; rival=x; } } catch { /* Le navigateur peut refuser de garder une marque. */ }
+if(recu) rival={...recu, defi:true};       // le passage reçu reste à battre jusqu’au bout, même après un meilleur tour
 /// À quel moment le rival passait ici.
 // La première lueur part juste devant, pour qu’on la voie, et cette avance fond jusqu’en bas.
 const avance=()=>rival.devant ?? 0, versTrace=t=>t+avance()*(1-Math.min(1, t/rival.temps)), versTemps=t=>Math.max(0, (t-avance())/(1-avance()/rival.temps));
@@ -58,7 +63,7 @@ $("son").onclick=()=>{ basculer(); $("son").blur(); }; $("pause").onclick=()=>wi
 addEventListener("ricochet-pause", ()=>{ if(etat==="jeu") window.ricochetEntrees.menu(true); });
 addEventListener("ricochet-menu", e=>{ arret=e.detail; lacher(); son?.pause(arret); dernier=0; });
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden && etat==="jeu" && !essai) window.ricochetEntrees.menu(true); });
-window.ricochetJeu={nom:dire("La descente aux lanternes"), commandes:o=>[
+window.ricochetJeu={nom:dire(JOUR ? "Le ricochet du jour" : "La descente aux lanternes"), commandes:o=>[
   [dire("{g} {d} ou ← →", {g:o.libelle("KeyA"), d:o.libelle("KeyD")}), dire("Tourner")], [dire("{z} ou ↑", {z:o.libelle("KeyW")}), dire("Se baisser pour aller plus vite")], [dire("{s} ou ↓", {s:o.libelle("KeyS")}), dire("Freiner en travers")],
   [dire("Espace, tenir puis lâcher"), dire("Sauter")], ["R", dire("Repartir du haut")], [o.libelle("KeyM")==="," ? dire("Virgule") : o.libelle("KeyM"), dire(!son || son.coupe ? "Activer le son" : "Couper le son")],
   [dire(o.source==="pave" ? "Glisser sur le pavé" : "Souris, après un clic"), dire("Tourner aussi")], [dire("Échap"), dire("Reprendre")]]};
@@ -78,14 +83,18 @@ function evenements() {
 let messageFin=0; function dire2(t, genre) { $("annonce").textContent=t; $("annonce").className=genre; messageFin=commun.temps.value+1.5; }
 function arriver(t) {
   etat="fin"; finT=0; const m=MEDAILLES.find(([x])=>t<=x)?.[1] ?? "aucune", mieux=!meilleur || t<meilleur.temps, gagne=t<rival.temps;
-  $("fin-titre").textContent=dire(gagne ? rival.premier ? "Tu es arrivé avant la lueur" : "Ton meilleur passage" : rival.premier ? "La lueur est arrivée avant toi" : "Ton meilleur passage tient encore");
+  $("fin-titre").textContent=dire(rival.defi ? gagne ? "Défi gagné" : "Le défi tient encore" : gagne ? rival.premier ? "Tu es arrivé avant la lueur" : "Ton meilleur passage" : rival.premier ? "La lueur est arrivée avant toi" : "Ton meilleur passage tient encore");
   $("fin-temps").textContent=chrono(t); $("fin-ecart").textContent=ecart(t-rival.temps); $("fin-ecart").className=gagne ? "oui" : "non";
   $("fin-medaille").className=m; $("fin-medaille-mot").textContent=dire({or:"Lanterne d’or", argent:"Lanterne d’argent", bronze:"Lanterne de bronze", aucune:"Pas encore de médaille"}[m]);
   const suite=[...MEDAILLES].reverse().find(([x])=>t>x); $("fin-suite").textContent=suite ? dire({or:"L’or est à {t}", argent:"L’argent est à {t}", bronze:"Le bronze est à {t}"}[suite[1]], {t:chrono(suite[0])}) : dire("La plus haute récompense");
   $("fin-lanternes").textContent=dire("{a} lanternes sur {n}", {a:allumees, n:N}); document.body.dataset.etat=etat;
-  if(mieux) { meilleur={temps:t, trace:parcours.slice()}; try { if(!essai) localStorage.setItem(CLE, JSON.stringify(meilleur)); } catch { /* Sans marque gardée, le jeu continue. */ } prochain=meilleur; }
+  passage={temps:t, trace:parcours.slice()}; $("defier-mot").textContent=""; $("defier-lien").hidden=true;
+  if(mieux) { meilleur=passage; try { if(!essai) garder(); } catch { /* Sans marque gardée, le jeu continue. */ } if(!rival.defi) prochain=meilleur; }
 }
-let prochain=null;
+let prochain=null, passage=null;
+// Une marque par jour, et les sept derniers jours seulement.
+function garder() { if(!JOUR) return localStorage.setItem(CLE, JSON.stringify(meilleur)); const l={...jours(), [JOUR]:coder(meilleur)}; localStorage.setItem(CLE, JSON.stringify(Object.fromEntries(Object.entries(l).sort(([a], [b])=>a<b ? 1 : -1).slice(0, 7)))); }
+async function defier() { const u=lien(passage), t=chrono(passage.temps), z=$("defier-lien"), ok=await copier(u); $("defier-mot").textContent=dire(ok ? "Lien copié, avec ton passage de {t}" : "Copie ce lien, il porte ton passage de {t}", {t}); z.hidden=ok; z.value=u; if(!ok) { z.focus(); z.select(); } }
 const jeter=gerbe.userData.jeter; let reserve=0;
 /// La neige part du bord de la carre, du côté où l'on glisse.
 function soulever(dt) {
@@ -104,7 +113,7 @@ function cadrer(dt, net=false) {
   const k=x=>net ? 1 : 1-Math.exp(-dt*x), v=s.vitesse, d=-P.z, w=tmp.set(s.v[0], 0, s.v[2]); if(v>1.5) w.normalize(); else w.set(Math.sin(s.cap), 0, -Math.cos(s.cap));
   route.lerp(w, k(3.4)).normalize(); const pente=(hauteur(P.x+route.x*9, P.z+route.z*9)-hauteur(P.x-route.x*5, P.z-route.z*5))/14;
   const p=portes[rang], vx=p ? p.x : centre(d+30), vd=Math.max(p ? p.d : d+30, d+14); regard.lerp(tmp.set(vx-P.x, (hauteur(vx, -vd)-P.y)*.8, -(vd-d)).normalize(), k(5)).normalize();
-  if(etat==="accueil") { const t=commun.temps.value*.07; const l=Math.max(0, Math.min(1, (cam.aspect-1)*1.2)); cible.set(P.x-1.25*l, P.y+1.02, P.z-.9); oeil.set(P.x+1.5+Math.sin(t)*.35, P.y+.95, P.z+4.1); cam.up.set(0, 1, 0); fov=46; }
+  if(etat==="accueil") { const t=commun.temps.value*.07; const l=Math.max(0, Math.min(1, (cam.aspect-1)*1.2)); cible.set(P.x-1.25*l, P.y+1.02, P.z-.9); oeil.set(P.x+1.5+Math.sin(t)*.35, 0, P.z+4.1); oeil.y=Math.max(P.y+.95, hauteur(oeil.x, oeil.z)+.75); cam.up.set(0, 1, 0); fov=46; }
   else if(etat==="fin") { const l=cam.aspect>1.1 ? 1 : 0, a=.06+.02*Math.min(finT, 9); tmp.set(P.x+Math.sin(a)*6.4+.6*l, 0, P.z+Math.cos(a)*6.4); tmp.y=Math.max(P.y+1.7, hauteur(tmp.x, tmp.z)+1.1); oeil.lerp(tmp, k(2.2)); cible.lerp(tmp.set(P.x+1.9*l, P.y+1.35, P.z-2), k(3)); fov+=(56-fov)*k(2); }
   else {
     const recul=3.35+.020*v, haut=1.85-.25*s.recherche+.012*v; tmp.set(P.x-route.x*recul, 0, P.z-route.z*recul); tmp.y=Math.max(P.y-pente*recul*.86+haut, hauteur(tmp.x, tmp.z)+.75);
@@ -149,8 +158,16 @@ function boucle(t) {
   // Trop lent deux secondes de suite : un peu moins de finesse. La partie garde toujours son allure.
   if(brut<.25) { vues++; cumul+=brut; if(cumul>2) { const m=cumul/vues; lents=m>1/50 ? lents+1 : 0; if(lents>1 && niveau>.65) { niveau=Math.max(.65, niveau*.8); lents=0; tailler(); } vues=cumul=0; } }
 }
-if(essai) window.ricochetEssai={manuel:false, get s() { return s; }, get etat() { return etat; }, get niveau() { return niveau; }, get son() { return son; }, rendu, cam, rival, conseil:()=>pilote(s, 1), partir, recommencer, piloter:x=>{ robot=x; }, passer(t, pas=1/60) { for(;t>0;t-=pas) image(pas); }, finesse(x) { niveau=x; tailler(); } };
+if(essai) window.ricochetEssai={manuel:false, get s() { return s; }, get etat() { return etat; }, get niveau() { return niveau; }, get son() { return son; }, rendu, cam, rival, MEDAILLES, get passage() { return passage; }, get lien() { return lien(passage); }, conseil:()=>pilote(s, 1), partir, recommencer, piloter:x=>{ robot=x; }, passer(t, pas=1/60) { for(;t>0;t-=pas) image(pas); }, finesse(x) { niveau=x; tailler(); } };
 const replacer=()=>{ if(prochain && etat!=="fin") { rival=prochain; prochain=null; } requestAnimationFrame(replacer); }; replacer();
 P.set(s.x, s.y, s.z); tailler(); remettre(); ecrireSon();
+// L’accueil dit quel parcours s’ouvre, et mène à l’autre.
+$("autre").textContent=dire(JOUR ? "Le grand parcours" : "Le ricochet du jour"); $("autre").onclick=changer; $("defier").onclick=defier; addEventListener("hashchange", ()=>location.reload());
+if(JOUR) {
+  for(const i of ["titre", "but"]) delete $(i).dataset.mot;       // les mots de la page arrivent après ce fichier et les remplaceraient
+  document.body.classList.add("jour"); document.title=$("titre").textContent=dire("Le ricochet du jour");
+  $("date").textContent=new Date(JOUR+"T12:00:00").toLocaleDateString(anglais ? "en-US" : "fr-FR", {weekday:"long", day:"numeric", month:"long"});
+  $("but").textContent=recu ? dire("Un ami est descendu en {t}. Sa lueur part avec toi : arrive avant elle.", {t:chrono(recu.temps)}) : dire(defi===null ? "Une piste courte, la même pour tout le monde, et une autre demain. Allume les lanternes et devance la lueur." : "Ce lien est abîmé, le passage de ton ami n’a pas pu s’ouvrir. Voici quand même la piste de ce jour-là.");
+}
 const touche=(id, c)=>{ $(id).textContent=window.ricochetEntrees?.libelle(c) || c.slice(3); }, legendes=()=>{ touche("k-g", "KeyA"); touche("k-d", "KeyD"); touche("k-z", "KeyW"); touche("k-s", "KeyS"); }; legendes(); setInterval(legendes, 1500);
 document.body.classList.add("pret"); requestAnimationFrame(boucle);
