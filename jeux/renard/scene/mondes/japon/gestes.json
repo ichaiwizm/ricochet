@@ -1,0 +1,435 @@
+{
+  "version": 1,
+  "gestes": [
+    {
+      "id": "bol",
+      "genre": "prise",
+      "objet": "prises/bol",
+      "verbe": "Prendre le bol",
+      "portee": 2.0,
+      "main": 0,
+      "depots": [
+        {
+          "id": "renard",
+          "ou": [
+            -13.24,
+            12.6,
+            7.508
+          ],
+          "cap": 160
+        }
+      ]
+    },
+    {
+      "id": "seau",
+      "genre": "prise",
+      "objet": "prises/seau",
+      "verbe": "Prendre le seau de yuzus",
+      "portee": 2.0,
+      "main": 0,
+      "depots": [
+        {
+          "id": "renard",
+          "ou": [
+            -12.72,
+            12.66,
+            7.506
+          ],
+          "cap": -20
+        }
+      ]
+    },
+    {
+      "id": "chapeau",
+      "genre": "prise",
+      "objet": "prises/chapeau",
+      "verbe": "Prendre le chapeau",
+      "portee": 2.0,
+      "main": 0,
+      "depots": [
+        {
+          "id": "renard",
+          "ou": [
+            -13.04,
+            13.12,
+            8.052
+          ],
+          "cap": 0
+        }
+      ]
+    },
+    {
+      "id": "renard",
+      "genre": "conversation",
+      "objet": "heron/renard",
+      "portee": 2.6,
+      "nom": "Le renard",
+      "verbe": "Parler au renard",
+      "repliques": [
+        "Il regarde la pluie tomber, comme si elle lui appartenait."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "depart",
+            "faim",
+            "servir"
+          ],
+          "repliques": [
+            "Il pleut parce que je boude. Je boude parce que j’ai faim.",
+            "En bas, sur le quai, on sert des nouilles. L’odeur monte jusqu’ici. C’est cruel."
+          ]
+        },
+        {
+          "etapes": [
+            "bain",
+            "offrir"
+          ],
+          "repliques": [
+            "C’était bon. Maintenant je sens la soupe.",
+            "Les macaques du bain ont des yuzus. Ils disent que c’est pour l’eau. Ils en ont trop."
+          ]
+        },
+        {
+          "etapes": [
+            "tete",
+            "coiffer"
+          ],
+          "repliques": [
+            "Nourri, parfumé. Il reste la goutte qui me tombe entre les oreilles.",
+            "Quelqu’un a oublié un chapeau sur le banc, en bas des marches. Je ne dis rien. J’observe."
+          ]
+        },
+        {
+          "etapes": [
+            "fin"
+          ],
+          "repliques": [
+            "Je ne boude plus. Je réfléchis. Ce n’est pas du tout le même visage.",
+            "Reviens quand tu veux. Apporte des nouilles."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cuisinier",
+      "genre": "conversation",
+      "objet": "ramen/famille",
+      "portee": 3.0,
+      "nom": "Le cuisinier",
+      "verbe": "Parler au cuisinier",
+      "repliques": [
+        "Par ce temps, tout le monde a faim et personne ne veut se lever."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "depart"
+          ],
+          "repliques": [
+            "Trois jours de pluie. Monte donc voir le renard du sanctuaire, il paraît que ça vient de lui."
+          ]
+        },
+        {
+          "etapes": [
+            "faim"
+          ],
+          "repliques": [
+            "Le bol devant le tabouret vide ? Prends-le. Son client est parti chercher un parapluie hier."
+          ]
+        },
+        {
+          "etapes": [
+            "servir"
+          ],
+          "repliques": [
+            "Ne cours pas avec. Enfin si, cours, mais droit."
+          ]
+        },
+        {
+          "etapes": [
+            "bain",
+            "offrir",
+            "tete",
+            "coiffer"
+          ],
+          "repliques": [
+            "Il a tout mangé ? Même le bouillon ? Alors on peut discuter."
+          ]
+        },
+        {
+          "etapes": [
+            "fin"
+          ],
+          "repliques": [
+            "Plus de pluie ! Il va falloir que je repeigne l’enseigne. On ne voyait pas qu’elle était sale."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grand-mere",
+      "genre": "conversation",
+      "objet": "parapluies/papier-05",
+      "portee": 2.4,
+      "nom": "La grand-mère",
+      "verbe": "Parler à la grand-mère",
+      "repliques": [
+        "J’ai sorti mes hortensias. Ceux du parapluie, au moins, ne fanent pas."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "depart"
+          ],
+          "repliques": [
+            "Le sanctuaire ? Prends l’escalier, en face du quai, puis monte toujours à gauche."
+          ]
+        },
+        {
+          "etapes": [
+            "tete",
+            "coiffer"
+          ],
+          "repliques": [
+            "Mon mari laissait toujours son chapeau sur le banc de cèdre. Il y est encore, je crois."
+          ]
+        },
+        {
+          "etapes": [
+            "fin"
+          ],
+          "repliques": [
+            "Je garde le parapluie ouvert. On n’arrête pas une habitude comme ça."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enfant",
+      "genre": "conversation",
+      "objet": "parapluies/papier-04",
+      "portee": 2.4,
+      "nom": "L’enfant",
+      "verbe": "Parler à l’enfant",
+      "repliques": [
+        "Quarante et un sauts. La flaque en a perdu la moitié."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "fin"
+          ],
+          "repliques": [
+            "Eh ! Qui a éteint la pluie ? Il me restait des sauts."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tanuki",
+      "genre": "conversation",
+      "objet": "heron/tanuki",
+      "portee": 2.4,
+      "nom": "Le tanuki",
+      "verbe": "Parler au tanuki",
+      "repliques": [
+        "Le renard boude, tout le monde court. Moi je garde mes sacs de riz, et personne ne me demande comment je vais."
+      ],
+      "selon": [
+        {
+          "etapes": [
+            "fin"
+          ],
+          "repliques": [
+            "Bon. Je vais très bien, merci."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "banc",
+      "genre": "assise",
+      "objet": "prises/banc-cedre",
+      "cap": -4,
+      "site": 0,
+      "portee": 2.2
+    }
+  ],
+  "histoire": {
+    "etapes": [
+      {
+        "id": "depart",
+        "dit": "Il pleut tant que le renard boude. Monte au sanctuaire et va lui parler.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "fait": "renard"
+              }
+            ],
+            "vers": "faim"
+          },
+          {
+            "quand": [
+              {
+                "pose": "bol",
+                "a": "renard"
+              }
+            ],
+            "vers": "bain"
+          }
+        ]
+      },
+      {
+        "id": "faim",
+        "dit": "Il a faim. Descends au comptoir de nouilles, au bout du quai, et prends le bol qui attend.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "bol"
+              }
+            ],
+            "vers": "servir"
+          },
+          {
+            "quand": [
+              {
+                "pose": "bol",
+                "a": "renard"
+              }
+            ],
+            "vers": "bain"
+          }
+        ]
+      },
+      {
+        "id": "servir",
+        "dit": "Rapporte le bol au renard, tout en haut, et pose-le devant lui.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "bol",
+                "a": "renard"
+              }
+            ],
+            "vers": "bain"
+          },
+          {
+            "quand": [
+              {
+                "pose": "bol",
+                "a": "origine"
+              }
+            ],
+            "vers": "faim",
+            "pendant": 0.5
+          }
+        ]
+      },
+      {
+        "id": "bain",
+        "dit": "Il sent la soupe. Va au bain des macaques et prends leur seau de yuzus.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "seau"
+              }
+            ],
+            "vers": "offrir"
+          },
+          {
+            "quand": [
+              {
+                "pose": "seau",
+                "a": "renard"
+              }
+            ],
+            "vers": "tete"
+          }
+        ]
+      },
+      {
+        "id": "offrir",
+        "dit": "Pose le seau de yuzus à côté du bol, devant le renard.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "seau",
+                "a": "renard"
+              }
+            ],
+            "vers": "tete"
+          },
+          {
+            "quand": [
+              {
+                "pose": "seau",
+                "a": "origine"
+              }
+            ],
+            "vers": "bain",
+            "pendant": 0.5
+          }
+        ]
+      },
+      {
+        "id": "tete",
+        "dit": "Il a encore la tête mouillée. Un chapeau de paille traîne sur le banc, en bas des marches.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "tenu": "chapeau"
+              }
+            ],
+            "vers": "coiffer"
+          },
+          {
+            "quand": [
+              {
+                "pose": "chapeau",
+                "a": "renard"
+              }
+            ],
+            "vers": "fin"
+          }
+        ]
+      },
+      {
+        "id": "coiffer",
+        "dit": "Pose le chapeau sur la tête du renard.",
+        "issues": [
+          {
+            "quand": [
+              {
+                "pose": "chapeau",
+                "a": "renard"
+              }
+            ],
+            "vers": "fin"
+          },
+          {
+            "quand": [
+              {
+                "pose": "chapeau",
+                "a": "origine"
+              }
+            ],
+            "vers": "tete",
+            "pendant": 0.5
+          }
+        ]
+      },
+      {
+        "id": "fin",
+        "dit": "Le renard ne boude plus. Regarde : la pluie s’arrête.",
+        "fin": true
+      }
+    ]
+  }
+}

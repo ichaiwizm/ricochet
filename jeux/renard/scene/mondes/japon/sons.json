@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "ambiances": [
+    {
+      "son": "pluie-rue",
+      "variante": 1,
+      "ou": [
+        -11,
+        -11.5,
+        1.4
+      ]
+    },
+    {
+      "son": "pluie-rue",
+      "variante": 2,
+      "ou": [
+        2,
+        -12,
+        1.4
+      ]
+    },
+    {
+      "son": "pluie-rue",
+      "variante": 1,
+      "ou": [
+        15,
+        -11,
+        1.4
+      ]
+    },
+    {
+      "son": "pluie-rue",
+      "variante": 2,
+      "ou": [
+        -10,
+        0,
+        4.2
+      ]
+    },
+    {
+      "son": "pluie-rue",
+      "variante": 1,
+      "ou": [
+        17,
+        4,
+        4.2
+      ]
+    },
+    {
+      "son": "pluie-rue",
+      "variante": 2,
+      "ou": [
+        -14,
+        18,
+        7.7
+      ]
+    },
+    {
+      "son": "pluie-feuilles",
+      "variante": 1,
+      "ou": [
+        -8.4,
+        11.6,
+        9.5
+      ]
+    },
+    {
+      "son": "pluie-feuilles",
+      "variante": 2,
+      "ou": [
+        1,
+        17,
+        6
+      ]
+    },
+    {
+      "son": "pluie-feuilles",
+      "variante": 1,
+      "ou": [
+        8.5,
+        20.5,
+        6
+      ]
+    },
+    {
+      "son": "pluie-feuilles",
+      "variante": 2,
+      "ou": [
+        -21.3,
+        10.8,
+        10
+      ]
+    },
+    {
+      "son": "pluie-gouttiere",
+      "ou": [
+        0.5,
+        -9.3,
+        1.4
+      ]
+    },
+    {
+      "son": "pluie-gouttiere",
+      "ou": [
+        -13.1,
+        -12.3,
+        1.4
+      ]
+    },
+    {
+      "son": "pluie-gouttiere",
+      "ou": [
+        14.7,
+        -1.5,
+        1.4
+      ]
+    },
+    {
+      "son": "pluie-gouttiere",
+      "ou": [
+        11,
+        -13.6,
+        1.4
+      ]
+    },
+    {
+      "son": "pluie-gouttiere",
+      "ou": [
+        -6.9,
+        2.2,
+        4.2
+      ]
+    },
+    {
+      "son": "pluie-gouttiere",
+      "ou": [
+        20.7,
+        13.4,
+        4.2
+      ]
+    }
+  ],
+  "pas": {
+    "foulee": [
+      0.72,
+      1.15
+    ],
+    "sols": [
+      {
+        "son": "pas-flaque",
+        "matieres": [
+          "eau"
+        ]
+      },
+      {
+        "son": "pas-ponton",
+        "matieres": [
+          "bois"
+        ]
+      },
+      {
+        "son": "pas-mousse",
+        "matieres": [
+          "feuillage"
+        ]
+      },
+      {
+        "son": "pas-terre",
+        "matieres": [
+          "terre"
+        ]
+      }
+    ],
+    "ailleurs": "pas-mouille"
+  },
+  "gestes": [
+    {
+      "quand": "prend",
+      "geste": "bol",
+      "son": "livre-prend",
+      "gain": -3
+    },
+    {
+      "quand": "pose",
+      "geste": "bol",
+      "son": "pas-pierre",
+      "gain": -4
+    },
+    {
+      "quand": "prend",
+      "geste": "seau",
+      "son": "bois-craque",
+      "gain": -3
+    },
+    {
+      "quand": "pose",
+      "geste": "seau",
+      "son": "pas-bois",
+      "gain": 1
+    },
+    {
+      "quand": "prend",
+      "geste": "chapeau",
+      "son": "tissu-glisse",
+      "gain": -2
+    },
+    {
+      "quand": "pose",
+      "geste": "chapeau",
+      "son": "tissu-glisse",
+      "gain": -4
+    },
+    {
+      "quand": "s-asseoir",
+      "geste": "banc",
+      "son": "bois-craque",
+      "retard": 0.9,
+      "gain": -3
+    },
+    {
+      "quand": "se-lever",
+      "geste": "banc",
+      "son": "bois-craque",
+      "retard": 0.4,
+      "gain": -5
+    }
+  ]
+}

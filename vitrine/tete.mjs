@@ -10,6 +10,7 @@ export const PAGES={
   village:{chemin:"village/visite.html",titre:"Le Village des marées · The Tidal Village",phrase:"Visite un port à pied ou à vélo, jusqu’à la nuit. Roam a harbour on foot or by bike until nightfall."},
   marees:{chemin:"village/marees.html?lieu=marees",titre:"La Maison des marées · The Tide House",phrase:"Remets en ordre la galerie du gardien avant la nuit. Tidy the keeper’s porch before nightfall."},
   ruelle:{chemin:"ruelle/visite.html",titre:"La ruelle du port · The Harbour Lane",phrase:"Descends la ruelle avec Sayo, jusqu’à l’eau. Walk Sayo down the stone lane to the water."},
+  renard:{chemin:"renard/visite.html",titre:"Le renard qui boude · The Sulking Fox",phrase:"Il pleut tant que le renard boude. À toi de le consoler. It rains as long as the fox sulks. Cheer him up."},
   lanternes:{chemin:"lanternes/index.html",titre:"La descente aux lanternes · Lantern Run",phrase:"Passe sous chaque guirlande et arrive en bas avant la lueur. Ski under every garland and beat the glow to the bottom."},
   atelier:{chemin:"atelier/atelier.html",titre:"L’atelier · The Workshop",phrase:"Coupe, casse, brûle, fais sauter. Dix défis sur une table. Slice, smash, burn, blow up. Ten challenges on one table."},
   marteau:{chemin:"marteau/marteau.html",titre:"Le marteau · The Hammer",phrase:"Plante, arrache, fends. Nail, pry, split. Every blow answers back."},

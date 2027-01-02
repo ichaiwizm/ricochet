@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./visite.css">
+<title>Ricochet</title>
+</head>
+<body>
+<canvas id="vue" tabindex="0" aria-label="Le lieu à visiter. Échap pour les commandes."></canvas>
+<div id="barre" hidden>
+<button id="pause" aria-label="Pause et commandes">Pause</button>
+<span></span>
+<button id="son" aria-pressed="false" data-dire hidden>Son coupé</button>
+<button id="hauteur" data-dire>Remonter</button>
+<button id="plein" aria-label="Plein écran" data-dire hidden>Plein écran</button>
+</div>
+<button id="geste" hidden><kbd></kbd><span></span></button>
+<section id="livre" aria-live="polite" hidden><h2></h2><p></p><footer><span></span><button></button></footer></section>
+<div id="bas"><p id="dit" role="status" hidden></p>
+<p id="aide" role="status" hidden></p></div>
+<div id="attente" role="status"><div><strong data-dire>Ouverture</strong><progress max="1"></progress><p></p><a href="../" data-dire hidden>Retour</a></div></div>
+<script src="./langue.js"></script>
+<script src="./commandes.js"></script>
+<script type="module" src="./visite.js"></script>
+</body></html>

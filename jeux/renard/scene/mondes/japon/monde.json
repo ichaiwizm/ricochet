@@ -1,0 +1,13 @@
+{
+  "nom": "Le renard qui boude",
+  "dit": "Il pleut tant qu’il boude",
+  "entree": "promenade",
+  "rendu": "encre",
+  "format": "maquette",
+  "offre": ["sol", "obstacles", "sons"],
+  "mecanique": "explorer",
+  "ordre": 10,
+  "ambiance": 0,
+  "eclaircie": 16,
+  "accueil": { "site": 5 }
+}

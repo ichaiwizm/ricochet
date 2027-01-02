@@ -1,0 +1,86 @@
+taille 1280 800
+descendre
+photo arrivee
+aller -11.00 -10.40
+aller -11.70 -1.30
+aller -14.60 4.00
+aller -14.30 11.90
+viser -13.06 13.1 8
+photo renard
+verbe Parler au renard
+agir
+pause 1
+photo parole
+agir
+agir
+pause .5
+photo faim
+aller -13.60 0.60
+aller -10.60 -6.00
+aller -9.20 -9.40
+aller -1.90 -11.80
+aller -0.60 -14.30
+viser -.588 -15.66 2.24
+photo comptoir
+verbe Prendre le bol
+agir
+pause .8
+photo bol
+aller -2.50 -11.30
+aller -9.20 -9.40
+aller -14.60 3.70
+aller -14.00 11.70
+viser -13.24 12.60 7.55
+verbe Reposer
+agir
+pause 1
+photo bolpose
+aller -13.70 1.50
+aller -7.10 -3.70
+aller 0.00 -3.70
+aller 0.10 -3.60
+aller 0.20 -3.50
+aller 0.30 -3.40
+aller 1.10 0.60
+aller 2.10 1.20
+aller 5.60 1.60
+aller 6.20 5.10
+aller 5.20 8.40
+aller 1.10 9.40
+viser .615 11.02 4.75
+verbe Prendre le seau de yuzus
+agir
+pause .8
+photo seau
+aller 5.40 8.20
+aller 5.70 1.70
+aller 1.30 0.80
+aller 1.00 0.30
+aller 0.30 -3.40
+aller 0.20 -3.50
+aller 0.10 -3.60
+aller 0.00 -3.70
+aller -7.30 -3.70
+aller -14.60 2.90
+aller -13.40 11.40
+viser -12.72 12.66 7.55
+verbe Reposer
+agir
+pause 1
+photo seaupose
+aller -15.50 3.50
+viser -16.4 4.85 4.5
+verbe Prendre le chapeau
+agir
+pause .8
+photo chapeau
+aller -13.30 11.80
+viser -13.045 13.08 8.1
+verbe Reposer
+agir
+pause 1
+photo coiffe
+pause 8
+photo finpluie
+pause 10
+photo fin

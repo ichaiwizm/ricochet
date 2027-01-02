@@ -1,0 +1,10 @@
+*.o
+*.d
+moteur-web/lecteur.*
+scene/mondes/*/monde.bin
+scene/mondes/commun/sons/*.wav
+telechargements/
+scene/lecteur.mjs
+scene/lecteur.wasm
+scene/mondes/*/vignette.jpg
+renard-*.gz

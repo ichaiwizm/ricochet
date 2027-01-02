@@ -15,6 +15,7 @@ import { ressources as maison } from '../jeux/chut/ressources.mjs';
 import { ressources as mondes } from '../jeux/petits-mondes/ressources.mjs';
 import { ressources as vallee } from '../jeux/convoi/ressources.mjs';
 import { ressources as table } from '../jeux/atelier/ressources.mjs';
+import { ressources as renard } from '../jeux/renard/ressources.mjs';
 import { createHash } from 'node:crypto';
 const racine = new URL('../', import.meta.url);
 const sortie = new URL('site/', racine);
@@ -31,12 +32,12 @@ function copier(nom, contenu) {
   console.log(ligne);
 }
 const lire = nom => readFileSync(new URL(nom, racine));
-for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais','jeux/relais/relais',toits],['soin','jeux/soin/soin',soin],['cube','jeux/cube/cube',jardins],['promenades','jeux/promenades/scene',promenades],['marteau','jeux/marteau/marteau',etabli],['village','jeux/village/scene',village],['ruelle','jeux/ruelle/scene',ruelle],['chut','jeux/chut/chut',maison],['petits-mondes','jeux/petits-mondes/scene',mondes],['convoi','jeux/convoi/convoi',vallee],['lanternes','jeux/lanternes/scene',new Map()],['atelier','jeux/atelier/atelier',table]]) {
+for (const [jeu, chemin, lot] of [['catastrophes','catastrophes',ville],['relais','jeux/relais/relais',toits],['soin','jeux/soin/soin',soin],['cube','jeux/cube/cube',jardins],['promenades','jeux/promenades/scene',promenades],['marteau','jeux/marteau/marteau',etabli],['village','jeux/village/scene',village],['ruelle','jeux/ruelle/scene',ruelle],['chut','jeux/chut/chut',maison],['petits-mondes','jeux/petits-mondes/scene',mondes],['convoi','jeux/convoi/convoi',vallee],['lanternes','jeux/lanternes/scene',new Map()],['atelier','jeux/atelier/atelier',table],['renard','jeux/renard/scene',renard]]) {
   const {fichiers} = JSON.parse(lire(chemin+'/fichiers.json'));
   for (const nom of fichiers) {
     if (nom === 'sortie.html') continue;
     const original=lot.get(nom) ?? lire(chemin+'/'+nom);
-    const principale={catastrophes:'catastrophes.html',relais:'relais.html',soin:'soin.html',cube:'cube.html',promenades:'promenade.html',marteau:'marteau.html',village:'visite.html',ruelle:'visite.html',chut:'chut.html','petits-mondes':'visite.html',convoi:'convoi.html',lanternes:'index.html',atelier:'atelier.html'}[jeu];
+    const principale={catastrophes:'catastrophes.html',relais:'relais.html',soin:'soin.html',cube:'cube.html',promenades:'promenade.html',marteau:'marteau.html',village:'visite.html',ruelle:'visite.html',chut:'chut.html','petits-mondes':'visite.html',convoi:'convoi.html',lanternes:'index.html',atelier:'atelier.html',renard:'visite.html'}[jeu];
     if(nom===principale){
       // Catastrophes choisit ses briques en marchant : toutes celles de l'inventaire partent d'avance.
       const plus=jeu==='catastrophes'?fichiers.filter(f=>/^(?!langues|vendor|commandes).*\.js$/.test(f)):[];
@@ -67,7 +68,7 @@ copier('vignettes/decouvrir.webp',lire('images/vignettes/decouvrir.webp'));
 copier('licence.txt', lire('LICENSE'));
 for (const licence of ["Emscripten","libcxx","libcxxabi","compiler-rt","libunwind","musl"]) {
   const fichier="LICENCES/"+licence+".txt";
-  for (const jeu of ["promenades","village","ruelle","petits-mondes"]) copier(jeu+"/"+fichier,lire("jeux/"+jeu+"/"+fichier));
+  for (const jeu of ["promenades","village","ruelle","petits-mondes","renard"]) copier(jeu+"/"+fichier,lire("jeux/"+jeu+"/"+fichier));
 }
 copier("promenades/prises.json",lire("jeux/promenades/scene/sources/escales/estuaire/prises.json"));
 for (const licence of ["Jolt","AgX","SADIE-II","SADIE-II-mention","Emscripten","libcxx","libcxxabi","compiler-rt","libunwind","musl"]) {
@@ -93,5 +94,5 @@ for(const nom of ['col-de-braise','averse','perles-jumelles']){
   copier('exemples/'+nom+'.html', partager(retour(lecteur(jeu),nom,true),nom));
   copier(nom+'.png',lire('images/'+nom+'.png'));
 }
-if (inventaire.digest('hex') !== '125d8e1ef49ded2d30976709e88f1baf1a0f5e49c7b6a6cde94eb06f5f135440')
+if (inventaire.digest('hex') !== '69bab54bf8e55f9fdb34e9b6801d12d9c312e275afdc4ed0696e8d7df01cb315')
   throw Error('Le site diffère de la version relue.');

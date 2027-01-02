@@ -8,29 +8,25 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)** · Five meteors to bring down the red tower. Win a challenge, then send it to a friend with your score to beat.
 
-| The Rooftop Relay | The Tidal Village | The Harbour Lane | Lantern Run |
-|---|---|---|---|
-| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) | [![Lantern Run](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html?lang=en) |
+| The Rooftop Relay | The Tidal Village | The Harbour Lane | The Sulking Fox | Lantern Run |
+|---|---|---|---|---|
+| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![The Tidal Village](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) | [![The Sulking Fox](images/vignettes/renard.webp)](https://ichaiwizm.github.io/ricochet/renard/visite.html?lang=en) | [![Lantern Run](images/vignettes/lanternes.webp)](https://ichaiwizm.github.io/ricochet/lanternes/index.html?lang=en) |
 
-| The Tide House | The Workshop | The Hammer | The Convoy |
-|---|---|---|---|
-| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Workshop](images/vignettes/atelier.webp)](https://ichaiwizm.github.io/ricochet/atelier/atelier.html?lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Convoy](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html?lang=en) |
+| The Tide House | The Workshop | The Hammer | The Convoy | The Spa |
+|---|---|---|---|---|
+| [![The Tide House](images/vignettes/marees.webp)](https://ichaiwizm.github.io/ricochet/village/marees.html?lieu=marees&lang=en) | [![The Workshop](images/vignettes/atelier.webp)](https://ichaiwizm.github.io/ricochet/atelier/atelier.html?lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Convoy](images/vignettes/convoi.webp)](https://ichaiwizm.github.io/ricochet/convoi/convoi.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
 
-| The Spa | The Cube Island | The Comet City | Village in the Snow |
-|---|---|---|---|
-| [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) | [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Comet City](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html?lang=en) | [![Village in the Snow](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html?lang=en) |
+| The Cube Island | The Comet City | Village in the Snow | Lighthouse Island | Summer Chimes |
+|---|---|---|---|---|
+| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![The Comet City](images/vignettes/comete.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/comete.html?lang=en) | [![Village in the Snow](images/vignettes/alpin.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/alpin.html?lang=en) | [![Lighthouse Island](images/vignettes/phare.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/phare.html?lang=en) | [![Summer Chimes](images/vignettes/embruns.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/embruns.html?lang=en) |
 
-| Lighthouse Island | Summer Chimes | Freewheel | After the Movie |
-|---|---|---|---|
-| [![Lighthouse Island](images/vignettes/phare.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/phare.html?lang=en) | [![Summer Chimes](images/vignettes/embruns.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/embruns.html?lang=en) | [![Freewheel](images/vignettes/remise.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/remise.html?lang=en) | [![After the Movie](images/vignettes/traverse.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/traverse.html?lang=en) |
+| Freewheel | After the Movie | The Great Red Stag | The Glass Islands | The Pocket Post Office |
+|---|---|---|---|---|
+| [![Freewheel](images/vignettes/remise.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/remise.html?lang=en) | [![After the Movie](images/vignettes/traverse.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/traverse.html?lang=en) | [![The Great Red Stag](images/vignettes/lisiere.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/lisiere.html?lang=en) | [![The Glass Islands](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![The Pocket Post Office](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) |
 
-| The Great Red Stag | The Glass Islands | The Pocket Post Office | The Movement |
-|---|---|---|---|
-| [![The Great Red Stag](images/vignettes/lisiere.webp)](https://ichaiwizm.github.io/ricochet/petits-mondes/lisiere.html?lang=en) | [![The Glass Islands](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![The Pocket Post Office](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![The Movement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
-
-| Hush | Ember Pass | Downpour at the Baths | Twin Pearls |
-|---|---|---|---|
-| [![Hush](images/vignettes/chut.webp)](https://ichaiwizm.github.io/ricochet/chut/chut.html?lang=en) | [![Ember Pass](images/vignettes/col-de-braise.webp)](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html?lang=en) | [![Downpour at the Baths](images/vignettes/averse.webp)](https://ichaiwizm.github.io/ricochet/exemples/averse.html?lang=en) | [![Twin Pearls](images/vignettes/perles-jumelles.webp)](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html?lang=en) |
+| The Movement | Hush | Ember Pass | Downpour at the Baths | Twin Pearls |
+|---|---|---|---|---|
+| [![The Movement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) | [![Hush](images/vignettes/chut.webp)](https://ichaiwizm.github.io/ricochet/chut/chut.html?lang=en) | [![Ember Pass](images/vignettes/col-de-braise.webp)](https://ichaiwizm.github.io/ricochet/exemples/col-de-braise.html?lang=en) | [![Downpour at the Baths](images/vignettes/averse.webp)](https://ichaiwizm.github.io/ricochet/exemples/averse.html?lang=en) | [![Twin Pearls](images/vignettes/perles-jumelles.webp)](https://ichaiwizm.github.io/ricochet/exemples/perles-jumelles.html?lang=en) |
 
 ## Make your own game
 
@@ -111,6 +107,8 @@ To play **The Hammer**, run `node jeux/marteau/jouer.mjs`.
 To play **The Convoy**, a shooting game, run `node jeux/convoi/jouer.mjs`.
 
 To play **Lantern Run**, run `node jeux/lanternes/jouer.mjs`.
+
+To play **The Sulking Fox**, run `node jeux/renard/jouer.mjs`.
 
 To play **The Workshop**, run `node jeux/atelier/jouer.mjs`.
 
