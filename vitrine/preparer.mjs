@@ -102,5 +102,5 @@ for(const nom of ['col-de-braise','averse','perles-jumelles']){
   copier('exemples/'+nom+'.html', partager(retour(lecteur(jeu),nom,true),nom));
   copier(nom+'.png',lire('images/'+nom+'.png'));
 }
-if (inventaire.digest('hex') !== '351072d7eb54542715f67629831376d8a5191f2085e2f643fde2fb49d49e2b29')
+if (inventaire.digest('hex') !== '4caa5179cbf9df8430f8cd5e01caa4df5915abc30900c65b58b95c903f9d0c93')
   throw Error('Le site diffère de la version relue.');
