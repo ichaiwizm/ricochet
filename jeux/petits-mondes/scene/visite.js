@@ -56,14 +56,17 @@ async function jouer() {
   }
   function relacher() { tenue=false; if(capture()) document.exitPointerLock(); }
   function lacher() { touches.clear(); prise=null; pince=null; poserManche(null); dernier=0; }
+  /// Le texte se relit à chaque image : il nomme les mêmes touches que la pause, même si le clavier change entre-temps.
   function prevenir(texte, s) { avis=texte; finAvis=s; }
+
+  const lireAvis=()=>{ if(finAvis>0) ecrire($("avis"), typeof avis==="function" ? avis() : avis); };
 
   // MARK: gestes. À pied, le centre de l'image vise. De haut, le clic touche ce qu'il désigne.
   const agir=(x=.5, y=.5)=>!!m._agir(x, y, allonge());
   function changerHauteur() {
     if(m._aPied()) { m._remonter(); relacher(); return; }
     m._descendre();
-    prevenir(tactile() ? dire("À gauche pour marcher, à droite pour regarder, toucher pour agir")
+    prevenir(()=>tactile() ? dire("À gauche pour marcher, à droite pour regarder, toucher pour agir")
       : dire("{m} ou flèches pour marcher, {e} pour agir, Échap pour les commandes", {m:lettres(), e:entrees.libelle("KeyE")}), 8);
   }
   const lettres=()=>entrees.lettres() ? [..."WASD"].map(c=>entrees.libelle("Key"+c)).join(" ") : dire("Z Q S D ou W A S D");
@@ -234,7 +237,7 @@ async function jouer() {
     actif=!e.detail; tenue=false; lacher(); sons?.pause(!actif);
     if(actif) { if(m._aPied()) capturer(); toile.focus({preventScroll:true}); requestAnimationFrame(image); }
   });
-  addEventListener("ricochet-clavier", lacher);
+  addEventListener("ricochet-clavier", ()=>{ lacher(); lireAvis(); });
   addEventListener("blur", lacher);
   document.addEventListener("visibilitychange", ()=>{ if(document.hidden && actif && !essai) entrees.menu(true); });
   toile.addEventListener("webglcontextlost", e=>{ e.preventDefault(); actif=false; echec(Error("La carte graphique a été reprise par une autre application. Recharge la page.")); });
@@ -247,7 +250,7 @@ async function jouer() {
     ecrire(c.firstElementChild, titre); ecrire(c.lastElementChild, phrase);
     c.classList.toggle("haut", !!m._enHaut());
     finAvis-=dt;
-    montrer($("avis"), finAvis>0); if(finAvis>0) ecrire($("avis"), avis);
+    montrer($("avis"), finAvis>0); lireAvis();
     ecrire($("hauteur"), dire(pied ? "Remonter" : "Descendre"));
     toile.classList.toggle("sol", pied);
     toile.classList.toggle("objet", !!souris && !prise && !!m._survol(...souris, allonge()));

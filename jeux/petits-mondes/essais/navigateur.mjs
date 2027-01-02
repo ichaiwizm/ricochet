@@ -76,6 +76,11 @@ for(const {id, noms} of mondes.filter(m=>!choisis.length || choisis.includes(m.i
     await page.keyboard.press("Escape");
     await page.waitForFunction(()=>window.ricochetEntrees.ouvert, null, {timeout:20000});
     if(dossier) await page.screenshot({path:join(dossier, "81-pause.jpg"), type:"jpeg", quality:82, timeout:90000});
+    // L'indication du haut et la pause nomment les mêmes touches, même après un changement de clavier.
+    for(const l of ["ZQSD", "WASD"]) {
+      const [avis, menu]=await page.evaluate(x=>{ window.ricochetEntrees.profil(x); return [document.getElementById("avis").textContent, document.getElementById("ricochet-pause").shadowRoot.textContent]; }, l), mots=[...l].join(" ");
+      attendu(avis.includes(mots) && menu.includes(mots), `l'indication et la pause ne nomment pas ${mots} : ${avis}`);
+    }
     const absents=await page.evaluate(()=>[...window.ricochetLangue.absents]); attendu(!absents.length, "mots sans anglais : "+absents.join(", "));
     await page.keyboard.press("Enter"); await page.waitForFunction(()=>!window.ricochetEntrees.ouvert, null, {timeout:20000});
     await page.keyboard.press("Backspace"); attendu(!await pied(), "Retour arrière ne remonte pas");
