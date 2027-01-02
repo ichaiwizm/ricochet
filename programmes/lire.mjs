@@ -1,10 +1,11 @@
 import { readFileSync, writeFileSync, lstatSync, realpathSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { expliquer, mesurer } from "./diagnostic.mjs";
 import { construire } from "./machine.mjs";
 
 const lire = (nom) => readFileSync(new URL(nom, import.meta.url), "utf8");
 
-export function interpreter(octets) {
+export function decoder(octets) {
   if (octets.length > 262144) throw Error("Jeu limité à 256 Kio.");
   const source = new TextDecoder("utf-8", { fatal: true }).decode(octets);
   const jeu = JSON.parse(source);
@@ -15,6 +16,11 @@ export function interpreter(octets) {
     ).reduce((a, b) => a + b, 0);
   if (compter(source) !== compter(JSON.stringify(jeu)))
     throw Error("Champ en double.");
+  return jeu;
+}
+
+export function interpreter(octets) {
+  const jeu = decoder(octets);
   const pas = construire(jeu);
   for (let i = 0; i < 60; i++)
     pas({ dt: 1 / 60, temps: i / 60, px: 480, py: 270 });
@@ -31,12 +37,27 @@ function essayerTouches(jeu) {
     const pas = construire(jeu);
     try {
       for (let i = 0; i < 45; i++) {
-        const tenue = i > 5 && i < 26 && { [touche]: 1, ...(touche === "action" && { clic: 1 }) };
+        const tenue = i > 5 && i < 26 && { [touche]: 1, ...(touche === "action" && { clic: 1, ...(jeu.format === 3 && { appui: 1 }) }) };
         if (pas({ dt: 1 / 60, temps: i / 60, px: 480, py: 270, ...tenue }).resultat) break;
       }
     } catch (e) {
       throw Error(`Le jeu s’arrête quand on essaie « ${touche} ». ${e.message}`);
     }
+  }
+}
+
+/** La même lecture, dont l’erreur dit où corriger et de combien un plafond est dépassé. */
+export async function interpreterAvecAide(octets) {
+  try {
+    return interpreter(octets);
+  } catch (e) {
+    let jeu;
+    try {
+      jeu = decoder(octets);
+    } catch {
+      throw e;
+    }
+    throw Error(await expliquer(jeu, e));
   }
 }
 
@@ -74,14 +95,18 @@ if (
       if (!st.isFile() || st.size > 262144)
         throw Error("Fichier ordinaire requis, limité à 256 Kio.");
     }
-    const jeu = interpreter(readFileSync(entree === "-" ? 0 : entree));
+    const octets = readFileSync(entree === "-" ? 0 : entree);
+    const jeu = await interpreterAvecAide(octets);
     if (entree === "-") process.stdout.write(lecteur(jeu));
     else if (sortie) {
       if (!sortie.endsWith(".html"))
         throw Error("Choisis un nouveau fichier .html.");
       writeFileSync(sortie, lecteur(jeu), { flag: "wx" });
       console.log(sortie);
-    } else console.log(jeu.titre + " · démarrage et touches vérifiés");
+    } else {
+      const { dessins, operations } = await mesurer(jeu);
+      console.log(`${jeu.titre} · démarrage et touches vérifiés\nAu plus ${dessins} dessins sur 512 et ${operations} calculs sur 30000 par image`);
+    }
   } catch (e) {
     console.error(e.message);
     process.exitCode = 2;

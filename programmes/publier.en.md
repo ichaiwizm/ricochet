@@ -7,15 +7,15 @@ Ricochet rejects sexual, hateful or shocking content, scams, obvious copies, emp
 
 ## In a browser
 
-1. Choose a format 2 `.ricochet` game in 2D or 3D. Check the title, nickname and version. Keep personal details out of the file.
+1. Choose a `.ricochet` game in 2D or 3D. Check the title, nickname and version. Keep personal details out of the file.
 2. Use one sentence to explain the first move. Confirm that you own the assets or have permission to share them freely. Keep any required credits.
 3. Submit the game for automatic review. Open **My games** to see its status. Ricochet runs the game, checks the program and text, examines gameplay images and uses a screenshot as the cover.
 
-The review plays for about five seconds. It waits 0.2 seconds, holds right, up, down and left for 0.2 seconds each, then taps Space every second. A drawing or colour that never shows up during that time does not block publication. Before you submit, `node programmes/essayer.mjs my-game.ricochet` plays the same run on your computer and tells you if anything needs fixing. It does not review text or images.
+The review replays the run recorded in your file, then tries a few controls on its own. Without a recorded run, it plays by itself for a few seconds. A drawing or colour that never shows up during that time does not block publication. Before you submit, `node programmes/essayer.mjs my-game.ricochet` plays the same run on your computer and tells you if anything needs fixing. It does not review text or images.
 
 Once it passes, the game appears in Discover. Updates can take a minute or more to reach everyone. If the game needs changes, read the reason, edit it and resubmit. An uncertain result or an outage keeps it offline. An existing version stays available while an update is checked.
 
-The game and listing must fit in 256 KiB. Each account can submit ten games per hour. Accounts on the same connection can submit thirty in total per hour. Your first accepted game reserves your creator name for your account. Format 3, HTML files, imported images and external JavaScript are outside this service. You can still [play locally](agent.md).
+The game and listing must fit in 256 KiB. Each account can submit ten games per hour. Accounts on the same connection can submit thirty in total per hour. Your first accepted game reserves your creator name for your account. Send the `.ricochet` file. If you only have an HTML page, Discover gives you the message to paste to your agent to get it. JavaScript programs and files hosted elsewhere are not accepted.
 
 ## With a coding agent
 

@@ -1,7 +1,9 @@
 // Lecteur commun. Les commandes validées décrivent une image entière.
 // Repère direct, Y vertical. La première commande 2D après un volume
 // termine la couche 3D en cours, pour les fonds et les indications.
-function dessinerJeu(canvas, commandes) {
+// « plat » remplace lumières et matières par la couleur exacte de chaque
+// commande. Le contrôle s’en sert pour mesurer ce qui est vraiment visible.
+function dessinerJeu(canvas, commandes, images = null, plat = false) {
   const ctx = canvas.getContext("2d");
   const produit = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const moins = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -50,6 +52,7 @@ function dessinerJeu(canvas, commandes) {
     ctx.closePath();
   }
   function teinte(c, niveau) {
+    if (plat) return couleur(c);
     // Une lumière chaude et un ciel plus froid dans les creux.
     const canal = (v, froid) => Math.round(Math.min(255, v * (niveau + froid * (1 - niveau))));
     return (
@@ -171,7 +174,7 @@ function dessinerJeu(canvas, commandes) {
     // Joindre les silhouettes sans jour entre deux faces anticrénelées.
     ctx.strokeStyle = ctx.fillStyle;
     ctx.stroke();
-    if (f.normale[1] !== 1 || !balles.length || !budgetOmbres) return;
+    if (plat || f.normale[1] !== 1 || !balles.length || !budgetOmbres) return;
     ctx.save();
     ctx.clip();
     for (const b of balles) {
@@ -296,12 +299,31 @@ function dessinerJeu(canvas, commandes) {
         ctx.fillRect(0, 0, 960, 540);
       }
       if (type === "texte") {
-        const [message, x, y, taille, c] = args;
+        const [message, x, y, taille, c, cale = 0] = args;
+        // 0 commence à x, 1 centre sur x, 2 finit à x.
+        const cote = cale === 1 ? 1 : cale === 2 ? 2 : 0;
+        const place = [960 - x, 2 * Math.min(x, 960 - x), x][cote];
         ctx.fillStyle = couleur(c);
         ctx.font = "600 " + Math.max(12, Math.min(64, taille)) + "px system-ui";
         ctx.textBaseline = "middle";
-        ctx.textAlign = "left";
-        ctx.fillText(message, x, y, Math.max(1, Math.min(960, 960 - x)));
+        ctx.textAlign = ["left", "center", "right"][cote];
+        ctx.fillText(message, x, y, Math.max(1, Math.min(960, place)));
+      }
+      if (type === "image") {
+        const [nom, vue, x, y, l, h, tour = 0, uni = 0] = args;
+        const source = images?.get(nom)?.[vue];
+        if (source && l && h) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tour);
+          // Une taille négative retourne l’image.
+          ctx.scale(Math.sign(l), Math.sign(h));
+          // Agrandir garde les pixels nets, réduire les adoucit.
+          ctx.imageSmoothingEnabled = !plat && Math.abs(l) * canvas.width / 960 < source.width;
+          ctx.drawImage(plat ? silhouette(source, couleur(uni)) : source,
+            -Math.abs(l) / 2, -Math.abs(h) / 2, Math.abs(l), Math.abs(h));
+          ctx.restore();
+        }
       }
       if (type === "triangle" || type === "trait") {
         const [x, y, u, v, a, b, c] = args;
@@ -314,7 +336,7 @@ function dessinerJeu(canvas, commandes) {
           ctx.fill();
         } else {
           ctx.save();
-          ctx.lineWidth = Math.max(0.5, Math.min(96, a));
+          ctx.lineWidth = Math.max(plat ? 2 : 0.5, Math.min(96, a));
           ctx.lineCap = "round";
           ctx.strokeStyle = couleur(b);
           ctx.stroke();
@@ -338,4 +360,39 @@ function dessinerJeu(canvas, commandes) {
   } finally {
     ctx.restore();
   }
+}
+
+function silhouette(source, teinte) {
+  const c = document.createElement("canvas");
+  c.width = source.width;
+  c.height = source.height;
+  const g = c.getContext("2d");
+  g.drawImage(source, 0, 0);
+  g.globalCompositeOperation = "source-in";
+  g.fillStyle = teinte;
+  g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+
+// Les images du jeu sont des indices dans une palette. La machine a déjà
+// vérifié leurs dimensions, leur total de pixels et chaque caractère.
+function preparerImages(images = {}) {
+  const symboles = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_";
+  const rangs = new Map([...symboles].map((c, i) => [c, i]));
+  return new Map(Object.entries(images).map(([nom, { largeur, hauteur, palette, vues }]) => [
+    nom,
+    vues.map((vue) => {
+      const c = document.createElement("canvas");
+      c.width = largeur;
+      c.height = hauteur;
+      const g = c.getContext("2d"), pixels = g.createImageData(largeur, hauteur);
+      for (let i = 0; i < vue.length; i++) {
+        if (vue[i] === ".") continue;
+        const p = palette[rangs.get(vue[i])];
+        pixels.data.set([(p >> 16) & 255, (p >> 8) & 255, p & 255, 255], 4 * i);
+      }
+      g.putImageData(pixels, 0, 0);
+      return c;
+    }),
+  ]));
 }

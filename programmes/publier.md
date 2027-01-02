@@ -7,15 +7,15 @@ Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les co
 
 ## Depuis ton navigateur
 
-1. Choisis ton fichier `.ricochet` au format 2, en 2D ou en 3D. Vérifie le titre, le pseudonyme et la version. Évite toute donnée personnelle.
+1. Choisis ton fichier `.ricochet`, en 2D ou en 3D. Vérifie le titre, le pseudonyme et la version. Évite toute donnée personnelle.
 2. En une phrase, dis au joueur quoi faire. Confirme que tes ressources sont à toi ou libres de diffusion. Conserve les crédits nécessaires.
 3. Clique sur **Envoyer et publier après contrôle**. Le jeu apparaît dans **Mes jeux**. Ricochet joue, vérifie le programme, lit les textes et examine des images de la partie. Une capture sert de couverture.
 
-Le contrôle joue environ cinq secondes. Un dessin ou une couleur que ces images ne montrent pas ne bloque jamais la publication. Avant l’envoi, `node programmes/essayer.mjs mon-jeu.ricochet` joue la même partie chez toi et dit s’il y a quelque chose à corriger. Elle ne lit ni les textes ni les images.
+Le contrôle rejoue le trajet enregistré dans ton fichier, puis essaie quelques touches. Sans trajet, il joue seul quelques secondes. Un dessin ou une couleur que ces images ne montrent pas ne bloque jamais la publication. Avant l’envoi, `node programmes/essayer.mjs mon-jeu.ricochet` joue la même partie chez toi et dit s’il y a quelque chose à corriger. Elle ne lit ni les textes ni les images.
 
 Un contrôle favorable rend le jeu jouable dans Découvrir. La mise à jour peut prendre une minute ou plus. Si une correction est nécessaire, lis le motif et renvoie la fiche ou le fichier corrigé. Un doute ou une panne laisse le jeu hors ligne. Une version déjà publiée reste disponible pendant la vérification d’une mise à jour.
 
-Le fichier et la fiche doivent tenir dans 256 Kio. Tu peux proposer dix jeux par heure. Les comptes d’une même connexion peuvent en proposer trente au total par heure. Le premier jeu accepté réserve ton pseudonyme à ton compte. Le format 3, les fichiers HTML, les images importées et les programmes JavaScript externes restent en dehors de ce service. Tu peux toujours [créer une partie locale](agent.md).
+Le fichier et la fiche doivent tenir dans 256 Kio. Tu peux proposer dix jeux par heure. Les comptes d’une même connexion peuvent en proposer trente au total par heure. Le premier jeu accepté réserve ton pseudonyme à ton compte. Envoie le fichier `.ricochet`. Si tu n’as qu’une page HTML, Découvrir te donne le message à recoller à ton agent pour l’obtenir. Les programmes JavaScript et les fichiers à télécharger ailleurs ne sont pas acceptés.
 
 ## Avec un agent
 

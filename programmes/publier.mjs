@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { interpreter } from "./lire.mjs";
 
 const adresse = "https://ricochet-jeux.pages.dev";
-const max = 256 * 1024;
+const poids = 256;
 const valide = /^[a-f0-9]{32}$/;
 const avantEnvoi =
   "Après vérification, ton jeu, son fichier et ton nom de créateur seront publics. Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les copies évidentes, les jeux vides ou en panne, les fichiers trop lourds et le code suspect.";
@@ -94,7 +94,7 @@ function source(fichier, description, t) {
   let donnees;
   try {
     const stat = lstatSync(fichier);
-    if (!stat.isFile() || stat.size > max) throw Error();
+    if (!stat.isFile() || stat.size > poids * 1024) throw Error();
     donnees = readFileSync(fichier);
   } catch {
     throw Error(t("Fichier ordinaire requis, limité à 256 Kio.", "Choose a regular file up to 256 KiB."));
@@ -109,20 +109,16 @@ function source(fichier, description, t) {
         : e.message,
     );
   }
-  if (jeu.format !== 2)
-    throw Error(
-      t(
-        "La publication accepte le format 2. Le format 3 reste local.",
-        "Publish a format 2 file. Format 3 is local only.",
-      ),
-    );
   if (description.trim().length > 240)
     throw Error(
       t("Écris une description de 240 caractères au plus.", "Use up to 240 characters for the description."),
     );
   const corps = JSON.stringify({ jeu, description: description.trim(), droits: true });
-  if (Buffer.byteLength(corps) > max)
-    throw Error(t("Le jeu et sa fiche dépassent 256 Kio.", "The game and its listing exceed 256 KiB."));
+  const limite = poids;
+  if (Buffer.byteLength(corps) > limite * 1024)
+    throw Error(
+      t(`Le jeu et sa fiche dépassent ${limite} Kio.`, `The game and its listing exceed ${limite} KiB.`),
+    );
   return corps;
 }
 

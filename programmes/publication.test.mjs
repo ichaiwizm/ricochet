@@ -29,7 +29,6 @@ test("L’agent envoie uniquement un fichier validé, sa fiche et la confirmatio
   });
   const proposition = [source("cible"), "Dans le cercle", "--droits"];
   await assert.rejects(publier(proposition.slice(0, 2)), /droits/);
-  await assert.rejects(publier([source("averse-3"), "Mon idée", "--droits"]), /format 2/);
   await assert.rejects(publier(["reprendre", ticket]), /confirmer/);
   await assert.rejects(publier(["etat", "inconnu"]), /etat/);
   assert.equal(appels.length, 0);
@@ -107,4 +106,11 @@ test("L’agent envoie uniquement un fichier validé, sa fiche et la confirmatio
   assert.equal(reprise(), numero);
   assert.equal(appels.findLast(([a]) => a === origine)[1].body, corps);
   await assert.rejects(publier([...proposition, "--reprise", "faux"]), /--droits/);
+  // Le format 3 part de la même façon. Le service dit s’il est ouvert.
+  assert.equal(await publier([source("averse-3"), "Mon idée", "--droits"]), 0);
+  assert.equal(JSON.parse(appels.findLast(([a]) => a === origine)[1].body).jeu.format, 3);
+  t.mock.method(globalThis, "fetch", async () =>
+    Response.json({ erreur: "Ce jeu utilise des possibilités qui ne sont pas encore ouvertes." }, { status: 503 }),
+  );
+  await assert.rejects(publier([source("averse-3"), "Mon idée", "--droits"]), /pas encore ouvertes/);
 });

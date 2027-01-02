@@ -7,7 +7,8 @@ import { fileURLToPath } from "node:url";
 import { construire } from "./machine.mjs";
 import { interpreter, lecteur } from "./lire.mjs";
 import { essayer } from "./essayer.mjs";
-import { partieFormat2 } from "./trajet.mjs";
+import { AJOUTS, INSTRUCTIONS, mesurer } from "./diagnostic.mjs";
+import { commandesDuTrajet, derouler, partieFormat2 } from "./trajet.mjs";
 const chemin = (nom) => fileURLToPath(new URL("exemples/" + nom + ".ricochet", import.meta.url));
 const fichier = (nom) =>
   readFileSync(new URL("exemples/" + nom + ".ricochet", import.meta.url));
@@ -211,7 +212,7 @@ test("Le col reste gagnable au seul clic, une course sans dérapage se perd", ()
     assert.equal(r.resultat?.[0],aide ? 1 : -1);
   }
 });
-test("La partie du contrôle se joue chez soi et nomme ce qu’elle ne montre pas", () => {
+test("La partie du contrôle se joue chez soi et nomme ce qu’elle ne montre pas", async () => {
   for (const nom of ["cible", "piste"]) {
     const { manquants, immobile, instants } = partieFormat2(exemple(nom));
     assert.deepEqual(manquants, [], nom);
@@ -228,18 +229,170 @@ test("La partie du contrôle se joue chez soi et nomme ce qu’elle ne montre pa
   assert.equal(place, String(jeu.programme.length));
   assert.equal(avec(["si", rare, [disque(1)]]).manquants[0][0], "disque");
   assert.deepEqual(avec(["si", rare, [["poser", "teinte", 1]]], disque("teinte")).manquants, []);
-  const { lignes, absents } = essayer([chemin("cible")]);
+  const { lignes, absents } = await essayer([chemin("cible")]);
   assert.equal(absents.length, 0);
   assert.match(lignes.at(-1), /garde donc le dernier mot/);
   const dossier = mkdtempSync(join(tmpdir(), "ricochet-"));
   const rareSeule = join(dossier, "rare.ricochet"), fragile = join(dossier, "fragile.ricochet");
   writeFileSync(rareSeule, JSON.stringify({ ...jeu, programme: [...jeu.programme, ["si", rare, [disque(1)]]] }));
   // Un dessin absent informe, il n’empêche rien.
-  const r = essayer([rareSeule]);
+  const r = await essayer([rareSeule]);
   assert.deepEqual([r.defauts.length, r.absents.length], [0, 1]);
   assert.match(r.lignes.join(), /peut paraître quand même/);
   writeFileSync(fragile, JSON.stringify({ ...jeu, programme: [...jeu.programme, ["si", "gauche", [["repeter", 64, Array(9).fill(disque(1))]]]] }));
-  assert.throws(() => essayer([fragile]), /essaie « gauche »/);
+  await assert.rejects(essayer([fragile]), /essaie « gauche »/);
   rmSync(dossier, { recursive: true });
-  assert.throws(() => essayer([chemin("averse-3")]), /reste local/);
+  // Au format 3, la partie suit le trajet du fichier, ou quelques touches sans lui.
+  const sans = await essayer([chemin("averse-3")]);
+  assert.match(sans.lignes[0], /^Sans trajet/);
+  assert.ok(sans.absents.length > 0);
+});
+const complet = () => ({
+  format: 3, id: "lucioles", version: "1.0.0", titre: "Les lucioles", auteur: "Essai",
+  but: "Attrape la luciole", action: "attraper", joueurs: 1, langue: "fr",
+  langues: { en: { "Les lucioles": "Fireflies", "Attrape la luciole": "Catch the firefly", "attraper": "catch", "Prise !": "Caught!", "Nuit": "Night" } },
+  fin: { gagne: "Prise !" },
+  images: { luciole: { largeur: 2, hauteur: 2, palette: [0xffee88, 0x334455], vues: ["01.0", "10.1"] } },
+  sons: { cloche: { onde: "ronde", notes: [[0, 0.2, 660, 880, 0.5]] } },
+  tables: { nid: [480, 270, 0] },
+  variables: { n: 0 },
+  trajet: [[10, ""], [5, "droite"], [3, "clic", 480, 270]],
+  couverture: 4,
+  programme: [
+    ["fond", 1], ["image", "luciole", "n", ["lire", "nid", 0], ["lire", "nid", 1], 40, 40, 0.2],
+    ["texte", "Nuit", 480, 60, 24, 16777215, 0], ["nombre", ["lire", "nid", 2], 900, 60, 24, 16777215, 1],
+    ["poser", "n", ["+", "n", 1]], ["ecrire", "nid", 2, "n"], ["ecrire", "nid", 0, ["+", 480, "n"]],
+    ["si", "appui", [["jouer", "cloche", 1], ["resultat", 1]]],
+  ],
+});
+test("Images, langues, sons, tables et trajet du format 3 restent des données bornées", () => {
+  const vus = [];
+  const jeu = interpreter(Buffer.from(JSON.stringify(complet())));
+  const pas = commandesDuTrajet(jeu);
+  assert.equal(pas.length, 18);
+  const bilan = derouler(jeu, (i) => pas[i], { voir: (_, r) => vus.push(r) });
+  assert.equal(bilan.issue, 1);
+  assert.equal(bilan.pas, 16);
+  assert.deepEqual(vus[0].dessin[1], ["image", "luciole", 0, 480, 270, 40, 40, 0.2]);
+  assert.deepEqual(vus[1].dessin[1].slice(0, 4), ["image", "luciole", 1, 481]);
+  assert.equal(vus[3].dessin[3][1], "3");
+  assert.deepEqual(vus.at(-1).jouer, [["cloche", 1]]);
+  const en = construire(jeu, null, null, "en")();
+  assert.equal(en.dessin[2][1], "Night");
+  // Une nouvelle partie repart des tables du fichier.
+  assert.equal(construire(jeu)().dessin[3][1], "0");
+  for (const [abime, raison] of [
+    [(j) => (j.images.luciole.vues[0] = "012"), /pixels/],
+    [(j) => (j.images.luciole.vues[0] = "0129"), /palette/],
+    [(j) => (j.images.luciole.palette = Array(65).fill(0)), /./],
+    [(j) => (j.images.luciole.vues = Array(97).fill("0101")), /./],
+    [(j) => (j.sons.cloche.onde = "fichier"), /Onde/],
+    [(j) => (j.sons.cloche.notes = Array(65).fill([0, 1, 200, 200, 1])), /./],
+    [(j) => (j.tables.nid = Array(8193).fill(0)), /./],
+    [(j) => (j.langues.es = {}), /Langue/],
+    [(j) => (j.langues.en["Phrase inutile"] = "Unused"), /traduction/],
+    [(j) => (j.langues.en.Nuit = "<b>"), /./],
+    [(j) => (j.trajet = [[10801, ""]]), /hors limites/],
+    [(j) => (j.trajet = Array(4).fill([3600, ""])), /trois minutes/],
+    [(j) => (j.trajet = [[1, "Escape"]]), /inconnue/],
+    [(j) => (j.couverture = 99), /./],
+    [(j) => (j.programme[1][1] = "absente"), /./],
+    [(j) => (j.adresse = "https"), /Champs/],
+    [(j) => (j.format = 2), /Champs/],
+  ]) {
+    const j = complet();
+    abime(j);
+    assert.throws(() => construire(j), raison, String(abime));
+  }
+});
+test("Un jeu pèse 256 Kio au plus, quelle que soit sa structure", () => {
+  const plein = (j, n) => Buffer.from(JSON.stringify(j).padEnd(n - Buffer.byteLength(JSON.stringify(j)) + JSON.stringify(j).length));
+  interpreter(plein(complet(), 262144));
+  assert.throws(() => interpreter(plein(complet(), 262145)), /256/);
+  interpreter(plein(JSON.parse(fichier("cible")), 262144));
+  assert.throws(() => interpreter(plein(JSON.parse(fichier("cible")), 262145)), /256/);
+});
+test("La surface des images est bornée à chaque pas", () => {
+  const nom = Object.keys(complet().images)[0];
+  const avec = (n, l, h) => {
+    const j = complet();
+    j.programme.push(["repeter", n, [["image", nom, 0, 480, 270, l, h]]]);
+    return construire(j);
+  };
+  avec(20, 960, 540)();
+  // Une petite image, même très nombreuse, ou ce qui dépasse de l’écran ne coûte rien de plus.
+  avec(128, 40, 40)();
+  avec(20, 90000, -90000)();
+  assert.throws(() => avec(30, 960, -540)(), /grandes images/);
+});
+test("Une consigne trop longue pour les petites fenêtres est signalée", async (t) => {
+  const dossier = mkdtempSync(join(tmpdir(), "ricochet-consigne-"));
+  t.after(() => rmSync(dossier, { recursive: true }));
+  const voir = async (suite) => {
+    const f = join(dossier, "jeu.ricochet");
+    writeFileSync(f, JSON.stringify({ ...JSON.parse(fichier("cible")), ...suite }));
+    return (await essayer([f])).lignes.filter((l) => l.startsWith("À raccourcir"));
+  };
+  assert.deepEqual(await voir({}), []);
+  assert.equal((await voir({ action: "a".repeat(80), but: "b".repeat(99) })).length, 2);
+});
+test("Un trajet enregistré par un robot se rejoue à l’identique", async (t) => {
+  const dossier = mkdtempSync(join(tmpdir(), "ricochet-trajet-"));
+  t.after(() => rmSync(dossier, { recursive: true }));
+  const { trajet, couverture, ...sans } = complet();
+  const ici = (n) => join(dossier, n);
+  writeFileSync(ici("jeu.ricochet"), JSON.stringify(sans));
+  writeFileSync(ici("robot.mjs"), 'export default (i, v) => v.get("n") > 30 ? { touches: "clic", px: 99, py: 12.34 } : "gauche action"');
+  const ecrit = await essayer([ici("jeu.ricochet"), ici("robot.mjs"), ici("avec.ricochet")]);
+  const relu = await essayer([ici("avec.ricochet")]);
+  assert.deepEqual(relu, ecrit);
+  assert.match(relu.lignes[0], /victoire/);
+  assert.deepEqual(JSON.parse(readFileSync(ici("avec.ricochet"))).trajet, [[31, "action gauche"], [1, "clic", 99, 12.3]]);
+  await assert.rejects(essayer([ici("jeu.ricochet"), ici("robot.mjs"), ici("avec.ricochet")]), /EEXIST/);
+});
+
+test("Une erreur dit où corriger et de combien un plafond est dépassé", async (t) => {
+  const dossier = mkdtempSync(join(tmpdir(), "ricochet-"));
+  t.after(() => rmSync(dossier, { recursive: true }));
+  const cible = new URL("exemples/cible.ricochet", import.meta.url);
+  const lire = async (changer) => {
+    const jeu = JSON.parse(readFileSync(cible));
+    changer(jeu);
+    const fichier = join(dossier, "jeu.ricochet");
+    writeFileSync(fichier, JSON.stringify(jeu));
+    return essayer([fichier]);
+  };
+  const rang = JSON.parse(readFileSync(cible)).programme.length;
+  const ajouter = (i) => (j) => j.programme.push(i);
+  for (const [changer, attendu] of [
+    [ajouter(["si", 1, [["fond", 1], ["bloc", 0, 0, 0, 1, 1, 1, 255]]]), `programme[${rang}][2][1], « bloc » attend 8 paramètres et en reçoit 7`],
+    [ajouter(["disque", "perdue", 1, 1, 1]), `programme[${rang}][1], la variable « perdue » n’est pas déclarée`],
+    [ajouter(["disque", ["max", 1], 1, 1, 1]), "« max » attend 2 valeurs et en reçoit 1"],
+    [ajouter(["texte", "Bonjour", 1, 1, 20, 1]), "demande la structure complète"],
+    [ajouter(["poser", "gauche", 1]), "« poser » change une variable déclarée"],
+    [(j) => (j.but = "a".repeat(130)), "Le champ « but » fait 130 signes, 100 au plus"],
+    [ajouter(["repeter", 120, [["repeter", 5, [["disque", 1, 1, 1, 1]]]]]), "de trop"],
+  ])
+    await assert.rejects(lire(changer), (e) => e.message.includes(attendu) || assert.fail(e.message));
+  assert.match((await lire(() => {})).lignes[1], /^Au plus \d+ dessins sur 512 et \d+ calculs/);
+  // Trois répétitions de plus que le plafond se comptent exactement.
+  const jeu = JSON.parse(readFileSync(cible)), base = (await mesurer(jeu)).dessins;
+  jeu.programme.push(...Array.from({ length: 515 - base }, () => ["disque", 1, 1, 1, 1]));
+  assert.equal((await mesurer(jeu)).dessins, 515);
+});
+
+test("Les paramètres annoncés dans les erreurs sont ceux du lecteur", () => {
+  const jeu = JSON.parse(readFileSync(new URL("exemples/cible.ricochet", import.meta.url)));
+  const images = { a: { largeur: 1, hauteur: 1, palette: [0], vues: ["0"] } };
+  const sons = { a: { onde: "douce", notes: [[0, 0.1, 440, 440, 1]] } };
+  const complet = { ...jeu, format: 3, joueurs: 1, images, sons, tables: { a: [0] } };
+  const premiers = { poser: [Object.keys(jeu.variables)[0]], si: [1, [], []], repeter: [2, []], texte: ["Mot"], image: ["a"], ecrire: ["a"], jouer: ["a"] };
+  for (const [modele, fiches] of [[jeu, INSTRUCTIONS], [complet, { ...INSTRUCTIONS, ...AJOUTS }]])
+    for (const [nom, [nombres]] of Object.entries(fiches))
+      for (let n = 1; n < 10; n++) {
+        const debut = premiers[nom] ?? [];
+        const args = [...debut, ...Array(10).fill(1)].slice(0, n);
+        const essai = () => construire({ ...modele, programme: [...modele.programme, [nom, ...args]] });
+        nombres.includes(n) ? essai() : assert.throws(essai, undefined, `${nom} ${n}`);
+      }
 });
