@@ -60,12 +60,12 @@ Un agent de code peut aussi l’envoyer pour toi, avec ton accord. Voir le [guid
 
 Une sélection des jeux du site, installée sur ton ordinateur. Une fois en place, tu joues sans connexion. Tes favoris et tes derniers jeux sont à un clic.
 
-Sur Mac, dix-huit jeux et trois mondes, 1,3 Go une fois installés. Sur Windows, neuf jeux et un monde. C’est une version d’essai, pas encore signée : Windows et ton Mac te préviendront à l’ouverture.
+Dix-huit jeux et trois mondes sur ton ordinateur, 1,3 Go une fois installés. C’est une version d’essai, pas encore signée : Windows et ton Mac te préviendront à l’ouverture.
 
-[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
+[![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6.2/Ricochet-Public-6.2-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
 
 <details>
-<summary>Ouvrir sur Windows · EXE · 59 Mo</summary>
+<summary>Ouvrir sur Windows · EXE · 843 Mo</summary>
 
 1. Ouvre le fichier .exe téléchargé. Ton navigateur peut te prévenir que l’installateur n’est pas signé.
 2. Si SmartScreen affiche « Windows a protégé votre ordinateur », vérifie la provenance du fichier. Si tu lui fais confiance, choisis « Informations complémentaires » puis « Exécuter quand même ».
@@ -81,7 +81,7 @@ Les promenades demandent Direct3D 11, niveau 11.0.
 SHA-256
 
 ```
-52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037
+664c556072badcb35ee361b598421c1c5f40232800b708819288de4c7aeed990
 ```
 
 </details>

@@ -60,12 +60,12 @@ A coding agent can also send it for you, once you agree. See the [publishing gui
 
 A selection of the games on the site, installed on your computer. Once it is installed, you can play without an internet connection. Your favorites and the games you played last are one click away.
 
-On Mac, eighteen games and three worlds, 1.3 GB once installed. On Windows, nine games and one world. It is a test version and is not signed yet, so Windows or your Mac will warn you when you open it.
+Eighteen games and three worlds on your computer, 1.3 GB once installed. It is a test version and is not signed yet, so Windows or your Mac will warn you when you open it.
 
-[![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
+[![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6.2/Ricochet-Public-6.2-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
 
 <details>
-<summary>Open on Windows · EXE · 59 MB</summary>
+<summary>Open on Windows · EXE · 843 MB</summary>
 
 1. Open the downloaded .exe. Your browser may warn you that the installer is unsigned.
 2. If SmartScreen says “Windows protected your PC”, check where the file came from. If you trust the download, choose More info, then Run anyway.
@@ -81,7 +81,7 @@ The walks require Direct3D 11, feature level 11.0.
 SHA-256
 
 ```
-52097d19872856744c178e855d8726affb14d6277de300fc20a589e6f4385037
+664c556072badcb35ee361b598421c1c5f40232800b708819288de4c7aeed990
 ```
 
 </details>
