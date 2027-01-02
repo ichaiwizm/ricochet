@@ -54,7 +54,7 @@ in vec3 vP; in vec3 vN; in float vAO; in float vBrut; out vec4 sortie;
 float relief(vec3 p){ p.y*=1.5; return texture(uB3,p*.11).r*.55+texture(uB3,p*.31).g*.26+texture(uB3,p*.93).r*.12+texture(uB3,p*2.7).g*.04; }
 void main(){
   vec3 N=normalize(vN), V=normalize(uOeil-vP); float dist=length(uOeil-vP); vec3 p=vP;
-  float e=.016+dist*.0009, h=relief(p); vec3 g=vec3(relief(p+vec3(e,0,0)),relief(p+vec3(0,e,0)),relief(p+vec3(0,0,e)))-h; g/=e;
+  float e=.016+dist*.0009, h=relief(p); vec3 g=vec3(relief(p+vec3(e,0.,0.)),relief(p+vec3(0.,e,0.)),relief(p+vec3(0.,0.,e)))-h; g/=e;
   vec3 n=normalize(N-.25*(g-dot(g,N)*N));
   float sens=hautLocal(p), haut=n.y*sens, b=texture(uB3,p*.07).r, b2=texture(uB3,p*.23).g;
   float st=texture(uB3,vec3(.13,p.y*.085+.05*b,.37)).r, st2=texture(uB3,vec3(p.xz*.01,p.y*.42+.12*b2)).g;
@@ -73,7 +73,7 @@ void main(){
   if(lac>.01){ vec2 q=p.xz*.55; float t=uTemps*.05; vec2 w=vec2(texture(uB2,q*.35+t).r,texture(uB2,q*.35-t*1.1+.4).g)*.35;
     float ca=1.-abs(texture(uB2,q*.42+w+t*.6).r*2.-1.), cb=1.-abs(texture(uB2,q*.57-w-t*.5).g*2.-1.); nl*=mix(1.,.45+3.4*pow(ca*cb,5.),lac); }
   float ao=vAO*vAO; vec3 am=ambiance(n)*ao;
-  am+=vec3(.05,.24,.27)*(1.-smoothstep(4.6,5.8,abs(p.y)))*smoothstep(4.,4.7,abs(p.y))*max(0.,-dot(n,vec3(sign(p.x)*.5,0,sign(p.z)*.5)))*1.2;
+  am+=vec3(.05,.24,.27)*(1.-smoothstep(4.6,5.8,abs(p.y)))*smoothstep(4.,4.7,abs(p.y))*max(0.,-dot(n,vec3(sign(p.x)*.5,0.,sign(p.z)*.5)))*1.2;
   vec3 col=c*(S*nl+am*.95);
   vec3 H=normalize(V+uSoleil); float a=rug*rug, d=max(dot(n,H),0.); d=d*d*(a*a-1.)+1.; float D=a*a/(PI*d*d); float F=.04+.96*pow(1.-max(dot(V,H),0.),5.);
   col+=S*nl*min(D*F*.25/max(.25,dot(n,V)),4.)*mix(.15,1.,mouille);
@@ -91,7 +91,7 @@ vec4 blocs(vec2 q,vec2 t,float jo,float px){ q/=t; float l=floor(q.y); q.x+=.5*m
   float j=1.-smoothstep(jo,jo+.008+px,m); vec2 bi=(step(.5,f)*2.-1.)*(1.-smoothstep(jo,jo+.02,d)); return vec4(j,hh(c+7.),bi); }
 void main(){
   vec3 N=normalize(vN), V=normalize(uOeil-vP), p=vP; float dist=length(uOeil-p), px=dist*.0006; int m=int(vAO*8.+.5);
-  vec3 W=abs(p.z)>abs(p.x)?vec3(0,0,sign(p.z)):vec3(sign(p.x),0,0); if(abs(p.y)>max(abs(p.x),abs(p.z))) W=vec3(0,sign(p.y),0);
+  vec3 W=abs(p.z)>abs(p.x)?vec3(0.,0.,sign(p.z)):vec3(sign(p.x),0.,0.); if(abs(p.y)>max(abs(p.x),abs(p.z))) W=vec3(0.,sign(p.y),0.);
   float h=dot(p,W)-4.5, sol=dot(N,W); vec3 A=abs(W.y)>.5?vec3(1,0,0):vec3(0,1,0), B=cross(W,A); vec2 q; vec3 tx,ty;
   if(abs(sol)>.6){ q=vec2(dot(p,A),dot(p,B)); tx=A; ty=B; } else { tx=normalize(cross(W,N)); vec3 lat=abs(dot(N,A))>abs(dot(N,B))?B:A; tx=lat; ty=W; q=vec2(dot(p,lat),h); }
   float b=texture(uB3,p*.09).r, b2=texture(uB3,p*.31).g, g=texture(uB3,p*1.3).r, g2=texture(uB3,p*3.7).g;
@@ -128,7 +128,7 @@ vec3 tombe(vec3 p,vec3 W){ float a=(uNe-aT)/.5; if(a<=0.) return aO; if(a>=1.) r
 export const villeV = NAIT + BLOC + /* glsl */`
 in vec3 aM; uniform mat4 viewMatrix, projectionMatrix; out vec3 vP, vN, vQ, vW; flat out vec4 vI; out vec2 vH;
 void main(){ vec3 U,W,q; float m=floor(aF.x/4.), f=floor(aF.x-m*4.); repere(f,U,W); coin(q); vP=tombe(aO+place(q,U,W),W);
-  vec3 n=aM; if(aF.z>0.&&n.z<.5) n=normalize(n*aS.z+vec3(0,0,min(aF.z,dot(abs(n.xy),aS.xy)))); vN=place(n,U,W); vW=W;
+  vec3 n=aM; if(aF.z>0.&&n.z<.5) n=normalize(n*aS.z+vec3(0.,0.,min(aF.z,dot(abs(n.xy),aS.xy)))); vN=place(n,U,W); vW=W;
   vQ=aM.z>.5?vec3(q.xy,-1.):abs(aM.x)>.5?vec3(q.y,q.z,aS.y):vec3(q.x,q.z,aS.x); vI=vec4(m,aF.w,aM.x+aM.y*2.,aS.z); vH=vec2(aD+q.z,q.z); gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.); }`;
 export const villeO = NAIT + BLOC + /* glsl */`uniform mat4 uProjOmbre; void main(){ vec3 U,W,q; float m=floor(aF.x/4.); repere(floor(aF.x-m*4.),U,W); coin(q); gl_Position=uProjOmbre*vec4(tombe(aO+place(q,U,W),W),1.); }`;
 export const villeF = COMMUN + /* glsl */`
@@ -208,10 +208,10 @@ void main(){ vec2 e=gl_FragCoord.xy/uTaille; float zi=dot(vP-uOeil,uAvant), zf=p
   vec2 ar=vec2(abs(q.x)-3.45,q.y-(q.x>0.?-2.4:2.4)); float dc=length(ar); float agit=exp(-max(0.,dc-.45)*1.35);
   float dd=dc+(texture(uB2,q*.16).r-.5)*1.1; n+=vec2(sign(q.x),1.)*ar/max(dc,.1)*cos(dd*9.-t*5.5)*agit*.33; n+=(texture(uB2,q*.9+t*vec2(.21,.13)).ba-.5)*agit*1.5;
   float dep=max(0.,zf-zi); float dv=dep*max(abs(dot(V,vec3(0,1,0))),.12);
-  vec3 N=normalize(vec3(n.x*.30,1.,n.y*.30)); if(s<0.) N=normalize(vec3(n.y*.30,-1.,n.x*.30)); bool dessous=dot(V,vec3(0,s,0))<0.; if(dessous) N=-N;
+  vec3 N=normalize(vec3(n.x*.30,1.,n.y*.30)); if(s<0.) N=normalize(vec3(n.y*.30,-1.,n.x*.30)); bool dessous=dot(V,vec3(0.,s,0.))<0.; if(dessous) N=-N;
   vec2 ec=(uVP*vec4(N.x,0.,N.z,0.)).xy; vec2 er=e+ec*.55*min(dv,1.)/max(zi,1.)*1.2; float zr=profA(er); if(zr<zi){ er=e; zr=zf; }
   float dr=max(0.,zr-zi); vec3 fond=textureLod(uOpaque,er,0.).rgb; float so=ombre(vP,vec3(0.,s,0.));
-  vec3 T=exp(-dr*vec3(.95,.17,.13)); vec3 diff=vec3(.012,.29,.36)*(uCSoleil*mix(.35,1.,so)*.26*max(s*uSoleil.y,.16)+ambiance(vec3(0,s,0))*.55);
+  vec3 T=exp(-dr*vec3(.95,.17,.13)); vec3 diff=vec3(.012,.29,.36)*(uCSoleil*mix(.35,1.,so)*.26*max(s*uSoleil.y,.16)+ambiance(vec3(0.,s,0.))*.55);
   vec3 col=fond*T+diff*(1.-exp(-dr*.85));
   float F=.02+.98*pow(1.-max(dot(N,V),0.),5.); vec3 R=reflect(-V,N); if(R.y*s<0.) R.y=-R.y*.5; vec3 rc=ciel(R);
   float pas=.16, l=.12; for(int i=0;i<22;i++){ l+=pas; pas*=1.14; vec3 p=vP+R*l; vec4 c=uVP*vec4(p,1.); vec2 u=c.xy/c.w*.5+.5; if(any(lessThan(u,vec2(0.)))||any(greaterThan(u,vec2(1.)))) break;
@@ -221,7 +221,7 @@ void main(){ vec2 e=gl_FragCoord.xy/uTaille; float zi=dot(vP-uOeil,uAvant), zf=p
   float m1=texture(uB2,(q-f*(ph-.5)*2.8)*.55+vec2(0.,t*.02)).r, m2=texture(uB2,(q-f*(ph2-.5)*2.8)*.55+.37).r; float mo=mix(m1,m2,abs(2.*ph-1.)); float fin=texture(uB2,q*1.7-f*t*.3).g;
   float ec1=smoothstep(.62,.95,agit*1.35+mo*.42+fin*.22-.06); float ec2=(1.-smoothstep(.0,.13,dv))*smoothstep(.45,.62,mo*.6+fin*.5);
   float sortieL=0.;
-  float ecume=clamp(ec1+ec2*.55+sortieL,0.,1.); col=mix(col,vec3(.90,.95,.97)*(uCSoleil*so*max(uSoleil.y*s,.18)*.75+ambiance(vec3(0,s,0))*.75),ecume*.92);
+  float ecume=clamp(ec1+ec2*.55+sortieL,0.,1.); col=mix(col,vec3(.90,.95,.97)*(uCSoleil*so*max(uSoleil.y*s,.18)*.75+ambiance(vec3(0.,s,0.))*.75),ecume*.92);
   float lit=1.-smoothstep(.53,.57,abs(q.x+2.4*sign(q.y))); if(bordC>(abs(q.y)>abs(q.x)?mix(4.25,s>0.?4.3:4.62,step(.5,lit)):4.25)) discard; sortie=vec4(col,smoothstep(0.,.03,dv)); }`;
 
 // ---------- bassins et canaux ----------

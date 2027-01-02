@@ -11,7 +11,7 @@ const SORTIES = /* glsl */`layout(location=0) out vec4 sortie; layout(location=1
 // ---------- pierre, tuiles, jardins : hachures et joints dessinés dans le plan de chaque face ----------
 const PLAN = /* glsl */`
 float hh(vec2 p){ p=fract(p*vec2(.1031,.1030)); p+=dot(p,p.yx+33.33); return fract((p.x+p.y)*p.x); }
-void plan(vec3 p,vec3 N,out vec2 q,out float h,out float sol){ vec3 W=abs(p.z)>abs(p.x)?vec3(0,0,sign(p.z)):vec3(sign(p.x),0,0); if(abs(p.y)>max(abs(p.x),abs(p.z))) W=vec3(0,sign(p.y),0);
+void plan(vec3 p,vec3 N,out vec2 q,out float h,out float sol){ vec3 W=abs(p.z)>abs(p.x)?vec3(0.,0.,sign(p.z)):vec3(sign(p.x),0.,0.); if(abs(p.y)>max(abs(p.x),abs(p.z))) W=vec3(0.,sign(p.y),0.);
   h=dot(p,W)-4.5; sol=dot(N,W); vec3 A=abs(W.y)>.5?vec3(1,0,0):vec3(0,1,0), B=cross(W,A); q=abs(sol)>.6?vec2(dot(p,A),dot(p,B)):vec2(dot(p,abs(dot(N,A))>abs(dot(N,B))?B:A),h); }
 float ligne(float v,float l,float e){ float d=abs(fract(v)-.5); return smoothstep(.5-l-e,.5-l,d); }
 float hachures(vec2 q,float pas,float px){ float w=(texture(uB2,q*.6).r-.5)*.12; float l=ligne((q.x+q.y*.75+w)/pas,.05,px/pas*1.3); return l*smoothstep(.54,.60,texture(uB2,q*.33+.2).g)*smoothstep(.35,.45,texture(uB2,vec2(floor((q.x+q.y*.75+w)/pas+.5)*.37,(q.y-q.x*.75)*.5)).r)*(1.-smoothstep(.10,.32,px/pas)); }
