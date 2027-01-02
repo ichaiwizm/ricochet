@@ -71,7 +71,7 @@ b0033c0ec6644f0ad2b7ca14266ce1d11814f29182a0da6d431dafa315bae210
 ## Paste this into your coding agent
 
 ```text
-Make an original, playable game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it, follow programmes/agent.md and programmes/README.md to set up the tools, create the game, check it with programmes/lire.mjs and show it to me. Without a display, give me the HTML file. In a plain chat, skip the repository and return one self-contained index.html that runs offline in a browser, with no external dependencies. Do not publish anything.
+Make an original game with a clear goal, controls, a win and a restart. My idea is a 3D drifting race. If you can write files and run commands, download https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip into a new folder, unzip it and follow programmes/agent.md from start to finish. Make a format 2 .ricochet file, the only format that can be published today, and tell me before you start if my idea needs another one. Play the game to the end, show it to me, then offer to publish it on Discover. Before sending, ask me to confirm the creator name and my rights to every asset, and remind me that the game, its file and that name will be public. Submit once, follow the result without resubmitting, give me the link to play and tell me how to update or remove the game. Never display my private key. In a plain chat with no file access, return one self-contained index.html that runs offline in a browser, with no external dependencies.
 ```
 
 <details>

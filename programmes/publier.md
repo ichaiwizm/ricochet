@@ -11,6 +11,8 @@ Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les co
 2. En une phrase, dis au joueur quoi faire. Confirme que tes ressources sont à toi ou libres de diffusion. Conserve les crédits nécessaires.
 3. Clique sur **Envoyer et publier après contrôle**. Le jeu apparaît dans **Mes jeux**. Ricochet joue, vérifie le programme, lit les textes et examine des images de la partie. Une capture sert de couverture.
 
+Le contrôle joue environ cinq secondes. Chaque dessin du fichier doit s’y afficher au moins deux fois, [voici comment s’y préparer](agent.md#2-créer).
+
 Un contrôle favorable rend le jeu jouable dans Découvrir. La mise à jour peut prendre une minute ou plus. Si une correction est nécessaire, lis le motif et renvoie la fiche ou le fichier corrigé. Un doute ou une panne laisse le jeu hors ligne. Une version déjà publiée reste disponible pendant la vérification d’une mise à jour.
 
 Le fichier et la fiche doivent tenir dans 256 Kio. Tu peux proposer dix jeux par heure. Les comptes d’une même connexion peuvent en proposer trente au total par heure. Le premier jeu accepté réserve ton pseudonyme à ton compte. Le format 3, les fichiers HTML, les images importées et les programmes JavaScript externes restent en dehors de ce service. Tu peux toujours [créer une partie locale](agent.md).

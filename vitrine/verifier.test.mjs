@@ -14,6 +14,12 @@ for(const [langue,fichier] of [["fr","README.md"],["en","README.en.md"]]){
     assert.equal(bloc?.replace(/refs\/heads\/essai[-a-z]*\.zip/,"refs/heads/main.zip"),modele);
     assert.ok(modele.includes("programmes/agent.md")&&modele.includes("index.html"));
     assert.ok(modele.includes("https://github.com/ichaiwizm/ricochet/archive/refs/heads/main.zip"));
+    // Le message conduit jusqu’au jeu en ligne sans contourner l’accord.
+    const attendus=langue==="en"
+      ? ["format 2","creator name","my rights","will be public","Submit once","without resubmitting","link to play","update or remove","Never display my private key"]
+      : ["format 2","pseudonyme","mes droits","seront publics","une seule fois","sans renvoyer","lien pour jouer","mettre à jour ou retirer","N’affiche jamais ma clé privée"];
+    for(const phrase of attendus)assert.ok(modele.includes(phrase),phrase);
+    assert.ok(modele.length<1300);
     assert.ok(message("L’été & les pommes",langue).includes("L’été & les pommes"));
   });
 }
@@ -85,4 +91,15 @@ test("Les deux entrées pour les agents mènent au même guide", () => {
       assert.ok(texte.includes(nom) && lire(nom).length);
     }
   }
+});
+test("Le guide de l’agent va de l’installation au retrait sans montrer de clé", () => {
+  const guide=lire("programmes/agent.md");
+  const etapes=["node --version","mon-jeu.ricochet","lire.mjs mon-jeu.ricochet apercu.html","Pose une seule question","--droits","ne renvoie","etat NUMERO","Mettre à jour","retirer NUMERO --confirmer","ne l’affiche pas"];
+  let rang=-1;
+  for(const etape of etapes){
+    const suivant=guide.indexOf(etape,rang+1);
+    assert.ok(suivant>rang,etape);
+    rang=suivant;
+  }
+  assert.ok(!/[A-Za-z0-9_-]{43}/.test(guide));
 });
