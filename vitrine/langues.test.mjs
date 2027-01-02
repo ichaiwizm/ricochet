@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
 const racine = new URL("../", import.meta.url);
-const jeux = { Catastrophes: "catastrophes/", "Salon de soin": "jeux/soin/soin/", Cube: "jeux/cube/cube/", Relais: "jeux/relais/relais/" };
+const jeux = { Catastrophes: "catastrophes/", "Salon de soin": "jeux/soin/soin/", Cube: "jeux/cube/cube/", Relais: "jeux/relais/relais/", Ruelle: "jeux/ruelle/scene/" };
 const lire = f => readFileSync(new URL(f, racine), "utf8");
 const formes = ["zero", "one", "two", "few", "many", "other"];
 function plat(o, avant = "", l = new Map()) {

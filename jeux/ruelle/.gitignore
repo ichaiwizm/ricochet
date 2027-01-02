@@ -1,0 +1,12 @@
+*.o
+*.d
+moteur-web/lecteur.*
+scene/lecteur.*
+scene/monde/*.bin
+scene/monde/*.webp
+scene/monde/*.jpg
+scene/sons/*.flac
+scene/musiques/*.flac
+telechargements/
+ruelle-*.gz
+__pycache__/

@@ -1,0 +1,1473 @@
+{
+ "version": 1,
+ "niveau": -11,
+ "heure": 18,
+ "ambiances": [
+  {
+   "son": "cigales-ete",
+   "variante": 1,
+   "ou": [
+    4.9,
+    -6,
+    8.2
+   ],
+   "heures": [
+    6,
+    20
+   ]
+  },
+  {
+   "son": "cigales-ete",
+   "variante": 2,
+   "ou": [
+    7.5,
+    -12.5,
+    7.4
+   ],
+   "gain": -2,
+   "heures": [
+    6,
+    20
+   ]
+  },
+  {
+   "son": "cigales-ete",
+   "variante": 1,
+   "ou": [
+    -10.5,
+    -19.5,
+    9.5
+   ],
+   "gain": -4,
+   "heures": [
+    6,
+    20
+   ]
+  },
+  {
+   "son": "mer-quai",
+   "variante": 1,
+   "ou": [
+    -6,
+    -50.3,
+    0.1
+   ]
+  },
+  {
+   "son": "mer-quai",
+   "variante": 2,
+   "ou": [
+    4,
+    -50.3,
+    0.1
+   ]
+  },
+  {
+   "son": "mer-quai",
+   "variante": 3,
+   "ou": [
+    14,
+    -50.3,
+    0.1
+   ]
+  },
+  {
+   "son": "mer-large",
+   "variante": 1,
+   "ou": [
+    -38,
+    -96,
+    0
+   ]
+  },
+  {
+   "son": "mer-large",
+   "variante": 2,
+   "ou": [
+    46,
+    -102,
+    0
+   ]
+  },
+  {
+   "son": "vent-plantes",
+   "variante": 1,
+   "ou": [
+    3.51,
+    -4.04,
+    7.76
+   ]
+  },
+  {
+   "son": "vent-plantes",
+   "variante": 2,
+   "ou": [
+    4.2,
+    -10.29,
+    6.8
+   ]
+  },
+  {
+   "son": "vent-plantes",
+   "variante": 1,
+   "ou": [
+    19.8,
+    -31.7,
+    6
+   ],
+   "gain": 4,
+   "portee": 30
+  },
+  {
+   "son": "chat-ronronne",
+   "ou": [
+    0.47,
+    -12.98,
+    5.55
+   ]
+  }
+ ],
+ "hasards": [
+  {
+   "son": "store-bambou",
+   "attente": [
+    7,
+    24
+   ],
+   "ou": [
+    [
+     -2.07,
+     -4.8,
+     8.62
+    ],
+    [
+     -1.79,
+     -12.49,
+     10.04
+    ],
+    [
+     0.17,
+     -26.29,
+     6.1
+    ]
+   ]
+  },
+  {
+   "son": "carillon-verre",
+   "attente": [
+    2.5,
+    11
+   ],
+   "ou": [
+    [
+     -1.63,
+     -4.79,
+     9.52
+    ]
+   ]
+  },
+  {
+   "son": "velo-sonnette",
+   "attente": [
+    70,
+    220
+   ],
+   "ou": [
+    [
+     -9,
+     -45,
+     2.2
+    ],
+    [
+     12,
+     -45,
+     2.2
+    ]
+   ],
+   "heures": [
+    7,
+    21.5
+   ],
+   "large": true
+  },
+  {
+   "son": "tasse-pose",
+   "attente": [
+    9,
+    40
+   ],
+   "ou": [
+    [
+     -1.25,
+     -27.1,
+     5.2
+    ],
+    [
+     -1.3,
+     -23.6,
+     5.2
+    ],
+    [
+     -2.9,
+     -25.1,
+     5.4
+    ]
+   ],
+   "heures": [
+    8,
+    22
+   ]
+  },
+  {
+   "son": "tasses-touchent",
+   "attente": [
+    25,
+    90
+   ],
+   "ou": [
+    [
+     -2.9,
+     -25.1,
+     5.4
+    ]
+   ],
+   "heures": [
+    8,
+    22
+   ]
+  },
+  {
+   "son": "cuillere",
+   "attente": [
+    20,
+    70
+   ],
+   "ou": [
+    [
+     -1.25,
+     -27.1,
+     5.2
+    ],
+    [
+     -1.3,
+     -23.6,
+     5.2
+    ]
+   ],
+   "heures": [
+    8,
+    22
+   ]
+  },
+  {
+   "son": "bols",
+   "attente": [
+    60,
+    180
+   ],
+   "ou": [
+    [
+     -3.4,
+     -25.6,
+     5.4
+    ]
+   ],
+   "heures": [
+    8,
+    22
+   ]
+  },
+  {
+   "son": "theiere",
+   "attente": [
+    70,
+    200
+   ],
+   "ou": [
+    [
+     -2.9,
+     -25.1,
+     5.4
+    ]
+   ],
+   "heures": [
+    8,
+    22
+   ]
+  },
+  {
+   "son": "the-verse",
+   "attente": [
+    75,
+    210
+   ],
+   "ou": [
+    [
+     -1.3,
+     -23.6,
+     5.2
+    ]
+   ],
+   "heures": [
+    8,
+    22
+   ]
+  },
+  {
+   "son": "chat-miaule",
+   "attente": [
+    50,
+    170
+   ],
+   "ou": [
+    [
+     0.67,
+     -3.31,
+     7.1
+    ],
+    [
+     1.92,
+     -7.96,
+     7.2
+    ]
+   ],
+   "gain": -4
+  },
+  {
+   "son": "chat-roucoule",
+   "attente": [
+    80,
+    240
+   ],
+   "ou": [
+    [
+     0.67,
+     -3.31,
+     7.1
+    ],
+    [
+     1.92,
+     -7.96,
+     7.2
+    ]
+   ]
+  },
+  {
+   "son": "train-loin",
+   "attente": [
+    240,
+    600
+   ],
+   "ou": [
+    [
+     -190,
+     -90,
+     6
+    ],
+    [
+     210,
+     -80,
+     6
+    ]
+   ],
+   "large": true
+  }
+ ],
+ "instants": [
+  {
+   "son": "sonnerie-passage",
+   "suit": "voiture-a",
+   "mouvement": 1,
+   "quand": [
+    0.8758
+   ],
+   "ou": [
+    1.3,
+    -33.6,
+    4.4
+   ],
+   "gain": -10,
+   "large": true
+  },
+  {
+   "son": "train-passe",
+   "suit": "voiture-a",
+   "mouvement": 1,
+   "quand": [
+    0.0202
+   ],
+   "ou": [
+    3.9,
+    -36.5,
+    2.6
+   ],
+   "gain": -25,
+   "large": true
+  }
+ ],
+ "pas": {
+  "foulee": [
+   0.568456,
+   0.568456
+  ],
+  "sols": [
+   {
+    "son": "pas-bois",
+    "x": [
+     -8.8,
+     -1.45
+    ],
+    "y": [
+     -18.9,
+     -10.3
+    ],
+    "z": [
+     5.7,
+     5.8
+    ]
+   },
+   {
+    "son": "pas-bois",
+    "x": [
+     -7.5,
+     -0.5
+    ],
+    "y": [
+     -31.3,
+     -20.7
+    ],
+    "z": [
+     4.36,
+     4.46
+    ]
+   },
+   {
+    "son": "pas-flaque",
+    "matieres": [
+     "eau"
+    ]
+   },
+   {
+    "son": "pas-ponton",
+    "matieres": [
+     "bois"
+    ]
+   },
+   {
+    "son": "pas-mousse",
+    "matieres": [
+     "feuillage"
+    ]
+   },
+   {
+    "son": "pas-terre",
+    "matieres": [
+     "terre"
+    ]
+   },
+   {
+    "son": "pas-mouille",
+    "x": [
+     0.9,
+     2.45
+    ],
+    "y": [
+     -4.6,
+     -1.7
+    ],
+    "z": [
+     6.5,
+     7.1
+    ]
+   },
+   {
+    "son": "pas-mouille",
+    "y": [
+     -50.5,
+     -48.4
+    ],
+    "z": [
+     1,
+     1.5
+    ]
+   },
+   {
+    "son": "pas-pierre",
+    "gain": -13
+   }
+  ]
+ },
+ "sons": {
+  "bols": {
+   "titre": "Des bols empilés",
+   "boucle": false,
+   "pascals": 0.25464,
+   "portee": 10,
+   "variantes": [
+    {
+     "fichier": "bols-1.flac",
+     "sha256": "cfeee6b045629e8a3109052ae74acb28a4dfaae2ab9ef9c719164170ca0f83b5",
+     "licence": "CC0 1.0",
+     "auteur": "kikuchiyo",
+     "source": "https://freesound.org/s/214191/"
+    },
+    {
+     "fichier": "bols-2.flac",
+     "sha256": "b13a794462c75e5f676871490b9aa3184b25ae4566eb8b9ad9bf768b5acedc4a",
+     "licence": "CC0 1.0",
+     "auteur": "RossBell",
+     "source": "https://freesound.org/s/389432/"
+    },
+    {
+     "fichier": "bols-3.flac",
+     "sha256": "0b0423bc6132b83466c41877704b1ac21e8814ab62985ee4f69902a6f742e638",
+     "licence": "CC0 1.0",
+     "auteur": "kikuchiyo",
+     "source": "https://freesound.org/s/214193/"
+    }
+   ]
+  },
+  "carillon-verre": {
+   "titre": "La clochette de verre",
+   "boucle": false,
+   "pascals": 0.19353,
+   "portee": 18,
+   "variantes": [
+    {
+     "fichier": "carillon-verre-1.flac",
+     "sha256": "ca919e1bf4693765ac46c770e7ff9c26679ae461f7780badaa971185de74deb1",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+    },
+    {
+     "fichier": "carillon-verre-2.flac",
+     "sha256": "7bcf3658fe365e2d5efd828f19f169530df348d65884df5dd9ff3d1a2f00d5c8",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+    },
+    {
+     "fichier": "carillon-verre-3.flac",
+     "sha256": "ff330c5958eae0550e77d35f11466562d95c6bafb3a1a32b85f5a261bafbf4a2",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+    },
+    {
+     "fichier": "carillon-verre-4.flac",
+     "sha256": "798cdebd1d447779998e7e3bdb10e5c544fb8abaabb1cd43b3a2166f0f8fe6b1",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/Designers-Choice-Collection-Bells"
+    }
+   ]
+  },
+  "chat-miaule": {
+   "titre": "La chatte miaule",
+   "boucle": false,
+   "pascals": 0.19128,
+   "portee": 18,
+   "variantes": [
+    {
+     "fichier": "chat-miaule-1.flac",
+     "sha256": "58f52930fd40f46ee5c81739414334cb32735dedb50eeacb37a1ccbc0392441e",
+     "licence": "CC0 1.0",
+     "auteur": "Department64",
+     "source": "https://freesound.org/s/64005/"
+    },
+    {
+     "fichier": "chat-miaule-2.flac",
+     "sha256": "6be79b7fbe0239a85f566d64cdc59f97c8148cde35da90f9fa16753bac27a0ed",
+     "licence": "CC0 1.0",
+     "auteur": "Department64",
+     "source": "https://freesound.org/s/64006/"
+    },
+    {
+     "fichier": "chat-miaule-3.flac",
+     "sha256": "b59aa4f829b74c1eccb714f82c002d0ce71d987769e46e32e8a7feab41ea9218",
+     "licence": "CC0 1.0",
+     "auteur": "Department64",
+     "source": "https://freesound.org/s/64008/"
+    },
+    {
+     "fichier": "chat-miaule-4.flac",
+     "sha256": "0bc394ad52bcec914c8618eefac892c3a713161949c9ceb6adb5913ae2312877",
+     "licence": "CC0 1.0",
+     "auteur": "Department64",
+     "source": "https://freesound.org/s/64009/"
+    },
+    {
+     "fichier": "chat-miaule-5.flac",
+     "sha256": "aa2c9a0f23cd160a6c032cbd8642929ecc4415e4c00fa117ef2a1b871388efe7",
+     "licence": "CC0 1.0",
+     "auteur": "Department64",
+     "source": "https://freesound.org/s/64010/"
+    },
+    {
+     "fichier": "chat-miaule-6.flac",
+     "sha256": "c2b10d38f722bb33314de72a872dfc2e1e5261d4ab7ff9de06290c66699119ad",
+     "licence": "CC0 1.0",
+     "auteur": "Department64",
+     "source": "https://freesound.org/s/64015/"
+    }
+   ]
+  },
+  "chat-ronronne": {
+   "titre": "La chatte ronronne",
+   "boucle": true,
+   "pascals": 0.04673,
+   "portee": 2.5,
+   "variantes": [
+    {
+     "fichier": "chat-ronronne-1.flac",
+     "sha256": "b0e39067a355dec8946ffec6eec8f9139167195f3b01531db83b150f1369952e",
+     "licence": "CC0 1.0",
+     "auteur": "jochen1988",
+     "source": "https://freesound.org/s/401825/"
+    },
+    {
+     "fichier": "chat-ronronne-2.flac",
+     "sha256": "83e35ba7867811af95f192c5c092a013c9ebbac15c9213b5a2a7b3675b21539c",
+     "licence": "CC0 1.0",
+     "auteur": "locontrario23",
+     "source": "https://freesound.org/s/395918/"
+    }
+   ]
+  },
+  "chat-roucoule": {
+   "titre": "La chatte salue d'un roulement",
+   "boucle": false,
+   "pascals": 0.12024,
+   "portee": 8,
+   "variantes": [
+    {
+     "fichier": "chat-roucoule-1.flac",
+     "sha256": "736c85a55571859e6a26f808ff66a93fb0a706cb8dea0e89b72cef23368df0cf",
+     "licence": "CC0 1.0",
+     "auteur": "jsbarrett",
+     "source": "https://freesound.org/s/200336/"
+    },
+    {
+     "fichier": "chat-roucoule-2.flac",
+     "sha256": "517c0daef2330949c12f8611339ace79a31d4eee9bbac0621ef4518abcd01e97",
+     "licence": "CC0 1.0",
+     "auteur": "jsbarrett",
+     "source": "https://freesound.org/s/200336/"
+    },
+    {
+     "fichier": "chat-roucoule-3.flac",
+     "sha256": "1a5ab748952c976eea8b2f023dc3b889a39d0ee1ed894faea4589b56cbe625b5",
+     "licence": "CC0 1.0",
+     "auteur": "jsbarrett",
+     "source": "https://freesound.org/s/200336/"
+    },
+    {
+     "fichier": "chat-roucoule-4.flac",
+     "sha256": "1373697677d738d8ccbfe7d66077292b9e6b831893c30b9c3bfbac1873308888",
+     "licence": "CC0 1.0",
+     "auteur": "jsbarrett",
+     "source": "https://freesound.org/s/200336/"
+    }
+   ]
+  },
+  "cigales-ete": {
+   "titre": "Les cigales du plein été",
+   "boucle": true,
+   "pascals": 0.2366,
+   "portee": 70,
+   "variantes": [
+    {
+     "fichier": "cigales-ete-1.flac",
+     "sha256": "bb853bbff24f3354d7564dfab507cbade44cd7530ef9402b78d690d9e68af9ec",
+     "licence": "CC0 1.0",
+     "auteur": "macdaddyno1",
+     "source": "https://freesound.org/s/321590/"
+    },
+    {
+     "fichier": "cigales-ete-2.flac",
+     "sha256": "286e9eb3408ccaa4748c0edb1e2bf1fad144126d035e47b60427fc4da83a3e73",
+     "licence": "CC0 1.0",
+     "auteur": "macdaddyno1",
+     "source": "https://freesound.org/s/321591/"
+    }
+   ]
+  },
+  "cuillere": {
+   "titre": "La cuillère dans la tasse",
+   "boucle": false,
+   "pascals": 0.32269,
+   "portee": 6,
+   "variantes": [
+    {
+     "fichier": "cuillere-1.flac",
+     "sha256": "77c6eeb5a35ce8af186ebdcf52a29db292fe60fbae262318c9f71fb7435fc599",
+     "licence": "CC0 1.0",
+     "auteur": "Glitchedtones",
+     "source": "https://freesound.org/s/322393/"
+    },
+    {
+     "fichier": "cuillere-2.flac",
+     "sha256": "b9e54194d3b101b0fbea5148ee0f6d6a686a0553cfc18b6e43ae2526fc534c9b",
+     "licence": "CC0 1.0",
+     "auteur": "Glitchedtones",
+     "source": "https://freesound.org/s/322393/"
+    },
+    {
+     "fichier": "cuillere-3.flac",
+     "sha256": "17cb0ea2880ce80b293b9d3e148a8ea24e161d9ced95429f94d68950d6f7730b",
+     "licence": "CC0 1.0",
+     "auteur": "Glitchedtones",
+     "source": "https://freesound.org/s/322393/"
+    },
+    {
+     "fichier": "cuillere-4.flac",
+     "sha256": "960ea3d3db3a822edd57e4bec9e1daf8d640cd38ff924c3aaeffe61dd52637e2",
+     "licence": "CC0 1.0",
+     "auteur": "Holly6674",
+     "source": "https://freesound.org/s/366205/"
+    }
+   ]
+  },
+  "mer-large": {
+   "titre": "La mer au large",
+   "boucle": true,
+   "pascals": 0.77217,
+   "portee": 120,
+   "variantes": [
+    {
+     "fichier": "mer-large-1.flac",
+     "sha256": "7eae79e1cf53ca63739746669003ecbbfef4bdf04533cc8ebc1bb43c05f75b85",
+     "licence": "Domaine public",
+     "auteur": "Satoshi Sugiyama",
+     "source": "https://archive.org/details/aporee_59490_68292"
+    },
+    {
+     "fichier": "mer-large-2.flac",
+     "sha256": "56c7da8130597c93fd73a6d10263020197c5c3ab510ee957c62119bfedee9e10",
+     "licence": "Domaine public",
+     "auteur": "Satoshi Sugiyama",
+     "source": "https://archive.org/details/aporee_59490_68292"
+    }
+   ]
+  },
+  "mer-quai": {
+   "titre": "L'eau contre le quai",
+   "boucle": true,
+   "pascals": 0.1619,
+   "portee": 25,
+   "variantes": [
+    {
+     "fichier": "mer-quai-1.flac",
+     "sha256": "4c452956210567f4d900fab16877543bd15c48ae6bc7992e2158fc38018c190f",
+     "licence": "Domaine public",
+     "auteur": "thomasmartinnutt",
+     "source": "https://archive.org/details/aporee_52727_60239"
+    },
+    {
+     "fichier": "mer-quai-2.flac",
+     "sha256": "d901bfd93517d9af1d81c1a17b94870a220d2db2508d0dcd8ae3607c7f8a9482",
+     "licence": "Domaine public",
+     "auteur": "thomasmartinnutt",
+     "source": "https://archive.org/details/aporee_52727_60239"
+    },
+    {
+     "fichier": "mer-quai-3.flac",
+     "sha256": "e149bf4ee6d2f8af1e898b89ba9501becb7a29cbf48a12bb37a9503c8f3a844b",
+     "licence": "CC0 1.0",
+     "auteur": "freesoundjon01",
+     "source": "https://freesound.org/s/323781/"
+    }
+   ]
+  },
+  "pas-bois": {
+   "titre": "Un pas de chausson sur le plancher",
+   "boucle": false,
+   "pascals": 0.33426,
+   "portee": 8,
+   "variantes": [
+    {
+     "fichier": "pas-bois-1.flac",
+     "sha256": "dc5d20b38f8809e3b048d5be22aa08cba8f71bd84b32cfdda4e97297438a70e8",
+     "licence": "CC0 1.0",
+     "auteur": "singingmonk02",
+     "source": "https://freesound.org/s/388518/"
+    },
+    {
+     "fichier": "pas-bois-2.flac",
+     "sha256": "98a73437ffcff97fcf0f30c89d52b1085cb794c4d6c48c5726675b2ec3ea0cd9",
+     "licence": "CC0 1.0",
+     "auteur": "singingmonk02",
+     "source": "https://freesound.org/s/388518/"
+    },
+    {
+     "fichier": "pas-bois-3.flac",
+     "sha256": "33d0dc4a2199fc363f24c266ed4f6f1598b430ad7cb95412b9c389a71ac670c0",
+     "licence": "CC0 1.0",
+     "auteur": "singingmonk02",
+     "source": "https://freesound.org/s/388518/"
+    },
+    {
+     "fichier": "pas-bois-4.flac",
+     "sha256": "5357b4ccc1d1dca6b2116d89340c19b360f3d0aa85fc9126a03f3bc1e1e50f36",
+     "licence": "CC0 1.0",
+     "auteur": "singingmonk02",
+     "source": "https://freesound.org/s/388518/"
+    },
+    {
+     "fichier": "pas-bois-5.flac",
+     "sha256": "d0fb6af7dff208f6f391bfb6ba8a14c1229f7002e26fb6ceeb9dacf318c43aeb",
+     "licence": "CC0 1.0",
+     "auteur": "singingmonk02",
+     "source": "https://freesound.org/s/388518/"
+    },
+    {
+     "fichier": "pas-bois-6.flac",
+     "sha256": "a7c481051632bca86411fc3ebc298c1d4924e71c7f92cfd3a67bdcd3626872fb",
+     "licence": "CC0 1.0",
+     "auteur": "singingmonk02",
+     "source": "https://freesound.org/s/388518/"
+    },
+    {
+     "fichier": "pas-bois-7.flac",
+     "sha256": "b8b0477739330ffd9061d266ec2f59ff662afb534b07cc90bd7296c2ff1e99a9",
+     "licence": "CC0 1.0",
+     "auteur": "singingmonk02",
+     "source": "https://freesound.org/s/388518/"
+    }
+   ]
+  },
+  "pas-flaque": {
+   "titre": "Un pas dans une flaque",
+   "boucle": false,
+   "pascals": 0.37064,
+   "portee": 9,
+   "variantes": [
+    {
+     "fichier": "pas-flaque-1.flac",
+     "sha256": "5a697ed226945025a2658766074b533433a7464797f2c9a8d218d3c0dde42b02",
+     "licence": "CC0 1.0",
+     "auteur": "hintringer",
+     "source": "https://freesound.org/s/249911/"
+    },
+    {
+     "fichier": "pas-flaque-2.flac",
+     "sha256": "22cc275787be99cb4a4849b679999bec433c3aa4fccd2497f5826042fc81acd7",
+     "licence": "CC0 1.0",
+     "auteur": "hintringer",
+     "source": "https://freesound.org/s/249911/"
+    },
+    {
+     "fichier": "pas-flaque-3.flac",
+     "sha256": "643217ce6a93d9df844e577ace61a0ea2e21ba12cdc457d0eb897cdc9b76619c",
+     "licence": "CC0 1.0",
+     "auteur": "hintringer",
+     "source": "https://freesound.org/s/249911/"
+    },
+    {
+     "fichier": "pas-flaque-4.flac",
+     "sha256": "bf67bc54b6190b18707c2d023b26aab5bb690e5ae7033f9b7068ae500120aa5d",
+     "licence": "CC0 1.0",
+     "auteur": "hintringer",
+     "source": "https://freesound.org/s/249911/"
+    },
+    {
+     "fichier": "pas-flaque-5.flac",
+     "sha256": "84462729450af31fb16ee00960996f08638538a61022c5fe7800d5b978dd9d45",
+     "licence": "CC0 1.0",
+     "auteur": "hintringer",
+     "source": "https://freesound.org/s/249911/"
+    },
+    {
+     "fichier": "pas-flaque-6.flac",
+     "sha256": "22d83e3e0149b9b2914be3f94fe00d6d9c14339a3ac31e43ab34b3361bf81285",
+     "licence": "CC0 1.0",
+     "auteur": "hintringer",
+     "source": "https://freesound.org/s/249911/"
+    }
+   ]
+  },
+  "pas-mouille": {
+   "titre": "Un pas sur la pierre mouillée",
+   "boucle": false,
+   "pascals": 0.31854,
+   "portee": 9,
+   "variantes": [
+    {
+     "fichier": "pas-mouille-1.flac",
+     "sha256": "e408a4d08b1145f97cc6fe005944c7ff8a81eeba850f8c7722944c3035ac88cc",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    },
+    {
+     "fichier": "pas-mouille-2.flac",
+     "sha256": "6ce631e8d157f64ca2ce362757f300f327e8640000e663136c3478275af1ecda",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    },
+    {
+     "fichier": "pas-mouille-3.flac",
+     "sha256": "2560b205265712f4dd67f89dda7b366e637e611c6a65a7f1e1c991dcce22dd0e",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    },
+    {
+     "fichier": "pas-mouille-4.flac",
+     "sha256": "93725ec5558d200304449a077fdb59b61473001f96c86d0bc21611b69c7b1fb0",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    },
+    {
+     "fichier": "pas-mouille-5.flac",
+     "sha256": "e60fb89514899e7e857221bbbb1938505e0f069cc8eddc65a7ee0f9c79085c34",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    },
+    {
+     "fichier": "pas-mouille-6.flac",
+     "sha256": "365a4e08e7b0e1f1125c788e743681cc1e1ba262ccb4aefa3a8e99858e21e1dd",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    },
+    {
+     "fichier": "pas-mouille-7.flac",
+     "sha256": "ae4f311749de52c419fca2be1aac274a1a2c3931f489b59f3e059e089b8b4437",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    },
+    {
+     "fichier": "pas-mouille-8.flac",
+     "sha256": "1ce315f9dcd329765a9d77bbfc126c355f62695f6f689ffc6746b27ca34065c1",
+     "licence": "CC0 1.0",
+     "auteur": "WarcakeStudios",
+     "source": "https://freesound.org/s/173596/"
+    }
+   ]
+  },
+  "pas-mousse": {
+   "titre": "Un pas sur la mousse",
+   "boucle": false,
+   "pascals": 0.07324,
+   "portee": 6,
+   "variantes": [
+    {
+     "fichier": "pas-mousse-1.flac",
+     "sha256": "6d3f87ec72bed694b6026fbefb32732062e7f3342423dd80758dfc123fb59415",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-mousse-2.flac",
+     "sha256": "1e21b8b1ccb149bb6a91293d611ba59179ae7c73a640a8ea9cdc173c96459b64",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-mousse-3.flac",
+     "sha256": "67ebabd10c5502f6dd9086ff5c3e738a8904295112de57f1ab1bba62ad8400c1",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-mousse-4.flac",
+     "sha256": "249609ac39ac37af92a8f69687a24ad12233f39acca7a832eac5a8126dcbe9de",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-mousse-5.flac",
+     "sha256": "32b2b8d6d392689778515b85d7d5e08168f3d07caa0071eda6cd045b0b7cc50f",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-mousse-6.flac",
+     "sha256": "678f409f6a6c466da10d7d5419bab8c2141eefd311366b3f419a6a125c119dc1",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-mousse-7.flac",
+     "sha256": "2e1b8aa256b8a0154163c522f7a2b524354614efcb0172f38fbf2ad3a1d0f626",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-mousse-8.flac",
+     "sha256": "1af06b1a1f4ee2e692fabe4f783f7a582062338de4dd9fbd3404326060d14f5e",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    }
+   ]
+  },
+  "pas-pierre": {
+   "titre": "Un pas sur la pierre",
+   "boucle": false,
+   "pascals": 1.33989,
+   "portee": 12,
+   "variantes": [
+    {
+     "fichier": "pas-pierre-1.flac",
+     "sha256": "8b01d2f120bdd034ea44306d56256b157eb95b62e5b6816c5ee8a9a487a7216d",
+     "licence": "CC0 1.0",
+     "auteur": "callumgrgbrrgbrvb",
+     "source": "https://freesound.org/s/431902/"
+    },
+    {
+     "fichier": "pas-pierre-2.flac",
+     "sha256": "9bab14a0bb552b884a16d291aee607ccd59fcc32c84f15f2517619f709885dd1",
+     "licence": "CC0 1.0",
+     "auteur": "callumgrgbrrgbrvb",
+     "source": "https://freesound.org/s/431902/"
+    },
+    {
+     "fichier": "pas-pierre-3.flac",
+     "sha256": "7a6af6c8d39351c53a5c2aad37b82588d32e7eb34d0d9c2a685f35ab90edb458",
+     "licence": "CC0 1.0",
+     "auteur": "callumgrgbrrgbrvb",
+     "source": "https://freesound.org/s/431902/"
+    },
+    {
+     "fichier": "pas-pierre-4.flac",
+     "sha256": "1e2ff961955adf7976ce6981778a81bbb04f6eed758d41859d67e8c9fe84c8f5",
+     "licence": "CC0 1.0",
+     "auteur": "callumgrgbrrgbrvb",
+     "source": "https://freesound.org/s/431902/"
+    },
+    {
+     "fichier": "pas-pierre-5.flac",
+     "sha256": "24ab77fb99070c2aff5585d3d7c0a6b5bc1778176f20d7d13f0730d80e30acdb",
+     "licence": "CC0 1.0",
+     "auteur": "callumgrgbrrgbrvb",
+     "source": "https://freesound.org/s/431902/"
+    }
+   ]
+  },
+  "pas-ponton": {
+   "titre": "Un pas sur les planches du ponton",
+   "boucle": false,
+   "pascals": 0.16972,
+   "portee": 16,
+   "variantes": [
+    {
+     "fichier": "pas-ponton-1.flac",
+     "sha256": "007de639be75dc356419277a03e6f307ade152d4bea19b3b9ba0b94201139dde",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-2.flac",
+     "sha256": "ce242c505023942cfa82b281b17a6017d6df866dd32e60a0c0bc275866823c02",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-3.flac",
+     "sha256": "9e678307bb93d7fe0a2ebae0c24f47d8bed703002f52e629d9a7a782f086af50",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-4.flac",
+     "sha256": "4eeaf65b75b3100f8f2e56f5a7c674ea8e12be03d6d5ec2c3dbf3ad61052d069",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-5.flac",
+     "sha256": "779aebd7e4ef11bf3905317e8ac6484dd8983c44a83b60b1a6a4d592fa52ad53",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-6.flac",
+     "sha256": "1cfe4755c873b9e08cfcb170991f58e10d6a1e15b2b90e7aa4cea62aa94d9f35",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-7.flac",
+     "sha256": "ac76e98f690fac4d7f3d967d6907ddea6a6e55dd66c01841e808ec437476d8b0",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-8.flac",
+     "sha256": "5ef5bf2446d4196ae321c8a1608485dd5543bb9a5253f8bb42dff0c42fd40a7a",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    },
+    {
+     "fichier": "pas-ponton-9.flac",
+     "sha256": "ff8ecc6c9437744511d7ffcb82abf9da20546902be1df19be5f415c0c05bd2c5",
+     "licence": "CC0 1.0",
+     "auteur": "Nicholas A. Judy",
+     "source": "https://archive.org/details/designers-choice-complete"
+    }
+   ]
+  },
+  "pas-terre": {
+   "titre": "Un pas sur la terre et le gravier",
+   "boucle": false,
+   "pascals": 0.101,
+   "portee": 8,
+   "variantes": [
+    {
+     "fichier": "pas-terre-1.flac",
+     "sha256": "60d1a2c26b112fb98bd8fa4ba49a0cbfc83d25ee07e7d0c7955ab0873def5b7e",
+     "licence": "CC0 1.0",
+     "auteur": "monte32",
+     "source": "https://freesound.org/s/353799/"
+    },
+    {
+     "fichier": "pas-terre-2.flac",
+     "sha256": "f281a31c8671031b0d3bbd73e0a8c56ab80c4eae0f5a20186cc14a3b4f0af70a",
+     "licence": "CC0 1.0",
+     "auteur": "monte32",
+     "source": "https://freesound.org/s/353799/"
+    },
+    {
+     "fichier": "pas-terre-3.flac",
+     "sha256": "953853efab35dfea1a25946f9ad5696953d9ed1b555282999ffc12071755e830",
+     "licence": "CC0 1.0",
+     "auteur": "monte32",
+     "source": "https://freesound.org/s/353799/"
+    },
+    {
+     "fichier": "pas-terre-4.flac",
+     "sha256": "a662c1559b52582861f08d7fda05df7be740706c15f66683a12e46d67cfa2514",
+     "licence": "CC0 1.0",
+     "auteur": "monte32",
+     "source": "https://freesound.org/s/353799/"
+    },
+    {
+     "fichier": "pas-terre-5.flac",
+     "sha256": "09170b69c0949353018fc1b87ff2ae2c7d85f7ea48ea1f098995c2afee7cb315",
+     "licence": "CC0 1.0",
+     "auteur": "monte32",
+     "source": "https://freesound.org/s/353799/"
+    },
+    {
+     "fichier": "pas-terre-6.flac",
+     "sha256": "6bcd7910aa4f98f5a82067369aea58831fca312fb1ea275876fccb1a4fd397de",
+     "licence": "CC0 1.0",
+     "auteur": "monte32",
+     "source": "https://freesound.org/s/353799/"
+    }
+   ]
+  },
+  "sonnerie-passage": {
+   "titre": "La sonnerie annonce un train",
+   "boucle": false,
+   "pascals": 1.01768,
+   "portee": 140,
+   "variantes": [
+    {
+     "fichier": "sonnerie-passage-1.flac",
+     "sha256": "22ba2b18af56d130c634724824ad320997b98ac96b14951a6b92ed27fef5bf74",
+     "licence": "Domaine public",
+     "auteur": "lesniknn",
+     "source": "https://archive.org/details/aporee_32961_37865"
+    }
+   ]
+  },
+  "store-bambou": {
+   "titre": "Le vent dans un store",
+   "boucle": false,
+   "pascals": 0.12356,
+   "portee": 9,
+   "variantes": [
+    {
+     "fichier": "store-bambou-1.flac",
+     "sha256": "d7e4962ab7ed43ea903054e47503244822788874b2d81e80a12260b61ef952bc",
+     "licence": "Domaine public",
+     "auteur": "daytondaft@...",
+     "source": "https://archive.org/details/aporee_16608_19297"
+    },
+    {
+     "fichier": "store-bambou-2.flac",
+     "sha256": "a060758d2902a44af3a5278fb44fb595c614df816d6231af5c79bb3323913a9d",
+     "licence": "Domaine public",
+     "auteur": "daytondaft@...",
+     "source": "https://archive.org/details/aporee_16608_19297"
+    },
+    {
+     "fichier": "store-bambou-3.flac",
+     "sha256": "b92069c0133ce965c74a01a30789b993bf3af12ef35fabd4304d3093fd0cf971",
+     "licence": "Domaine public",
+     "auteur": "daytondaft@...",
+     "source": "https://archive.org/details/aporee_16608_19297"
+    },
+    {
+     "fichier": "store-bambou-4.flac",
+     "sha256": "b1cd6d3d548e4f1e2cb7558c30554d95667cd28d037dd2faa2c4bacbdc176259",
+     "licence": "Domaine public",
+     "auteur": "daytondaft@...",
+     "source": "https://archive.org/details/aporee_16608_19297"
+    },
+    {
+     "fichier": "store-bambou-5.flac",
+     "sha256": "5feecb863c9aca8dfda1d0382db9c26d7132f6dabb7b29ead92ea6f8ec0ca745",
+     "licence": "Domaine public",
+     "auteur": "daytondaft@...",
+     "source": "https://archive.org/details/aporee_16608_19297"
+    },
+    {
+     "fichier": "store-bambou-6.flac",
+     "sha256": "04505989f63b0eab1723b6ef23469a602088268efb14c0bbbe27c89d38f86990",
+     "licence": "Domaine public",
+     "auteur": "daytondaft@...",
+     "source": "https://archive.org/details/aporee_16608_19297"
+    }
+   ]
+  },
+  "tasse-pose": {
+   "titre": "Une tasse posée sur le bois",
+   "boucle": false,
+   "pascals": 0.28246,
+   "portee": 7,
+   "variantes": [
+    {
+     "fichier": "tasse-pose-1.flac",
+     "sha256": "a04345c2036e1004a000e4ff52984351090fdcf2ab07f16f56df9adfd97e43cd",
+     "licence": "CC0 1.0",
+     "auteur": "13GPanska_Nalevajko_Filip",
+     "source": "https://freesound.org/s/377500/"
+    },
+    {
+     "fichier": "tasse-pose-2.flac",
+     "sha256": "39f71e00e859acc1c6c2a0e025be52fef1fd2d1bdb5fb9c35e83c7bdf0d01943",
+     "licence": "CC0 1.0",
+     "auteur": "14FPanskaKremenakova_Marie",
+     "source": "https://freesound.org/s/418523/"
+    },
+    {
+     "fichier": "tasse-pose-3.flac",
+     "sha256": "b06c13fc273cca8bbe4212c692ab7842c1983e023f612bd9bdc85f39bb0c06d8",
+     "licence": "CC0 1.0",
+     "auteur": "14FPanskaKremenakova_Marie",
+     "source": "https://freesound.org/s/418523/"
+    },
+    {
+     "fichier": "tasse-pose-4.flac",
+     "sha256": "8cd9f8ef5f58c0e4bafc772d6ba5c4ce4f138d1b557820789fed0f22cb266960",
+     "licence": "CC0 1.0",
+     "auteur": "thumpmonk",
+     "source": "https://freesound.org/s/60470/"
+    }
+   ]
+  },
+  "tasses-touchent": {
+   "titre": "Deux tasses se touchent",
+   "boucle": false,
+   "pascals": 0.42974,
+   "portee": 9,
+   "variantes": [
+    {
+     "fichier": "tasses-touchent-1.flac",
+     "sha256": "9719fd9a1d4ba8dd1aed2dd924bada6c18ddae2941966e9b1913f73e6f9db213",
+     "licence": "CC0 1.0",
+     "auteur": "tlcolbe",
+     "source": "https://freesound.org/s/406717/"
+    },
+    {
+     "fichier": "tasses-touchent-2.flac",
+     "sha256": "aeba19ac5fb75735c0b0116515895544d1e0e7f22bed935d4a783809fe16d694",
+     "licence": "CC0 1.0",
+     "auteur": "tlcolbe",
+     "source": "https://freesound.org/s/406718/"
+    },
+    {
+     "fichier": "tasses-touchent-3.flac",
+     "sha256": "7d4a731a2b96962930177adc3deb7000f803b4389c749513c74cc5e424d23c90",
+     "licence": "CC0 1.0",
+     "auteur": "tlcolbe",
+     "source": "https://freesound.org/s/406722/"
+    },
+    {
+     "fichier": "tasses-touchent-4.flac",
+     "sha256": "b9972f18b9f403cc4086536bef13ac931b9e29aac78bc06ba495c28ec24cd57a",
+     "licence": "CC0 1.0",
+     "auteur": "thumpmonk",
+     "source": "https://freesound.org/s/60475/"
+    }
+   ]
+  },
+  "the-verse": {
+   "titre": "Le thé coule dans la tasse",
+   "boucle": false,
+   "pascals": 0.18005,
+   "portee": 5,
+   "variantes": [
+    {
+     "fichier": "the-verse-1.flac",
+     "sha256": "1c7b1b6a163465f68653dad2c2784b90b4efdc055f9217bc6bfcd853c95e0fa3",
+     "licence": "CC0 1.0",
+     "auteur": "RTFS",
+     "source": "https://freesound.org/s/180453/"
+    },
+    {
+     "fichier": "the-verse-2.flac",
+     "sha256": "c1d0b2ade60d4456cc1b99e12ba3e0f318c7b2b2a6098b6cefa02417eed5d7d9",
+     "licence": "CC0 1.0",
+     "auteur": "mdayalan",
+     "source": "https://freesound.org/s/240125/"
+    }
+   ]
+  },
+  "theiere": {
+   "titre": "Le couvercle de la théière",
+   "boucle": false,
+   "pascals": 0.09269,
+   "portee": 6,
+   "variantes": [
+    {
+     "fichier": "theiere-1.flac",
+     "sha256": "ded9f30741ca6025c19e26392715129c0c3e342624c61847c59d3ed120c89b75",
+     "licence": "CC0 1.0",
+     "auteur": "meggiepie",
+     "source": "https://freesound.org/s/389685/"
+    },
+    {
+     "fichier": "theiere-2.flac",
+     "sha256": "794b0a2a1db0b3a46bf19329d134f14ffc9594ce5bd5c7cf0a7a1ae2d97ae410",
+     "licence": "CC0 1.0",
+     "auteur": "meggiepie",
+     "source": "https://freesound.org/s/389685/"
+    }
+   ]
+  },
+  "train-loin": {
+   "titre": "Le train de la côte, au loin",
+   "boucle": false,
+   "pascals": 5.71206,
+   "portee": 400,
+   "variantes": [
+    {
+     "fichier": "train-loin-1.flac",
+     "sha256": "17d48da2f15ebd764af8c86f45c9f510d45ecd71d503d9081a39300d06534569",
+     "licence": "Domaine public",
+     "auteur": "thomasmartinnutt",
+     "source": "https://archive.org/details/aporee_61716_70995"
+    },
+    {
+     "fichier": "train-loin-2.flac",
+     "sha256": "80cfb369ffb1647bf03023f059ad829cb08a2379ed284671997610872ca8fe43",
+     "licence": "Domaine public",
+     "auteur": "thomasmartinnutt",
+     "source": "https://archive.org/details/aporee_61716_70995"
+    },
+    {
+     "fichier": "train-loin-3.flac",
+     "sha256": "27f3038926ab1a4ec5a6d8e35545668807b8ee4c6a0128aa94683739be39a977",
+     "licence": "CC0 1.0",
+     "auteur": "simgo",
+     "source": "https://freesound.org/s/380681/"
+    }
+   ]
+  },
+  "train-passe": {
+   "titre": "Le train passe au bas de la rue",
+   "boucle": false,
+   "pascals": 10.73466,
+   "portee": 300,
+   "variantes": [
+    {
+     "fichier": "train-passe-1.flac",
+     "sha256": "a1ba55f9e5d4f1730fc616bc3ce8e2f5f6a1c9a7947b9e850bb91d6d5bbcb9c4",
+     "licence": "CC0 1.0",
+     "auteur": "simgo",
+     "source": "https://freesound.org/s/380685/"
+    },
+    {
+     "fichier": "train-passe-2.flac",
+     "sha256": "73afe71fae3b75beb74639c80f266b14675c81789ec1ed70be5ed4f36c0a3ae3",
+     "licence": "CC0 1.0",
+     "auteur": "simgo",
+     "source": "https://freesound.org/s/380682/"
+    }
+   ]
+  },
+  "velo-sonnette": {
+   "titre": "Une sonnette de vélo",
+   "boucle": false,
+   "pascals": 0.76503,
+   "portee": 70,
+   "variantes": [
+    {
+     "fichier": "velo-sonnette-1.flac",
+     "sha256": "cb3bcac196956feb9f2c8235e537f15f7b055969d120dacfefd5ecd53b6b375e",
+     "licence": "CC0 1.0",
+     "auteur": "RutgerMuller",
+     "source": "https://freesound.org/s/364806/"
+    },
+    {
+     "fichier": "velo-sonnette-2.flac",
+     "sha256": "1238b653f9b871aec7ba3678893bae2bd0dcc005318f0fe4f32eb848f096d86a",
+     "licence": "CC0 1.0",
+     "auteur": "RutgerMuller",
+     "source": "https://freesound.org/s/364806/"
+    },
+    {
+     "fichier": "velo-sonnette-3.flac",
+     "sha256": "37fd378fea09c4053146a42d386427e32281a022d07919fd41d246410511614e",
+     "licence": "CC0 1.0",
+     "auteur": "RutgerMuller",
+     "source": "https://freesound.org/s/364806/"
+    },
+    {
+     "fichier": "velo-sonnette-4.flac",
+     "sha256": "b3970116c8ab61cfe57e95f598be187d068cdd377a0fb2bcf57af4f609d6a9fa",
+     "licence": "CC0 1.0",
+     "auteur": "RutgerMuller",
+     "source": "https://freesound.org/s/364806/"
+    }
+   ]
+  },
+  "vent-plantes": {
+   "titre": "Le vent dans les feuilles",
+   "boucle": true,
+   "pascals": 0.0438,
+   "portee": 14,
+   "variantes": [
+    {
+     "fichier": "vent-plantes-1.flac",
+     "sha256": "5aeaae76f85a992d3e0d05be14546b0f7c345df2d0c71264bee3ca472ec4df40",
+     "licence": "CC0 1.0",
+     "auteur": "Iamgiorgio",
+     "source": "https://freesound.org/s/371719/"
+    },
+    {
+     "fichier": "vent-plantes-2.flac",
+     "sha256": "bf701a4d43550b5101e92720a65790c13b3b2bec7c90c215dcf7374dcfe3c89f",
+     "licence": "CC0 1.0",
+     "auteur": "Iamgiorgio",
+     "source": "https://freesound.org/s/371719/"
+    }
+   ]
+  }
+ }
+}

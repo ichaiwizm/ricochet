@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./visite.css">
+<title data-texte="nom">La ruelle du port</title>
+</head>
+<body>
+<canvas id="vue" tabindex="0" data-etiquette="vue" aria-label="La ruelle du port"></canvas>
+<div id="barre" hidden>
+<button id="pause" data-etiquette="barre.pauseEtCommandes" data-texte="barre.pause">Pause</button>
+<span></span>
+<button id="son" aria-pressed="false" data-texte="barre.sonCoupe" hidden>Son coupé</button>
+<button id="plein" data-texte="barre.plein" hidden>Plein écran</button>
+</div>
+<p id="aide" role="status" hidden></p>
+<div id="attente" role="status"><div><strong data-texte="ouverture.debut">Ouverture</strong><progress max="1"></progress><p></p><a href="../" data-texte="ouverture.retour" hidden>Retour</a></div></div>
+<script src="./langues/fr.js"></script><script src="./langues/en.js"></script><script src="./langues/langue.js"></script>
+<script src="./commandes.js"></script>
+<script type="module" src="./visite.js"></script>
+</body></html>

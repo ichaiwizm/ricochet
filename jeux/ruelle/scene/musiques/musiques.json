@@ -1,0 +1,59 @@
+{
+ "frequence": 48000,
+ "morceaux": [
+  {
+   "titre": "Fenêtres allumées",
+   "fichier": "fenetres-allumees.flac",
+   "sha256": "3423c1485e86835a1e28a4165564ef757fc0805e9d1ffc429d9c36d19b44c2f7",
+   "images": 7406725,
+   "licence": "Création originale, instruments CC0 1.0",
+   "source": "outils/village-marees/musique/partitions.py",
+   "fins": {
+    "fichier": "fenetres-allumees-fins.flac",
+    "sha256": "252df1c27e42053ddcd90cef0c1f922cce8a0dd23e34dd6321df870149143217",
+    "sorties": [
+     {
+      "a": 651695,
+      "depuis": 0,
+      "images": 357684
+     },
+     {
+      "a": 1338489,
+      "depuis": 357684,
+      "images": 330281
+     },
+     {
+      "a": 1999472,
+      "depuis": 687965,
+      "images": 330917
+     },
+     {
+      "a": 2663194,
+      "depuis": 1018882,
+      "images": 331056
+     },
+     {
+      "a": 3329512,
+      "depuis": 1349938,
+      "images": 330858
+     },
+     {
+      "a": 4668417,
+      "depuis": 1680796,
+      "images": 331028
+     },
+     {
+      "a": 5341305,
+      "depuis": 2011824,
+      "images": 331126
+     },
+     {
+      "a": 6016101,
+      "depuis": 2342950,
+      "images": 331638
+     }
+    ]
+   }
+  }
+ ]
+}

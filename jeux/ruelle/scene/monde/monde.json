@@ -1,0 +1,27 @@
+{
+  "nom": "La ruelle du port",
+  "dit": "Des marches de pierre qui descendent vers le train et la mer",
+  "entree": "promenade",
+  "rendu": "rivage",
+  "format": "rivage",
+  "offre": ["sol", "obstacles", "sons"],
+  "mecanique": "explorer",
+  "ordre": 240,
+  "musique": [
+    {"morceau": "jour-de-marche", "heures": [6, 17]},
+    {"morceau": "fenetres-allumees", "heures": [17, 6]}
+  ],
+  "ambiance": 1,
+  "accueil": {
+    "position": [-0.27, -2.88, 6.88],
+    "cap": -92.180298,
+    "site": -9.120935,
+    "champ": 46,
+    "suivi": {
+      "nom": "sayo",
+      "mobile": 2,
+      "oeil": [0.9811, 0.0155, 8.62],
+      "orientation": -91.4
+    }
+  }
+}

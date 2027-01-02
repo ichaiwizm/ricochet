@@ -8,6 +8,7 @@ export const PAGES={
   catastrophes:{chemin:"catastrophes/catastrophes.html",titre:"Catastrophes · Ricochet",phrase:"Cinq météores pour abattre la tour rouge. Five meteors to bring down a cardboard city."},
   relais:{chemin:"relais/relais.html",titre:"Le relais des toits · The Rooftop Relay",phrase:"Cours sur les toits et rallume le phare. Race over the rooftops and relight the lighthouse."},
   village:{chemin:"village/visite.html",titre:"Le Village des marées · Ricochet",phrase:"Visite un port à pied ou à vélo, jusqu’à la nuit. Roam a harbour on foot or by bike until nightfall."},
+  ruelle:{chemin:"ruelle/visite.html",titre:"La ruelle du port · The Harbour Lane",phrase:"Descends la ruelle avec Sayo, jusqu’à l’eau. Walk Sayo down the stone lane to the water."},
   marteau:{chemin:"marteau/marteau.html",titre:"Le marteau · The Hammer",phrase:"Plante, arrache, fends. Nail, pry, split. Every blow answers back."},
   soin:{chemin:"soin/soin.html",titre:"Le salon de soin · The Spa",phrase:"Fais mousser puis rince, au bout des doigts. Lather up, then rinse, at your fingertips."},
   cube:{chemin:"cube/cube.html",titre:"L’île-cube · The Cube Island",phrase:"Tourne la maquette et suis le cours de l’eau. Turn the model and follow the stream."},

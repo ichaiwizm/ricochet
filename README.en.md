@@ -8,13 +8,17 @@ Free games and little 3D worlds to play right in your browser. No account, nothi
 
 **[Catastrophes](https://ichaiwizm.github.io/ricochet/catastrophes/catastrophes.html?jouer=premier-caillou&lang=en)** · Five meteors to bring down the red tower. Win a challenge, then send it to a friend with your score to beat.
 
-| The Rooftop Relay | Le Village des marées | The Hammer | The Spa |
-|---|---|---|---|
-| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) |
+| The Rooftop Relay | Le Village des marées | The Harbour Lane |
+|---|---|---|
+| [![The Rooftop Relay](images/vignettes/relais.webp)](https://ichaiwizm.github.io/ricochet/relais/relais.html?lang=en) | [![Le Village des marées](images/vignettes/village.webp)](https://ichaiwizm.github.io/ricochet/village/visite.html?lang=en) | [![The Harbour Lane](images/vignettes/ruelle.webp)](https://ichaiwizm.github.io/ricochet/ruelle/visite.html?lang=en) |
 
-| The Cube Island | Les îles de verre | La poste de poche | Le mouvement |
-|---|---|---|---|
-| [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) | [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
+| The Hammer | The Spa | The Cube Island |
+|---|---|---|
+| [![The Hammer](images/vignettes/marteau.webp)](https://ichaiwizm.github.io/ricochet/marteau/marteau.html?lang=en) | [![The Spa](images/vignettes/soin.webp)](https://ichaiwizm.github.io/ricochet/soin/soin.html?lang=en) | [![The Cube Island](images/vignettes/jardins.webp)](https://ichaiwizm.github.io/ricochet/cube/cube.html?lang=en) |
+
+| Les îles de verre | La poste de poche | Le mouvement |
+|---|---|---|
+| [![Les îles de verre](images/vignettes/estuaire.webp)](https://ichaiwizm.github.io/ricochet/promenades/estuaire.html?lieu=estuaire&lang=en) | [![La poste de poche](images/vignettes/postier.webp)](https://ichaiwizm.github.io/ricochet/promenades/postier.html?lieu=postier&lang=en) | [![Le mouvement](images/vignettes/rouages.webp)](https://ichaiwizm.github.io/ricochet/promenades/rouages.html?lieu=rouages&lang=en) |
 
 | Hush | Col de braise | L’averse des bains | Perles jumelles |
 |---|---|---|---|
@@ -103,6 +107,8 @@ To explore **The Cube Island**, run `node jeux/cube/jouer.mjs`.
 To [play the three walks](jeux/promenades/), run `node jeux/promenades/jouer.mjs estuaire`. Replace `estuaire` with `postier` or `rouages` to switch worlds.
 
 To visit the [tidal village](jeux/village/), run `node jeux/village/jouer.mjs`.
+
+To walk [the harbour lane](jeux/ruelle/), run `node jeux/ruelle/jouer.mjs`.
 
 </details>
 

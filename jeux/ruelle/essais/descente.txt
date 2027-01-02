@@ -1,0 +1,14 @@
+# Descendre la ruelle avec Sayo, du haut de la pente au bord de l'eau.
+pause 1
+photo depart
+tenir 1 0 2
+photo marche
+tenir 1 0 4
+photo milieu
+aller 1.2 -17.5
+photo bas
+aller 1.9 -22.3
+photo passage
+aller 1.9 -26
+aller 2.6 -30
+photo quai
