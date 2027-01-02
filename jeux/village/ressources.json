@@ -1,9 +1,9 @@
 {
-  "tag": "village-800d3115573d98e2",
-  "nom": "village-800d3115573d98e2.gz",
-  "octets": 67206370,
-  "taille": 74440822,
-  "sha256": "800d3115573d98e2be6d0f1d99e466163923c78338e9eb13895a4bdc5a510a0d",
+  "tag": "village-1dd807329bced4a2",
+  "nom": "village-1dd807329bced4a2.gz",
+  "octets": 67188043,
+  "taille": 74439549,
+  "sha256": "1dd807329bced4a28e160faea25535d941a479b4855c047fd900c7f2c7d86508",
   "contenus": [
     [
       "lecteur.mjs",
@@ -332,8 +332,8 @@
     ],
     [
       "mondes/village-marees/monde.bin",
-      41226836,
-      "703417d51b8d199f41146bd5d9ea0f940042cd7057b4d67305a405994d92c3b3"
+      41225563,
+      "c65b5ac7bcab2ec0c42839506b0849cfa49357dd9f182cd06ec5645df37595a9"
     ],
     [
       "mondes/village-marees/vignette.jpg",
