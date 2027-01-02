@@ -1,5 +1,5 @@
 # D'où viennent les valeurs du son
-Dans l'atelier, l'épisode et la maison muette, aucun enregistrement : tout est calculé. Les promenades, elles, font entendre de vraies prises, dont les sources et licences sont dans [outils/sons-mondes/SOURCES.md](../outils/sons-mondes/SOURCES.md). Une seule mesure y entre, celle d'une tête (ci-dessous). Les prises ci-dessous ont servi à comparer.
+Dans l'atelier, l'épisode et la maison muette, aucun enregistrement : tout est calculé. Les promenades, elles, font entendre de vraies prises, dont les sources et licences sont dans [les crédits des promenades](../../../promenades/README.md#sources-et-crédits). Une seule mesure y entre, celle d'une tête (ci-dessous). Les prises ci-dessous ont servi à comparer.
 
 ## La tête, livrée dans l'app
 - `TeteDonnees.hpp` est tiré de **SADIE II**, version 2-2 (18/06/2024), sujet D2, une tête KEMAR : réponses de deux oreilles à 8802 directions, à 1,20 m. Audio Lab, University of York (Cal Armstrong, Lewis Thresh, Gavin Kearney).
