@@ -11,7 +11,7 @@ Ricochet rejects sexual, hateful or shocking content, scams, obvious copies, emp
 2. Use one sentence to explain the first move. Confirm that you own the assets or have permission to share them freely. Keep any required credits.
 3. Submit the game for automatic review. Open **My games** to see its status. Ricochet runs the game, checks the program and text, examines gameplay images and uses a screenshot as the cover.
 
-The review plays for about five seconds. It waits 0.2 seconds, holds right, up, down and left for 0.2 seconds each, then taps Space every second. Every drawing in the file and both results of every `choix` must be used at least twice during that time, so reuse the same drawing instructions for a win scene and set rare values with `si` and `poser`. Before you submit, `node programmes/essayer.mjs my-game.ricochet` plays the same run on your computer and names what is missing. It does not review text or images.
+The review plays for about five seconds. It waits 0.2 seconds, holds right, up, down and left for 0.2 seconds each, then taps Space every second. A drawing or colour that never shows up during that time does not block publication. Before you submit, `node programmes/essayer.mjs my-game.ricochet` plays the same run on your computer and tells you if anything needs fixing. It does not review text or images.
 
 Once it passes, the game appears in Discover. Updates can take a minute or more to reach everyone. If the game needs changes, read the reason, edit it and resubmit. An uncertain result or an outage keeps it offline. An existing version stays available while an update is checked.
 

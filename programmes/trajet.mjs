@@ -1,8 +1,8 @@
 import { construire } from "./machine.mjs";
 
 // Au format 2, Découvrir joue toujours la même partie de cinq secondes et
-// garde six images. Chaque dessin et chaque côté d’un choix doivent y être
-// deux fois. Rend les instants choisis et ce qui manque.
+// garde six images. Rend les instants choisis, puis les dessins et les côtés
+// de choix qu’aucune ne montre. C’est une indication, jamais un refus.
 export function partieFormat2(jeu) {
   const suivi = { sources: [], choix: true };
   const avancer = construire(jeu, suivi);
@@ -42,6 +42,6 @@ export function partieFormat2(jeu) {
     fin,
     instants: choisis.map((c) => c.pas * 0.04).sort((a, b) => a - b),
     immobile: new Set(choisis.map((c) => c.dessin)).size < 2,
-    manquants: suivi.sources.filter((_, i) => montres[i] < 2),
+    manquants: suivi.sources.filter((_, i) => !montres[i]),
   };
 }

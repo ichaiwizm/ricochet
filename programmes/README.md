@@ -62,7 +62,7 @@ En 2D, le format 2 dessine des rectangles droits et des disques. Pour une
     ["poser", "k", ["+", "k", 1]]]]]]
 ```
 
-Déclare `a` à −0.3142 pour une pointe en haut et `k` à 0. Garde la caméra hors des volumes. Le dessin par faces peut se tromper pour
+Déclare `a` à -0.3142 pour une pointe en haut et `k` à 0. Garde la caméra hors des volumes. Le dessin par faces peut se tromper pour
 les intersections complexes.
 
 ## Jeux à deux, dialogues et virages

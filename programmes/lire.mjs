@@ -18,7 +18,26 @@ export function interpreter(octets) {
   const pas = construire(jeu);
   for (let i = 0; i < 60; i++)
     pas({ dt: 1 / 60, temps: i / 60, px: 480, py: 270 });
+  essayerTouches(jeu);
   return jeu;
+}
+
+// Un jeu peut démarrer puis s’arrêter à la première flèche. Chaque touche est
+// essayée sur une partie neuve, tenue un tiers de seconde.
+function essayerTouches(jeu) {
+  const touches = ["droite", "gauche", "haut", "bas", "action"];
+  if (jeu.joueurs === 2) touches.push(...touches.map((t) => t + "2"));
+  for (const touche of touches) {
+    const pas = construire(jeu);
+    try {
+      for (let i = 0; i < 45; i++) {
+        const tenue = i > 5 && i < 26 && { [touche]: 1, ...(touche === "action" && { clic: 1 }) };
+        if (pas({ dt: 1 / 60, temps: i / 60, px: 480, py: 270, ...tenue }).resultat) break;
+      }
+    } catch (e) {
+      throw Error(`Le jeu s’arrête quand on essaie « ${touche} ». ${e.message}`);
+    }
+  }
 }
 
 export function lecteur(jeu) {
@@ -62,7 +81,7 @@ if (
         throw Error("Choisis un nouveau fichier .html.");
       writeFileSync(sortie, lecteur(jeu), { flag: "wx" });
       console.log(sortie);
-    } else console.log(jeu.titre + " · premier démarrage vérifié");
+    } else console.log(jeu.titre + " · démarrage et touches vérifiés");
   } catch (e) {
     console.error(e.message);
     process.exitCode = 2;

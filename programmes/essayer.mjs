@@ -8,7 +8,7 @@ const aide = "node programmes/essayer.mjs mon-jeu.ricochet";
 
 // Ce que cette commande ne peut pas savoir, dit à chaque fois.
 const reste =
-  "Contrôle local seulement. Découvrir lit aussi les textes et regarde les images, et peut donc encore refuser ce jeu.";
+  "Contrôle local seulement. Découvrir lit aussi les textes et regarde les images, et garde donc le dernier mot.";
 
 function essayerFormat2(jeu) {
   const { pas, fin, instants, immobile, manquants } = partieFormat2(jeu);
@@ -17,10 +17,14 @@ function essayerFormat2(jeu) {
   const defauts = [];
   if (fin && pas < 8) defauts.push("La partie se termine avant les premières commandes.");
   if (immobile) defauts.push("Rien ne change à l’image pendant ces cinq secondes.");
-  if (absents.length) defauts.push("Montrés moins de deux fois, le contrôle refusera le jeu :", ...absents.slice(0, 24));
-  if (absents.length > 24) defauts.push(`et ${absents.length - 24} autres`);
-  lignes.push(...(defauts.length ? defauts : ["Chaque dessin et chaque choix sont montrés au moins deux fois."]), reste);
-  return { lignes, absents: defauts };
+  lignes.push(...defauts.map((d) => "À corriger. " + d));
+  if (absents.length) {
+    lignes.push("Pour information, ces images ne montrent pas ceci. Le jeu peut paraître quand même :", ...absents.slice(0, 24));
+    if (absents.length > 24) lignes.push(`et ${absents.length - 24} de plus`);
+  }
+  if (!defauts.length) lignes.push("Le jeu démarre, bouge et réagit. Tu peux l’envoyer.");
+  lignes.push(reste);
+  return { lignes, defauts, absents };
 }
 
 export function essayer([fichier]) {
@@ -34,9 +38,9 @@ export function essayer([fichier]) {
 
 if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { lignes, absents } = essayer(process.argv.slice(2));
+    const { lignes, defauts } = essayer(process.argv.slice(2));
     console.log(lignes.join("\n"));
-    process.exitCode = absents.length ? 1 : 0;
+    process.exitCode = defauts.length ? 1 : 0;
   } catch (e) {
     console.error(e.message);
     process.exitCode = 2;

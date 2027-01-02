@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { construire } from "./machine.mjs";
 import { interpreter, lecteur } from "./lire.mjs";
@@ -228,6 +230,16 @@ test("La partie du contrôle se joue chez soi et nomme ce qu’elle ne montre pa
   assert.deepEqual(avec(["si", rare, [["poser", "teinte", 1]]], disque("teinte")).manquants, []);
   const { lignes, absents } = essayer([chemin("cible")]);
   assert.equal(absents.length, 0);
-  assert.match(lignes.at(-1), /peut donc encore refuser/);
+  assert.match(lignes.at(-1), /garde donc le dernier mot/);
+  const dossier = mkdtempSync(join(tmpdir(), "ricochet-"));
+  const rareSeule = join(dossier, "rare.ricochet"), fragile = join(dossier, "fragile.ricochet");
+  writeFileSync(rareSeule, JSON.stringify({ ...jeu, programme: [...jeu.programme, ["si", rare, [disque(1)]]] }));
+  // Un dessin absent informe, il n’empêche rien.
+  const r = essayer([rareSeule]);
+  assert.deepEqual([r.defauts.length, r.absents.length], [0, 1]);
+  assert.match(r.lignes.join(), /peut paraître quand même/);
+  writeFileSync(fragile, JSON.stringify({ ...jeu, programme: [...jeu.programme, ["si", "gauche", [["repeter", 64, Array(9).fill(disque(1))]]]] }));
+  assert.throws(() => essayer([fragile]), /essaie « gauche »/);
+  rmSync(dossier, { recursive: true });
   assert.throws(() => essayer([chemin("averse-3")]), /reste local/);
 });

@@ -29,15 +29,9 @@ Il ne touche à rien pendant 0,2 seconde, appuie 0,2 seconde sur droite, haut,
 bas puis gauche, puis brièvement sur Espace chaque seconde. Tiens-en compte
 dès l’écriture si l’auteur veut publier.
 
-- Chaque instruction de dessin du fichier doit servir au moins deux fois
-  pendant ces cinq secondes. Une scène de victoire dessinée à part est donc
-  refusée. Réutilise les mêmes instructions et change leurs positions ou
-  leurs couleurs avec des variables.
-- Même règle pour `choix`, où qu’il soit. Ses deux résultats doivent sortir
-  chacun au moins deux fois. Pour un événement rare comme un panier marqué ou
-  une victoire, n’écris pas `["choix", ["=","etat",4], ROUGE, BLEU]`. Donne sa
-  valeur à une variable avec `["si", ["=","etat",4], [["poser","teinte",ROUGE]]]`,
-  puis dessine avec `teinte`.
+- Montre ton jeu sous son meilleur jour pendant ces cinq secondes. La
+  couverture vient de là. Un dessin ou une couleur qui n’apparaît que plus
+  tard, comme une scène de victoire, ne bloque pas la publication.
 - L’image change dès les premières commandes et la partie ne se termine pas
   avant.
 - Le titre, le but, la commande et la description utilisent des mots
@@ -54,11 +48,10 @@ node programmes/essayer.mjs mon-jeu.ricochet
 node programmes/lire.mjs mon-jeu.ricochet apercu.html
 ```
 
-`essayer.mjs` joue la partie du contrôle et nomme les dessins et les choix
-qu’elle ne montre pas assez. Un jeu gagné à la main peut quand même y échouer.
-Corrige jusqu’à ce qu’elle ne signale plus rien, et relance-la après chaque
-changement. Elle ne lit pas les textes et ne regarde pas les images, Découvrir
-garde donc le dernier mot.
+`lire.mjs` essaie aussi chaque touche sur une partie neuve. `essayer.mjs` joue
+la partie du contrôle. Corrige ce qui suit « À corriger ». Ce qu’elle donne
+« pour information » n’empêche pas la publication. Elle ne lit pas les textes
+et ne regarde pas les images, Découvrir garde donc le dernier mot.
 
 `apercu.html` doit être un nouveau fichier. Ouvre-le et joue jusqu’à la victoire,
 puis jusqu’à l’échec. Essaie Échap, la reprise et R. Montre ensuite le jeu

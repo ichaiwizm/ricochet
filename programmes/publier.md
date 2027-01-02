@@ -11,7 +11,7 @@ Ricochet refuse les contenus sexuels, haineux ou choquants, les arnaques, les co
 2. En une phrase, dis au joueur quoi faire. Confirme que tes ressources sont à toi ou libres de diffusion. Conserve les crédits nécessaires.
 3. Clique sur **Envoyer et publier après contrôle**. Le jeu apparaît dans **Mes jeux**. Ricochet joue, vérifie le programme, lit les textes et examine des images de la partie. Une capture sert de couverture.
 
-Le contrôle joue environ cinq secondes. Chaque dessin du fichier et chaque résultat d’un `choix` doivent y servir au moins deux fois, [voici comment s’y préparer](agent.md#2-créer). Avant l’envoi, `node programmes/essayer.mjs mon-jeu.ricochet` joue la même partie chez toi et nomme ce qui manque. Elle ne lit ni les textes ni les images.
+Le contrôle joue environ cinq secondes. Un dessin ou une couleur que ces images ne montrent pas ne bloque jamais la publication. Avant l’envoi, `node programmes/essayer.mjs mon-jeu.ricochet` joue la même partie chez toi et dit s’il y a quelque chose à corriger. Elle ne lit ni les textes ni les images.
 
 Un contrôle favorable rend le jeu jouable dans Découvrir. La mise à jour peut prendre une minute ou plus. Si une correction est nécessaire, lis le motif et renvoie la fiche ou le fichier corrigé. Un doute ou une panne laisse le jeu hors ligne. Une version déjà publiée reste disponible pendant la vérification d’une mise à jour.
 
