@@ -66,6 +66,7 @@ for(const nom of Object.keys(PAGES).filter(n=>n!=='accueil')){
   copier('partage/'+nom+'.jpg',lire('images/partage/'+nom+'.jpg'));
 }
 for (const image of ['accueil.png','relais.jpg','soin.png','jardins.png','estuaire.jpg','postier.jpg','rouages.jpg','marteau.jpg','village.jpg','ruelle.jpg','chut.jpg']) copier(image,lire('images/'+image));
+for(const image of ['application.webp','application.en.webp'])copier(image,lire('images/'+image));
 copier('vignettes/decouvrir.webp',lire('images/vignettes/decouvrir.webp'));
 copier('partage/ricochet.mp4',film);
 copier('licence.txt', lire('LICENSE'));

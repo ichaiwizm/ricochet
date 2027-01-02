@@ -92,8 +92,13 @@ a:focus-visible{outline:4px solid #286bb7;outline-offset:5px}
 nav a[data-communaute]{color:#145c52}
 #resultat:not(:empty){display:block;font-weight:650;color:#144d46;margin-top:12px}
 /* L'application, en dernier */
-#app{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:start;gap:12px 20px;margin:0 0 40px;scroll-margin:20px}
-#app .mention p{margin-top:5px;font-size:16px}
+#app{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:20px;margin:0 0 40px;scroll-margin:20px}
+.mention{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:16px 30px}
+#app .mention p{margin-top:8px;font-size:17px}
+#app .mention p.compte{font-size:15px;color:#62584a}
+.mention img{aspect-ratio:900/543;border-radius:14px;box-shadow:0 6px 22px #33291a2e}
+.mention img:lang(en),html[lang=en] .mention img:lang(fr){display:none}
+html[lang=en] .mention img:lang(en){display:block}
 .systeme{min-width:0}
 .obtenir{display:flex;align-items:center;justify-content:center;gap:10px;background:#262e39;color:#fff9ed;font-weight:650;text-decoration:none;padding:10px 12px;border-radius:48px;line-height:1.2;min-height:48px;font-size:16px}
 .obtenir:hover,.obtenir:focus-visible{background:#146256}
@@ -111,8 +116,6 @@ footer{display:grid;gap:8px;font-size:15px}
 @media(max-width:1000px){
  #jeux{grid-template-columns:repeat(3,1fr)}
  #jeux>a:not(.plus){grid-column:auto}
- #app{grid-template-columns:1fr 1fr}
- .mention{grid-column:1/-1}
 }
 @media(max-width:740px){
  #jeux{grid-template-columns:1fr 1fr;gap:14px 12px}
@@ -129,7 +132,7 @@ footer{display:grid;gap:8px;font-size:15px}
  #creation .champ{flex-direction:column}
  #creation #idee{min-height:78px}
  #creation .idees button{padding:7px 10px;font-size:14px}
- #app{grid-template-columns:1fr}
+ #app,.mention{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:no-preference){
  #jour .lueur{animation:descente 5s linear infinite}
@@ -201,7 +204,12 @@ footer{display:grid;gap:8px;font-size:15px}
 <script type="module" src="atelier.mjs"></script>
 <script type="module" src="du-jour.mjs"></script>
 <section id="app">
-<div class="mention"><h2 data-en="The app">L’application</h2><p data-en="On Mac, eighteen games and three worlds, 1.3 GB once installed. On Windows, nine games and one world. This is a test version.">Sur Mac, dix-huit jeux et trois mondes, 1,3 Go une fois installés. Sur Windows, neuf jeux et un monde. C’est une version d’essai.</p></div>
+<div class="mention">
+<div><img lang="fr" loading="lazy" width="900" height="543" src="application.webp" alt="L’accueil de l’application sur Mac"><img lang="en" loading="lazy" width="900" height="543" src="application.en.webp" alt="The app’s home screen on Mac"></div>
+<div><h2 data-en="The app">L’application</h2>
+<p data-en="A selection of the games on this page, installed on your computer. Once it is installed, you can play without an internet connection. Your favorites and the games you played last are one click away.">Une sélection des jeux de cette page, installée sur ton ordinateur. Une fois en place, tu joues sans connexion. Tes favoris et tes derniers jeux sont à un clic.</p>
+<p class="compte" data-en="On Mac, eighteen games and three worlds, 1.3 GB once installed. On Windows, nine games and one world. This is a test version.">Sur Mac, dix-huit jeux et trois mondes, 1,3 Go une fois installés. Sur Windows, neuf jeux et un monde. C’est une version d’essai.</p></div>
+</div>
 <div class="systeme">
 <a class="obtenir" href="https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe"><span aria-hidden="true">↓</span><span data-en="Download for Windows x64">Télécharger pour Windows x64</span></a>
 <p class="signe" data-en="EXE · 59 MB · Not signed yet, so Windows will warn you.">EXE · 59 Mo · Pas encore signée, Windows te préviendra.</p>

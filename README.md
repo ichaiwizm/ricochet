@@ -56,6 +56,10 @@ Un agent de code peut aussi l’envoyer pour toi, avec ton accord. Voir le [guid
 
 ## L’application
 
+![L’accueil de l’application sur Mac](images/application.webp)
+
+Une sélection des jeux du site, installée sur ton ordinateur. Une fois en place, tu joues sans connexion. Tes favoris et tes derniers jeux sont à un clic.
+
 Sur Mac, dix-huit jeux et trois mondes, 1,3 Go une fois installés. Sur Windows, neuf jeux et un monde. C’est une version d’essai, pas encore signée : Windows et ton Mac te préviendront à l’ouverture.
 
 [![Télécharger pour Windows x64](images/windows.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Télécharger pour Mac](images/mac.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)

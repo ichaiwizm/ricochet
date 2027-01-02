@@ -56,6 +56,10 @@ A coding agent can also send it for you, once you agree. See the [publishing gui
 
 ## The app
 
+![The app’s home screen on Mac](images/application.en.webp)
+
+A selection of the games on the site, installed on your computer. Once it is installed, you can play without an internet connection. Your favorites and the games you played last are one click away.
+
 On Mac, eighteen games and three worlds, 1.3 GB once installed. On Windows, nine games and one world. It is a test version and is not signed yet, so Windows or your Mac will warn you when you open it.
 
 [![Download for Windows x64](images/windows.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-5/Ricochet-Public-5-Windows-x64.exe) [![Download for Mac](images/mac.en.svg)](https://github.com/ichaiwizm/ricochet/releases/download/application-6/Ricochet-Public-6-macOS.dmg)
