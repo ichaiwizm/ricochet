@@ -22,7 +22,7 @@ export const PAGES={
   phare:{chemin:"petits-mondes/phare.html",titre:"L’île au phare · Lighthouse Island",phrase:"Trouve la baleine et ramène un canot au port. Find the whale and bring a rowboat home."},
   embruns:{chemin:"petits-mondes/embruns.html",titre:"Les carillons d’été · Summer Chimes",phrase:"Fais tinter les clochettes au passage des pétales. Ring each bell the moment a petal touches it."},
   remise:{chemin:"petits-mondes/remise.html",titre:"La roue libre · Freewheel",phrase:"Répare un vélo et rouvre l’atelier. Fix a bike and reopen the workshop."},
-  traverse:{chemin:"petits-mondes/traverse.html",titre:"Après la séance · After the Movie",phrase:"Guide Pelote et son chaton entre flaques et taxi. Guide Pelote and her kitten past puddles and a taxi."},
+  traverse:{chemin:"petits-mondes/traverse.html",titre:"Après la séance · After the Movie",phrase:"Trois sardines, trois chatons, un taxi. Traverse la rue au bon moment. Three sardines, three kittens, one taxi. Cross the street at the right moment."},
   lisiere:{chemin:"petits-mondes/lisiere.html",titre:"Le grand roux · The Great Red Stag",phrase:"Suis le regard du cerf et trouve six animaux cachés. Follow the stag’s gaze and find six hidden animals."},
   estuaire:{chemin:"promenades/estuaire.html?lieu=estuaire",titre:"Les îles de verre · The Glass Islands",phrase:"Remets le voilier à flot et gagne la régate. Refloat the sailboat and win the regatta."},
   postier:{chemin:"promenades/postier.html?lieu=postier",titre:"La poste de poche · The Pocket Post Office",phrase:"Aide Milo à livrer une lettre sans adresse. Help Milo deliver a letter with no address."},
