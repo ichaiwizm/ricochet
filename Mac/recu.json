@@ -1,0 +1,32 @@
+{
+  "numero": 6,
+  "paquet": "Ricochet-Public-6-macOS.dmg",
+  "octets": 863062260,
+  "sha256": "4dfe5394d186e4b1a795adea3d43ffb1eea3b41f3e37863fc6f13996701ece4b",
+  "contenus": "fe5fadfc755368e904074eb3fdc9c805c0d18ebe75bc05fe274b304bac8d10a8",
+  "fichiers": 810,
+  "macOS": "15.0",
+  "architectures": [
+    "arm64",
+    "x86_64"
+  ],
+  "application": "53c2a61283b8d05cf2efaed414c5391f5e5641ede874dd0792ff524e5160802d",
+  "signature": "ad hoc",
+  "notarisation": false,
+  "octetsApplication": 1326082989,
+  "dessin": {
+    "nom": "Encre.metallib",
+    "octets": 409928,
+    "sha256": "774b806ebc460727b53bacf2915837191114045014a5ead302e4079f9f1ba002"
+  },
+  "gravure": {
+    "nom": "Gravure.metallib",
+    "octets": 100936,
+    "sha256": "9ce1c3ae0b0e9f6f074b50b5aef557f84b34ea8db9fe9d3e833f1520baa33046"
+  },
+  "rivage": {
+    "nom": "Rivage.metallib",
+    "octets": 246864,
+    "sha256": "3d7c7fc444c68c99a3049aabd9c14d716e02dd3b4d554b8cd5dbc1c5280dbe01"
+  }
+}
