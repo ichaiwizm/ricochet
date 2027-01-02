@@ -7,6 +7,14 @@ uniform int effet;
 in vec4 lanterne;
 flat out vec4 centre;
 flat out vec4 source;
+// Ce que l’image montre à la place de la lampe : le même point pour toute la lueur, lu une seule fois.
+flat out vec3 cache;
+uniform sampler2D profondeur;
+uniform mat4 inverseCadre;
+vec3 montre(vec2 uv){
+    vec4 a=inverseCadre*vec4(2.*uv-1.,2.*textureLod(profondeur,uv,0.).r-1.,1.);
+    return a.xyz/a.w;
+}
 out vec2 delta;
 void main(){
     vec3 foyer=lanterne.xyz+max(0.,-lanterne.w)*vec3(.39,.17,2.);
@@ -21,6 +29,7 @@ void main(){
         float avance=max(p.w,.04);
         source=lanterne;
         centre=p.w<.04?vec4(3.,3.,0.,1.):vec4(p.xyz/p.w,p.w);
+        cache=montre(centre.xy*.5+.5);
         // Derrière l'œil, elle éclaire encore les murs mais n'a plus de lueur à l'image.
         delta=p.w<.04?vec2(9.):(coin-centre.xy)*rendu*pas*avance/(2.*lanterne.w);
         gl_Position=vec4(coin,0.,1.);
@@ -29,6 +38,7 @@ void main(){
     if (p.w<.04 || p.z<=-p.w) return;
     source=lanterne;
     centre=vec4(p.xyz/p.w,p.w);
+    cache=montre(centre.xy*.5+.5);
     delta=vec2((gl_VertexID&2)==0?-1.:1., (gl_VertexID&1)==0?-1.:1.);
     if(effet==1) {
         vec4 q=cadre*vec4(lanterne.xyz-vec3(0.,0.,6.),1.);

@@ -12,6 +12,7 @@ uniform float t,pas;
 uniform bool perspective;
 uniform int effet;
 flat in vec4 centre,source;
+flat in vec3 cache;
 in vec2 delta;
 out vec4 sortie;
 vec3 position(vec2 uv) {
@@ -23,6 +24,8 @@ void main(){
     bool nappe=JPEffetFoyers.y>0. && perspective && source.w>0.;
     if(effet==0 && !nappe && dot(delta,delta)>1.) discard;
     vec3 p=position(uv);
+    // Loin de la lampe et de sa lueur, rien ne change : inutile de chercher si elle est cachée.
+    if(nappe && effet==0 && dot(delta,delta)>.25 && dot(p-source.xyz,p-source.xyz)>=source.w*source.w) discard;
     vec3 v=perspective?normalize(oeil-p):-avant;
     if(effet==2){
         sortie=source.w<0.?vec4(.74,.72,.81,jpFumee(p,v,source,t)):
@@ -36,7 +39,7 @@ void main(){
         float largeur=.21+.13*r+.027*length(d.xy);
         if(abs(dot(d.xy,vec2(-v.y,v.x)))>largeur*length(v.xy)) discard;
     }
-    float masque=dot(position(centre.xy*.5+.5)-source.xyz,v);
+    float masque=dot(cache-source.xyz,v);
     float couvert=1.-smoothstep(.14,.37,masque/r);
     if(nappe && effet==0){
         // Hors de l'image, rien ne dit si la lampe est cachée.
