@@ -43,7 +43,7 @@ $("#libre").onclick = () => { $("#fin").hidden = true; }; $("#encore").onclick =
 function recommencer() { carnet = new Carnet; libre = false; debut = temps; bits = 0; appuis = []; appui = false; ouvrier.postMessage({ recommencer: true }); regard.recentrer(); ecrire(); }
 // MARK: la simulation répond
 ouvrier.onmessage = ({ data: k }) => {
-  if (k.erreur) { $("#attente p").textContent = d("L’établi n’a pas pu s’ouvrir. Recharge la page. ", "The bench could not open. Reload the page. ") + k.erreur; return; }
+  if (k.erreur) { $("#attente .etat").textContent = d("L’établi n’a pas pu s’ouvrir. Recharge la page. ", "The bench could not open. Reload the page. ") + k.erreur; return; }
   if (k.recu !== undefined) { arriver("simulation", k.recu); return; }
   if (k.neuf) { vue.neuf(); return; }
   enVol = false; if (k.pret) { premier = k; commencer(); return; }
@@ -59,8 +59,11 @@ function arriver(quoi, part) { recus[quoi] = Math.max(recus[quoi] ?? 0, part); l
 function commencer() {
   if (!premier || !images || pret) return; const o = vue.monde.oeil; regard = new Regard(o.p, o.vers, o.focale); vue.cam.fov = Math.atan(regard.tan) * 360 / Math.PI; vue.recevoir(premier); e = premier.etat; tailler(); pret = true; ecrire(); $("#attente").classList.add("parti"); dernier = performance.now(); requestAnimationFrame(boucle); setTimeout(() => vue.completer(), 600);
 }
-vue.ouvrir(arriver).then(() => { images = true; commencer(); }).catch(x => { $("#attente p").textContent = d("Les images de l’établi manquent. Recharge la page. ", "The bench pictures are missing. Reload the page. ") + x.message; });
-$("#attente p").textContent = d("On range l’établi.", "Setting up the bench."); if (EN) $("#attente h1").textContent = "The Hammer";
+vue.ouvrir(arriver).then(() => { images = true; commencer(); }).catch(x => { $("#attente .etat").textContent = d("Les images de l’établi manquent. Recharge la page. ", "The bench pictures are missing. Reload the page. ") + x.message; });
+// Le but et le geste se lisent pendant que les ressources arrivent.
+$("#attente .but").textContent = d("Six commandes dans le carnet du menuisier : un clou à enfoncer, une boîte à aplatir, une brique à casser… Moins tu donnes de coups, plus tu as d’étoiles.", "Six jobs in the carpenter’s notebook: a nail to drive, a tin to flatten, a brick to break… The fewer blows, the more stars.");
+$("#attente .geste").innerHTML = d("<kbd>Clic</kbd> pour prendre le marteau. Maintiens pour le lever, relâche pour frapper.", "<kbd>Click</kbd> to pick up the hammer. Hold to raise it, release to strike.");
+$("#attente .etat").textContent = d("On range l’établi.", "Setting up the bench."); if (EN) $("#attente h1").textContent = "The Hammer";
 function tailler() { const q = Math.min(devicePixelRatio || 1, 2), l = Math.max(1, toile.clientWidth), h = Math.max(1, toile.clientHeight), part = Math.min(q, Math.sqrt(3.4e6 / (l * h))) * echelle; vue.taille(l, h, part); }
 addEventListener("resize", () => pret && tailler());
 // MARK: l'image

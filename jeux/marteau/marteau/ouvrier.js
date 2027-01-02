@@ -3,7 +3,7 @@ import etabli from "./etabli.mjs";
 import { deplier } from "./pli.js";
 let m, c, file = null, occupe = false, voie = null, dus = 0, avance = 0;
 const TAUX = 48000, lire = (p, n) => m.HEAPF32.slice(p / 4, p / 4 + n);
-async function charger(nom) { const r = await fetch(nom); if (!r.ok) throw Error(nom + " : " + r.status); return deplier(r, { avancer: (part, recu) => postMessage({ recu }) }); }
+async function charger(nom) { const r = await fetch(nom); if (!r.ok) throw Error(nom + " : " + r.status); return deplier(r, { avancer: part => postMessage({ recu: part }) }); }
 function texte(s) { const o = new TextEncoder().encode(s + "\0"), p = m._malloc(o.length); m.HEAPU8.set(o, p); return p; }
 async function ouvrir() {
   const [module, table, lot] = await Promise.all([etabli(), fetch("etabli/simulation.json").then(r => r.json()), charger("etabli/simulation.bin")]);
